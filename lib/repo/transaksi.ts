@@ -253,6 +253,7 @@ export const repoTransaksi = {
         kedaluwarsa: st === "kedaluwarsa",
         refundBelum: aksiAdmin(o, ps, sekarang).refund && !o.refund_pada,
         menungguBukti: st === "menunggu_konfirmasi",
+        bukti: (() => { const x = [...ps].reverse().find((q) => q.status === "menunggu"); return x ? { paymentId: x.id, jenis: x.jenis, nominal: x.nominal, path: x.bukti_path, rekening: x.rekening_tujuan } : null; })(),
       });
     }
     return baris.sort((a, b) => b.dibuat_pada.localeCompare(a.dibuat_pada));

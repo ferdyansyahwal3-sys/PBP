@@ -38,6 +38,8 @@ export interface BarisTransaksi {
   ular: RingkasUlar | null; nama: string; hp: string; nominal: number; dibayar: number;
   dibuat_pada: string; sisaHari: number | null; h3: boolean; kedaluwarsa: boolean; refundBelum: boolean;
   menungguBukti: boolean;
+  /** bukti yang menunggu acc/tolak (pembayaran terbaru) */
+  bukti: { paymentId: string; jenis: string; nominal: number; path: string | null; rekening: string | null } | null;
 }
 
 export interface DetailAdmin {
