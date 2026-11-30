@@ -28,7 +28,7 @@ Pilihan induk → alel → sebaran genotipe per **lokus** (gen satu kompleks ale
 - UI dicek di browser pane 375px dan 1280px: contoh cepat, pencarian (termasuk alias "coral" → Banana), gen tidak pasti, hasil letal, tanpa error console, tanpa scroll horizontal. `eslint` bersih, `next build` lolos.
 
 ## Untuk chat web utama / Ferdy
-- **Menu "Kalkulator gen" belum ada** di Header desktop dan NavBawah HP (berkas milik web utama, tidak saya sentuh). Perlu satu link ke `/kalkulator-gen`.
+- **Menu "Kalkulator gen" sudah ditambahkan** (permintaan Ferdy 2026-11-30): item di `MenuAktif` (header desktop) dan tab ikon DNA di `NavBawah` HP (jadi 4 tab, `--n: 4`, lebar pil di `globals.css` dinaikkan 264→340px dan 220→284px saat mengecil).
 - Hal baru tampilan (**[turunan]**, mohon acc): bar peluang memakai gaya bar progres upload (§3.13); kartu risiko memakai warna kartu "bukti ditolak" (`bata` + `#FBEDE9`, §3.14), risiko non-letal `karamel` + `linen`; chip bentuk (Visual/Super/Het/Pos het) memakai gaya chip filter; daftar saran gen = kartu `putih-hangat` + radius 22.
 - Pertanyaan ke Ferdy: (1) default tampilan hasil "Tampilan luar" sudah pas, atau mau "Genotipe lengkap"? (2) tiga contoh cepat (Pastel×Pastel, Het Piebald×Het Piebald, Spider×Spider) ok?
 - Untuk kelompok F (admin kelola gen): pakai `genRepo.simpanDataGen` (mock sudah jalan), buat versi Supabase; mesin hitung bisa dipakai ulang untuk "Uji di kalkulator" (`hitungAnak(data, jantan, betina)`).
