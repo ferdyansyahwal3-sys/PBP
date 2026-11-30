@@ -51,9 +51,9 @@ export function GaleriUlar({ media, alt }: { media: Media[]; alt: string }) {
   const banyak = media.length > 1;
 
   return (
-    <div className={banyak ? "grid grid-cols-[56px_1fr] gap-3 lg:grid-cols-[72px_1fr] lg:gap-4" : ""}>
+    <div className={banyak ? "lg:grid lg:grid-cols-[72px_1fr] lg:gap-4" : ""}>
       {banyak && (
-        <div className="relative">
+        <div className="relative hidden lg:block">
           <div className="noscroll absolute inset-0 flex flex-col gap-2 overflow-y-auto" role="group" aria-label="Pilih media">
             {media.map((m, n) => (
               <button
