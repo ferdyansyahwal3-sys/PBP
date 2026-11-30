@@ -12,7 +12,7 @@ export async function HalamanForm({ slug, tipe }: { slug: string; tipe: TipeOrde
   const bisa = tipe === "po" ? info.ular.status === "po" : info.ular.status === "ready";
   const judul = tipe === "booking" ? "Booking" : tipe === "po" ? "Pesan PO" : "Order";
   return (
-    <section className="mx-auto max-w-[1280px] px-5 pb-[168px] pt-4 lg:px-10 lg:pb-20 lg:pt-10">
+    <section className="mx-auto max-w-[1280px] px-5 pb-16 pt-4 lg:px-10 lg:pb-20 lg:pt-10">
       <Link href={`/ular/${slug}`} className="mb-4 inline-flex h-11 lg:mb-6 items-center gap-2 rounded-full border border-sand bg-putih-hangat pl-3 pr-4 text-[15px]"><ArrowLeft size={18} strokeWidth={1.6} aria-hidden /> {info.ular.nama}</Link>
       <header className="mb-5 lg:mb-8">
         <p className="hidden text-xs font-medium uppercase tracking-[3px] text-mocha-700 lg:block">{tipe === "booking" ? "Amankan dengan DP" : tipe === "po" ? "Pesan di muka" : "Beli langsung"}</p>

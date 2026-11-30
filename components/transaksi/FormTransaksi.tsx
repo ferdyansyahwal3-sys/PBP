@@ -156,22 +156,14 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
             {tipe !== "order" && <Baris label={tipe === "po" ? "Ongkir (dibayar saat pelunasan)" : "Ongkir (estimasi, final saat tagihan)"} kecil={w?.tarif != null ? `${kg} kg × ${formatRupiah(w.tarif)}` : undefined} nilai={ongkir !== null ? formatRupiah(ongkir) : "Pilih wilayah"} />}
             <div className="flex items-baseline justify-between gap-4 pt-3">
               <span className="text-mocha-700">{tipe === "order" ? "Total" : "Bayar sekarang"}</span>
-              <span className="tabular font-display text-[28px] font-semibold">{formatRupiah(bayarSekarang)}</span>
+              <span className="tabular text-[28px] font-semibold">{formatRupiah(bayarSekarang)}</span>
             </div>
           </div>
-          <button type="submit" disabled={proses} className="tombol-tekan mt-5 hidden w-full items-center justify-center gap-2 rounded-pil px-8 py-[17px] text-base font-medium text-krem disabled:opacity-60 lg:flex" style={{ background: "var(--g-tombol)" }}>
+          <button type="submit" disabled={proses} className="tombol-tekan mt-5 flex w-full items-center justify-center gap-2 rounded-pil px-8 py-[17px] text-base font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>
             {proses && <Loader2 size={18} className="animate-spin" aria-hidden />} {judulTombol}
           </button>
         </div>
       </aside>
-
-      {/* bar tempel HP (DESIGN §3.12) */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-sand bg-[rgba(255,253,249,.94)] px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-[18px] lg:hidden">
-        <div className="mb-2 flex items-baseline justify-between text-sm"><span className="text-mocha-700">{tipe === "order" ? "Total" : "Bayar sekarang"}</span><span className="tabular text-base font-semibold">{formatRupiah(bayarSekarang)}</span></div>
-        <button type="submit" disabled={proses} className="tombol-tekan flex w-full items-center justify-center gap-2 rounded-pil px-8 py-[15px] text-base font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>
-          {proses && <Loader2 size={18} className="animate-spin" aria-hidden />} {judulTombol}
-        </button>
-      </div>
     </form>
   );
 }

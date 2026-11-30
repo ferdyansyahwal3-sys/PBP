@@ -46,7 +46,7 @@ export default async function Tagihan({ params }: { params: Promise<{ token: str
               <Baris label="Sisa harga" nilai={formatRupiah(r.sisaHarga)} />
               <Baris label="Ongkir" nilai={formatRupiah(r.ongkir)} />
               {t.tipe === "booking" && <Baris label="Biaya makan" kecil={`${r.minggu} minggu`} nilai={formatRupiah(r.biayaMakan)} />}
-              <div className="flex items-baseline justify-between gap-4 pt-3"><span className="text-mocha-700">Total pelunasan</span><span className="tabular font-display text-[28px] font-semibold">{formatRupiah(r.total)}</span></div>
+              <div className="flex items-baseline justify-between gap-4 pt-3"><span className="text-mocha-700">Total pelunasan</span><span className="tabular text-[28px] font-semibold">{formatRupiah(r.total)}</span></div>
             </div>
           </div>
           {t.bookingBatas && t.tipe === "booking" && <Hitung sampai={t.bookingBatas} judul={`Link berlaku sampai masa booking berakhir${t.sisaHari !== null ? ` (${t.sisaHari} hari)` : ""}`} />}
