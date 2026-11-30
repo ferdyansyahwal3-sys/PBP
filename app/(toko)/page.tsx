@@ -25,6 +25,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
       {/* hiasan daun/ular: garis tipis, opasitas rendah, hanya di tepi (permintaan Ferdy) */}
       <div className="relative overflow-x-clip">
       <Hiasan jenis="daun" className="-right-10 top-2 h-[190px] w-[132px] lg:right-2 lg:top-6 lg:h-[300px] lg:w-[208px]" />
+      <Hiasan jenis="lepas" className="-left-5 top-[470px] h-[40px] w-[70px] rotate-[18deg] lg:left-5 lg:top-[440px] lg:h-[54px] lg:w-[96px]" />
       <HeroKonsep3 konten={konten} unggulan={pilihUnggulan(semua)} />
 
       {/* Katalog = satu dengan Beranda (permintaan Ferdy 2026-11-30): cari, filter, urut, muat lagi, semua di sini */}
@@ -55,6 +56,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
             </div>
           </>
         )}
+        <Hiasan jenis="lepas" className="-left-4 top-[52%] h-[38px] w-[66px] rotate-[160deg] lg:left-auto lg:right-3 lg:top-[56%] lg:h-[50px] lg:w-[90px] lg:rotate-[24deg]" />
         <Hiasan jenis="lepas" className="-right-5 top-[30%] h-[40px] w-[70px] rotate-[200deg] lg:right-6 lg:top-[26%] lg:h-[56px] lg:w-[100px]" />
         <Hiasan jenis="lepas" className="-left-5 bottom-[22%] h-[44px] w-[78px] -rotate-[20deg] lg:bottom-[18%] lg:left-4 lg:h-[60px] lg:w-[106px]" />
         <Hiasan jenis="ular" className="-bottom-6 -right-16 h-[84px] w-[180px] lg:-bottom-8 lg:right-0 lg:h-[130px] lg:w-[280px]" />
