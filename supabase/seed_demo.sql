@@ -19,8 +19,16 @@ on conflict (id) do nothing;
 
 insert into snake_media (snake_id,tipe,url,urutan) values
   ('00000000-0000-4000-8000-000000000001','foto','/mock/foto/mochi-ball-python.jpg',0),
+  ('00000000-0000-4000-8000-000000000001','foto','/mock/foto/python-regius-pastel.jpg',1),
+  ('00000000-0000-4000-8000-000000000001','foto','/mock/foto/hatchling-pastel-ball-python.jpg',2),
+  ('00000000-0000-4000-8000-000000000001','foto','/mock/foto/juvenilemojaveballpython.jpg',3),
   ('00000000-0000-4000-8000-000000000002','foto','/mock/foto/lavender-albino-ball-python.jpg',0),
+  ('00000000-0000-4000-8000-000000000002','foto','/mock/foto/albino-ball-python.jpg',1),
+  ('00000000-0000-4000-8000-000000000002','foto','/mock/foto/lesser-and-lesser-axanthic-ball-python.jpg',2),
   ('00000000-0000-4000-8000-000000000003','foto','/mock/foto/killer-bee-ball-python-snake.jpg',0),
+  ('00000000-0000-4000-8000-000000000003','foto','/mock/foto/citrus-bumblebee-ball-python.jpg',1),
+  ('00000000-0000-4000-8000-000000000003','foto','/mock/foto/python-regius-hypomelanistic.jpg',2),
+  ('00000000-0000-4000-8000-000000000003','foto','/mock/foto/woma-morph-ball-python.jpg',3),
   ('00000000-0000-4000-8000-000000000004','foto','/mock/foto/butter-champagne-ball-python-at-pinellas.jpg',0),
   ('00000000-0000-4000-8000-000000000005','foto','/mock/foto/citrus-bumblebee-ball-python.jpg',0),
   ('00000000-0000-4000-8000-000000000006','foto','/mock/foto/black-pastel-ball-python.jpg',0),

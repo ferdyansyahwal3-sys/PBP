@@ -36,7 +36,6 @@ export default async function DetailUlar({ params }: Props) {
     [formatBerat(u.berat_gram), u.berat_diukur_pada ? `Berat · ${u.berat_diukur_pada}` : "Berat"],
     ...(u.asal ? [[u.asal, u.asal === "CB" ? "Captive bred" : "Wild caught"] as [string, string]] : []),
   ];
-  const badge = [u.garansi, u.status_makan].filter(Boolean) as string[];
   const catatanStatus =
     u.status.kode === "po" ? (u.po_estimasi ? `Estimasi tersedia: ${u.po_estimasi}.` : null)
     : u.status.kode === "ditahan" ? "Sedang diproses pembeli lain. Bila tidak dibayar, ular kembali tersedia."
@@ -72,19 +71,6 @@ export default async function DetailUlar({ params }: Props) {
                 </div>
               ))}
             </dl>
-
-            {badge.length > 0 && (
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {badge.map((b) => <li key={b} className="rounded-pil border border-sand bg-putih-hangat px-3 py-1 text-[13px]">{b}</li>)}
-              </ul>
-            )}
-
-            {u.deskripsi && (
-              <section className="mt-6" aria-labelledby="tentang">
-                <h2 id="tentang" className="font-display text-2xl font-semibold">Tentang ular ini</h2>
-                <p className="mt-2 whitespace-pre-line text-base leading-[1.7] text-mocha-700">{u.deskripsi}</p>
-              </section>
-            )}
 
             {/* Order/Booking/PO sementara membuka WA dengan pesan otomatis; halaman order di Fase 2–3. */}
             <div className="mt-8 hidden lg:block"><TombolAksi ular={u} /></div>
