@@ -3,7 +3,7 @@
  * "aksen daun atau ular, jangan terlalu ramai"). Tidak interaktif, disembunyikan dari pembaca layar.
  * Pakai di dalam wadah `relative` + `overflow-x-clip`. Satu-dua per bagian, tidak lebih.
  */
-type Props = { jenis: "daun" | "ular"; className?: string };
+type Props = { jenis: "daun" | "ular" | "lepas"; className?: string };
 
 function Daun({ x, y, r, s = 1 }: { x: number; y: number; r: number; s?: number }) {
   return (
@@ -16,6 +16,12 @@ function Daun({ x, y, r, s = 1 }: { x: number; y: number; r: number; s?: number 
 
 export function Hiasan({ jenis, className = "" }: Props) {
   const gaya = "pointer-events-none absolute text-mocha-700 opacity-[.13]";
+  if (jenis === "lepas")
+    return (
+      <svg aria-hidden="true" viewBox="0 0 70 40" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={`${gaya} ${className}`}>
+        <Daun x={8} y={20} r={0} />
+      </svg>
+    );
   if (jenis === "daun")
     return (
       <svg aria-hidden="true" viewBox="0 0 180 260" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={`${gaya} ${className}`}>

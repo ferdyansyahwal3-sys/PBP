@@ -55,6 +55,8 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
             </div>
           </>
         )}
+        <Hiasan jenis="lepas" className="-right-5 top-[30%] h-[40px] w-[70px] rotate-[200deg] lg:right-6 lg:top-[26%] lg:h-[56px] lg:w-[100px]" />
+        <Hiasan jenis="lepas" className="-left-5 bottom-[22%] h-[44px] w-[78px] -rotate-[20deg] lg:bottom-[18%] lg:left-4 lg:h-[60px] lg:w-[106px]" />
         <Hiasan jenis="ular" className="-bottom-6 -right-16 h-[84px] w-[180px] lg:-bottom-8 lg:right-0 lg:h-[130px] lg:w-[280px]" />
       </section>
       </div>
