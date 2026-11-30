@@ -1,0 +1,243 @@
+"use client";
+import { AlertCircle, ArrowLeft, ArrowRight, ImagePlus, Play, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { simpanUlarAksi } from "@/app/admin/(panel)/ular/aksi";
+import { slugify } from "@/lib/format";
+import { cekBerkas, kompresFoto, posterVideo, unggah } from "@/lib/unggah";
+import type { UlarAdmin } from "@/lib/types";
+import { useToast } from "./Toast";
+
+interface Item { key: string; tipe: "foto" | "video"; url: string; poster_url: string | null; progress: number; status: "unggah" | "ok" | "gagal"; pratinjau?: string; pesan?: string }
+
+const input = "h-[50px] w-full rounded-pil border border-sand bg-putih-hangat px-5 text-[15px]";
+const area = "w-full rounded-[22px] border border-sand bg-putih-hangat px-5 py-3.5 text-[15px]";
+
+function Field({ label, error, hint, children, lebar }: { label: string; error?: string; hint?: string; children: React.ReactNode; lebar?: boolean }) {
+  return (
+    <label className={`flex flex-col gap-2 text-sm font-medium ${lebar ? "lg:col-span-2" : ""}`}>
+      {label}
+      {children}
+      {hint && !error && <span className="text-[13px] font-normal text-mocha-700">{hint}</span>}
+      {error && <span role="alert" className="flex items-center gap-1.5 text-[13px] font-normal text-bata"><AlertCircle size={14} aria-hidden /> {error}</span>}
+    </label>
+  );
+}
+function Bagian({ judul, children }: { judul: string; children: React.ReactNode }) {
+  return (
+    <section className="rounded-[22px] border border-sand bg-putih-hangat/50 p-5 lg:p-7">
+      <h2 className="mb-5 font-display text-2xl font-semibold">{judul}</h2>
+      <div className="grid gap-5 lg:grid-cols-2">{children}</div>
+    </section>
+  );
+}
+
+export function FormUlar({ ular }: { ular?: UlarAdmin }) {
+  const router = useRouter();
+  const toast = useToast();
+  const [pending, mulai] = useTransition();
+  const [dirty, setDirty] = useState(false);
+  const [slugManual, setSlugManual] = useState(!!ular);
+  const [err, setErr] = useState<Record<string, string>>({});
+  const [v, setV] = useState({
+    nama: ular?.nama ?? "", slug: ular?.slug ?? "", morph: ular?.morph ?? "", het_info: ular?.het_info ?? "",
+    jenis_kelamin: (ular?.jenis_kelamin ?? "") as string, usia: ular?.usia ?? "", berat_gram: ular ? String(ular.berat_gram) : "",
+    berat_diukur_pada: ular?.berat_diukur_pada ?? "", harga: ular ? String(ular.harga) : "", status_dasar: ular?.status_dasar ?? "tersedia",
+    po_estimasi: ular?.po_estimasi ?? "", asal: (ular?.asal ?? "") as string, garansi: ular?.garansi ?? "", status_makan: ular?.status_makan ?? "",
+    deskripsi: ular?.deskripsi ?? "", tampil: ular?.tampil ?? true, unggulan_urutan: ular?.unggulan_urutan ? String(ular.unggulan_urutan) : "",
+    catatan_internal: ular?.catatan_internal ?? "", modal: ular?.modal != null ? String(ular.modal) : "",
+  });
+  const [media, setMedia] = useState<Item[]>(
+    (ular?.media ?? []).map((m) => ({ key: m.id, tipe: m.tipe, url: m.url, poster_url: m.poster_url, progress: 1, status: "ok" as const })),
+  );
+  const fileRef = useRef<HTMLInputElement>(null);
+  const set = <K extends keyof typeof v>(k: K, nilai: (typeof v)[K]) => {
+    setV((x) => ({ ...x, [k]: nilai }));
+    setDirty(true);
+  };
+
+  useEffect(() => {
+    if (!dirty) return;
+    const f = (e: BeforeUnloadEvent) => { e.preventDefault(); };
+    window.addEventListener("beforeunload", f);
+    return () => window.removeEventListener("beforeunload", f);
+  }, [dirty]);
+
+  const ubahItem = (key: string, p: Partial<Item>) => setMedia((m) => m.map((i) => (i.key === key ? { ...i, ...p } : i)));
+
+  async function tambah(files: FileList | null) {
+    if (!files) return;
+    let video = media.filter((m) => m.tipe === "video").length;
+    for (const f of Array.from(files)) {
+      const e = cekBerkas(f);
+      if (e) { toast(e, true); continue; }
+      const isVideo = f.type.startsWith("video/");
+      if (isVideo && video >= 2) { toast("Maksimal 2 video per ular", true); continue; }
+      if (isVideo) video++;
+      const key = crypto.randomUUID();
+      setDirty(true);
+      setMedia((m) => [...m, { key, tipe: isVideo ? "video" : "foto", url: "", poster_url: null, progress: 0, status: "unggah", pratinjau: isVideo ? undefined : URL.createObjectURL(f) }]);
+      try {
+        if (isVideo) {
+          const poster = await posterVideo(f);
+          const posterUrl = await unggah(poster);
+          const url = await unggah(f, (p) => ubahItem(key, { progress: p }));
+          ubahItem(key, { url, poster_url: posterUrl, status: "ok", progress: 1 });
+        } else {
+          const url = await unggah(await kompresFoto(f), (p) => ubahItem(key, { progress: p }));
+          ubahItem(key, { url, status: "ok", progress: 1 });
+        }
+      } catch (x) {
+        ubahItem(key, { status: "gagal", pesan: x instanceof Error ? x.message : "Gagal" });
+        toast(x instanceof Error ? x.message : "Upload gagal", true);
+      }
+    }
+    if (fileRef.current) fileRef.current.value = "";
+  }
+
+  const geser = (i: number, d: -1 | 1) => {
+    setDirty(true);
+    setMedia((m) => { const n = [...m]; [n[i], n[i + d]] = [n[i + d], n[i]]; return n; });
+  };
+
+  const simpan = (lagi: boolean) => {
+    if (media.some((m) => m.status === "unggah")) return toast("Tunggu upload selesai dulu", true);
+    const payload = {
+      id: ular?.id, nama: v.nama, slug: slugManual ? v.slug : slugify(v.nama), morph: v.morph, het_info: v.het_info,
+      jenis_kelamin: v.jenis_kelamin || undefined, usia: v.usia, berat_gram: v.berat_gram, berat_diukur_pada: v.berat_diukur_pada,
+      harga: v.harga, status_dasar: v.status_dasar, po_estimasi: v.po_estimasi, asal: v.asal || null, garansi: v.garansi,
+      status_makan: v.status_makan, deskripsi: v.deskripsi, tampil: v.tampil,
+      unggulan_urutan: v.unggulan_urutan ? Number(v.unggulan_urutan) : null,
+      catatan_internal: v.catatan_internal, modal: v.modal === "" ? null : v.modal,
+      media: media.filter((m) => m.status === "ok").map((m) => ({ tipe: m.tipe, url: m.url, poster_url: m.poster_url })),
+    };
+    mulai(async () => {
+      const h = await simpanUlarAksi(payload);
+      if (!h.ok) {
+        setErr(h.errors ?? {});
+        toast(h.error, true);
+        const pertama = h.errors && Object.keys(h.errors)[0];
+        if (pertama) document.getElementsByName(pertama)[0]?.focus();
+        return;
+      }
+      setErr({});
+      setDirty(false);
+      toast(ular ? "Perubahan disimpan" : "Ular ditambahkan");
+      router.push(lagi ? "/admin/ular/baru" : "/admin/ular");
+      router.refresh();
+    });
+  };
+
+  const slugEfektif = slugManual ? v.slug : slugify(v.nama);
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); simpan(false); }} className="mx-auto flex max-w-[960px] flex-col gap-6" noValidate>
+      <div>
+        <Link href="/admin/ular" className="tautan mb-3 inline-flex items-center gap-1.5 text-sm text-mocha-700"><ArrowLeft size={15} aria-hidden /> Daftar ular</Link>
+        <h1 className="font-display text-[36px] font-semibold leading-none">{ular ? "Edit ular" : "Tambah ular"}</h1>
+      </div>
+
+      <Bagian judul="Identitas">
+        <Field label="Nama *" error={err.nama}><input name="nama" value={v.nama} onChange={(e) => set("nama", e.target.value)} className={input} /></Field>
+        <Field label="Slug (alamat halaman)" error={err.slug} hint={`/ular/${slugEfektif || "…"}`}>
+          <input name="slug" value={slugEfektif} onChange={(e) => { setSlugManual(true); set("slug", slugify(e.target.value)); }} className={input} />
+        </Field>
+        <Field label="Morph *" error={err.morph}><input name="morph" value={v.morph} onChange={(e) => set("morph", e.target.value)} className={input} /></Field>
+        <Field label="Het / pos het" error={err.het_info} hint="Contoh: het Pied"><input name="het_info" value={v.het_info} onChange={(e) => set("het_info", e.target.value)} className={input} /></Field>
+        <Field label="Jenis kelamin *" error={err.jenis_kelamin}>
+          <select name="jenis_kelamin" value={v.jenis_kelamin} onChange={(e) => set("jenis_kelamin", e.target.value)} className={input}>
+            <option value="">Pilih</option><option>Jantan</option><option>Betina</option><option>Belum diketahui</option>
+          </select>
+        </Field>
+      </Bagian>
+
+      <Bagian judul="Fisik">
+        <Field label="Usia" error={err.usia} hint="Contoh: 6 bulan"><input name="usia" value={v.usia} onChange={(e) => set("usia", e.target.value)} className={input} /></Field>
+        <Field label="Berat (gram) *" error={err.berat_gram}><input name="berat_gram" inputMode="numeric" value={v.berat_gram} onChange={(e) => set("berat_gram", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
+        <Field label="Tanggal ukur berat" error={err.berat_diukur_pada}><input name="berat_diukur_pada" type="date" value={v.berat_diukur_pada} onChange={(e) => set("berat_diukur_pada", e.target.value)} className={input} /></Field>
+      </Bagian>
+
+      <Bagian judul="Penjualan">
+        <Field label="Harga (Rp) *" error={err.harga}><input name="harga" inputMode="numeric" value={v.harga} onChange={(e) => set("harga", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
+        <Field label="Status dasar" error={err.status_dasar}>
+          <select name="status_dasar" value={v.status_dasar} onChange={(e) => set("status_dasar", e.target.value as "tersedia" | "po")} className={input}>
+            <option value="tersedia">Tersedia (Ready)</option><option value="po">PO</option>
+          </select>
+        </Field>
+        {v.status_dasar === "po" && (
+          <Field label="Estimasi tersedia *" error={err.po_estimasi} hint="Contoh: Januari, atau pertengahan Januari"><input name="po_estimasi" value={v.po_estimasi} onChange={(e) => set("po_estimasi", e.target.value)} className={input} /></Field>
+        )}
+        <Field label="Asal">
+          <select name="asal" value={v.asal} onChange={(e) => set("asal", e.target.value)} className={input}>
+            <option value="">Tidak ditampilkan</option><option value="CB">CB (captive bred)</option><option value="WC">WC (wild caught)</option>
+          </select>
+        </Field>
+        <Field label="Garansi"><input name="garansi" value={v.garansi} onChange={(e) => set("garansi", e.target.value)} className={input} /></Field>
+        <Field label="Status makan"><input name="status_makan" value={v.status_makan} onChange={(e) => set("status_makan", e.target.value)} className={input} /></Field>
+        <Field label="Urutan unggulan" hint="Tampil di hero beranda. Satu nomor hanya untuk satu ular; memilih nomor yang sudah dipakai memindahkannya.">
+          <select name="unggulan_urutan" value={v.unggulan_urutan} onChange={(e) => set("unggulan_urutan", e.target.value)} className={input}>
+            <option value="">Bukan unggulan</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          </select>
+        </Field>
+        <label className="flex items-center gap-3 self-end pb-3 text-[15px] font-medium">
+          <input type="checkbox" checked={v.tampil} onChange={(e) => set("tampil", e.target.checked)} className="h-[22px] w-[22px] rounded-lg border-[1.5px] border-mocha-700 accent-mocha-900" />
+          Tampilkan di katalog
+        </label>
+      </Bagian>
+
+      <section className="rounded-[22px] border border-sand bg-putih-hangat/50 p-5 lg:p-7">
+        <h2 className="mb-1 font-display text-2xl font-semibold">Foto dan video</h2>
+        <p className="mb-5 text-[13px] text-mocha-700">Media pertama jadi cover. Foto dikecilkan otomatis; video maksimal 20 MB, 2 per ular.</p>
+        {err.media && <p role="alert" className="mb-3 flex items-center gap-1.5 text-[13px] text-bata"><AlertCircle size={14} aria-hidden /> {err.media}</p>}
+        <input ref={fileRef} type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime" className="sr-only" id="berkas" onChange={(e) => tambah(e.target.files)} />
+        <label htmlFor="berkas" className="flex cursor-pointer flex-col items-center gap-2 rounded-[22px] border-[1.5px] border-dashed border-taupe bg-putih-hangat p-7 text-center text-[15px] text-mocha-700">
+          <ImagePlus size={26} strokeWidth={1.4} aria-hidden /> Pilih foto atau video dari HP / komputer
+        </label>
+        {media.length > 0 && (
+          <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {media.map((m, i) => (
+              <li key={m.key} className="relative">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-linen">
+                  {(m.pratinjau || m.poster_url || (m.tipe === "foto" && m.url)) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={m.pratinjau ?? m.poster_url ?? m.url} alt={`Media ${i + 1}`} className="h-full w-full object-cover" />
+                  )}
+                  {m.tipe === "video" && <Play size={22} fill="currentColor" className="absolute inset-0 m-auto text-krem drop-shadow" aria-hidden />}
+                  {i === 0 && m.status === "ok" && <span className="absolute left-2 top-2 rounded-pil bg-krem px-2.5 py-0.5 text-[11px] font-semibold">Cover</span>}
+                  {m.status !== "ok" && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-end bg-[rgba(251,243,228,.7)] p-2 text-center text-xs">
+                      {m.status === "gagal" ? <span className="font-medium text-bata">{m.pesan ?? "Gagal"}</span> : (
+                        <div className="w-full"><div className="h-1.5 overflow-hidden rounded-pil bg-sand"><div className="h-full bg-mocha-900 transition-[width]" style={{ width: `${Math.round(m.progress * 100)}%` }} /></div><span className="tabular">Mengunggah {Math.round(m.progress * 100)}%</span></div>
+                      )}
+                    </div>
+                  )}
+                </div>
+                <div className="mt-1.5 flex justify-between">
+                  <button type="button" disabled={i === 0} onClick={() => geser(i, -1)} aria-label="Geser ke kiri" className="flex h-11 w-11 items-center justify-center rounded-full border border-sand disabled:opacity-30"><ArrowLeft size={16} aria-hidden /></button>
+                  <button type="button" onClick={() => { setDirty(true); setMedia((x) => x.filter((y) => y.key !== m.key)); }} aria-label="Hapus media" className="flex h-11 w-11 items-center justify-center rounded-full border border-bata text-bata"><Trash2 size={16} aria-hidden /></button>
+                  <button type="button" disabled={i === media.length - 1} onClick={() => geser(i, 1)} aria-label="Geser ke kanan" className="flex h-11 w-11 items-center justify-center rounded-full border border-sand disabled:opacity-30"><ArrowRight size={16} aria-hidden /></button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <Bagian judul="Deskripsi">
+        <Field label="Deskripsi (tampil di web)" lebar><textarea name="deskripsi" rows={5} value={v.deskripsi} onChange={(e) => set("deskripsi", e.target.value)} className={area} /></Field>
+      </Bagian>
+
+      <Bagian judul="Internal (tidak tampil di web)">
+        <Field label="Catatan internal" hint="Asal, induk, riwayat makan, kesehatan" lebar><textarea name="catatan_internal" rows={4} value={v.catatan_internal} onChange={(e) => set("catatan_internal", e.target.value)} className={area} /></Field>
+        <Field label="Modal (Rp)" hint="Opsional, untuk laba di Keuangan nanti"><input name="modal" inputMode="numeric" value={v.modal} onChange={(e) => set("modal", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
+      </Bagian>
+
+      <div className="sticky bottom-24 z-[5] flex flex-wrap gap-2.5 rounded-[22px] border border-sand bg-krem/95 p-3 lg:bottom-4">
+        <button disabled={pending} className="tombol-tekan rounded-pil px-8 py-3.5 text-[15px] font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>{pending ? "Menyimpan…" : "Simpan"}</button>
+        {!ular && <button type="button" disabled={pending} onClick={() => simpan(true)} className="rounded-pil border border-mocha-900 px-6 py-3.5 text-[15px] font-medium disabled:opacity-60">Simpan &amp; tambah lagi</button>}
+        {ular?.tampil && <Link href={`/ular/${ular.slug}`} target="_blank" className="rounded-pil border border-sand px-6 py-3.5 text-[15px]">Lihat di toko</Link>}
+        <Link href="/admin/ular" className="rounded-pil px-6 py-3.5 text-[15px] text-mocha-700">Batal</Link>
+      </div>
+    </form>
+  );
+}

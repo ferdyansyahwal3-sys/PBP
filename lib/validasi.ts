@@ -15,7 +15,7 @@ export const ularSchema = z
     usia: teks(40),
     berat_gram: z.coerce.number({ message: "Berat wajib diisi" }).int().min(1, "Berat wajib diisi").max(20000),
     berat_diukur_pada: teks(10),
-    harga: z.coerce.number({ message: "Harga wajib diisi" }).int().min(0, "Harga wajib diisi").max(1_000_000_000),
+    harga: z.coerce.number({ message: "Harga wajib diisi" }).int().min(1, "Harga wajib diisi").max(1_000_000_000),
     status_dasar: z.enum(["tersedia", "po"]),
     po_estimasi: teks(80),
     asal: z.enum(["CB", "WC"]).nullable().optional().transform((v) => v ?? null),

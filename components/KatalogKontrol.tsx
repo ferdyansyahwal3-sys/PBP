@@ -48,6 +48,8 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
   const sp = useSearchParams();
   const [, mulai] = useTransition();
   const [q, setQ] = useState(filter.q);
+  const [qLama, setQLama] = useState(filter.q);
+  if (qLama !== filter.q) { setQLama(filter.q); setQ(filter.q); } // URL berubah (tombol back): ikutkan kolom cari
   const [lembar, setLembar] = useState(false);
   const [draft, setDraft] = useState(filter);
   const inputHP = useRef<HTMLInputElement>(null);
@@ -62,7 +64,6 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
-  useEffect(() => setQ(filter.q), [filter.q]);
   useEffect(() => {
     if (sp.get("fokus") === "cari") (window.innerWidth >= 1024 ? inputD : inputHP).current?.focus();
   }, [sp]);

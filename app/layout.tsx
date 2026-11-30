@@ -17,6 +17,9 @@ const jost = Jost({
   display: "swap",
 });
 
+// Data berubah dari admin kapan saja: jangan di-prerender statis.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100"),
   title: { default: "Presiden Ball Phyton", template: "%s · Presiden Ball Phyton" },
