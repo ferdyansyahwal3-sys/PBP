@@ -47,7 +47,7 @@ export default async function DetailUlar({ params }: Props) {
       <Hiasan jenis="daun" className="-right-8 top-6 h-[200px] w-[140px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
       <Hiasan jenis="lepas" className="-left-6 top-[46%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[38%] lg:h-[60px] lg:w-[106px]" />
       <Hiasan jenis="lepas" className="right-10 top-[505px] h-[40px] w-[70px] -rotate-[28deg] lg:bottom-24 lg:top-auto lg:right-24 lg:h-[56px] lg:w-[100px]" />
-      <Hiasan jenis="daun" className="-right-10 top-[560px] h-[170px] w-[118px] lg:-scale-x-100 lg:bottom-10 lg:left-2 lg:right-auto lg:top-auto lg:h-[250px] lg:w-[174px]" />
+      <Hiasan jenis="daun" className="-left-10 bottom-16 h-[170px] w-[118px] -scale-x-100 lg:bottom-10 lg:left-2 lg:h-[250px] lg:w-[174px]" />
       <div className="relative mx-auto max-w-[1280px] px-5 pb-[168px] pt-5 lg:px-10 lg:pb-16 lg:pt-8">
         <div className="mb-5 flex items-center justify-between">
           <Link href="/#katalog" aria-label="Kembali ke katalog" className="flex h-11 items-center gap-2 rounded-full border border-sand bg-putih-hangat pl-3 pr-4 text-[15px] text-mocha-900">
