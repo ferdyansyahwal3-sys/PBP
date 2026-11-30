@@ -16,7 +16,7 @@ export function AksiHeroHP({ ular }: { ular: UlarPublik }) {
     e.currentTarget.href = linkWA(wa, pesanWA(j, ular, window.location.origin));
   };
   const href = (j: "order" | "booking" | "po") => linkWA(wa, pesanWA(j, ular, ""));
-  const dasar = "tombol-tekan flex items-center justify-center rounded-pil p-3.5 text-[15px] font-medium";
+  const dasar = "tombol-tekan flex items-center justify-center rounded-pil px-4 py-3 text-sm font-medium";
   const mati = `${dasar} cursor-not-allowed border border-sand bg-putih-hangat text-mocha-700 opacity-50`;
 
   if (k === "po") {

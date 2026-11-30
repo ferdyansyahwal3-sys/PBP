@@ -22,28 +22,25 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
   const foto = unggulan?.media.find((m) => m.tipe === "foto");
   const fotoBaru = baru?.media.find((m) => m.tipe === "foto");
   return (
-    <section className="lg:px-6 lg:pt-2" aria-label="Pembuka" data-hero-k4>
+    <section className="mx-auto max-w-[1280px] lg:px-10 lg:pt-2" aria-label="Pembuka" data-hero-k4>
       {/* header HP dari layout disembunyikan: K4 memakai header kaca di dalam blok (DESIGN §3.2) */}
       <style>{"body:has([data-hero-k4]) [data-header-hp]{display:none}"}</style>
       <div
-        className={`bg-[image:var(--g-hero-k4-hp)] lg:bg-[image:var(--g-hero-k4-desktop)] relative overflow-hidden rounded-b-[36px] pb-[22px] lg:mx-auto lg:flex lg:max-w-[1360px] lg:flex-wrap lg:items-center lg:gap-14 lg:rounded-[44px] lg:py-[72px] lg:pl-[72px] lg:pr-16`}
+        className={`bg-[image:var(--g-hero-k4-hp)] lg:bg-[image:var(--g-hero-k4-desktop)] relative overflow-hidden rounded-b-[36px] pb-[22px] lg:flex lg:flex-wrap lg:items-center lg:gap-14 lg:rounded-[44px] lg:py-[72px] lg:pl-[72px] lg:pr-16`}
       >
         <span className={`${lingkaran} -right-[110px] -top-20 h-[300px] w-[300px] lg:-right-[120px] lg:-top-[140px] lg:h-[520px] lg:w-[520px]`} aria-hidden />
         <span className={`${lingkaran} hidden h-[360px] w-[360px] border-[rgba(255,253,249,.35)] lg:-right-10 lg:-top-[60px] lg:block`} aria-hidden />
 
         {/* header kaca: hanya HP (di desktop header biasa dari layout) */}
-        <header className="relative px-4 pt-3.5 lg:hidden">
-          <div className={`${kaca} flex items-center justify-between rounded-pil py-1.5 pl-[18px] pr-1.5`}>
-            <Logo tinggi={26} />
-            <Link
-              href="/?fokus=cari#katalog"
-              aria-label="Cari ular"
-              className="flex h-11 w-11 items-center justify-center rounded-pil text-krem"
-              style={{ background: "var(--g-tombol)" }}
-            >
-              <Search size={20} strokeWidth={1.6} aria-hidden />
-            </Link>
-          </div>
+        <header className="relative flex items-center justify-between px-5 pt-4 lg:hidden">
+          <Logo tinggi={26} className="[&_img]:brightness-0 [&_img]:invert" />
+          <Link
+            href="/?fokus=cari#katalog"
+            aria-label="Cari ular"
+            className="flex h-11 w-11 items-center justify-center rounded-pil bg-krem text-mocha-900"
+          >
+            <Search size={20} strokeWidth={1.6} aria-hidden />
+          </Link>
         </header>
 
         <div className="relative flex flex-col gap-4 px-5 pt-9 lg:flex-[1.05_1_440px] lg:gap-[26px] lg:p-0">
@@ -67,7 +64,7 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
         </div>
 
         {unggulan && (
-          <div className="relative px-4 pt-6 lg:flex-[1_1_440px] lg:p-0 lg:pl-9 lg:pt-9">
+          <div className="relative px-5 pt-6 lg:flex-[1_1_440px] lg:p-0 lg:pl-9 lg:pt-9">
             <div className={`${kaca} hero-masuk rounded-[30px] p-2.5 shadow-kaca-hp lg:rounded-kaca lg:p-3 lg:shadow-kaca`} style={{ ["--i" as string]: 1 }}>
               <Link
                 href={`/ular/${unggulan.slug}`}
@@ -87,10 +84,10 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
               </Link>
 
               <div className="flex flex-col gap-2.5 px-2 pb-1.5 pt-3.5 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-4 lg:px-3 lg:pb-2 lg:pt-[18px]">
-                <div className="flex items-end justify-between gap-2.5 lg:contents">
-                  <div className="flex min-w-0 flex-col gap-px lg:gap-0.5">
+                <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1 lg:contents">
+                  <div className="flex min-w-0 max-w-full flex-col gap-px lg:gap-0.5">
                     <span className="text-xs text-mocha-700 lg:text-[13px]">Unggulan minggu ini</span>
-                    <Link href={`/ular/${unggulan.slug}`} className="truncate font-display text-[30px] font-semibold leading-none lg:text-[34px]">
+                    <Link href={`/ular/${unggulan.slug}`} className="font-display text-[30px] font-semibold leading-[1.05] lg:text-[34px]">
                       {unggulan.nama}
                     </Link>
                   </div>

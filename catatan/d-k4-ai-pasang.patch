@@ -1,17 +1,18 @@
 diff --git a/app/(toko)/page.tsx b/app/(toko)/page.tsx
-index ffffebc..4628174 100644
+index ffffebc..55f737e 100644
 --- a/app/(toko)/page.tsx
 +++ b/app/(toko)/page.tsx
-@@ -4,6 +4,8 @@ import { CaraBeli } from "@/components/CaraBeli";
+@@ -4,6 +4,9 @@ import { CaraBeli } from "@/components/CaraBeli";
  import { FotoKosong } from "@/components/FotoKosong";
  import { Hiasan } from "@/components/Hiasan";
  import { HeroKonsep3 } from "@/components/HeroKonsep3";
 +import { HeroKonsep4 } from "@/components/hero-k4/HeroKonsep4";
++import { CaraBeliK4 } from "@/components/hero-k4/CaraBeliK4";
 +import { pilihBaruMasuk } from "@/components/hero-k4/pilih";
  import { KartuUlar } from "@/components/KartuUlar";
  import { KatalogKontrol } from "@/components/KatalogKontrol";
  import { hitungJumlahStatus, ke_query, parseFilter, PER_HALAMAN, pilihUnggulan, terapkanFilter } from "@/lib/katalog";
-@@ -19,14 +21,18 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
+@@ -19,14 +22,18 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
    const morphList = [...new Set(semua.map((u) => u.morph))].sort((a, b) => a.localeCompare(b));
    const adaFilter = !!(f.q || f.jk || f.morph || f.harga || f.status !== "semua");
    const wa = linkWA(settings.wa, settings.pesan_wa_default);
@@ -32,6 +33,15 @@ index ffffebc..4628174 100644
  
        {/* Katalog = satu dengan Beranda (permintaan Ferdy 2026-11-30): cari, filter, urut, muat lagi, semua di sini */}
        <section id="katalog" className="relative mx-auto max-w-[1280px] scroll-mt-4 px-5 pb-8 pt-12 lg:px-10 lg:pt-8" aria-label="Katalog">
+@@ -63,7 +70,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
+       </section>
+       </div>
+ 
+-      <CaraBeli konten={konten} wa={settings.wa} />
++      {settings.tema_tampilan === "konsep4" ? <CaraBeliK4 konten={konten} wa={settings.wa} /> : <CaraBeli konten={konten} wa={settings.wa} />}
+     </>
+   );
+ }
 diff --git a/components/HeaderHP.tsx b/components/HeaderHP.tsx
 index 196655b..0b6d49c 100644
 --- a/components/HeaderHP.tsx
