@@ -1,0 +1,56 @@
+import type { Order, Payment, EventOrder, StatusOrder, Rekening, TipeOrder, JenisPayment } from "../hitung/types";
+import type { AksiAdmin } from "../hitung/status";
+
+/** Tipe-tipe tampilan transaksi. Hanya tipe, aman diimpor dari komponen klien. */
+export interface RingkasUlar { id: string; nama: string; slug: string; morph: string; foto: string | null; berat_gram: number; harga: number }
+
+export interface Biaya {
+  harga: number; ongkir: number; dp: number | null; biayaMakan: number | null;
+  total: number; dibayar: number; sisa: number;
+}
+
+export interface LacakView {
+  kode: string; tipe: TipeOrder; status: StatusOrder; label: string; penjelasan: string;
+  ular: RingkasUlar | null; biaya: Biaya;
+  nama: string; hpSamar: string; kota: string; provinsi: string | null;
+  events: { jenis: string; catatan: string | null; dibuat_pada: string }[];
+  batasBayar: string | null; bookingBatas: string | null; sisaHari: number | null;
+  /** jenis bukti yang boleh diupload dari halaman ini, null = tidak ada */
+  bolehUpload: JenisPayment | null;
+  nominalUpload: number | null;
+  alasanTolak: string | null;
+  tokenTagihan: string | null;
+  kurir: string | null; noResi: string | null;
+  rekening: Rekening[]; wa: string;
+}
+
+export interface TagihanView {
+  kode: string; ular: RingkasUlar | null; tipe: "booking" | "po";
+  rincian: { harga: number; dp: number; sisaHarga: number; ongkir: number; biayaMakan: number; minggu: number; total: number };
+  status: StatusOrder; menungguKonfirmasi: boolean; lunas: boolean;
+  alasanTolak: string | null; bookingBatas: string | null; sisaHari: number | null;
+  rekening: Rekening[]; wa: string;
+}
+export type HasilTagihan = { ok: true; data: TagihanView } | { ok: false; alasan: "tidak_ditemukan" | "tidak_berlaku" | "lunas"; kode?: string; wa: string };
+
+export interface BarisTransaksi {
+  id: string; kode: string; tipe: TipeOrder; status: StatusOrder; label: string;
+  ular: RingkasUlar | null; nama: string; hp: string; nominal: number; dibayar: number;
+  dibuat_pada: string; sisaHari: number | null; h3: boolean; kedaluwarsa: boolean; refundBelum: boolean;
+  menungguBukti: boolean;
+}
+
+export interface DetailAdmin {
+  order: Order; status: StatusOrder; label: string; payments: Payment[]; events: EventOrder[];
+  ular: RingkasUlar | null; aksi: AksiAdmin; biaya: Biaya;
+  refundDefault: number; sisaHari: number | null; h3: boolean; linkTagihan: string | null;
+  rincianTagihan: { harga: number; dp: number; sisaHarga: number; ongkir: number; biayaMakan: number; minggu: number; total: number; beratGram: number; tarif: number | null } | null;
+}
+
+export type TabTransaksi = "pembelian" | "menunggu" | "po" | "booking";
+export type Hasil<T = object> = ({ ok: true } & T) | { ok: false; error: string; field?: string };
+
+export interface InputBuat {
+  slug: string; tipe: TipeOrder; nama: string; hp: string; email?: string | null; alamat: string; kota: string;
+  kode_pos: string; provinsi: string; dp_persen?: number | null; ipHash: string | null;
+}
