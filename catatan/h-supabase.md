@@ -29,9 +29,8 @@ Project Supabase PBP (ref `fqjvgpfjrncijtwvjiee`, plan Free) sudah memuat migras
 - Login salah: pesan umum "Email atau password salah" (tidak membedakan email/password).
 
 ## Uji end-to-end (browser pane, 375px, project nyata)
-Login salah → pesan umum; login benar → `/admin/ular`; tambah ular + foto (PNG → webp di bucket `media`, URL publik 200); tampil di Beranda/katalog + `/ular/slug` 200; sembunyikan → hilang & 404; hapus → baris + media + berkas Storage hilang. `tsc` dan eslint bersih. Belum diuji di 1280px dan belum lewat Playwright (browser Playwright tidak terpasang).
+Login salah → pesan umum; login benar → `/admin/ular`; tambah ular + foto (PNG → webp di bucket `media`, URL publik 200); tampil di Beranda/katalog + `/ular/slug` 200; sembunyikan → hilang & 404; hapus → baris + media + berkas Storage hilang. `tsc` dan eslint bersih. Diuji juga di 1280px (alur ular lengkap + Keluar: sesi hilang, `/admin/ular` redirect, API 401). Belum lewat Playwright (browser Playwright tidak terpasang).
 
 ## Belum / catatan
 - Tabel `orders` dst. belum diuji dengan data (menunggu A digabung).
 - `supabase/seed_demo.sql` TIDAK dimuat ke project nyata (hanya untuk uji lokal).
-- Tombol Keluar belum diuji ulang di Supabase mode (memanggil `auth.signOut`).
