@@ -64,7 +64,7 @@ export default async function Lacak({ params, searchParams }: Props) {
           {v.batasBayar && <Hitung sampai={v.batasBayar} judul="Sisa waktu untuk membayar" />}
           {v.bookingBatas && <Hitung sampai={v.bookingBatas} judul={`Sisa masa booking${v.sisaHari !== null ? ` (${v.sisaHari} hari)` : ""}`} />}
           {v.tokenTagihan && (
-            <Link href={`/tagihan/${v.tokenTagihan}`} className="tombol-tekan rounded-pil px-8 py-[17px] text-center text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Bayar pelunasan</Link>
+            <Link href={`/tagihan/${v.tokenTagihan}`} className="tombol-tekan rounded-pil px-8 py-3 text-center text-[15px] font-medium text-krem lg:py-[17px] lg:text-base" style={{ background: "var(--g-tombol)" }}>Bayar pelunasan</Link>
           )}
           {v.noResi && (
             <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">

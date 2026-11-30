@@ -57,12 +57,9 @@ export function hampirJatuhTempo(batas: Date | string, sekarang: Date | string, 
   return sisa > 0 && sisa <= hari * HARI;
 }
 
-/** Refund DP booking kedaluwarsa: max(0, DP − biaya makan berjalan) (PRD §5.5). PO gagal: DP utuh (pakai dpNominal langsung). */
-export function refundKedaluwarsa(dpNominal: number, biayaMakanBerjalan: number): number {
-  return Math.max(0, dpNominal - biayaMakanBerjalan);
-}
+/** Aturan (Ferdy 2026-11-30): DP booking HANGUS bila kedaluwarsa atau dibatalkan, tidak ada refund. PO gagal dari sisi toko: DP kembali utuh. */
 
-/** Booking kedaluwarsa = sudah melewati batas → biaya makan berjalan = maksimum (5 minggu). */
+/** Biaya makan maksimum (5 minggu bila maks 35 hari): dipakai untuk contoh pelunasan di halaman booking. */
 export function biayaMakanSaatKedaluwarsa(perMinggu: number, maksHari = 35): number {
   return biayaMakan(mingguMaks(maksHari), perMinggu);
 }

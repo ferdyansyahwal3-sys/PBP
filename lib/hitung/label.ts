@@ -38,7 +38,10 @@ export function penjelasanStatus(st: StatusOrder, k: KonteksLabel & { adaTagihan
     case "dikirim": return "Pesanan sudah dikirim. Cek resi di bawah.";
     case "selesai": return "Pesanan selesai. Terima kasih sudah belanja di Presiden Ball Phyton.";
     case "batal": return "Pesanan dibatalkan. Hubungi admin lewat WA bila ada pertanyaan.";
-    case "kedaluwarsa": return "Batas waktu terlewat dan ular kembali tersedia. Hubungi admin lewat WA bila ada pertanyaan.";
+    case "kedaluwarsa":
+      return k.tipe === "booking" && k.dpDiterima
+        ? "Masa booking berakhir tanpa pelunasan, sehingga DP hangus sesuai aturan booking dan ular kembali tersedia."
+        : "Batas waktu terlewat dan ular kembali tersedia. Hubungi admin lewat WA bila ada pertanyaan.";
     case "retur": return "Klaim garansi sedang diurus admin lewat WA.";
   }
 }

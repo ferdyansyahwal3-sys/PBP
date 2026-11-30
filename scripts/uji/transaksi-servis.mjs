@@ -125,10 +125,9 @@ await T.acc((await penyimpan.paymentsOf(ok2.id)).at(-1).id);
 await penyimpan.patchOrder(ok2.id, { booking_batas: new Date(Date.now() - 1000).toISOString() });
 assert.equal((await status(bk2.slug)).kode, "ready");
 const dk = await T.detail(ok2.id);
-assert.equal(dk.status, "kedaluwarsa"); assert.equal(dk.refundDefault, Math.max(0, ok2.dp_nominal - 75000)); assert.ok(dk.aksi.refund);
+assert.equal(dk.status, "kedaluwarsa"); assert.equal(dk.refundDefault, 0); assert.ok(!dk.aksi.refund);
 assert.equal((await T.tolak((await penyimpan.paymentsOf(ok2.id)).at(-1).id, "x")).ok, false);
-assert.equal((await T.refundSelesai(ok2.id)).ok, true);
-assert.equal((await T.detail(ok2.id)).aksi.refund, false); ok("booking kedaluwarsa: ular Ready, refund = DP − 75.000, tandai selesai");
+assert.equal((await T.refundSelesai(ok2.id)).ok, false); ok("booking kedaluwarsa: ular Ready, DP hangus (tanpa refund)");
 const h3 = (await T.perluTindakan()); assert.ok(Array.isArray(h3.h3));
 
 // --- PO

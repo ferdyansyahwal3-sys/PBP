@@ -1,7 +1,6 @@
 import "server-only";
 import {
-  bookingBatas, dpValid, hampirJatuhTempo, hitungDP, mingguBerjalan, refundKedaluwarsa, biayaMakanSaatKedaluwarsa,
-  rincianTagihan, sisaHari, tambahJam,
+  bookingBatas, dpValid, hampirJatuhTempo, hitungDP, mingguBerjalan,   rincianTagihan, sisaHari, tambahJam,
 } from "../hitung/biaya";
 import { buatKodeLacak, buatTokenTagihan, normalisasiHP, normalisasiKode, samarkanHP } from "../hitung/kode";
 import { labelStatus, penjelasanStatus } from "../hitung/label";
@@ -81,14 +80,11 @@ function regionDari(regions: Region[], provinsi: string) {
   return regions.find((r) => r.provinsi === provinsi) ?? null;
 }
 
-/** Nominal refund otomatis (PRD §5.4–5.6). */
-export function refundDefault(o: Order, payments: Payment[], set: Pick<PengaturanTransaksi, "biaya_makan_mingguan" | "booking_maks_hari">): number {
+/** Nominal refund otomatis: booking kedaluwarsa/batal = 0 (DP hangus); PO gagal/order batal = yang sudah dibayar; retur = nominal retur. */
+export function refundDefault(o: Order, payments: Payment[]): number {
   const bayar = totalDibayar(payments);
   if (o.status === "retur") return o.refund_nominal ?? bayar;
-  if (o.status === "kedaluwarsa" && o.tipe === "booking") {
-    const dp = payments.filter((p) => p.status === "acc" && p.jenis === "dp").reduce((a, p) => a + p.nominal, 0);
-    return refundKedaluwarsa(dp, biayaMakanSaatKedaluwarsa(set.biaya_makan_mingguan, set.booking_maks_hari));
-  }
+  if (o.tipe === "booking" && (o.status === "kedaluwarsa" || o.status === "batal")) return 0; // DP hangus
   return bayar; // batal / PO gagal: DP utuh
 }
 
@@ -306,7 +302,7 @@ export const repoTransaksi = {
     }
     return {
       order: o, status: st, label: labelStatus(st, { tipe: o.tipe, lunas, dpDiterima: dp }), payments, events, ular, aksi, biaya: biayaDari(o, payments),
-      refundDefault: refundDefault({ ...o, status: st }, payments, set), sisaHari: o.booking_batas && dp && !lunas && st !== "kedaluwarsa" ? sisaHari(o.booking_batas, sekarang) : null,
+      refundDefault: refundDefault({ ...o, status: st }, payments), sisaHari: o.booking_batas && dp && !lunas && st !== "kedaluwarsa" ? sisaHari(o.booking_batas, sekarang) : null,
       h3: !!o.booking_batas && dp && !lunas && st !== "kedaluwarsa" && o.tipe === "booking" && hampirJatuhTempo(o.booking_batas, sekarang),
       linkTagihan: tokenTagihanBerlaku(o, payments) ? `/tagihan/${o.token_tagihan}` : null, rincianTagihan: rincian,
     };
@@ -374,7 +370,7 @@ export const repoTransaksi = {
     const o2 = await sinkron(o, ps);
     if (!aksiAdmin(o2, ps).refund) return { ok: false, error: "Tidak ada refund yang perlu ditandai" };
     const set = await repoPengaturan.get();
-    const n = nominal ?? refundDefault(o2, ps, set);
+    const n = nominal ?? refundDefault(o2, ps);
     if (n < 0 || n > totalDibayar(ps)) return { ok: false, error: "Nominal refund tidak valid", field: "nominal" };
     await terapkan(o2, T.refundSelesai(n, konteks(set)));
     return { ok: true };

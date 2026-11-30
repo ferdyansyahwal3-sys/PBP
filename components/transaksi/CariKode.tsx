@@ -13,7 +13,7 @@ export function CariKode({ awal = "" }: { awal?: string }) {
       <label className="flex-1"><span className="sr-only">Kode pesanan</span>
         <input className={`${kelasInput()} tracking-[1px]`} value={kode} onChange={(e) => setKode(e.target.value)} placeholder="PBP-7K3QX9M2" autoCapitalize="characters" autoComplete="off" spellCheck={false} />
       </label>
-      <button type="submit" className="tombol-tekan h-[50px] rounded-pil px-8 text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Cari pesanan</button>
+      <button type="submit" className="tombol-tekan h-11 rounded-pil px-8 text-[15px] lg:h-[50px] lg:text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Cari pesanan</button>
     </form>
   );
 }

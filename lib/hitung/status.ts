@@ -78,7 +78,8 @@ export function aksiAdmin(o: Order, payments: Payment[], sekarang: Date | string
     retur: st === "dikirim" || st === "selesai",
     batal: !akhir && st !== "dikirim",
     buatTagihan: o.tipe !== "order" && dpDiterima(payments) && !lunas && st !== "kedaluwarsa" && st !== "batal",
-    refund: bayar > 0 && !o.refund_pada && (st === "kedaluwarsa" || st === "batal" || st === "retur"),
+    // DP booking hangus bila kedaluwarsa/batal: tidak ada refund. Retur (setelah lunas) dan PO/order batal tetap bisa direfund.
+    refund: bayar > 0 && !o.refund_pada && !(o.tipe === "booking" && (st === "kedaluwarsa" || st === "batal")) && (st === "kedaluwarsa" || st === "batal" || st === "retur"),
     kembaliKatalog: st === "retur" && !o.kembali_ke_katalog,
   };
 }

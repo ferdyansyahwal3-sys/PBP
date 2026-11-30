@@ -47,9 +47,8 @@ test("biaya makan §5.5: hari 1–7 = 1 minggu, hari ke-10 = 2 minggu, maks 5", 
   assert.equal(b.biayaMakan(5, 15000), 75000);
   assert.deepEqual(b.simulasiBiayaMakan(15000).map((x) => x.nominal), [15000, 30000, 45000, 60000, 75000]);
 });
-test("refund §5.5: DP 1.000.000, lewat 35 hari → 925.000; tidak negatif", () => {
-  assert.equal(b.refundKedaluwarsa(1_000_000, b.biayaMakanSaatKedaluwarsa(15000)), 925_000);
-  assert.equal(b.refundKedaluwarsa(50_000, 75_000), 0);
+test("biaya makan maksimum 5 minggu = 75.000", () => {
+  assert.equal(b.biayaMakanSaatKedaluwarsa(15000), 75_000);
 });
 test("batas booking, sisa hari, H-3", () => {
   const mulai = D("2026-12-01T00:00:00Z");
@@ -103,7 +102,8 @@ test("aksi admin & token tagihan", () => {
   assert.ok(!tokenTagihanBerlaku(bk, [pay("dp", "acc"), pay("pelunasan", "acc")], now));
   assert.ok(!tokenTagihanBerlaku(bk, [pay("dp", "acc")], D("2027-01-06T00:00:00Z")));
   const kd = { ...dasar, tipe: "booking", status: "kedaluwarsa" };
-  assert.ok(aksiAdmin(kd, [pay("dp", "acc", 100)], now).refund);
+  assert.ok(!aksiAdmin(kd, [pay("dp", "acc", 100)], now).refund, "DP booking kedaluwarsa hangus, tidak ada refund");
+  assert.ok(aksiAdmin({ ...dasar, tipe: "po", status: "batal" }, [pay("dp", "acc", 100)], now).refund, "PO gagal: DP utuh");
   assert.ok(aksiAdmin({ ...dasar, status: "dikirim" }, [pay("penuh", "acc")], now).retur);
 });
 test("kode lacak & HP", () => {

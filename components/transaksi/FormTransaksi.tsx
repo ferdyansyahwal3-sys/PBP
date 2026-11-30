@@ -63,7 +63,7 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
 
   const judulTombol = tipe === "booking" ? "Buat booking" : tipe === "po" ? "Buat pesanan PO" : "Buat pesanan";
   const aturan = tipe === "booking"
-    ? `Saya paham aturan booking: maksimal ${set.booking_maks_hari} hari sejak DP dikonfirmasi, biaya makan ${formatRupiah(set.biaya_makan_mingguan)} per minggu dibayar saat pelunasan, dan bila lewat batas, DP dikembalikan dipotong biaya makan. Batas bayar DP ${set.tahan_jam} jam dan garansi hidup sesuai aturan toko.`
+    ? `Saya paham aturan booking: maksimal ${set.booking_maks_hari} hari sejak DP dikonfirmasi, biaya makan ${formatRupiah(set.biaya_makan_mingguan)} per minggu dibayar saat pelunasan. Bila lewat batas atau booking dibatalkan, DP hangus dan tidak dikembalikan. Batas bayar DP ${set.tahan_jam} jam dan garansi hidup sesuai aturan toko.`
     : tipe === "po"
       ? `Saya paham aturan PO: bayar DP ${set.po_dp_persen}% sekarang, sisa dan ongkir dibayar saat ular siap lewat link tagihan. Batas bayar DP ${set.tahan_jam} jam.`
       : `Saya paham batas bayar ${set.tahan_jam} jam dan garansi hidup sesuai aturan toko.`;
@@ -159,7 +159,7 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
               <span className="tabular text-[28px] font-semibold">{formatRupiah(bayarSekarang)}</span>
             </div>
           </div>
-          <button type="submit" disabled={proses} className="tombol-tekan mt-5 flex w-full items-center justify-center gap-2 rounded-pil px-8 py-[17px] text-base font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>
+          <button type="submit" disabled={proses} className="tombol-tekan mt-5 flex w-full items-center justify-center gap-2 rounded-pil px-8 py-3 text-[15px] lg:py-[17px] lg:text-base font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>
             {proses && <Loader2 size={18} className="animate-spin" aria-hidden />} {judulTombol}
           </button>
         </div>

@@ -123,7 +123,7 @@ export function PanelBayar({ kode, token, nominal, rekening, wa, judul = "Bayar 
           <div className="h-full bg-mocha-900" style={{ width: `${progres}%` }} />
         </div>
       )}
-      <button type="button" onClick={kirim} disabled={progres !== null} className="tombol-tekan flex items-center justify-center gap-2 rounded-pil px-8 py-[17px] text-base font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>
+      <button type="button" onClick={kirim} disabled={progres !== null} className="tombol-tekan flex items-center justify-center gap-2 rounded-pil px-8 py-3 text-[15px] lg:py-[17px] lg:text-base font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>
         {progres !== null ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Check size={18} strokeWidth={1.8} aria-hidden />} {progres !== null ? "Mengirim…" : tombol}
       </button>
     </section>
