@@ -6,6 +6,7 @@ const MENU = [
   { href: "/", label: "Beranda" },
   { href: "/#katalog", label: "Katalog" },
   { href: "/perawatan", label: "Perawatan" },
+  { href: "/kalkulator-gen", label: "Kalkulator gen" },
 ];
 
 /** Menu header desktop; item aktif = garis bawah 1px (satu-satunya garis bawah yang boleh, DESIGN §7.1). */
