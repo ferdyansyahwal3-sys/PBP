@@ -27,5 +27,5 @@
 - Penulisan konten (CRUD admin) belum ada → kelompok F; `konten.ts` sengaja hanya baca.
 
 ## Update: testimoni geser otomatis (permintaan Ferdy)
-- `TestimoniGeser` kini maju satu kartu tiap 4 detik, balik ke awal di ujung. Berhenti selamanya begitu pengunjung menyentuh/klik/scroll/fokus. Tidak jalan: reduced-motion, semua kartu muat, tab tersembunyi, di luar layar.
+- `TestimoniGeser` kini bergeser mulus terus-menerus (~45 px/detik, pita berjalan tanpa ujung, kartu diulang saat jalan). Berhenti selamanya begitu pengunjung menyentuh/klik/scroll/fokus. Tidak jalan: reduced-motion, semua kartu muat, tab tersembunyi, di luar layar.
 - Data testimoni diunggah dari halaman admin (editor = kelompok F; kontrak data = `Testimoni` di `lib/repo/konten.ts`, tabel `testimonials`, foto ke bucket).
