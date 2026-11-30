@@ -129,3 +129,18 @@ button:disabled { cursor:not-allowed; }
 
 .cara-beli-bg { background:var(--g-cara-beli-hp); }
 @media (min-width:1024px){ .cara-beli-bg { background:var(--g-cara-beli-desktop); } }
+
+/* navigasi bawah HP gaya KelolaKelas, warna PBP */
+.nav-pbp { position:fixed; z-index:10; left:50%; bottom:max(env(safe-area-inset-bottom),16px); transform:translateX(-50%); width:min(calc(100% - 32px),358px); height:60px; padding:0 6px; display:flex; border-radius:999px; background:var(--kaca-gelap-bg); border:1px solid rgba(251,243,228,.20); box-shadow:var(--shadow-nav); backdrop-filter:blur(20px) saturate(140%); -webkit-backdrop-filter:blur(20px) saturate(140%); transition:width .3s cubic-bezier(.22,1,.36,1),height .3s cubic-bezier(.22,1,.36,1); }
+.nav-pbp[data-kecil="ya"] { width:min(calc(100% - 112px),300px); height:46px; }
+@media (min-width:1024px){ .nav-pbp { display:none; } }
+.nav-pbp .nav-item { flex:1; position:relative; z-index:1; display:flex; align-items:center; justify-content:center; color:var(--color-sand); -webkit-tap-highlight-color:transparent; transition:color .24s ease-out; }
+.nav-pbp .nav-item svg { width:24px; height:24px; transition:transform .24s cubic-bezier(.22,1,.36,1),width .3s,height .3s; }
+.nav-pbp[data-kecil="ya"] .nav-item svg { width:21px; height:21px; }
+.nav-pbp .nav-item[aria-current="page"] { color:var(--color-krem); }
+.nav-pbp .nav-item[aria-current="page"] svg { transform:translateY(-1px) scale(1.1); filter:drop-shadow(0 0 8px rgba(242,207,152,.8)); }
+.nav-pbp .nav-item:focus-visible { outline:2px solid var(--color-emas); outline-offset:-4px; border-radius:999px; }
+.nav-pbp .nav-lampu { position:absolute; top:0; bottom:0; left:6px; width:calc((100% - 12px) / var(--n)); transform:translateX(calc(var(--i) * 100%)); transition:transform .34s cubic-bezier(.22,1,.36,1); pointer-events:none; z-index:0; }
+.nav-pbp .nav-bar { position:absolute; top:-2px; left:18%; right:18%; height:5px; border-radius:0 0 6px 6px; background:var(--color-emas); box-shadow:0 0 14px rgba(242,207,152,.85); }
+.nav-pbp .nav-sorot { position:absolute; top:3px; left:8%; right:8%; bottom:2px; clip-path:polygon(16% 0,84% 0,100% 100%,0 100%); background:linear-gradient(180deg,rgba(242,207,152,.34),transparent 95%); }
+@media (prefers-reduced-motion:reduce){ .nav-pbp,.nav-pbp .nav-lampu,.nav-pbp .nav-item,.nav-pbp .nav-item svg { transition:none; } }

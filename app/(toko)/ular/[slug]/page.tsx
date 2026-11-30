@@ -1,13 +1,12 @@
-import { MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GaleriUlar } from "@/components/GaleriUlar";
 import { KartuUlar } from "@/components/KartuUlar";
 import { PilStatus } from "@/components/PilStatus";
 import { SalinLink } from "@/components/SalinLink";
-import { formatBerat, formatRupiah, linkWA } from "@/lib/format";
+import { TombolAksi } from "@/components/TombolAksi";
+import { formatBerat, formatRupiah } from "@/lib/format";
 import { repo } from "@/lib/repo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,13 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DetailUlar({ params }: Props) {
   const { slug } = await params;
-  const [u, semua, s] = await Promise.all([repo.getUlarPublik(slug), repo.listUlarPublik(), repo.getSettingsPublik()]);
+  const [u, semua] = await Promise.all([repo.getUlarPublik(slug), repo.listUlarPublik()]);
   if (!u) notFound(); // slug tidak ada atau ular disembunyikan
 
-  const h = await headers();
-  const asal = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
-  const pesan = `Halo Presiden Ball Phyton, saya tertarik dengan ${u.nama} (${asal}/ular/${u.slug}). Masih tersedia?`;
-  const wa = linkWA(s.wa, pesan);
   const lain = [...semua.filter((x) => x.id !== u.id && x.status.kode === "ready")]
     .sort((a, b) => Number(b.morph === u.morph) - Number(a.morph === u.morph))
     .slice(0, 4);
@@ -52,7 +47,7 @@ export default async function DetailUlar({ params }: Props) {
     : null;
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 pb-[132px] pt-6 lg:px-10 lg:pb-8 lg:pt-8">
+    <div className="mx-auto max-w-[1280px] px-5 pb-[156px] pt-6 lg:px-10 lg:pb-8 lg:pt-8">
       <nav aria-label="Breadcrumb" className="mb-5 text-sm text-mocha-700">
         <Link href="/katalog" className="tautan">Katalog</Link> <span aria-hidden>›</span> <span className="text-mocha-900">{u.nama}</span>
       </nav>
@@ -83,12 +78,10 @@ export default async function DetailUlar({ params }: Props) {
 
           {u.deskripsi && <p className="mt-6 whitespace-pre-line text-base leading-[1.7]">{u.deskripsi}</p>}
 
-          {/* Tombol transaksi (Order/Booking/PO) dibuka di Fase 2–3; Fase 1 hanya WA. */}
-          <div className="mt-8 hidden flex-col gap-3 lg:flex">
-            <a href={wa} className="tombol-tekan flex items-center justify-center gap-2 rounded-pil px-8 py-[17px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
-              <MessageCircle size={19} strokeWidth={1.6} aria-hidden /> Diskusi via WA
-            </a>
-            <SalinLink className="self-start px-2" />
+          {/* Order/Booking/PO sementara membuka WA dengan pesan otomatis; halaman order di Fase 2–3. */}
+          <div className="mt-8 hidden lg:block">
+            <TombolAksi ular={u} />
+            <SalinLink className="mt-4 px-2" />
           </div>
           <SalinLink className="mt-5 lg:hidden" />
         </div>
@@ -103,15 +96,13 @@ export default async function DetailUlar({ params }: Props) {
         </section>
       )}
 
-      {/* bar tempel HP (DESIGN §3.12) */}
-      <div className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 border-t border-sand bg-[rgba(255,253,249,.94)] px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-[18px] lg:hidden">
-        <div>
+      {/* bar tempel HP (DESIGN §3.12): 3 tombol dalam satu baris */}
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-sand bg-[rgba(255,253,249,.94)] px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-[18px] lg:hidden">
+        <div className="mb-2.5 flex items-baseline justify-between">
           <p className="text-base font-semibold">{formatRupiah(u.harga)}</p>
           <p className="text-xs text-mocha-700">{u.status.label}</p>
         </div>
-        <a href={wa} className="tombol-tekan flex items-center gap-2 rounded-pil px-7 py-3.5 text-[15px] font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
-          <MessageCircle size={18} strokeWidth={1.6} aria-hidden /> Diskusi via WA
-        </a>
+        <TombolAksi ular={u} baris />
       </div>
     </div>
   );

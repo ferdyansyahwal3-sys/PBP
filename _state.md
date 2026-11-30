@@ -43,3 +43,11 @@
 - Tes (Playwright, `scripts/uji/`): admin end-to-end (login salah/benar, tambah ular + foto, tampil di katalog+detail, sembunyikan → hilang & 404, hapus) lolos di 375 dan 1280 tanpa error console/network; filter HP/URL/back, layar penuh, fokus, reduced-motion, data-tema lolos. `next build` + eslint bersih.
 - Belum/ditunda: tombol transaksi detail (Fase 2–3), FAQ & Lacak = halaman "Segera hadir", HeroKonsep4 (tema konsep4 sementara hanya ganti latar), testimoni/galeri/FAQ beranda (tidak diisi, tidak dikarang), drag-urut media (pakai tombol geser), Analisis AI (Fase 4), sidebar admin hanya "Ular".
 - **TODO sebelum tayang:** buang `public/mock/foto/`, `supabase/seed_demo.sql`, `supabase/demo-snakes.json`, data mock; ganti ke foto asli via upload admin. Eyebrow "Captive bred · garansi hidup" ada di seed (dari file desain), pastikan klaimnya benar.
+
+## Revisi Ferdy setelah lihat Fase 1 (2026-11-30)
+- Nav bawah HP diganti gaya KelolaKelas (pil melayang, hanya ikon, batang cahaya emas + sorot yang meluncur antar tab, mengecil saat gulir ke bawah). Menggantikan "tab aktif = kapsul krem" di DESIGN §3.3 (permintaan Ferdy menang). Disembunyikan juga di Detail ular (bar tombol menempel menggantikannya).
+- Cara beli HP: 3 kartu rata kiri-kanan (tidak turun miring); miring hanya di desktop. Menggantikan [turunan] DESIGN §3.10 K3 HP.
+- Klik kartu ular (katalog, ular lain, kapsul hero) = **popup card** yang bisa digulir: galeri, info, spesifikasi, deskripsi, 3 tombol Order / Booking / Diskusi WA (+ "Lihat halaman lengkap"). PO: "Pesan PO" + WA. Ular tidak Ready/PO: Order & Booking nonaktif. Order/Booking/PO **sementara membuka WA dengan pesan otomatis** sampai Fase 2–3. Halaman detail juga memakai 3 tombol (bar tempel HP satu baris).
+- Filter katalog diubah: tombol Filter (badge) membuka panel berisi chip (jenis kelamin, harga, **semua morph**, urutan) yang bisa digulir + Reset/Terapkan; filter aktif tampil sebagai chip yang bisa dihapus; dropdown lama dibuang. (Bentuk persisnya tafsiran saya dari "ubah tampilannya"; tanya Ferdy kalau kurang pas.)
+- Ferdy: sesi ini fokus ke web utama saja; sisanya dibagi ke chat baru → `PEMBAGIAN-KERJA.md` (kelompok A–I, aturan anti-bentrok, rentang migrasi, titik sambung).
+- Titik sambung baru: `lib/repo/mock-store.ts`, `lib/repo/transaksi-aktif.ts`, `lib/admin-menu.ts`.

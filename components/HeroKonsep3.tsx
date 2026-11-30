@@ -2,6 +2,7 @@ import { ArrowRight, Camera } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
+import { BukaUlar } from "./PopupUlar";
 import type { KontenBeranda, UlarPublik } from "@/lib/types";
 
 const GRADASI = ["var(--g-kapsul-a)", "var(--g-kapsul-b)", "var(--g-kapsul-c)"];
@@ -56,9 +57,9 @@ export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggu
           }`;
           const gaya = { background: GRADASI[i], ["--i" as string]: i } as React.CSSProperties;
           return u ? (
-            <Link key={i} href={`/ular/${u.slug}`} className={kelas} style={gaya} aria-label={`${u.nama}, ${formatRupiah(u.harga)}`}>
+            <BukaUlar key={i} ular={u} className={kelas} style={gaya} aria-label={`${u.nama}, ${formatRupiah(u.harga)}`}>
               {kapsul}
-            </Link>
+            </BukaUlar>
           ) : (
             <div key={i} className={kelas} style={gaya} aria-hidden>
               {kapsul}

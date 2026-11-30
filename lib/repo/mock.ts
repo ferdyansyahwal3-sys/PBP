@@ -1,10 +1,10 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
-import path from "node:path";
 import demo from "../../supabase/demo-snakes.json";
 import beranda from "../seed/beranda.json";
-import { hitungStatusUlar } from "../status";
+import { hitungStatusUlar, type TransaksiAktif } from "../status";
+import { bacaJson, tulisJson } from "./mock-store";
+import { ambilTransaksiAktif } from "./transaksi-aktif";
 import { slugify } from "../format";
 import type { Media, SettingsPublik, Snake, UlarAdmin, UlarInput, UlarPublik } from "../types";
 import type { HasilSimpan, Repo } from "./types";
@@ -15,8 +15,6 @@ interface Store {
   media: Media[];
   settings: SettingsPublik;
 }
-
-const FILE = path.join(process.cwd(), ".data", "mock.json");
 
 function seed(): Store {
   const snakes: Snake[] = [];
@@ -41,25 +39,12 @@ function seed(): Store {
   };
 }
 
-async function muat(): Promise<Store> {
-  try {
-    return JSON.parse(await readFile(FILE, "utf8")) as Store;
-  } catch {
-    const s = seed();
-    await simpan(s);
-    return s;
-  }
-}
-async function simpan(s: Store) {
-  await mkdir(path.dirname(FILE), { recursive: true });
-  const tmp = `${FILE}.${randomUUID()}.tmp`;
-  await writeFile(tmp, JSON.stringify(s, null, 1));
-  await rename(tmp, FILE);
-}
+const muat = () => bacaJson<Store>("ular", seed);
+const simpan = (s: Store) => tulisJson("ular", s);
 
-function gabung(s: Store, u: Snake): UlarAdmin {
+function gabung(s: Store, u: Snake, tx: Map<string, TransaksiAktif[]>): UlarAdmin {
   const media = s.media.filter((m) => m.snake_id === u.id).sort((a, b) => a.urutan - b.urutan);
-  return { ...u, media, status: hitungStatusUlar(u, []) };
+  return { ...u, media, status: hitungStatusUlar(u, tx.get(u.id) ?? []) };
 }
 
 function keWeb(a: UlarAdmin): UlarPublik {
@@ -85,26 +70,26 @@ export const mockRepo: Repo = {
     return beranda;
   },
   async listUlarPublik() {
-    const s = await muat();
+    const [s, tx] = [await muat(), await ambilTransaksiAktif()];
     return s.snakes
       .filter((u) => u.tampil)
       .sort((a, b) => b.dibuat_pada.localeCompare(a.dibuat_pada))
-      .map((u) => keWeb(gabung(s, u)));
+      .map((u) => keWeb(gabung(s, u, tx)));
   },
   async getUlarPublik(slug) {
-    const s = await muat();
+    const [s, tx] = [await muat(), await ambilTransaksiAktif()];
     const u = s.snakes.find((x) => x.slug === slug && x.tampil);
-    return u ? keWeb(gabung(s, u)) : null;
+    return u ? keWeb(gabung(s, u, tx)) : null;
   },
 
   async listUlarAdmin() {
-    const s = await muat();
-    return s.snakes.sort((a, b) => b.dibuat_pada.localeCompare(a.dibuat_pada)).map((u) => gabung(s, u));
+    const [s, tx] = [await muat(), await ambilTransaksiAktif()];
+    return s.snakes.sort((a, b) => b.dibuat_pada.localeCompare(a.dibuat_pada)).map((u) => gabung(s, u, tx));
   },
   async getUlarAdmin(id) {
-    const s = await muat();
+    const [s, tx] = [await muat(), await ambilTransaksiAktif()];
     const u = s.snakes.find((x) => x.id === id);
-    return u ? gabung(s, u) : null;
+    return u ? gabung(s, u, tx) : null;
   },
 
   async simpanUlar(input: UlarInput): Promise<HasilSimpan> {

@@ -6,7 +6,7 @@ import type { KontenBeranda } from "@/lib/types";
 /** Blok "Cara beli" (DESIGN §3.10), varian Konsep 3: kartu langkah turun miring. */
 export function CaraBeli({ konten, wa }: { konten: KontenBeranda; wa: string }) {
   const lingkaran = "pointer-events-none absolute rounded-full border border-[rgba(255,253,249,.45)]";
-  const geser = ["", "ml-[14px] lg:ml-14", "ml-[28px] lg:ml-28"];
+  const geser = ["", "lg:ml-14", "lg:ml-28"]; // HP: rata kiri-kanan (permintaan Ferdy); turun miring hanya di desktop
   return (
     <section className="px-0 pt-12 lg:px-6 lg:pt-[72px]">
       <div

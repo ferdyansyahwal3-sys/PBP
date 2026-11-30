@@ -2,7 +2,8 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { hitungStatusUlar } from "../status";
+import { hitungStatusUlar, type TransaksiAktif } from "../status";
+import { ambilTransaksiAktif } from "./transaksi-aktif";
 import { slugify } from "../format";
 import berandaSeed from "../seed/beranda.json";
 import type { KontenBeranda, Media, SettingsPublik, Snake, UlarAdmin, UlarInput, UlarPublik } from "../types";
@@ -33,13 +34,13 @@ export async function klienAdmin() {
   });
 }
 
-function dengan(u: Snake, media: Media[]): UlarAdmin {
-  return { ...u, media: media.filter((m) => m.snake_id === u.id).sort((a, b) => a.urutan - b.urutan), status: hitungStatusUlar(u, []) };
+function dengan(u: Snake, media: Media[], tx: Map<string, TransaksiAktif[]>): UlarAdmin {
+  return { ...u, media: media.filter((m) => m.snake_id === u.id).sort((a, b) => a.urutan - b.urutan), status: hitungStatusUlar(u, tx.get(u.id) ?? []) };
 }
 
-function publikDari(rows: Omit<Snake, "catatan_internal" | "modal" | "tampil">[], media: Media[]): UlarPublik[] {
+function publikDari(rows: Omit<Snake, "catatan_internal" | "modal" | "tampil">[], media: Media[], tx: Map<string, TransaksiAktif[]>): UlarPublik[] {
   return rows.map((r) => {
-    const a = dengan({ ...r, tampil: true, catatan_internal: null, modal: null }, media);
+    const a = dengan({ ...r, tampil: true, catatan_internal: null, modal: null }, media, tx);
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { catatan_internal, modal, tampil, ...p } = a;
     return p;
@@ -62,28 +63,29 @@ export const supabaseRepo: Repo = {
     const { data: ular } = await db.from("snakes_public").select("*").order("dibuat_pada", { ascending: false });
     const ids = (ular ?? []).map((u) => u.id);
     const { data: media } = ids.length ? await db.from("snake_media").select("*").in("snake_id", ids) : { data: [] };
-    return publikDari(ular ?? [], (media ?? []) as Media[]);
+    return publikDari(ular ?? [], (media ?? []) as Media[], await ambilTransaksiAktif());
   },
   async getUlarPublik(slug) {
     const db = publik();
     const { data: u } = await db.from("snakes_public").select("*").eq("slug", slug).maybeSingle();
     if (!u) return null;
     const { data: media } = await db.from("snake_media").select("*").eq("snake_id", u.id);
-    return publikDari([u], (media ?? []) as Media[])[0];
+    return publikDari([u], (media ?? []) as Media[], await ambilTransaksiAktif())[0];
   },
 
   async listUlarAdmin() {
     const db = await klienAdmin();
     const { data: ular } = await db.from("snakes").select("*").order("dibuat_pada", { ascending: false });
     const { data: media } = await db.from("snake_media").select("*");
-    return ((ular ?? []) as Snake[]).map((u) => dengan(u, (media ?? []) as Media[]));
+    const tx = await ambilTransaksiAktif();
+    return ((ular ?? []) as Snake[]).map((u) => dengan(u, (media ?? []) as Media[], tx));
   },
   async getUlarAdmin(id) {
     const db = await klienAdmin();
     const { data: u } = await db.from("snakes").select("*").eq("id", id).maybeSingle();
     if (!u) return null;
     const { data: media } = await db.from("snake_media").select("*").eq("snake_id", id);
-    return dengan(u as Snake, (media ?? []) as Media[]);
+    return dengan(u as Snake, (media ?? []) as Media[], await ambilTransaksiAktif());
   },
   async simpanUlar(input: UlarInput): Promise<HasilSimpan> {
     const db = await klienAdmin();

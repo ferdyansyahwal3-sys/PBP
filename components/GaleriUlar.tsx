@@ -103,7 +103,7 @@ export function GaleriUlar({ media, alt }: { media: Media[]; alt: string }) {
       )}
 
       {penuh && (
-        <div role="dialog" aria-modal="true" aria-label="Foto layar penuh" className="anim-latar fixed inset-0 z-30 flex items-center justify-center bg-[rgba(40,24,8,.92)]">
+        <div role="dialog" aria-modal="true" aria-label="Foto layar penuh" className="anim-latar fixed inset-0 z-50 flex items-center justify-center bg-[rgba(40,24,8,.92)]">
           <button ref={tutup} type="button" onClick={() => setPenuh(false)} aria-label="Tutup" className="kaca-terang absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full text-mocha-900"><X size={20} aria-hidden /></button>
           {media[i]?.tipe === "foto" ? (
             <div key={i} className="anim-skala relative h-[86vh] w-[92vw] max-w-[1100px]">
