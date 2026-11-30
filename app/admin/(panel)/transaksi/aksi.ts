@@ -13,13 +13,13 @@ async function jalan<T extends Hasil<object>>(f: () => Promise<T>): Promise<T> {
   return h;
 }
 
-export const accAksi = (paymentId: string) => jalan(() => repoTransaksi.acc(paymentId));
-export const tolakAksi = (paymentId: string, alasan: string) => jalan(() => repoTransaksi.tolak(paymentId, alasan));
-export const statusAksi = (id: string, aksi: "dikemas" | "selesai" | "batal" | "kembaliKatalog", catatan = "") => jalan(() => repoTransaksi.aksiStatus(id, aksi, catatan));
-export const kirimAksi = (id: string, kurir: string, resi: string, ongkirAktual: number | null) => jalan(() => repoTransaksi.kirim(id, { kurir, resi, ongkirAktual }));
-export const returAksi = (id: string, alasan: string, nominal: number | null) => jalan(() => repoTransaksi.retur(id, { alasan, nominal }));
-export const refundAksi = (id: string) => jalan(() => repoTransaksi.refundSelesai(id));
-export const tagihanAksi = (id: string, hitungUlang = false) => jalan(() => repoTransaksi.buatTagihan(id, { hitungUlang }));
+export async function accAksi(paymentId: string) { return jalan(() => repoTransaksi.acc(paymentId)); }
+export async function tolakAksi(paymentId: string, alasan: string) { return jalan(() => repoTransaksi.tolak(paymentId, alasan)); }
+export async function statusAksi(id: string, aksi: "dikemas" | "selesai" | "batal" | "kembaliKatalog", catatan = "") { return jalan(() => repoTransaksi.aksiStatus(id, aksi, catatan)); }
+export async function kirimAksi(id: string, kurir: string, resi: string, ongkirAktual: number | null) { return jalan(() => repoTransaksi.kirim(id, { kurir, resi, ongkirAktual })); }
+export async function returAksi(id: string, alasan: string, nominal: number | null) { return jalan(() => repoTransaksi.retur(id, { alasan, nominal })); }
+export async function refundAksi(id: string) { return jalan(() => repoTransaksi.refundSelesai(id)); }
+export async function tagihanAksi(id: string, hitungUlang = false) { return jalan(() => repoTransaksi.buatTagihan(id, { hitungUlang })); }
 export async function catatanAksi(id: string, catatan: string) {
   await requireAdmin();
   await repoTransaksi.simpanCatatan(id, catatan.slice(0, 1000));

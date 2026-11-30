@@ -16,7 +16,7 @@ export interface ItemMenuAdmin {
 export const MENU_ADMIN: ItemMenuAdmin[] = [
   { href: "/admin/ular", label: "Ular", ikon: Worm, utamaHP: true },
   { href: "/admin/transaksi", label: "Transaksi", ikon: ReceiptText, utamaHP: true },
-  { href: "/admin/pengaturan", label: "Pengaturan", ikon: Settings },
+  { href: "/admin/pengaturan", label: "Pengaturan", ikon: Settings, utamaHP: true },
 ];
 
 export const LINK_LUAR = { toko: { href: "/", label: "Lihat toko", ikon: ExternalLink } };

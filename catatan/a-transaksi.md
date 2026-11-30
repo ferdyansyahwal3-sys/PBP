@@ -36,7 +36,7 @@ Worktree/branch: `claude/fase-a-transaksi-d21f92`. Migrasi: 0005–0019. Jangan 
 - **PERLU DIUBAH chat lain / Ferdy:** PRD §5.5 poin 5 + §4.3 halaman 16 (Refund booking) + §5.9 (potongan biaya makan booking kedaluwarsa jadi: seluruh DP diakui pendapatan saat kedaluwarsa) dan teks FAQ/Aturan booking (kelompok C/F) masih menulis "DP dikembalikan dipotong biaya makan". Kelompok E2 (keuangan): DP hangus = pendapatan pada tanggal kedaluwarsa/batal.
 - HP: tombol aksi ukuran lebih kecil (py-3, 15px), bar bawah tidak menempel.
 
-### Bagian 3 — Admin transaksi (KODE SUDAH DITULIS, BELUM DIUJI) — serah terima ke chat baru 2026-11-30
+### Bagian 3 — Admin transaksi (SUDAH DIUJI di browser 2026-11-30, lihat "Hasil uji bagian 3" di bawah)
 Sudah ditulis (tsc + eslint bersih, belum dibuka di browser):
 - Menu: `lib/admin-menu.ts` + Transaksi, Pengaturan.
 - `/admin/transaksi` (tab Pembelian/Menunggu konfirmasi/PO/Booking + badge, filter status/cari/tanggal, H-3 + WA pengingat, Acc/Tolak inline), `/admin/transaksi/[id]` (pembeli, biaya, pembayaran + bukti, riwayat, progres Dikemas→Dikirim(+resi, ongkir aktual)→Selesai, Retur, Batal, link tagihan buat/salin/WA/buat ulang, refund PO/retur, DP hangus booking, template WA, catatan), `/admin/pengaturan` (Pembayaran/Kontak/Ongkir).
@@ -44,3 +44,19 @@ Sudah ditulis (tsc + eslint bersih, belum dibuka di browser):
 - Komponen: `components/transaksi/admin/{Dialog,AksiBukti,PanelAksi,FormPengaturan}.tsx`; aksi: `app/admin/(panel)/{transaksi,pengaturan}/aksi.ts`.
 - `.env.local` (gitignored) berisi akun admin mock untuk uji; kata sandinya dibaca dari berkas itu, jangan ditulis di chat/commit.
 Sisa pekerjaan: (1) uji di browser 375 & 1280 alur lengkap (login admin → Pengaturan isi rekening/tarif → pembeli order → admin acc → kirim resi; booking → acc DP → buat link tagihan → buka `/tagihan/[token]` di sisi pembeli (belum pernah diuji valid) → upload pelunasan → acc → Sold; tolak bukti; kedaluwarsa; retur; batal), (2) perbaiki bug, (3) `scripts/uji/` skrip Playwright opsional, (4) `next build` + eslint, (5) hapus-ular-tanpa-transaksi: kordinasi chat web utama (`snakeAdaTransaksi`), (6) security-review ringan (IDOR/aksi admin, rate limit, bukti), (7) minta acc Ferdy (gate 3), lalu rangkum "selesai kalau" PRD §9 Fase 2 & 3. Jangan push, jangan merge ke main.
+
+
+### Hasil uji bagian 3 (2026-11-30, dev server mock, Chrome pane 375px & 1280px)
+Alur yang lolos end-to-end lewat UI: Pengaturan (rekening, kontak, tarif Jawa/Luar Jawa) → order → acc bukti → Dikemas → Dikirim + resi + ongkir aktual → Selesai → Retur → Kembalikan ke katalog (ular Ready) → Tandai refund; booking → acc DP → buat link tagihan → `/tagihan/[token]` sisi pembeli (valid) → upload pelunasan → acc → ular Sold; buat ulang link (token lama "tidak berlaku lagi", nominal tetap beku); booking kedaluwarsa (batas diubah di `.data/mock-transaksi.json`) → status Kedaluwarsa, DP hangus, ular Ready; tolak bukti (alasan tampil di halaman lacak + batas bayar baru); PO → acc DP → batalkan → refund DP utuh. Tidak ada overflow horizontal di 375px.
+Bug yang ditemukan & diperbaiki:
+- `transaksi/aksi.ts`: Next 16.4 menolak `export const x = () =>` di berkas `"use server"` → semua jadi `export async function` (halaman admin transaksi 500 sebelumnya).
+- `PanelAksi`: hydration mismatch (`window.location.origin` saat render) → `useSyncExternalStore`.
+- Tombol retur bertuliskan "Tandai DP sudah dikembalikan" untuk order → sekarang "Tandai refund sudah dikirim" (PO tetap "DP").
+- Event refund menulis angka mentah ("Refund 2780000") → "Refund Rp2.780.000 ditandai sudah dikirim" (`lib/hitung/transisi.ts`).
+- Template WA default selalu "Pembayaran diterima" → mengikuti status (dikemas/resi/retur/hangus/refund/pengingat).
+- Dialog batal PO tidak menyebut DP kembali utuh → ditambahkan.
+- `Pengaturan` tidak muncul di bar bawah HP → `utamaHP: true` di `lib/admin-menu.ts` (kelompok Dashboard bisa menggantinya dengan "Lainnya").
+Tes otomatis lolos: hitung.test (14), transaksi-servis, transaksi-db, uji-migrasi, tsc, eslint, next build.
+Security review ringan: semua server action admin (`transaksi/aksi.ts`, `pengaturan/aksi.ts`) memanggil `requireAdmin` + layout panel; `/api/admin/bukti` 401 tanpa sesi, nama berkas di-regex (path traversal 401/404), signed URL 5 menit di Supabase; `/api/bukti`, `/api/lokasi`, `/tagihan/[token]` dibatasi rate limit; `.env.local` dan `.data/` tidak ter-commit.
+Belum diuji (butuh Supabase asli/perangkat): row lock ular sebenarnya (`transaksi-db.mjs` memakai simulasi), RLS & storage bukti asli, GPS asli di HP, upload foto kamera HP, WA terkirim sungguhan.
+Catatan untuk kelompok lain: FAQ seed C (`supabase/migrations/0030_konten_seed.sql` + `lib/repo/konten-seed.json`) masih menulis "booking lewat batas → DP dikembalikan dipotong biaya makan", padahal keputusan Ferdy: DP booking hangus di semua kasus. Perlu diganti oleh chat konten. Sisa: hapus-ular-tanpa-transaksi (`snakeAdaTransaksi`) dikoordinasikan dengan chat web utama.

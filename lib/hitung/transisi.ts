@@ -55,7 +55,7 @@ export function retur(p: { alasan: string; nominal: number }, ctx: Konteks): Has
 }
 
 export function refundSelesai(nominal: number, ctx: Konteks): HasilTransisi {
-  return { order: { refund_nominal: nominal, refund_pada: iso(ctx.sekarang) }, events: [{ jenis: "refund", catatan: `Refund ${nominal} dikembalikan` }] };
+  return { order: { refund_nominal: nominal, refund_pada: iso(ctx.sekarang) }, events: [{ jenis: "refund", catatan: `Refund Rp${nominal.toLocaleString("id-ID")} ditandai sudah dikirim` }] };
 }
 
 export const kembaliKatalog = (): HasilTransisi => ({ order: { kembali_ke_katalog: true }, events: [] });

@@ -1,6 +1,6 @@
 "use client";
 import { Copy, MessageCircle, PackageCheck, Truck, Undo2 } from "lucide-react";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
 import { useToast } from "@/components/admin/Toast";
 import { catatanAksi, kirimAksi, refundAksi, returAksi, statusAksi, tagihanAksi } from "@/app/admin/(panel)/transaksi/aksi";
 import { formatRupiah, linkWA } from "@/lib/format";
@@ -11,20 +11,33 @@ import { Dialog, inputAdmin, tombolBahaya, tombolOutline, tombolUtama } from "./
 const bg = { background: "var(--g-tombol)" } as const;
 
 /** Progres pengiriman, link tagihan, refund, template WA, catatan (PRD halaman 16). */
+function templateAwal(status: string, tipe: string): JenisTemplate {
+  switch (status) {
+    case "menunggu_pembayaran": return "pengingat_bayar";
+    case "dikemas": return "dikemas";
+    case "dikirim": return "resi";
+    case "retur": return "retur";
+    case "kedaluwarsa": return "hangus";
+    case "batal": return tipe === "booking" ? "hangus" : "refund";
+    default: return "dibayar";
+  }
+}
+
 export function PanelAksi({ d }: { d: DetailAdmin }) {
   const toast = useToast();
   const [proses, mulai] = useTransition();
   const [dlg, setDlg] = useState<null | "kirim" | "retur" | "batal" | "tagihanUlang">(null);
   const [kurir, setKurir] = useState(""), [resi, setResi] = useState(""), [ongkirAktual, setOngkirAktual] = useState("");
   const [alasan, setAlasan] = useState(""), [nominal, setNominal] = useState(String(d.biaya.dibayar));
-  const [tpl, setTpl] = useState<JenisTemplate>(d.status === "menunggu_pembayaran" ? "pengingat_bayar" : "dibayar");
+  const [tpl, setTpl] = useState<JenisTemplate>(templateAwal(d.order.status, d.order.tipe));
   const [catatan, setCatatan] = useState(d.order.catatan_admin ?? "");
   const o = d.order, a = d.aksi;
 
   const tindak = (f: () => Promise<{ ok: boolean; error?: string }>, sukses: string, tutup = true) =>
     mulai(async () => { const h = await f(); toast(h.ok ? sukses : (h.error ?? "Gagal"), !h.ok); if (h.ok && tutup) setDlg(null); });
 
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  // Diisi setelah mount supaya HTML server dan klien sama (hindari hydration mismatch).
+  const origin = useSyncExternalStore(() => () => {}, () => window.location.origin, () => "");
   const linkLengkap = d.linkTagihan ? origin + d.linkTagihan : null;
   const hp = o.hp;
   const pesanWA = useMemo(() => templateWA(tpl, {
@@ -92,7 +105,7 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
           {a.refund && (
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={linkWA(hp, templateWA(o.status === "retur" ? "retur" : "refund", { nama: o.nama, kode: o.kode, ular: d.ular?.nama ?? "ular", tipe: o.tipe, total: o.total, sisa: 0, dp: o.dp_nominal, refund: d.refundDefault, returAlasan: o.retur_alasan, rp: formatRupiah, origin }))} target="_blank" rel="noreferrer" className={tombolOutline}><MessageCircle size={16} aria-hidden /> WA ke pembeli</a>
-              <button type="button" disabled={proses} onClick={() => tindak(() => refundAksi(o.id), "Refund ditandai selesai", false)} className={tombolUtama} style={bg}>Tandai DP sudah dikembalikan</button>
+              <button type="button" disabled={proses} onClick={() => tindak(() => refundAksi(o.id), "Refund ditandai selesai", false)} className={tombolUtama} style={bg}>{o.tipe === "po" ? "Tandai DP sudah dikembalikan" : "Tandai refund sudah dikirim"}</button>
             </div>
           )}
         </section>
@@ -146,7 +159,7 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
       )}
       {dlg === "batal" && (
         <Dialog judul="Batalkan transaksi?" onTutup={() => setDlg(null)}>
-          <p className="text-[15px] leading-[1.6] text-mocha-700">Ular dilepas kembali ke katalog. {o.tipe === "booking" && d.biaya.dibayar > 0 ? `DP ${formatRupiah(d.biaya.dibayar)} hangus dan tidak dikembalikan. ` : ""}Pembeli tidak bisa membatalkan sendiri, jadi lakukan ini hanya atas permintaan atau kesepakatan lewat WA. Tindakan ini tidak bisa dibatalkan.</p>
+          <p className="text-[15px] leading-[1.6] text-mocha-700">Ular dilepas kembali ke katalog. {o.tipe === "booking" && d.biaya.dibayar > 0 ? `DP ${formatRupiah(d.biaya.dibayar)} hangus dan tidak dikembalikan. ` : o.tipe === "po" && d.biaya.dibayar > 0 ? `DP ${formatRupiah(d.biaya.dibayar)} dikembalikan utuh (PO gagal). ` : ""}Pembeli tidak bisa membatalkan sendiri, jadi lakukan ini hanya atas permintaan atau kesepakatan lewat WA. Tindakan ini tidak bisa dibatalkan.</p>
           <label className="mt-3 flex flex-col gap-1.5 text-sm font-medium">Catatan (opsional)<input value={alasan} onChange={(e) => setAlasan(e.target.value)} className={inputAdmin} /></label>
           <div className="mt-5 flex justify-end gap-2">
             <button type="button" onClick={() => setDlg(null)} className="rounded-pil px-5 py-3 text-[15px]">Kembali</button>
