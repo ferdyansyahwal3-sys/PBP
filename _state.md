@@ -1,6 +1,6 @@
 # Presiden Ball Phyton (PBP) — _state
 
-**Tahap:** Desain **di-acc Ferdy 2026-11-30** → Build Fase 0+1 (Sonnet 5.5), sesi build dibuka
+**Tahap:** Build Fase 0+1 selesai & lolos tes (2026-11-30, Sonnet 5.5) → **menunggu acc Ferdy Fase 1**; belum di-push
 **Mulai:** 2026-11-30 · **Agent:** w-web (sesi tim sendiri)
 
 ## Keputusan (2026-11-30)
@@ -26,6 +26,7 @@
 ## Waktu & token
 | Tahap | Estimasi | Aktual |
 |---|---|---|
+| Build Fase 0+1 | tidak diestimasi di awal | ±1,5 jam kerja · ±150rb token sesi (konteks 178rb→330rb) · kuota 5 jam 29%→42%, mingguan 62%→63% |
 | Desain (DESIGN.md) | ~30-40 mnt · ~150rb token (tebakan) · kuota awal 5 jam 19% / mingguan 60% terpakai | konteks sesi ±200rb token saat gate; kuota akhir belum dicek |
 
 ## Foto demo (2026-11-30)
@@ -33,3 +34,12 @@
 
 ## Data gen (2026-11-30)
 - Ferdy kirim ulang `ball-python-genes (1).json` = identik dengan `aset/data/ball-python-genes.json` (78 gen). Dipakai Fase 4 (Kalkulator gen). 23 gen tipe pewarisan tidak diketahui (lihat `ringkasan_data_tidak_pasti`): kalkulator wajib menandai "data belum pasti", jangan dikarang.
+
+## Build Fase 0+1 (2026-11-30)
+- Stack: Next.js 16.4 (App Router, turbopack) + Tailwind v4 + TS, zod, lucide-react. Repo git lokal `main`, remote `origin` = repo PBP (belum push). 3 commit.
+- Data: `lib/repo/` interface `Repo` + **mock** (JSON di `.data/mock.json`, upload ke `public/uploads`) + **supabase** (ditulis, BELUM diuji, belum ada project). Mode Supabase otomatis bila `NEXT_PUBLIC_SUPABASE_URL` + `_ANON_KEY` terisi.
+- Auth admin: mock = cookie HMAC dari `.env.local` (MOCK_ADMIN_EMAIL/PASSWORD/SESSION_SECRET, gitignored); Supabase = Supabase Auth. Proteksi lewat `requireAdmin()` di layout panel + setiap aksi/route (bukan `proxy.ts`).
+- SQL: `supabase/migrations/0001..0004` (skema penuh §6, RLS, bucket media/bukti/nota, seed provinsi+settings+konten beranda). Diuji dari nol 2x dengan PGlite (`node scripts/uji-migrasi.mjs`): RLS anon tidak bisa baca orders/snakes, ular tersembunyi tidak lewat view `snakes_public`. `supabase/seed_demo.sql` = DEMO (14 ular palsu), dibuat dari `supabase/demo-snakes.json` (`scripts/gen-demo-sql.mjs`).
+- Tes (Playwright, `scripts/uji/`): admin end-to-end (login salah/benar, tambah ular + foto, tampil di katalog+detail, sembunyikan → hilang & 404, hapus) lolos di 375 dan 1280 tanpa error console/network; filter HP/URL/back, layar penuh, fokus, reduced-motion, data-tema lolos. `next build` + eslint bersih.
+- Belum/ditunda: tombol transaksi detail (Fase 2–3), FAQ & Lacak = halaman "Segera hadir", HeroKonsep4 (tema konsep4 sementara hanya ganti latar), testimoni/galeri/FAQ beranda (tidak diisi, tidak dikarang), drag-urut media (pakai tombol geser), Analisis AI (Fase 4), sidebar admin hanya "Ular".
+- **TODO sebelum tayang:** buang `public/mock/foto/`, `supabase/seed_demo.sql`, `supabase/demo-snakes.json`, data mock; ganti ke foto asli via upload admin. Eyebrow "Captive bred · garansi hidup" ada di seed (dari file desain), pastikan klaimnya benar.
