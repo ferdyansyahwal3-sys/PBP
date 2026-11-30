@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -79,9 +79,6 @@ function Popup({ ular: u, tutup }: { ular: UlarPublik; tutup: () => void }) {
             </dl>
             {u.deskripsi && <p className="mt-4 whitespace-pre-line text-[15px] leading-[1.65]">{u.deskripsi}</p>}
             <TombolAksi ular={u} kelas="mt-6" />
-            <Link href={`/ular/${u.slug}`} className="tautan mt-4 flex items-center justify-center gap-2 py-2 text-[15px] text-mocha-700">
-              Lihat halaman lengkap <ArrowRight size={16} strokeWidth={1.8} aria-hidden />
-            </Link>
           </div>
         </div>
       </div>

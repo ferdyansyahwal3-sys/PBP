@@ -49,7 +49,7 @@ export default async function DetailUlar({ params }: Props) {
   return (
     <div className="mx-auto max-w-[1280px] px-5 pb-[156px] pt-6 lg:px-10 lg:pb-8 lg:pt-8">
       <nav aria-label="Breadcrumb" className="mb-5 text-sm text-mocha-700">
-        <Link href="/katalog" className="tautan">Katalog</Link> <span aria-hidden>›</span> <span className="text-mocha-900">{u.nama}</span>
+        <Link href="/#katalog" className="tautan">Katalog</Link> <span aria-hidden>›</span> <span className="text-mocha-900">{u.nama}</span>
       </nav>
 
       <div className="lg:grid lg:grid-cols-[7fr_5fr] lg:gap-14">

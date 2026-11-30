@@ -110,7 +110,7 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
         <div className="flex flex-wrap items-end justify-between gap-6 pb-8">
           <div>
             <p className="text-xs font-medium uppercase tracking-[3px] text-mocha-700">Koleksi</p>
-            <h1 className="mt-2 font-display text-[64px] font-medium leading-[.95] tracking-[-0.5px]">Katalog</h1>
+            <h2 className="mt-2 font-display text-[64px] font-medium leading-[.95] tracking-[-0.5px]">Katalog</h2>
           </div>
           <div className="w-[360px] max-w-full">{kolomCari(inputD)}</div>
         </div>
@@ -150,7 +150,7 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
       {/* ——— HP ——— */}
       <div className="lg:hidden">
         <div className="flex items-baseline justify-between">
-          <h1 className="font-display text-[44px] font-medium leading-[.95]">Katalog</h1>
+          <h2 className="font-display text-[44px] font-medium leading-[.95]">Katalog</h2>
           <span className="text-sm text-mocha-700">{jumlah.semua} ular</span>
         </div>
         <div className="mt-6 flex gap-2.5">

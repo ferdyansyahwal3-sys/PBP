@@ -1,63 +1,52 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { CaraBeli } from "@/components/CaraBeli";
+import { FotoKosong } from "@/components/FotoKosong";
 import { HeroKonsep3 } from "@/components/HeroKonsep3";
 import { KartuUlar } from "@/components/KartuUlar";
-import { hitungJumlahStatus, pilihUnggulan } from "@/lib/katalog";
+import { KatalogKontrol } from "@/components/KatalogKontrol";
+import { hitungJumlahStatus, ke_query, parseFilter, PER_HALAMAN, pilihUnggulan, terapkanFilter } from "@/lib/katalog";
 import { linkWA } from "@/lib/format";
 import { repo } from "@/lib/repo";
-import { sortSoldTerakhir } from "@/lib/status";
 
-const CHIP = [
-  { k: "semua", label: "Semua" },
-  { k: "ready", label: "Ready" },
-  { k: "po", label: "PO" },
-  { k: "dibooking", label: "Dibooking" },
-  { k: "sold", label: "Sold" },
-] as const;
-
-export default async function Beranda() {
+export default async function Beranda({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const f = parseFilter(await searchParams);
   const [semua, konten, settings] = await Promise.all([repo.listUlarPublik(), repo.getKontenBeranda(), repo.getSettingsPublik()]);
+  const cocok = terapkanFilter(semua, f);
+  const tampil = cocok.slice(0, f.n);
   const jumlah = hitungJumlahStatus(semua);
-  const ringkas = sortSoldTerakhir(semua).slice(0, 8); // 8 kartu desktop, 6 di HP
+  const morphList = [...new Set(semua.map((u) => u.morph))].sort((a, b) => a.localeCompare(b));
+  const adaFilter = !!(f.q || f.jk || f.morph || f.harga || f.status !== "semua");
+  const wa = linkWA(settings.wa, settings.pesan_wa_default);
   // TODO Fase 4: bila settings.tema_tampilan === "konsep4" render HeroKonsep4.
   return (
     <>
       <HeroKonsep3 konten={konten} unggulan={pilihUnggulan(semua)} />
 
-      <section className="mx-auto max-w-[1280px] px-5 pb-6 pt-12 lg:px-10 lg:pt-8" aria-labelledby="judul-katalog">
-        <p className="text-[11px] font-medium uppercase tracking-[3px] text-mocha-700 lg:text-xs">Koleksi</p>
-        <h2 id="judul-katalog" className="mt-2 font-display text-[44px] font-medium leading-[.95] lg:text-[64px] lg:tracking-[-0.5px]">Katalog</h2>
+      {/* Katalog = satu dengan Beranda (permintaan Ferdy 2026-11-30): cari, filter, urut, muat lagi, semua di sini */}
+      <section id="katalog" className="mx-auto max-w-[1280px] scroll-mt-4 px-5 pb-8 pt-12 lg:px-10 lg:pt-8" aria-label="Katalog">
+        <Suspense>
+          <KatalogKontrol filter={f} morphList={morphList} jumlah={jumlah} tampil={tampil.length} cocok={cocok.length} />
+        </Suspense>
 
-        <nav aria-label="Filter status" className="noscroll -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:mb-3 lg:flex-wrap lg:px-0">
-          {CHIP.map(({ k, label }) => (
-            <Link
-              key={k}
-              href={k === "semua" ? "/katalog" : `/katalog?status=${k}`}
-              className="tombol-tekan shrink-0 rounded-pil border border-sand bg-putih-hangat px-5 py-2.5 text-[15px] text-mocha-900"
-            >
-              {label} <span className="text-mocha-700">{jumlah[k]}</span>
-            </Link>
-          ))}
-        </nav>
-
-        {ringkas.length === 0 ? (
-          <div className="mt-10 rounded-langkah border border-sand bg-putih-hangat p-8 text-center">
-            <p className="font-display text-2xl font-semibold">Belum ada ular</p>
-            <p className="mt-2 text-mocha-700">Tanya stok terbaru lewat WhatsApp.</p>
-            <a href={linkWA(settings.wa, settings.pesan_wa_default)} className="tombol-tekan mt-5 inline-block rounded-pil px-8 py-4 font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Chat WA</a>
-          </div>
+        {semua.length === 0 ? (
+          <Kosong judul="Belum ada ular" isi="Tanya stok terbaru lewat WhatsApp.">
+            <a href={wa} className="tombol-tekan rounded-pil px-8 py-4 font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Chat WA</a>
+          </Kosong>
+        ) : cocok.length === 0 ? (
+          <Kosong judul="Tidak ada ular yang cocok" isi="Coba ubah atau hapus sebagian filter.">
+            {adaFilter && <Link href="/#katalog" className="tombol-tekan rounded-pil border border-mocha-900 px-8 py-[15px] font-medium">Reset filter</Link>}
+          </Kosong>
         ) : (
           <>
-            <div className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-7 md:grid-cols-3 lg:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] lg:gap-x-6 lg:gap-y-11">
-              {ringkas.map((u, i) => (
-                <div key={u.id} className={i >= 6 ? "hidden lg:block" : ""}>
-                  <KartuUlar ular={u} />
-                </div>
-              ))}
+            <div className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-7 md:grid-cols-3 lg:mt-0 lg:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] lg:gap-x-6 lg:gap-y-11">
+              {tampil.map((u, i) => <KartuUlar key={u.id} ular={u} prioritas={i < 4} />)}
             </div>
             <div className="mt-10 flex flex-col items-center gap-4 lg:mt-14">
-              <p className="text-sm text-mocha-700">Menampilkan {Math.min(ringkas.length, 8)} dari {semua.length} ular</p>
-              <Link href="/katalog" className="tombol-tekan rounded-pil border border-mocha-900 px-10 py-[15px] text-base font-medium">Lihat semua</Link>
+              <p className="text-sm text-mocha-700">Menampilkan {tampil.length} dari {cocok.length} ular</p>
+              {cocok.length > tampil.length && (
+                <Link href={`/${ke_query({ ...f, n: f.n + PER_HALAMAN })}#katalog`} scroll={false} className="tombol-tekan rounded-pil border border-mocha-900 px-10 py-[15px] text-base font-medium">Muat lagi</Link>
+              )}
             </div>
           </>
         )}
@@ -65,5 +54,16 @@ export default async function Beranda() {
 
       <CaraBeli konten={konten} wa={settings.wa} />
     </>
+  );
+}
+
+function Kosong({ judul, isi, children }: { judul: string; isi: string; children?: React.ReactNode }) {
+  return (
+    <div className="mx-auto mt-10 flex max-w-[360px] flex-col items-center gap-3 text-center">
+      <div className="h-24 w-24 overflow-hidden rounded-full"><FotoKosong teks={false} /></div>
+      <p className="font-display text-[28px] font-semibold leading-tight">{judul}</p>
+      <p className="text-mocha-700">{isi}</p>
+      <div className="mt-2">{children}</div>
+    </div>
   );
 }

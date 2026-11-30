@@ -45,7 +45,7 @@ for (const [w, h, tag] of [[375, 812, "hp"], [1280, 800, "d"]]) {
   // 3. tampil di katalog + detail (pengunjung anonim = konteks baru)
   const anon = await b.newContext({ viewport: { width: w, height: h } });
   const a = await anon.newPage();
-  await a.goto(B + "/katalog?q=" + encodeURIComponent(nama), { waitUntil: "networkidle" });
+  await a.goto(B + "/?q=" + encodeURIComponent(nama), { waitUntil: "networkidle" });
   cek(`[${tag}] tampil di katalog`, (await a.textContent("main")).includes(nama));
   const slug = nama.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   await a.goto(B + "/ular/" + slug, { waitUntil: "networkidle" });
@@ -58,7 +58,7 @@ for (const [w, h, tag] of [[375, 812, "hp"], [1280, 800, "d"]]) {
   // 4. sembunyikan → hilang dari katalog & detail 404
   await p.click(`[aria-label="Tampilkan ${nama} di katalog"]`);
   await p.waitForSelector("text=disembunyikan dari katalog");
-  await a.goto(B + "/katalog?q=" + encodeURIComponent(nama), { waitUntil: "networkidle" });
+  await a.goto(B + "/?q=" + encodeURIComponent(nama), { waitUntil: "networkidle" });
   cek(`[${tag}] disembunyikan → tidak di katalog`, !(await a.textContent("main")).includes(nama));
   const r = await a.goto(B + "/ular/" + slug);
   cek(`[${tag}] disembunyikan → detail 404`, r.status() === 404);

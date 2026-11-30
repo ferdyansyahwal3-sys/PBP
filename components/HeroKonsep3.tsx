@@ -19,8 +19,8 @@ export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggu
         </h1>
         <p className="max-w-[440px] text-base leading-[1.65] text-mocha-700 lg:text-lg lg:leading-[1.7]">{konten.deskripsi}</p>
         <div className="hidden items-center gap-3.5 lg:flex">
-          <Link href="/katalog?status=ready" className="tombol-tekan rounded-pil px-8 py-[17px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
-            Lihat yang ready
+          <Link href="/perawatan" className="tombol-tekan rounded-pil px-8 py-[17px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
+            Cara merawat ular
           </Link>
           <Link href="/faq#booking" className="tautan flex items-center gap-2 px-2 py-[17px] text-base text-mocha-900">
             Cara booking <ArrowRight size={16} strokeWidth={1.8} aria-hidden />
@@ -68,8 +68,8 @@ export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggu
         })}
       </div>
 
-      <Link href="/katalog?status=ready" className="tombol-tekan mt-7 rounded-pil p-4 text-center text-base font-medium text-krem lg:hidden" style={{ background: "var(--g-tombol)" }}>
-        Lihat yang ready
+      <Link href="/perawatan" className="tombol-tekan mt-7 rounded-pil p-4 text-center text-base font-medium text-krem lg:hidden" style={{ background: "var(--g-tombol)" }}>
+        Cara merawat ular
       </Link>
     </section>
   );

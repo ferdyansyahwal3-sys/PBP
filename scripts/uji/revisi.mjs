@@ -7,11 +7,11 @@ for (const [w, h, tag] of [[375, 700, "hp"], [1280, 800, "d"]]) {
   const p = await ctx.newPage(); const err = [];
   p.on("console", (m) => m.type() === "error" && err.push(m.text().slice(0, 150)));
   p.on("pageerror", (e) => err.push(e.message.slice(0, 150)));
-  await p.goto(B + "/katalog", { waitUntil: "networkidle" });
+  await p.goto(B + "/", { waitUntil: "networkidle" });
   // popup kartu
   await p.click("a.kartu-ular >> nth=0");
   await p.waitForSelector('[role=dialog][aria-label]');
-  ok(`[${tag}] klik kartu → popup, tidak pindah halaman`, p.url().endsWith("/katalog"));
+  ok(`[${tag}] klik kartu → popup, tidak pindah halaman`, new URL(p.url()).pathname === "/");
   const tombol = await p.locator('[role=dialog] a, [role=dialog] span[aria-disabled]').allTextContents();
   ok(`[${tag}] 3 tombol Order/Booking/Diskusi`, ["Order", "Booking", "Diskusi via WA"].every((t) => tombol.some((x) => x.includes(t))), tombol.join("|"));
   const gulir = await p.evaluate(() => { const e = [...document.querySelectorAll('[role=dialog] .overflow-y-auto')][0]; return e.scrollHeight > e.clientHeight; });

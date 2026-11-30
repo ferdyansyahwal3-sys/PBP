@@ -4,13 +4,14 @@ import { usePathname } from "next/navigation";
 
 const MENU = [
   { href: "/", label: "Beranda" },
-  { href: "/katalog", label: "Katalog" },
+  { href: "/#katalog", label: "Katalog" },
+  { href: "/perawatan", label: "Perawatan" },
 ];
 
 /** Menu header desktop; item aktif = garis bawah 1px (satu-satunya garis bawah yang boleh, DESIGN §7.1). */
 export function MenuAktif() {
   const path = usePathname();
-  const aktif = (h: string) => (h === "/" ? path === "/" : path.startsWith(h) || (h === "/katalog" && path.startsWith("/ular")));
+  const aktif = (h: string) => (h === "/" ? path === "/" : !h.includes("#") && path.startsWith(h));
   return (
     <nav aria-label="Menu utama" className="flex items-center gap-8 text-[15px]">
       {MENU.map((m) => (

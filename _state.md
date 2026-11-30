@@ -51,3 +51,10 @@
 - Filter katalog diubah: tombol Filter (badge) membuka panel berisi chip (jenis kelamin, harga, **semua morph**, urutan) yang bisa digulir + Reset/Terapkan; filter aktif tampil sebagai chip yang bisa dihapus; dropdown lama dibuang. (Bentuk persisnya tafsiran saya dari "ubah tampilannya"; tanya Ferdy kalau kurang pas.)
 - Ferdy: sesi ini fokus ke web utama saja; sisanya dibagi ke chat baru → `PEMBAGIAN-KERJA.md` (kelompok A–I, aturan anti-bentrok, rentang migrasi, titik sambung).
 - Titik sambung baru: `lib/repo/mock-store.ts`, `lib/repo/transaksi-aktif.ts`, `lib/admin-menu.ts`.
+
+## Revisi ronde 2 (2026-11-30)
+- Popup ular: tombol "Lihat halaman lengkap" dibuang; semua info sudah di popup. Halaman `/ular/[slug]` tetap ada untuk link bagikan/SEO.
+- Nav bawah HP: ukuran default diperkecil (264x52, mengecil ke 220x44 saat gulir); 3 ikon (Beranda, Lacak pesanan, WA) karena Katalog digabung.
+- **Katalog digabung ke Beranda** (keputusan Ferdy): cari/filter/urut/muat lagi di section `#katalog` Beranda, state di URL (`/?status=…`). `/katalog` = redirect ke `/#katalog` (link lama hidup). Menu header "Katalog" = anchor `/#katalog`.
+- Tombol hero "Lihat yang ready" → "Cara merawat ular" (link `/perawatan`, sementara placeholder sampai kelompok C).
+- Catatan teknis: setelah `next build` atau edit CSS besar, hapus `.next` dan restart dev (CSS dev bisa basi).
