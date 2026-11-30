@@ -25,3 +25,7 @@
 - Worktree ini butuh `npm ci` sendiri (symlink node_modules ke folder induk ditolak Turbopack). Dev server preview dapat port 3101 bila 3100 dipakai.
 - Playwright tidak punya browser bawaan di mesin ini; skrip uji memakai `channel: "chrome"`.
 - Penulisan konten (CRUD admin) belum ada → kelompok F; `konten.ts` sengaja hanya baca.
+
+## Update: testimoni geser otomatis (permintaan Ferdy)
+- `TestimoniGeser` kini maju satu kartu tiap 4 detik, balik ke awal di ujung. Berhenti selamanya begitu pengunjung menyentuh/klik/scroll/fokus. Tidak jalan: reduced-motion, semua kartu muat, tab tersembunyi, di luar layar.
+- Data testimoni diunggah dari halaman admin (editor = kelompok F; kontrak data = `Testimoni` di `lib/repo/konten.ts`, tabel `testimonials`, foto ke bucket).

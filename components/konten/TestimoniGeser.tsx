@@ -1,13 +1,39 @@
 "use client";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 export type KartuTestimoni = { id: string; nama: string; kota: string | null; isi: string; foto_url: string | null };
 
-/** Kartu testimoni geser [turunan]: scroll-snap + tombol panah di desktop. Tanpa autoplay (DESIGN §5 ditolak). */
+/**
+ * Kartu testimoni geser [turunan]: scroll-snap + tombol panah di desktop.
+ * Geser otomatis ke samping tiap beberapa detik (permintaan Ferdy); berhenti SELAMANYA begitu pengunjung
+ * menyentuh/klik/scroll/fokus. Tidak jalan kalau prefers-reduced-motion, kalau semua kartu muat, atau saat di luar layar.
+ */
+const JEDA_MS = 4000;
 export function TestimoniGeser({ items }: { items: KartuTestimoni[] }) {
   const baris = useRef<HTMLUListElement>(null);
+  const berhenti = useRef(false);
+
+  useEffect(() => {
+    const el = baris.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let tampil = true;
+    const io = new IntersectionObserver(([e]) => { tampil = e.isIntersecting; });
+    io.observe(el);
+    const stop = () => { berhenti.current = true; };
+    const acara = ["pointerdown", "touchstart", "wheel", "keydown", "focusin"] as const;
+    acara.forEach((a) => el.addEventListener(a, stop, { passive: true }));
+    const id = window.setInterval(() => {
+      if (berhenti.current || !tampil || document.hidden || el.scrollWidth <= el.clientWidth + 4) return;
+      const kartu = el.firstElementChild as HTMLElement | null;
+      const langkah = kartu ? kartu.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || "0") : el.clientWidth * 0.8;
+      const habis = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      el.scrollTo({ left: habis ? 0 : el.scrollLeft + langkah, behavior: "smooth" });
+    }, JEDA_MS);
+    return () => { window.clearInterval(id); io.disconnect(); acara.forEach((a) => el.removeEventListener(a, stop)); };
+  }, []);
+
   const geser = (arah: 1 | -1) => {
     const el = baris.current;
     if (!el) return;
@@ -37,8 +63,8 @@ export function TestimoniGeser({ items }: { items: KartuTestimoni[] }) {
       </ul>
       {items.length > 3 && (
         <div className="mt-5 flex justify-end gap-2">
-          <button type="button" aria-label="Testimoni sebelumnya" onClick={() => geser(-1)} className={tombol}><ChevronLeft size={20} strokeWidth={1.6} aria-hidden /></button>
-          <button type="button" aria-label="Testimoni berikutnya" onClick={() => geser(1)} className={tombol}><ChevronRight size={20} strokeWidth={1.6} aria-hidden /></button>
+          <button type="button" aria-label="Testimoni sebelumnya" onClick={() => { berhenti.current = true; geser(-1); }} className={tombol}><ChevronLeft size={20} strokeWidth={1.6} aria-hidden /></button>
+          <button type="button" aria-label="Testimoni berikutnya" onClick={() => { berhenti.current = true; geser(1); }} className={tombol}><ChevronRight size={20} strokeWidth={1.6} aria-hidden /></button>
         </div>
       )}
     </div>
