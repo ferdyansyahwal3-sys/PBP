@@ -58,3 +58,8 @@
 - **Katalog digabung ke Beranda** (keputusan Ferdy): cari/filter/urut/muat lagi di section `#katalog` Beranda, state di URL (`/?status=…`). `/katalog` = redirect ke `/#katalog` (link lama hidup). Menu header "Katalog" = anchor `/#katalog`.
 - Tombol hero "Lihat yang ready" → "Cara merawat ular" (link `/perawatan`, sementara placeholder sampai kelompok C).
 - Catatan teknis: setelah `next build` atau edit CSS besar, hapus `.next` dan restart dev (CSS dev bisa basi).
+
+## Revisi ronde 3 (2026-11-30)
+- **Popup ular dibuang.** Klik kartu/kapsul = pindah ke halaman khusus `/ular/[slug]` ala referensi Ferdy (gambar `images/1.jpg` di sesi): tombol kembali + bagikan bulat, galeri dengan **kolom thumbnail vertikal di kiri**, nama, status, harga, 4 kotak spesifikasi (jenis kelamin, usia, berat, asal), badge, "Tentang ular ini", 3 tombol (bar tempel di HP). Isinya hanya tentang ular itu: "Ular lain" dan breadcrumb dibuang.
+- **Hiasan latar halus** (permintaan Ferdy, menggantikan larangan "hanya hiasan dari file" di DESIGN §7 untuk kasus ini): garis tipis daun dan ular, opasitas ±13%, di tepi saja, `components/Hiasan.tsx`. Dipakai: hero Beranda (daun kanan), katalog (daun kiri desktop, ular kanan-bawah), halaman ular (daun kanan-atas). Tidak boleh ditambah lebih ramai.
+- Catatan: cache browser Playwright hilang dari mesin ini; ronde ini diverifikasi lewat browser pane bawaan (375 dan 1280). Skrip `scripts/uji/*.mjs` perlu `npx playwright install chromium` (unduh ±150 MB) untuk dijalankan lagi; skrip revisi sudah disesuaikan tapi belum dijalankan ulang.

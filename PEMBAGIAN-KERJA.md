@@ -5,9 +5,9 @@ Acuan isi: `PRD.md` (perilaku & data), `DESIGN.md` (tampilan), `_state.md` (kepu
 
 ## 0. Yang sudah ada (jangan dikerjakan ulang)
 
-Fase 0 (fondasi, SQL penuh §6 + RLS + bucket + seed) dan Fase 1 (admin: login, daftar ular, form ular + upload; web: Beranda K3 yang sudah memuat Katalog penuh, Detail, popup ular, nav bawah HP) sudah jadi dan lolos tes. Skema SQL **semua tabel PRD §6 sudah ada** di `supabase/migrations/0001`, jadi kelompok lain mayoritas tidak perlu mengubah tabel lama.
+Fase 0 (fondasi, SQL penuh §6 + RLS + bucket + seed) dan Fase 1 (admin: login, daftar ular, form ular + upload; web: Beranda K3 yang sudah memuat Katalog penuh, halaman khusus ular, nav bawah HP) sudah jadi dan lolos tes. Skema SQL **semua tabel PRD §6 sudah ada** di `supabase/migrations/0001`, jadi kelompok lain mayoritas tidak perlu mengubah tabel lama.
 
-**Chat ini (web utama)** tetap memegang: Beranda (termasuk katalog: cari/filter/urut/muat lagi; `/katalog` hanya redirect), Detail ular, popup ular, header/nav/footer, komponen bersama (`PilStatus`, `KartuUlar`, `TombolAksi`, `GaleriUlar`, …), form & daftar admin ular, `lib/repo/{types,mock,supabase,index}.ts`. Kelompok lain **boleh membaca, jangan mengedit** berkas-berkas ini; minta lewat Ferdy ke chat ini.
+**Chat ini (web utama)** tetap memegang: Beranda (termasuk katalog: cari/filter/urut/muat lagi; `/katalog` hanya redirect), Halaman ular `/ular/[slug]`, `components/Hiasan.tsx`, header/nav/footer, komponen bersama (`PilStatus`, `KartuUlar`, `TombolAksi`, `GaleriUlar`, `Hiasan`, …), form & daftar admin ular, `lib/repo/{types,mock,supabase,index}.ts`. Kelompok lain **boleh membaca, jangan mengedit** berkas-berkas ini; minta lewat Ferdy ke chat ini.
 
 ## 1. Aturan anti-bentrok (wajib untuk semua chat baru)
 

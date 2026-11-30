@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GaleriUlar } from "@/components/GaleriUlar";
-import { KartuUlar } from "@/components/KartuUlar";
+import { Hiasan } from "@/components/Hiasan";
 import { PilStatus } from "@/components/PilStatus";
 import { SalinLink } from "@/components/SalinLink";
 import { TombolAksi } from "@/components/TombolAksi";
@@ -25,21 +26,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DetailUlar({ params }: Props) {
   const { slug } = await params;
-  const [u, semua] = await Promise.all([repo.getUlarPublik(slug), repo.listUlarPublik()]);
+  const u = await repo.getUlarPublik(slug);
   if (!u) notFound(); // slug tidak ada atau ular disembunyikan
 
-  const lain = [...semua.filter((x) => x.id !== u.id && x.status.kode === "ready")]
-    .sort((a, b) => Number(b.morph === u.morph) - Number(a.morph === u.morph))
-    .slice(0, 4);
 
-  const spesifikasi: [string, string | null][] = [
-    ["Jenis kelamin", u.jenis_kelamin],
-    ["Usia", u.usia],
-    ["Berat", formatBerat(u.berat_gram) + (u.berat_diukur_pada ? ` (diukur ${u.berat_diukur_pada})` : "")],
-    ["Asal", u.asal === "CB" ? "Captive bred" : u.asal === "WC" ? "Wild caught" : null],
-    ["Status makan", u.status_makan],
+  const tile: [string, string][] = [
+    [u.jenis_kelamin, "Jenis kelamin"],
+    ...(u.usia ? [[u.usia, "Usia"] as [string, string]] : []),
+    [formatBerat(u.berat_gram), u.berat_diukur_pada ? `Berat · ${u.berat_diukur_pada}` : "Berat"],
+    ...(u.asal ? [[u.asal, u.asal === "CB" ? "Captive bred" : "Wild caught"] as [string, string]] : []),
   ];
-  const badge = [u.asal, u.garansi, u.status_makan].filter(Boolean) as string[];
   const catatanStatus =
     u.status.kode === "po" ? (u.po_estimasi ? `Estimasi tersedia: ${u.po_estimasi}.` : null)
     : u.status.kode === "ditahan" ? "Sedang diproses pembeli lain. Bila tidak dibayar, ular kembali tersedia."
@@ -47,56 +43,53 @@ export default async function DetailUlar({ params }: Props) {
     : null;
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 pb-[156px] pt-6 lg:px-10 lg:pb-8 lg:pt-8">
-      <nav aria-label="Breadcrumb" className="mb-5 text-sm text-mocha-700">
-        <Link href="/#katalog" className="tautan">Katalog</Link> <span aria-hidden>›</span> <span className="text-mocha-900">{u.nama}</span>
-      </nav>
+    <div className="relative overflow-x-clip">
+      <Hiasan jenis="daun" className="-right-8 top-6 h-[200px] w-[140px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
+      <Hiasan jenis="lepas" className="-left-6 top-[46%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[38%] lg:h-[60px] lg:w-[106px]" />
+      <Hiasan jenis="lepas" className="hidden lg:bottom-24 lg:right-24 lg:block lg:h-[56px] lg:w-[100px] -rotate-[28deg]" />
+      <Hiasan jenis="daun" className="-left-10 bottom-16 h-[170px] w-[118px] -scale-x-100 lg:bottom-10 lg:left-2 lg:h-[250px] lg:w-[174px]" />
+      <div className="relative mx-auto max-w-[1280px] px-5 pb-[168px] pt-5 lg:px-10 lg:pb-16 lg:pt-8">
+        <div className="mb-5 flex items-center justify-between">
+          <Link href="/#katalog" aria-label="Kembali ke katalog" className="flex h-11 items-center gap-2 rounded-full border border-sand bg-putih-hangat pl-3 pr-4 text-[15px] text-mocha-900">
+            <ArrowLeft size={18} strokeWidth={1.6} aria-hidden /> Katalog
+          </Link>
+          <SalinLink />
+        </div>
 
-      <div className="lg:grid lg:grid-cols-[7fr_5fr] lg:gap-14">
-        <GaleriUlar media={u.media} alt={`${u.nama}, ${u.morph}`} />
+        <div className="lg:grid lg:grid-cols-[7fr_5fr] lg:gap-14">
+          <GaleriUlar media={u.media} alt={`${u.nama}, ${u.morph}`} />
 
-        <div className="mt-6 lg:sticky lg:top-6 lg:mt-0 lg:self-start">
-          <PilStatus status={u.status} solid />
-          <h1 className="mt-4 font-display text-[40px] font-semibold leading-none lg:text-[56px]">{u.nama}</h1>
-          <p className="mt-2 text-base text-mocha-700">{u.morph}{u.het_info ? ` · ${u.het_info}` : ""}</p>
-          <p className="mt-4 text-2xl font-semibold lg:text-[28px]">{formatRupiah(u.harga)}</p>
-          {badge.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {badge.map((b) => <li key={b} className="rounded-pil border border-sand bg-putih-hangat px-3 py-1 text-[13px]">{b}</li>)}
-            </ul>
-          )}
-          {catatanStatus && <p className="mt-4 text-[15px] text-mocha-700">{catatanStatus}</p>}
+          <div className="relative mt-6 lg:sticky lg:top-6 lg:mt-0 lg:self-start">
+            <Hiasan jenis="lepas" className="right-2 top-[84px] h-[38px] w-[66px] -rotate-[20deg] lg:right-4 lg:top-[100px] lg:h-[44px] lg:w-[78px]" />
+            <PilStatus status={u.status} solid />
+            <h1 className="mt-4 font-display text-[40px] font-semibold leading-none lg:text-[56px]">{u.nama}</h1>
+            <p className="mt-2 text-base text-mocha-700">{u.morph}{u.het_info ? ` · ${u.het_info}` : ""}</p>
+            <p className="mt-4 text-2xl font-semibold lg:text-[28px]">{formatRupiah(u.harga)}</p>
+            {catatanStatus && <p className="mt-3 text-[15px] text-mocha-700">{catatanStatus}</p>}
 
-          <dl className="mt-6 text-[15px]">
-            {spesifikasi.filter(([, v]) => v).map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-4 border-b border-sand py-3">
-                <dt className="text-mocha-700">{k}</dt>
-                <dd className="text-right font-medium">{v}</dd>
-              </div>
-            ))}
-          </dl>
+            <dl className={`mt-6 grid gap-2 ${tile.length >= 4 ? "grid-cols-4" : tile.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+              {tile.map(([nilai, label]) => (
+                <div key={label} className="flex flex-col items-center justify-between rounded-[18px] border border-sand bg-putih-hangat px-2 py-3 text-center">
+                  <dt className="mb-1 text-[11px] leading-tight text-mocha-700 lg:text-xs">{label}</dt>
+                  <dd className="text-[15px] font-semibold leading-tight">{nilai}</dd>
+                </div>
+              ))}
+            </dl>
 
-          {u.deskripsi && <p className="mt-6 whitespace-pre-line text-base leading-[1.7]">{u.deskripsi}</p>}
+            {u.deskripsi && (
+              <section className="mt-6" aria-labelledby="tentang">
+                <h2 id="tentang" className="font-display text-2xl font-semibold">Tentang ular ini</h2>
+                <p className="mt-2 whitespace-pre-line text-base leading-[1.7] text-mocha-700">{u.deskripsi}</p>
+              </section>
+            )}
 
-          {/* Order/Booking/PO sementara membuka WA dengan pesan otomatis; halaman order di Fase 2–3. */}
-          <div className="mt-8 hidden lg:block">
-            <TombolAksi ular={u} />
-            <SalinLink className="mt-4 px-2" />
+            {/* Order/Booking/PO sementara membuka WA dengan pesan otomatis; halaman order di Fase 2–3. */}
+            <div className="mt-8 hidden lg:block"><TombolAksi ular={u} /></div>
           </div>
-          <SalinLink className="mt-5 lg:hidden" />
         </div>
       </div>
 
-      {lain.length > 0 && (
-        <section className="mt-16 lg:mt-20" aria-labelledby="ular-lain">
-          <h2 id="ular-lain" className="font-display text-4xl font-medium leading-none lg:text-[48px]">Ular lain</h2>
-          <div className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-7 lg:grid-cols-4 lg:gap-x-6">
-            {lain.map((x) => <KartuUlar key={x.id} ular={x} />)}
-          </div>
-        </section>
-      )}
-
-      {/* bar tempel HP (DESIGN §3.12): 3 tombol dalam satu baris */}
+      {/* bar tempel HP (DESIGN §3.12): harga + 3 tombol */}
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-sand bg-[rgba(255,253,249,.94)] px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-[18px] lg:hidden">
         <div className="mb-2.5 flex items-baseline justify-between">
           <p className="text-base font-semibold">{formatRupiah(u.harga)}</p>

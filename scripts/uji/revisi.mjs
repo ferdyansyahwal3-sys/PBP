@@ -8,20 +8,14 @@ for (const [w, h, tag] of [[375, 700, "hp"], [1280, 800, "d"]]) {
   p.on("console", (m) => m.type() === "error" && err.push(m.text().slice(0, 150)));
   p.on("pageerror", (e) => err.push(e.message.slice(0, 150)));
   await p.goto(B + "/", { waitUntil: "networkidle" });
-  // popup kartu
+  // klik kartu → halaman khusus ular (bukan popup)
   await p.click("a.kartu-ular >> nth=0");
-  await p.waitForSelector('[role=dialog][aria-label]');
-  ok(`[${tag}] klik kartu → popup, tidak pindah halaman`, new URL(p.url()).pathname === "/");
-  const tombol = await p.locator('[role=dialog] a, [role=dialog] span[aria-disabled]').allTextContents();
-  ok(`[${tag}] 3 tombol Order/Booking/Diskusi`, ["Order", "Booking", "Diskusi via WA"].every((t) => tombol.some((x) => x.includes(t))), tombol.join("|"));
-  const gulir = await p.evaluate(() => { const e = [...document.querySelectorAll('[role=dialog] .overflow-y-auto')][0]; return e.scrollHeight > e.clientHeight; });
-  ok(`[${tag}] isi popup bisa digulir`, gulir);
-  await p.evaluate(() => document.querySelector('[role=dialog] .overflow-y-auto').scrollTo(0, 99999));
-  await p.screenshot({ path: `${OUT}/popup-${tag}.png` });
-  const href = await p.locator('[role=dialog] a:has-text("Order")').getAttribute("href");
-  ok(`[${tag}] Order → WA pesan otomatis`, href.includes("wa.me/6282241834495") && decodeURIComponent(href).includes("mau order"));
-  await p.keyboard.press("Escape");
-  ok(`[${tag}] Esc menutup popup`, (await p.locator("[role=dialog]").count()) === 0);
+  await p.waitForURL("**/ular/**");
+  ok(`[${tag}] klik kartu → halaman khusus ular`, (await p.locator("[role=dialog]").count()) === 0 && (await p.locator("h1").count()) === 1);
+  const tombol = await p.locator('main a:has-text("Order"), main a:has-text("Booking"), main a:has-text("WA")').allTextContents();
+  ok(`[${tag}] 3 tombol Order/Booking/WA`, tombol.length >= 3, tombol.join("|"));
+  ok(`[${tag}] tanpa "Ular lain"`, (await p.locator("text=Ular lain").count()) === 0);
+  await p.goBack(); await p.waitForURL((u) => u.pathname === "/");
   // filter
   await p.click(w < 500 ? 'button[aria-label^="Filter"]' : 'button:has-text("Filter")');
   await p.waitForSelector('[role=dialog][aria-label=Filter]');

@@ -1,7 +1,8 @@
 "use client";
-import { Check, Link2 } from "lucide-react";
+import { Check, Share2 } from "lucide-react";
 import { useState } from "react";
 
+/** Tombol bagikan bulat: menyalin link halaman ular. */
 export function SalinLink({ className = "" }: { className?: string }) {
   const [ok, setOk] = useState(false);
   return (
@@ -10,10 +11,11 @@ export function SalinLink({ className = "" }: { className?: string }) {
       onClick={async () => {
         try { await navigator.clipboard.writeText(window.location.href); setOk(true); setTimeout(() => setOk(false), 1500); } catch { /* clipboard ditolak */ }
       }}
-      className={`flex items-center gap-2 text-[15px] text-mocha-700 hover:text-mocha-500 ${className}`}
+      aria-label={ok ? "Link tersalin" : "Salin link ular ini"}
+      className={`flex h-11 w-11 items-center justify-center rounded-full border border-sand bg-putih-hangat text-mocha-900 ${className}`}
     >
-      {ok ? <Check size={16} strokeWidth={1.8} aria-hidden /> : <Link2 size={16} strokeWidth={1.8} aria-hidden />}
-      <span aria-live="polite">{ok ? "Tersalin" : "Salin link"}</span>
+      {ok ? <Check size={18} strokeWidth={1.8} aria-hidden /> : <Share2 size={18} strokeWidth={1.6} aria-hidden />}
+      <span className="sr-only" aria-live="polite">{ok ? "Tersalin" : ""}</span>
     </button>
   );
 }

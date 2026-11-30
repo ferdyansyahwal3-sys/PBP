@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CaraBeli } from "@/components/CaraBeli";
 import { FotoKosong } from "@/components/FotoKosong";
+import { Hiasan } from "@/components/Hiasan";
 import { HeroKonsep3 } from "@/components/HeroKonsep3";
 import { KartuUlar } from "@/components/KartuUlar";
 import { KatalogKontrol } from "@/components/KatalogKontrol";
@@ -21,10 +22,14 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   // TODO Fase 4: bila settings.tema_tampilan === "konsep4" render HeroKonsep4.
   return (
     <>
+      {/* hiasan daun/ular: garis tipis, opasitas rendah, hanya di tepi (permintaan Ferdy) */}
+      <div className="relative overflow-x-clip">
+      <Hiasan jenis="daun" className="-right-10 top-2 h-[190px] w-[132px] lg:right-2 lg:top-6 lg:h-[300px] lg:w-[208px]" />
       <HeroKonsep3 konten={konten} unggulan={pilihUnggulan(semua)} />
 
       {/* Katalog = satu dengan Beranda (permintaan Ferdy 2026-11-30): cari, filter, urut, muat lagi, semua di sini */}
-      <section id="katalog" className="mx-auto max-w-[1280px] scroll-mt-4 px-5 pb-8 pt-12 lg:px-10 lg:pt-8" aria-label="Katalog">
+      <section id="katalog" className="relative mx-auto max-w-[1280px] scroll-mt-4 px-5 pb-8 pt-12 lg:px-10 lg:pt-8" aria-label="Katalog">
+        <Hiasan jenis="daun" className="-left-12 top-32 hidden h-[260px] w-[180px] -scale-x-100 lg:block xl:-left-20" />
         <Suspense>
           <KatalogKontrol filter={f} morphList={morphList} jumlah={jumlah} tampil={tampil.length} cocok={cocok.length} />
         </Suspense>
@@ -50,7 +55,11 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
             </div>
           </>
         )}
+        <Hiasan jenis="lepas" className="-right-5 top-[30%] h-[40px] w-[70px] rotate-[200deg] lg:right-6 lg:top-[26%] lg:h-[56px] lg:w-[100px]" />
+        <Hiasan jenis="lepas" className="-left-5 bottom-[22%] h-[44px] w-[78px] -rotate-[20deg] lg:bottom-[18%] lg:left-4 lg:h-[60px] lg:w-[106px]" />
+        <Hiasan jenis="ular" className="-bottom-6 -right-16 h-[84px] w-[180px] lg:-bottom-8 lg:right-0 lg:h-[130px] lg:w-[280px]" />
       </section>
+      </div>
 
       <CaraBeli konten={konten} wa={settings.wa} />
     </>
