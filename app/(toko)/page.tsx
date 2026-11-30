@@ -23,7 +23,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   return (
     <>
       {/* hiasan daun/ular: garis tipis, opasitas rendah, hanya di tepi (permintaan Ferdy) */}
-      <div className="relative overflow-x-clip">
+      <div className="relative isolate overflow-x-clip">
       <Hiasan jenis="daun" className="-right-10 top-2 h-[190px] w-[132px] lg:right-2 lg:top-6 lg:h-[300px] lg:w-[208px]" />
       <Hiasan jenis="lepas" className="-left-5 top-[470px] h-[40px] w-[70px] rotate-[18deg] lg:left-5 lg:top-[440px] lg:h-[54px] lg:w-[96px]" />
       <HeroKonsep3 konten={konten} unggulan={pilihUnggulan(semua)} />

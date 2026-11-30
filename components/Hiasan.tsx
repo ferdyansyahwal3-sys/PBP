@@ -15,7 +15,7 @@ function Daun({ x, y, r, s = 1 }: { x: number; y: number; r: number; s?: number 
 }
 
 export function Hiasan({ jenis, className = "" }: Props) {
-  const gaya = "pointer-events-none absolute text-mocha-700 opacity-[.13]";
+  const gaya = "pointer-events-none absolute -z-10 text-mocha-700 opacity-[.13]";
   if (jenis === "lepas")
     return (
       <svg aria-hidden="true" width="70" height="40" viewBox="0 0 70 40" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={`${gaya} ${className}`}>

@@ -43,7 +43,7 @@ export default async function DetailUlar({ params }: Props) {
     : null;
 
   return (
-    <div className="relative overflow-x-clip">
+    <div className="relative isolate overflow-x-clip">
       <Hiasan jenis="daun" className="-right-8 top-6 h-[200px] w-[140px] lg:-scale-x-100 lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
       <Hiasan jenis="lepas" className="-left-6 top-[46%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[38%] lg:h-[60px] lg:w-[106px]" />
       <Hiasan jenis="lepas" className="hidden lg:bottom-24 lg:right-24 lg:block lg:h-[56px] lg:w-[100px] -rotate-[28deg]" />
