@@ -23,3 +23,10 @@ Worktree/branch: `claude/fase-a-transaksi-d21f92`. Migrasi: 0005–0019. Jangan 
 ### Koordinasi yang dibutuhkan dari chat web utama (berkas milik mereka)
 1. `mock.ts` `hapusUlar` + `supabase.ts` `hapusUlar`: tolak bila `await snakeAdaTransaksi(id)` (dari `lib/repo/transaksi-aktif.ts`). Supabase sudah terlindungi FK `orders.snake_id`.
 2. `TombolAksi.tsx`: ganti tautan WA jadi `/order/[slug]`, `/booking/[slug]`, `/order/[slug]?tipe=po` (dikerjakan A pada bagian 2 bila diizinkan, kalau tidak, lewat Ferdy).
+
+### Bagian 2 — Halaman pembeli (selesai, menunggu acc)
+- Halaman: `/order/[slug]` (+`?tipe=po`), `/booking/[slug]`, `/pesanan`, `/pesanan/[kode]`, `/tagihan/[token]`; Cek ongkir di `/ular/[slug]`; `TombolAksi` kini menaut ke `/order`, `/booking`, `/order?tipe=po` (Diskusi tetap WA).
+- API: `POST /api/bukti` (jpg/png/webp/heic, ≤5 MB, cek tanda tangan berkas, rate limit), `GET /api/lokasi` (Nominatim server-side, UA jelas, 1 req/detik, cache 10 mnt, rate limit/IP, koordinat tidak disimpan/dicatat; `GEOCODER=google` + `GOOGLE_MAPS_API_KEY` opsional; cadangan kode ISO untuk Jakarta).
+- Keputusan: Langkah 2 (bayar) tampil di halaman lacak (`?baru=1`), bukan halaman terpisah; dropdown wilayah selalu per provinsi (dikelompokkan Jawa/Luar Jawa) supaya provinsi tersimpan walau mode ongkir "kelompok"; footer HP disembunyikan di Lacak/Order/Booking/Tagihan (permintaan Ferdy).
+- Berkas milik chat lain yang disentuh (minimal): `components/TombolAksi.tsx`, `app/(toko)/ular/[slug]/page.tsx` (+CekOngkir), `components/SembunyiDiHPUlar.tsx`, `.claude/launch.json` (+config `pbp-transaksi`).
+- Teruji di browser (375 & 1280): order → kode → upload bukti (dikompres webp) → status "Menunggu konfirmasi"; booking form + simulasi biaya makan; lacak tidak ditemukan; tagihan token salah. **Belum** diuji di browser: halaman Tagihan yang valid (butuh acc admin → diuji di bagian 3), "Pakai lokasi saya" via GPS asli (API-nya sudah dites lewat curl).

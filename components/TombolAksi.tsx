@@ -1,5 +1,6 @@
 "use client";
 import { MessageCircle } from "lucide-react";
+import Link from "next/link";
 import { linkWA } from "@/lib/format";
 import type { UlarPublik } from "@/lib/types";
 import { useWA } from "./WaContext";
@@ -15,7 +16,7 @@ export function pesanWA(jenis: Jenis, u: Pick<UlarPublik, "nama" | "slug">, orig
 
 /**
  * Tiga tombol: Order (utama), Booking, Diskusi WA. PO: "Pesan PO" menggantikan Order/Booking.
- * Order/Booking/PO sementara membuka WA dengan pesan otomatis (Fase 2–3 menggantinya ke halaman order).
+ * Order/Booking/PO membuka halaman transaksi (/order, /booking, /order?tipe=po). Diskusi tetap WA dengan pesan otomatis.
  * Ular yang tidak Ready/PO: Order & Booking nonaktif, hanya WA (PRD §5.1).
  */
 export function TombolAksi({ ular, kelas = "", baris = false }: { ular: UlarPublik; kelas?: string; baris?: boolean }) {
@@ -31,11 +32,11 @@ export function TombolAksi({ ular, kelas = "", baris = false }: { ular: UlarPubl
   return (
     <div className={`flex ${baris ? "flex-row gap-2 [&>*:first-child]:flex-[1.4] [&>*]:flex-1" : "flex-col gap-2.5"} ${kelas}`}>
       {k === "po" ? (
-        <a href={href("po")} onClick={buka("po")} className={`${dasar} text-krem`} style={{ background: "var(--g-tombol)" }}>Pesan PO</a>
+        <Link href={`/order/${ular.slug}?tipe=po`} className={`${dasar} text-krem`} style={{ background: "var(--g-tombol)" }}>Pesan PO</Link>
       ) : bisaTransaksi ? (
         <>
-          <a href={href("order")} onClick={buka("order")} className={`${dasar} text-krem`} style={{ background: "var(--g-tombol)" }}>Order</a>
-          <a href={href("booking")} onClick={buka("booking")} className={`${dasar} border border-mocha-900`}>Booking</a>
+          <Link href={`/order/${ular.slug}`} className={`${dasar} text-krem`} style={{ background: "var(--g-tombol)" }}>Order</Link>
+          <Link href={`/booking/${ular.slug}`} className={`${dasar} border border-mocha-900`}>Booking</Link>
         </>
       ) : (
         <>

@@ -7,8 +7,10 @@ import { Hiasan } from "@/components/Hiasan";
 import { PilStatus } from "@/components/PilStatus";
 import { SalinLink } from "@/components/SalinLink";
 import { TombolAksi } from "@/components/TombolAksi";
+import { CekOngkir } from "@/components/transaksi/CekOngkir";
 import { formatBerat, formatRupiah } from "@/lib/format";
 import { repo } from "@/lib/repo";
+import { repoTransaksi } from "@/lib/repo/transaksi";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DetailUlar({ params }: Props) {
   const { slug } = await params;
-  const u = await repo.getUlarPublik(slug);
+  const [u, info] = await Promise.all([repo.getUlarPublik(slug), repoTransaksi.infoForm(slug)]);
   if (!u) notFound(); // slug tidak ada atau ular disembunyikan
 
 
@@ -83,7 +85,8 @@ export default async function DetailUlar({ params }: Props) {
               </section>
             )}
 
-            {/* Order/Booking/PO sementara membuka WA dengan pesan otomatis; halaman order di Fase 2–3. */}
+            {info && <CekOngkir wilayah={info.wilayah} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} />}
+
             <div className="mt-8 hidden lg:block"><TombolAksi ular={u} /></div>
           </div>
         </div>

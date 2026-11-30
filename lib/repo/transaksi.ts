@@ -95,7 +95,7 @@ export function refundDefault(o: Order, payments: Payment[], set: Pick<Pengatura
 export interface FormInfo {
   ular: { id: string; nama: string; slug: string; morph: string; foto: string | null; harga: number; berat_gram: number; status: string; po_estimasi: string | null };
   pengaturan: Pick<PengaturanTransaksi, "ongkir_mode" | "dp_opsi" | "po_dp_persen" | "biaya_makan_mingguan" | "booking_maks_hari" | "tahan_jam" | "wa">;
-  wilayah: { provinsi: string; tarif: number | null }[];
+  wilayah: { provinsi: string; pulau: "jawa" | "luar_jawa"; tarif: number | null }[];
 }
 
 export const repoTransaksi = {
@@ -109,7 +109,7 @@ export const repoTransaksi = {
     return {
       ular: { id: u.id, nama: u.nama, slug: u.slug, morph: u.morph, foto: u.media.find((m) => m.tipe === "foto")?.url ?? null, harga: u.harga, berat_gram: u.berat_gram, status: u.status.kode, po_estimasi: u.po_estimasi },
       pengaturan: { ongkir_mode: set.ongkir_mode, dp_opsi: set.dp_opsi, po_dp_persen: set.po_dp_persen, biaya_makan_mingguan: set.biaya_makan_mingguan, booking_maks_hari: set.booking_maks_hari, tahan_jam: set.tahan_jam, wa: set.wa },
-      wilayah: regions.map((r) => ({ provinsi: r.provinsi, tarif: cariTarif(tarif, set.ongkir_mode, r) })),
+      wilayah: regions.map((r) => ({ provinsi: r.provinsi, pulau: r.pulau, tarif: cariTarif(tarif, set.ongkir_mode, r) })),
     };
   },
 

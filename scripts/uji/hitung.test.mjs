@@ -128,3 +128,9 @@ test("geocoder → regions (§5.10)", () => {
   assert.equal(r("Negeri Antah Berantah"), null);
   assert.equal(r(undefined), null);
 });
+test("geocoder ISO cadangan (Jakarta tanpa 'state')", async () => {
+  const { cocokProvinsiIso } = await import("../../lib/hitung/wilayah.ts");
+  assert.equal(cocokProvinsiIso("ID-JK", REGIONS)?.provinsi, "DKI Jakarta");
+  assert.equal(cocokProvinsiIso("ID-YO", REGIONS)?.provinsi, "DI Yogyakarta");
+  assert.equal(cocokProvinsiIso("ID-XX", REGIONS), null);
+});
