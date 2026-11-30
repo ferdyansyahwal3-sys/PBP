@@ -13,7 +13,7 @@ export default async function Faq() {
   const [faqs, s] = await Promise.all([getFaqs(), repo.getSettingsPublik()]);
   return (
     <section className="mx-auto max-w-[1280px] px-5 pb-8 pt-12 lg:px-10 lg:pt-20">
-      <KepalaHalaman eyebrow="FAQ" deskripsi="Garansi, pengiriman, pembayaran, aturan booking dan PO, sampai refund DP.">
+      <KepalaHalaman eyebrow="FAQ" deskripsi="Garansi, pengiriman, pembayaran, aturan booking dan PO, sampai refund.">
         Pertanyaan <em className="text-mocha-500">umum</em>.
       </KepalaHalaman>
 
