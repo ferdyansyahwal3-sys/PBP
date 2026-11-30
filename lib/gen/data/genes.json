@@ -1,0 +1,2929 @@
+{
+ "versi": "ball-python-genes · 78 gen",
+ "genes": [
+  {
+   "id": "pastel",
+   "nama": "Pastel",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Pastel",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": "Super Pastel",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": false,
+   "masalahKesehatan": null,
+   "ciriVisual": "Blushing/pemudaran warna di antara pola alien head",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://community.morphmarket.com/t/morph-encyclopedia-in-progress/5398?page=2",
+    "https://worldofballpythons.com/morphs/pastel-specter-yellow-belly",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5028829/figure/fig1",
+    "https://morphmarket.com/morphpedia/ball-pythons/pastel"
+   ]
+  },
+  {
+   "id": "banana",
+   "nama": "Banana",
+   "alias": [
+    "Coral Glow",
+    "Whitesmoke"
+   ],
+   "tipe": "codominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Banana",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": "Super Banana",
+   "superCatatan": "kuning bertahan, alien head lebih terang, kepala pudar",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Kuning/oranye dengan bintik",
+   "catatan": "MorphMarket menyebut Coral Glow & Whitesmoke = Banana (satu morph, nama beda)",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5028829/figure/fig1",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://community.morphmarket.com/t/morph-encyclopedia-in-progress-part-2/6043/9"
+   ]
+  },
+  {
+   "id": "cinnamon",
+   "nama": "Cinnamon",
+   "alias": [],
+   "tipe": "codominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "8 Ball Complex (Cinnamon)",
+   "lokus": "8 Ball Complex (Cinnamon)",
+   "samaDengan": null,
+   "allelic": [
+    "Black Pastel",
+    "Enchi",
+    "Het Red Axanthic",
+    "Huffman",
+    "Jolt",
+    "Razor"
+   ],
+   "superNama": "Super Cinnamon",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Super: duckbill & kinking jarang",
+   "ciriVisual": "Coklat kemerahan",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5028829/figure/fig1",
+    "https://ball-pythons.net/forums/showthread.php?p=2524648",
+    "https://ball-pythons.net/forums/showthread.php?p=2558876",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://morphmarket.com/morphpedia/ball-pythons/cinnamon"
+   ]
+  },
+  {
+   "id": "black-pastel",
+   "nama": "Black Pastel",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "8 Ball Complex (Cinnamon)",
+   "lokus": "8 Ball Complex (Cinnamon)",
+   "samaDengan": null,
+   "allelic": [
+    "Cinnamon",
+    "Enchi",
+    "Het Red Axanthic",
+    "Huffman",
+    "Jolt",
+    "Razor"
+   ],
+   "superNama": "Super Black Pastel",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Super: duckbill & kinking jarang",
+   "ciriVisual": "Gelap, kontras tinggi",
+   "catatan": "Allelic dengan Cinnamon",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/morph-encyclopedia-in-progress/5398/39",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5028829/figure/fig1",
+    "https://ball-pythons.net/forums/showthread.php?p=2524648",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "lesser",
+   "nama": "Lesser",
+   "alias": [
+    "Lesser Platinum; Butter (diduga satu morph",
+    "beda line)",
+    "Butter"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Bamboo",
+    "Daddy Gene",
+    "Honey",
+    "Mocha",
+    "Mojave",
+    "Mystic",
+    "Phantom",
+    "Russo",
+    "Special"
+   ],
+   "superNama": "Blue Eyed Leucistic (BEL)",
+   "superCatatan": "Lesser × Lesser",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Super Lesser/Super Butter: 'bug eyes' (OWAL)",
+   "ciriVisual": "Dari kuning-coklat hingga blush mirip Mojave",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://worldofballpythons.com/en/morphs/lesser",
+    "https://community.morphmarket.com/t/morph-encyclopedia-in-progress-part-2/6043/12",
+    "https://ball-pythons.net/forums/showthread.php?p=2524648",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://morphmarket.com/morphpedia/ball-pythons/lesser"
+   ]
+  },
+  {
+   "id": "butter",
+   "nama": "Butter",
+   "alias": [
+    "= Lesser"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Butter",
+   "samaDengan": "Lesser",
+   "allelic": [],
+   "superNama": "Blue Eyed Leucistic (BEL)",
+   "superCatatan": "Butter × Butter (Butter dicatat sama dengan Lesser, tapi ada konflik sumber)",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "bug eyes (super)",
+   "ciriVisual": "tidak diketahui",
+   "catatan": "Daftar 'Same Morph, Different Name' MorphMarket: Butter = Lesser; sebagian forum menganggap beda line",
+   "konflik": [
+    "Butter = Lesser (MM) vs beda line (forum)."
+   ],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://ball-pythons.net/forums/showthread.php?p=2524648"
+   ]
+  },
+  {
+   "id": "mojave",
+   "nama": "Mojave",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Bamboo",
+    "Daddy Gene",
+    "Honey",
+    "Lesser",
+    "Mocha",
+    "Mystic",
+    "Phantom",
+    "Russo",
+    "Special"
+   ],
+   "superNama": "Blue Eyed Leucistic (BEL)",
+   "superCatatan": "MorphMarket: Mojave × Mojave = BEL. Forum: Super Mojave berkepala abu, beda dari BEL putih (sumber saling bertentangan)",
+   "superSamaVisual": false,
+   "superBelumPasti": true,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Pola berkurang; Mojave×Lesser/Butter/Phantom dsb = BEL",
+   "catatan": "Konflik nama super form antar sumber (MM encyclopedia vs forum).",
+   "konflik": [
+    "Konflik: Super Mojave = BEL (MM) vs berkepala abu, beda dari BEL putih (forum)."
+   ],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=2111728",
+    "https://ball-pythons.net/forums/archive/index.php/t-81052.html",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://morphmarket.com/morphpedia/ball-pythons/mojave"
+   ]
+  },
+  {
+   "id": "fire",
+   "nama": "Fire",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Black Eyed Leucistic Complex (Fire)",
+   "lokus": "Black Eyed Leucistic Complex (Fire)",
+   "samaDengan": null,
+   "allelic": [
+    "Disco",
+    "Flame",
+    "Lemonback",
+    "Sulfur",
+    "Vanilla"
+   ],
+   "superNama": "Black Eyed Leucistic",
+   "superCatatan": "Super Fire",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": false,
+   "masalahKesehatan": null,
+   "ciriVisual": "Pola dan pigmen coklat berkurang; 'highlighter gene'",
+   "catatan": "Ada dugaan ≥2 line (Fire A, Fire B) — patify",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://community.morphmarket.com/t/morph-encyclopedia-in-progress-part-2/6043/9",
+    "https://patifyapp.com/en/content/detail/ball-python-morphs",
+    "https://reptidex.com/genetics/ball-python",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "pinstripe",
+   "nama": "Pinstripe",
+   "alias": [],
+   "tipe": "dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Pinstripe",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": "Tidak beda visual dengan single (homozigot = heterozigot)",
+   "superSamaVisual": true,
+   "superBelumPasti": false,
+   "lethal": false,
+   "masalahKesehatan": null,
+   "ciriVisual": "Garis di punggung",
+   "catatan": "Konflik: PMC/Reptiles Magazine = dominan; MorphMarket Encyclopedia = incomplete dominant (co-dom). Keduanya sepakat super form tidak beda visual dengan single.",
+   "konflik": [
+    "Konflik: Pinstripe dominan (PMC) vs incomplete dominant (MM Encyclopedia)."
+   ],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://reptilesmagazine.com/?p=10450",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5028829/figure/fig1",
+    "https://morphmarket.com/morphpedia/ball-pythons/pinstripe"
+   ]
+  },
+  {
+   "id": "albino",
+   "nama": "Albino",
+   "alias": [],
+   "tipe": "recessive",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Albino Complex",
+   "lokus": "Albino Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Candy"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": false,
+   "masalahKesehatan": null,
+   "ciriVisual": "Tanpa melanin; kuning-oranye, mata merah muda",
+   "catatan": "Albino, Lavender Albino, Ultramel non-allelic (PMC9581371); Candy/Toffee allelic dengan Albino.",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://reptilesmagazine.com/?p=10450",
+    "https://sites.google.com/view/madrasmorphs/snake-facts-statistics/python-care-guide/python-morphs",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9581371",
+    "https://sites.google.com/emich.edu/ballpythongeneticsproject/current-progress"
+   ]
+  },
+  {
+   "id": "lavender-albino",
+   "nama": "Lavender Albino",
+   "alias": [],
+   "tipe": "recessive",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Lavender Albino",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Tipe albino, gen TERPISAH dari Albino (OCA2)",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://patifyapp.com/en/content/detail/ball-python-morphs"
+   ]
+  },
+  {
+   "id": "piebald",
+   "nama": "Piebald",
+   "alias": [
+    "Pied"
+   ],
+   "tipe": "recessive",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Piebald",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": false,
+   "masalahKesehatan": null,
+   "ciriVisual": "Bercak putih tanpa pigmen",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5028829/figure/fig1",
+    "https://reptilesmagazine.com/?p=10450"
+   ]
+  },
+  {
+   "id": "clown",
+   "nama": "Clown",
+   "alias": [],
+   "tipe": "recessive",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Clown Complex",
+   "lokus": "Clown Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Cryptic"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Pola dan warna berubah",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://sites.google.com/view/madrasmorphs/snake-facts-statistics/python-care-guide/python-morphs",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://ball-pythons.net/forums/showthread.php?p=1563321"
+   ]
+  },
+  {
+   "id": "web",
+   "nama": "Web",
+   "alias": [],
+   "tipe": "dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Web",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Pola jaring",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://worldofballpythons.com/en/morphs/web"
+   ]
+  },
+  {
+   "id": "shatter",
+   "nama": "Shatter",
+   "alias": [],
+   "tipe": "dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Shatter",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Pola pecah",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://www.worldofballpythons.com/morphs/shatter/"
+   ]
+  },
+  {
+   "id": "special",
+   "nama": "Special",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Bamboo",
+    "Daddy Gene",
+    "Honey",
+    "Lesser",
+    "Mocha",
+    "Mojave",
+    "Mystic",
+    "Phantom",
+    "Russo"
+   ],
+   "superNama": "Super Special",
+   "superCatatan": "mirip Crystal",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Anggota kompleks BEL",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://www.worldofballpythons.com/morphs/special/",
+    "https://ball-pythons.net/forums/showthread.php?p=1857364",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "russo",
+   "nama": "Russo",
+   "alias": [
+    "Het Leucist; Het White Diamond; Ruso"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Bamboo",
+    "Daddy Gene",
+    "Honey",
+    "Lesser",
+    "Mocha",
+    "Mojave",
+    "Mystic",
+    "Phantom",
+    "Special"
+   ],
+   "superNama": "Russo Leucistic / White Diamond BEL",
+   "superCatatan": "putih bersih",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Cerah, garis putih di sekitar alien head",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://worldofballpythons.com/en/morphs/russo",
+    "https://ball-pythons.net/forums/showthread.php?p=2111728",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "specter",
+   "nama": "Specter",
+   "alias": [
+    "Whirlwind",
+    "Het Super Striper",
+    "Spector"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Super Stripe Complex (Yellow Belly)",
+   "lokus": "Super Stripe Complex (Yellow Belly)",
+   "samaDengan": null,
+   "allelic": [
+    "Asphalt",
+    "Flare",
+    "Gravel",
+    "Spark",
+    "Yellow Belly"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Kompleks Super Stripe",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://worldofballpythons.com/morphs/pastel-specter-yellow-belly",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://morphmarket.com/morphpedia/ball-pythons/specter",
+    "https://www.worldofballpythons.com/morphs/specter/"
+   ]
+  },
+  {
+   "id": "yellow-belly",
+   "nama": "Yellow Belly",
+   "alias": [
+    "Bling/Flare/Goblin/Orange Belly",
+    "Flare",
+    "Goblin",
+    "Orange Belly",
+    "Bling Yellow Belly"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Super Stripe Complex (Yellow Belly)",
+   "lokus": "Super Stripe Complex (Yellow Belly)",
+   "samaDengan": null,
+   "allelic": [
+    "Asphalt",
+    "Flare",
+    "Gravel",
+    "Spark",
+    "Specter"
+   ],
+   "superNama": "Ivory",
+   "superCatatan": "Super Yellow Belly",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Kuning/oranye di sisi & perut",
+   "catatan": "Klaim 'super YB = BEL mata hitam' salah (BEL mata hitam = super Fire). Super YB = Ivory (forum & reptiledirect).",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://worldofballpythons.com/morphs/pastel-specter-yellow-belly",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://morphmarket.com/morphpedia/ball-pythons/yellow-belly",
+    "https://ball-pythons.net/forums/showthread.php?p=1795823"
+   ]
+  },
+  {
+   "id": "hidden-gene-woma",
+   "nama": "Hidden Gene Woma",
+   "alias": [
+    "HGW"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Black Head",
+    "Champagne",
+    "Chocolate",
+    "Cypress",
+    "Sable",
+    "Spider",
+    "Spotnose",
+    "Woma",
+    "Wookie"
+   ],
+   "superNama": "Pearl",
+   "superCatatan": "LETAL",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": true,
+   "masalahKesehatan": "Wobble ringan–berat; super (Pearl) letal",
+   "ciriVisual": null,
+   "catatan": "MorphMarket Morphpedia: masuk Spider Complex 'diduga, belum terbukti'; MM forum complex list memasukkannya",
+   "konflik": [
+    "Konflik: HGW di Spider Complex (daftar MM) vs 'diduga, belum terbukti' (Morphpedia)."
+   ],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/hidden-gene-woma",
+    "https://ball-pythons.net/forums/showthread.php?p=2524648",
+    "https://ball-pythons.net/forums/showthread.php?p=2558876",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "woma",
+   "nama": "Woma",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Black Head",
+    "Champagne",
+    "Chocolate",
+    "Cypress",
+    "Hidden Gene Woma",
+    "Sable",
+    "Spider",
+    "Spotnose",
+    "Wookie"
+   ],
+   "superNama": "Super Woma",
+   "superCatatan": "letal menurut sebagian forum",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Wobble dilaporkan; Spider×Woma letal",
+   "ciriVisual": null,
+   "catatan": "Sumber berbeda soal super Woma: forum bilang letal, tumblr hanya sebut wobble",
+   "konflik": [
+    "Konflik: Super Woma letal (forum) vs hanya wobble (tumblr)."
+   ],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://www.morphmarket.com/morphpedia/ball-pythons/",
+    "https://ball-pythons.net/forums/showthread.php?p=2547600",
+    "https://ball-pythons.net/forums/showthread.php?p=2558876",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "champagne",
+   "nama": "Champagne",
+   "alias": [
+    "Champ"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Black Head",
+    "Chocolate",
+    "Cypress",
+    "Hidden Gene Woma",
+    "Sable",
+    "Spider",
+    "Spotnose",
+    "Woma",
+    "Wookie"
+   ],
+   "superNama": "Super Champagne",
+   "superCatatan": "LETAL",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": true,
+   "masalahKesehatan": "Wobble; Champagne×Spider letal; ×HGW wobble berat; ×Spotnose wobble berat; ×Sable sulit menetas",
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://www.morphmarket.com/morphpedia/ball-pythons/champagne/",
+    "https://ball-pythons.net/forums/showthread.php?p=2558876",
+    "https://ball-pythons.net/forums/showthread.php?p=2524648",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "spider",
+   "nama": "Spider",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Black Head",
+    "Champagne",
+    "Chocolate",
+    "Cypress",
+    "Hidden Gene Woma",
+    "Sable",
+    "Spotnose",
+    "Woma",
+    "Wookie"
+   ],
+   "superNama": "Super Spider",
+   "superCatatan": "LETAL",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": true,
+   "masalahKesehatan": "Wobble (neurologis) hampir 100%; super letal",
+   "ciriVisual": null,
+   "catatan": "MorphMarket Morphpedia: Incomplete Dominant, super letal. Forum lama: 'dominan, tidak ada super / belum ada S//S dilaporkan'. Konflik antar sumber.",
+   "konflik": [
+    "Konflik: Spider (MM = incomplete dominant, super letal; forum lama = dominan, tidak ada super yang dilaporkan)."
+   ],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues",
+    "https://ball-pythons.net/forums/showthread.php?p=2558876",
+    "https://community.morphmarket.com/t/morph-encyclopedia-in-progress/5398/28",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://morphmarket.com/morphpedia/ball-pythons/spider",
+    "https://thevetdesk.com/pet-lifestyle/snakes/spider-ball-python-morph-facts/"
+   ]
+  },
+  {
+   "id": "sable",
+   "nama": "Sable",
+   "alias": [],
+   "tipe": "codominant",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Black Head",
+    "Champagne",
+    "Chocolate",
+    "Cypress",
+    "Hidden Gene Woma",
+    "Spider",
+    "Spotnose",
+    "Woma",
+    "Wookie"
+   ],
+   "superNama": "Super Sable",
+   "superCatatan": "wobble berat",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Super Sable: wobble berat; Sable×Spider sulit menetas",
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues",
+    "https://ball-pythons.net/forums/archive/index.php/t-81052.html",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "spotnose",
+   "nama": "Spotnose",
+   "alias": [],
+   "tipe": "codominant",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Black Head",
+    "Champagne",
+    "Chocolate",
+    "Cypress",
+    "Hidden Gene Woma",
+    "Sable",
+    "Spider",
+    "Woma",
+    "Wookie"
+   ],
+   "superNama": "Power Ball",
+   "superCatatan": "nama forum",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Neurologis ringan–sedang; ×Champagne wobble berat",
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/archive/index.php/t-81052.html",
+    "https://ball-pythons.net/forums/showthread.php?p=2558876",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "black-head",
+   "nama": "Black Head",
+   "alias": [],
+   "tipe": "codominant",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Champagne",
+    "Chocolate",
+    "Cypress",
+    "Hidden Gene Woma",
+    "Sable",
+    "Spider",
+    "Spotnose",
+    "Woma",
+    "Wookie"
+   ],
+   "superNama": "Super Black Head",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Menutupi wobble Spider (OWAL)",
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/archive/index.php/t-81052.html",
+    "https://ball-pythons.net/forums/showthread.php?p=2524648",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "chocolate",
+   "nama": "Chocolate",
+   "alias": [],
+   "tipe": "codominant",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Black Head",
+    "Champagne",
+    "Cypress",
+    "Hidden Gene Woma",
+    "Sable",
+    "Spider",
+    "Spotnose",
+    "Woma",
+    "Wookie"
+   ],
+   "superNama": "Super Chocolate",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/archive/index.php/t-81052.html",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "cypress",
+   "nama": "Cypress",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Black Head",
+    "Champagne",
+    "Chocolate",
+    "Hidden Gene Woma",
+    "Sable",
+    "Spider",
+    "Spotnose",
+    "Woma",
+    "Wookie"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Neurologis (forum)",
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=2558876",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "wookie",
+   "nama": "Wookie",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Spider Complex",
+   "lokus": "Spider Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Black Head",
+    "Champagne",
+    "Chocolate",
+    "Cypress",
+    "Hidden Gene Woma",
+    "Sable",
+    "Spider",
+    "Spotnose",
+    "Woma"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://www.morphmarket.com/morphpedia/ball-pythons/",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "mocha",
+   "nama": "Mocha",
+   "alias": [],
+   "tipe": "codominant",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Bamboo",
+    "Daddy Gene",
+    "Honey",
+    "Lesser",
+    "Mojave",
+    "Mystic",
+    "Phantom",
+    "Russo",
+    "Special"
+   ],
+   "superNama": "Super Mocha",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/archive/index.php/t-81052.html",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "phantom",
+   "nama": "Phantom",
+   "alias": [
+    "= Mystic"
+   ],
+   "tipe": "codominant",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Bamboo",
+    "Daddy Gene",
+    "Honey",
+    "Lesser",
+    "Mocha",
+    "Mojave",
+    "Mystic",
+    "Russo",
+    "Special"
+   ],
+   "superNama": "Super Phantom",
+   "superCatatan": "gelap, bukan BEL",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Phantom×Lesser = Karma (BEL putih)",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/archive/index.php/t-81052.html",
+    "https://ball-pythons.net/forums/showthread.php?p=1857364",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "mystic",
+   "nama": "Mystic",
+   "alias": [
+    "Mystic Potion"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Bamboo",
+    "Daddy Gene",
+    "Honey",
+    "Lesser",
+    "Mocha",
+    "Mojave",
+    "Phantom",
+    "Russo",
+    "Special"
+   ],
+   "superNama": "Super Mystic",
+   "superCatatan": "gelap",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Mystic × Lesser/Butter/Mojave(?) lihat catatan",
+   "catatan": "Mojave×Mystic = Mystic Potion (bukan BEL); Mystic × Lesser/Butter/Mocha/Russo = BEL (forum)",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=2111728",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "bamboo",
+   "nama": "Bamboo",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "forum_kompleks",
+   "tipePasti": true,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Daddy Gene",
+    "Honey",
+    "Lesser",
+    "Mocha",
+    "Mojave",
+    "Mystic",
+    "Phantom",
+    "Russo",
+    "Special"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=1857364",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "daddy-gene",
+   "nama": "Daddy Gene",
+   "alias": [
+    "Het Daddy"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Bamboo",
+    "Honey",
+    "Lesser",
+    "Mocha",
+    "Mojave",
+    "Mystic",
+    "Phantom",
+    "Russo",
+    "Special"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "honey",
+   "nama": "Honey",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Blue Eyed Leucistic Complex (Lesser)",
+   "lokus": "Blue Eyed Leucistic Complex (Lesser)",
+   "samaDengan": null,
+   "allelic": [
+    "Bamboo",
+    "Daddy Gene",
+    "Lesser",
+    "Mocha",
+    "Mojave",
+    "Mystic",
+    "Phantom",
+    "Russo",
+    "Special"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "vanilla",
+   "nama": "Vanilla",
+   "alias": [
+    "Thunder"
+   ],
+   "tipe": "codominant",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "Black Eyed Leucistic Complex (Fire)",
+   "lokus": "Black Eyed Leucistic Complex (Fire)",
+   "samaDengan": null,
+   "allelic": [
+    "Disco",
+    "Fire",
+    "Flame",
+    "Lemonback",
+    "Sulfur"
+   ],
+   "superNama": "BEL mata hitam",
+   "superCatatan": "lokus Fire",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://reptidex.com/genetics/ball-python",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "sulfur",
+   "nama": "Sulfur",
+   "alias": [
+    "Sulphur; Ember",
+    "Ember"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Black Eyed Leucistic Complex (Fire)",
+   "lokus": "Black Eyed Leucistic Complex (Fire)",
+   "samaDengan": null,
+   "allelic": [
+    "Disco",
+    "Fire",
+    "Flame",
+    "Lemonback",
+    "Vanilla"
+   ],
+   "superNama": "BEL mata hitam",
+   "superCatatan": "lokus Fire",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://reptidex.com/genetics/ball-python",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "flame",
+   "nama": "Flame",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Black Eyed Leucistic Complex (Fire)",
+   "lokus": "Black Eyed Leucistic Complex (Fire)",
+   "samaDengan": null,
+   "allelic": [
+    "Disco",
+    "Fire",
+    "Lemonback",
+    "Sulfur",
+    "Vanilla"
+   ],
+   "superNama": "BEL mata hitam",
+   "superCatatan": "lokus Fire",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://reptidex.com/genetics/ball-python",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "disco",
+   "nama": "Disco",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Black Eyed Leucistic Complex (Fire)",
+   "lokus": "Black Eyed Leucistic Complex (Fire)",
+   "samaDengan": null,
+   "allelic": [
+    "Fire",
+    "Flame",
+    "Lemonback",
+    "Sulfur",
+    "Vanilla"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "lemonback",
+   "nama": "Lemonback",
+   "alias": [
+    "Brite",
+    "Lucifer",
+    "Mota",
+    "Sauce"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Black Eyed Leucistic Complex (Fire)",
+   "lokus": "Black Eyed Leucistic Complex (Fire)",
+   "samaDengan": null,
+   "allelic": [
+    "Disco",
+    "Fire",
+    "Flame",
+    "Sulfur",
+    "Vanilla"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "gravel",
+   "nama": "Gravel",
+   "alias": [
+    "Het Highway"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Super Stripe Complex (Yellow Belly)",
+   "lokus": "Super Stripe Complex (Yellow Belly)",
+   "samaDengan": null,
+   "allelic": [
+    "Asphalt",
+    "Flare",
+    "Spark",
+    "Specter",
+    "Yellow Belly"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://www.worldofballpythons.com/morphs/gravel/",
+    "https://morphmarket.com/morphpedia/ball-pythons/gravel"
+   ]
+  },
+  {
+   "id": "spark",
+   "nama": "Spark",
+   "alias": [
+    "Sprk",
+    "Spak",
+    "Het Puma"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": "Super Stripe Complex (Yellow Belly)",
+   "lokus": "Super Stripe Complex (Yellow Belly)",
+   "samaDengan": null,
+   "allelic": [
+    "Asphalt",
+    "Flare",
+    "Gravel",
+    "Specter",
+    "Yellow Belly"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://worldofballpythons.com/en/morphs/spark"
+   ]
+  },
+  {
+   "id": "asphalt",
+   "nama": "Asphalt",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Super Stripe Complex (Yellow Belly)",
+   "lokus": "Super Stripe Complex (Yellow Belly)",
+   "samaDengan": null,
+   "allelic": [
+    "Flare",
+    "Gravel",
+    "Spark",
+    "Specter",
+    "Yellow Belly"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "enchi",
+   "nama": "Enchi",
+   "alias": [],
+   "tipe": "codominant",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "8 Ball Complex (Cinnamon)",
+   "lokus": "8 Ball Complex (Cinnamon)",
+   "samaDengan": null,
+   "allelic": [
+    "Black Pastel",
+    "Cinnamon",
+    "Het Red Axanthic",
+    "Huffman",
+    "Jolt",
+    "Razor"
+   ],
+   "superNama": "Super Enchi",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Sisi oranye",
+   "catatan": "Disebut MorphMarket sebagai anggota '8 Ball Complex' (daftar 2022) — janggal, cek",
+   "konflik": [
+    "Konflik: Enchi di 8 Ball Complex (daftar MM 2022) - janggal, cek ulang."
+   ],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/archive/index.php/t-81052.html",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "het-red-axanthic",
+   "nama": "Het Red Axanthic",
+   "alias": [
+    "Lori",
+    "Green Pastel",
+    "Lace Black Back"
+   ],
+   "tipe": "codominant",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "8 Ball Complex (Cinnamon)",
+   "lokus": "8 Ball Complex (Cinnamon)",
+   "samaDengan": null,
+   "allelic": [
+    "Black Pastel",
+    "Cinnamon",
+    "Enchi",
+    "Huffman",
+    "Jolt",
+    "Razor"
+   ],
+   "superNama": "Red Axanthic",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/archive/index.php/t-81052.html",
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "huffman",
+   "nama": "Huffman",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "8 Ball Complex (Cinnamon)",
+   "lokus": "8 Ball Complex (Cinnamon)",
+   "samaDengan": null,
+   "allelic": [
+    "Black Pastel",
+    "Cinnamon",
+    "Enchi",
+    "Het Red Axanthic",
+    "Jolt",
+    "Razor"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "jolt",
+   "nama": "Jolt",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "8 Ball Complex (Cinnamon)",
+   "lokus": "8 Ball Complex (Cinnamon)",
+   "samaDengan": null,
+   "allelic": [
+    "Black Pastel",
+    "Cinnamon",
+    "Enchi",
+    "Het Red Axanthic",
+    "Huffman",
+    "Razor"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "razor",
+   "nama": "Razor",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "8 Ball Complex (Cinnamon)",
+   "lokus": "8 Ball Complex (Cinnamon)",
+   "samaDengan": null,
+   "allelic": [
+    "Black Pastel",
+    "Cinnamon",
+    "Enchi",
+    "Het Red Axanthic",
+    "Huffman",
+    "Jolt"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "cinder",
+   "nama": "Cinder",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Mahogany Complex",
+   "lokus": "Mahogany Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Mahogany"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "mahogany",
+   "nama": "Mahogany",
+   "alias": [],
+   "tipe": "codominant",
+   "tipeStatus": "forum_kompleks",
+   "tipePasti": true,
+   "kompleks": "Mahogany Complex",
+   "lokus": "Mahogany Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Cinder"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "cryptic",
+   "nama": "Cryptic",
+   "alias": [
+    "Amur",
+    "Gizmo"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": "Clown Complex",
+   "lokus": "Clown Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Clown"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113"
+   ]
+  },
+  {
+   "id": "candy",
+   "nama": "Candy",
+   "alias": [
+    "Toffee"
+   ],
+   "tipe": "recessive",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": "Albino Complex",
+   "lokus": "Albino Complex",
+   "samaDengan": null,
+   "allelic": [
+    "Albino"
+   ],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Albino saat lahir, makin keabu-lavender (reptiledirect); kurang parah dari Albino",
+   "catatan": "Candy/Toffee allelic dengan Albino: Candy x Albino = visual (compound), bukan normal.",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://reptiledirect.com/ball-python-morphs/",
+    "https://sites.google.com/emich.edu/ballpythongeneticsproject/current-progress"
+   ]
+  },
+  {
+   "id": "caramel-albino",
+   "nama": "Caramel Albino",
+   "alias": [],
+   "tipe": "recessive",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Caramel Albino",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Kinking & sub-fertilitas betina (OWAL)",
+   "ciriVisual": null,
+   "catatan": "Hipotesis BPGP: allelic dengan Ultramel (belum terbukti). Forum menyebut recessive.",
+   "konflik": [
+    "Caramel Albino: hipotesis allelic dengan Ultramel (BPGP), belum terbukti; forum menyebut recessive terpisah."
+   ],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=2524648",
+    "https://ball-pythons.net/forums/showthread.php?p=1563321"
+   ]
+  },
+  {
+   "id": "ultramel",
+   "nama": "Ultramel",
+   "alias": [
+    "Burgundy Albino",
+    "Crider"
+   ],
+   "tipe": "recessive",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Ultramel",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": "Albino, Lavender Albino, Ultramel: recessive dan NON-allelic (PMC9581371). Hipotesis BPGP: Ultramel memiliki 2 alel, salah satunya mungkin Caramel Albino (belum terbukti).",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://worldofballpythons.com/en/morphs/ultramel",
+    "https://morphmarket.com/morphpedia/ball-pythons/ultramel",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9581371"
+   ]
+  },
+  {
+   "id": "hypo",
+   "nama": "Hypo",
+   "alias": [
+    "Ghost; Hypomelanistic",
+    "Ghost"
+   ],
+   "tipe": "recessive",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Hypo",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Pucat; Orange Ghost = Hypo (forum)",
+   "catatan": "G1 Hypo & Flame Hypo = line berbeda (forum), tidak kompatibel dengan Ghost.",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://worldofballpythons.com/en/morphs/hypo"
+   ]
+  },
+  {
+   "id": "axanthic",
+   "nama": "Axanthic",
+   "alias": [
+    "VPI/Jolliff/TSK"
+   ],
+   "tipe": "recessive",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Axanthic",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Tanpa kuning/oranye",
+   "catatan": "Line VPI, TSK/Black, Jolliff, MJ/GCR beda; belum tentu kompatibel.",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/morph-encyclopedia-in-progress/5398/39",
+    "https://ball-pythons.net/forums/showthread.php?p=1563321"
+   ]
+  },
+  {
+   "id": "calico",
+   "nama": "Calico",
+   "alias": [
+    "Sugar",
+    "Bubblegum"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "Calico",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": []
+  },
+  {
+   "id": "desert-ghost",
+   "nama": "Desert Ghost",
+   "alias": [],
+   "tipe": "recessive",
+   "tipeStatus": "belum_diverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Desert Ghost",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": []
+  },
+  {
+   "id": "genetic-stripe",
+   "nama": "Genetic Stripe",
+   "alias": [],
+   "tipe": "recessive",
+   "tipeStatus": "forum",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Genetic Stripe",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://community.morphmarket.com/t/allelic-morphs-aka-complexes-ball-pythons/113",
+    "https://ball-pythons.net/forums/showthread.php?p=1563321"
+   ]
+  },
+  {
+   "id": "desert",
+   "nama": "Desert",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "Desert",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": "Masalah fertilitas betina (OWAL; jangan tertukar dengan Desert Ghost)",
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": "Masalah fertilitas betina",
+   "statusData": "cek",
+   "sumber": []
+  },
+  {
+   "id": "whitewash",
+   "nama": "Whitewash",
+   "alias": [],
+   "tipe": "recessive",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Whitewash",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://www.morphmarket.com/morphpedia/ball-pythons/"
+   ]
+  },
+  {
+   "id": "wrecking-ball",
+   "nama": "Wrecking Ball",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Wrecking Ball",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://www.morphmarket.com/morphpedia/ball-pythons/"
+   ]
+  },
+  {
+   "id": "x-treme-gene",
+   "nama": "X-treme Gene",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "X-treme Gene",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://www.morphmarket.com/morphpedia/ball-pythons/"
+   ]
+  },
+  {
+   "id": "x-tremist",
+   "nama": "X-tremist",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "X-tremist",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": null,
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://www.morphmarket.com/morphpedia/ball-pythons/"
+   ]
+  },
+  {
+   "id": "orange-dream",
+   "nama": "Orange Dream",
+   "alias": [],
+   "tipe": "codominant",
+   "tipeStatus": "belum_diverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Orange Dream",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": "Super Orange Dream",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": []
+  },
+  {
+   "id": "leopard",
+   "nama": "Leopard",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Leopard",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": "Super Leopard",
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://community.morphmarket.com/t/morph-encyclopedia-in-progress-part-2/6043/11"
+   ]
+  },
+  {
+   "id": "ghi",
+   "nama": "GHI",
+   "alias": [
+    "Gotta Have It"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "GHI",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": []
+  },
+  {
+   "id": "orange-ghost",
+   "nama": "Orange Ghost",
+   "alias": [
+    "Orange Hypo"
+   ],
+   "tipe": "recessive",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Orange Ghost",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "Pucat, tampak oranye-hypo",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/orange-ghost/"
+   ]
+  },
+  {
+   "id": "black-axanthic",
+   "nama": "Black Axanthic",
+   "alias": [
+    "Axanthic"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "Black Axanthic",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": "Line axanthic TSK; tipe diasumsikan recessive seperti axanthic lain tapi tidak terverifikasi di halaman ini",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/black-axanthic/"
+   ]
+  },
+  {
+   "id": "marvel",
+   "nama": "Marvel",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Marvel",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/marvel/"
+   ]
+  },
+  {
+   "id": "arroyo",
+   "nama": "Arroyo",
+   "alias": [
+    "het Rio"
+   ],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Arroyo",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": "Rio",
+   "superCatatan": "Super Arroyo, nama forum",
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/arroyo/"
+   ]
+  },
+  {
+   "id": "splatter",
+   "nama": "Splatter",
+   "alias": [],
+   "tipe": "incomplete-dominant",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": true,
+   "kompleks": null,
+   "lokus": "Splatter",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": "Pembuat awal mengira co-dom; kemudian diduga ada gen recessive visual tersembunyi (MorphMarket).",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/splatter"
+   ]
+  },
+  {
+   "id": "monsoon",
+   "nama": "Monsoon",
+   "alias": [
+    "Super Fractal",
+    "Moray"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "Monsoon",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/monsoon/"
+   ]
+  },
+  {
+   "id": "mckenzie",
+   "nama": "McKenzie",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "McKenzie",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/mckenzie/"
+   ]
+  },
+  {
+   "id": "hieroglyphic",
+   "nama": "Hieroglyphic",
+   "alias": [
+    "Hiero"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "Hieroglyphic",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/hieroglyphic/"
+   ]
+  },
+  {
+   "id": "rain",
+   "nama": "Rain",
+   "alias": [
+    "Amber"
+   ],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "Rain",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/rain/"
+   ]
+  },
+  {
+   "id": "odium",
+   "nama": "Odium",
+   "alias": [],
+   "tipe": "tidak diketahui",
+   "tipeStatus": "tidak_diketahui",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "Odium",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": null,
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "cek",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/odium"
+   ]
+  },
+  {
+   "id": "paradox",
+   "nama": "Paradox",
+   "alias": [
+    "Chimeras",
+    "Mosaics"
+   ],
+   "tipe": "other",
+   "tipeStatus": "terverifikasi",
+   "tipePasti": false,
+   "kompleks": null,
+   "lokus": "Paradox",
+   "samaDengan": null,
+   "allelic": [],
+   "superNama": null,
+   "superCatatan": null,
+   "superSamaVisual": false,
+   "superBelumPasti": false,
+   "lethal": null,
+   "masalahKesehatan": null,
+   "ciriVisual": "tidak diketahui",
+   "catatan": "Bukan gen; kondisi acak (bercak) -> tidak masuk kalkulator.",
+   "konflik": [],
+   "catatanRisiko": null,
+   "statusData": "ok",
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/paradox/"
+   ]
+  }
+ ],
+ "aturan": [
+  {
+   "a": "Spider",
+   "b": "Spider",
+   "nama": null,
+   "risiko": {
+    "tingkat": "letal",
+    "efek": "Letal",
+    "belumPasti": false,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2527343",
+     "https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Champagne",
+   "b": "Champagne",
+   "nama": null,
+   "risiko": {
+    "tingkat": "letal",
+    "efek": "Letal",
+    "belumPasti": false,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2527343",
+     "https://www.morphmarket.com/morphpedia/ball-pythons/champagne/"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Hidden Gene Woma",
+   "b": "Hidden Gene Woma",
+   "nama": null,
+   "risiko": {
+    "tingkat": "letal",
+    "efek": "Letal / biasanya letal",
+    "belumPasti": true,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2524648",
+     "https://morphmarket.com/morphpedia/ball-pythons/hidden-gene-woma"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Woma",
+   "b": "Woma",
+   "nama": null,
+   "risiko": {
+    "tingkat": "letal",
+    "efek": "Letal (sebagian forum; tumblr tidak menyebut)",
+    "belumPasti": true,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2558876"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Champagne",
+   "b": "Spider",
+   "nama": null,
+   "risiko": {
+    "tingkat": "letal",
+    "efek": "Letal",
+    "belumPasti": false,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2527343",
+     "https://www.morphmarket.com/morphpedia/ball-pythons/champagne/"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Spider",
+   "b": "Woma",
+   "nama": null,
+   "risiko": {
+    "tingkat": "letal",
+    "efek": "Letal (satu postingan forum, belum dipastikan)",
+    "belumPasti": true,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2558876"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Champagne",
+   "b": "Hidden Gene Woma",
+   "nama": null,
+   "risiko": {
+    "tingkat": "berat",
+    "efek": "Wobble berat (tumblr: fatal)",
+    "belumPasti": true,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2527343",
+     "https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Champagne",
+   "b": "Sable",
+   "nama": null,
+   "risiko": {
+    "tingkat": "berat",
+    "efek": "Sulit menetas, wobble berat",
+    "belumPasti": false,
+    "sumber": [
+     "https://www.morphmarket.com/morphpedia/ball-pythons/champagne/"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Spider",
+   "b": "Sable",
+   "nama": null,
+   "risiko": {
+    "tingkat": "berat",
+    "efek": "Sulit menetas, wobble berat",
+    "belumPasti": false,
+    "sumber": [
+     "https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Sable",
+   "b": "Sable",
+   "nama": null,
+   "risiko": {
+    "tingkat": "berat",
+    "efek": "Wobble berat",
+    "belumPasti": false,
+    "sumber": [
+     "https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Cinnamon",
+   "b": "Cinnamon",
+   "nama": null,
+   "risiko": {
+    "tingkat": "sedang",
+    "efek": "Duckbill, kinking jarang",
+    "belumPasti": false,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2524648"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Black Pastel",
+   "b": "Black Pastel",
+   "nama": null,
+   "risiko": {
+    "tingkat": "sedang",
+    "efek": "Duckbill, kinking jarang",
+    "belumPasti": false,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2524648"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Lesser",
+   "b": "Lesser",
+   "nama": null,
+   "risiko": {
+    "tingkat": "sedang",
+    "efek": "Bug eyes",
+    "belumPasti": false,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2524648"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Caramel Albino",
+   "b": "Caramel Albino",
+   "nama": null,
+   "risiko": {
+    "tingkat": "sedang",
+    "efek": "Kinking, sub-fertilitas betina",
+    "belumPasti": false,
+    "sumber": [
+     "https://ball-pythons.net/forums/showthread.php?p=2524648"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Spotnose",
+   "b": "Spotnose",
+   "nama": null,
+   "risiko": {
+    "tingkat": "berat",
+    "efek": "Neurologis berat",
+    "belumPasti": false,
+    "sumber": [
+     "https://www.tumblr.com/pdapythons/144246058338/ball-python-morphs-with-known-issues"
+    ]
+   },
+   "catatan": null,
+   "sumber": []
+  },
+  {
+   "a": "Lesser",
+   "b": "Mojave",
+   "nama": "Blue Eyed Leucistic (BEL)",
+   "risiko": null,
+   "catatan": "sebagian menunjukkan kuning/garis punggung",
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=2111728"
+   ]
+  },
+  {
+   "a": "Lesser",
+   "b": "Mystic",
+   "nama": "Blue Eyed Leucistic (BEL)",
+   "risiko": null,
+   "catatan": "sebagian menunjukkan kuning/garis punggung",
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=2111728"
+   ]
+  },
+  {
+   "a": "Lesser",
+   "b": "Phantom",
+   "nama": "Karma (BEL putih)",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=1857364"
+   ]
+  },
+  {
+   "a": "Lesser",
+   "b": "Russo",
+   "nama": "Blue Eyed Leucistic (BEL)",
+   "risiko": null,
+   "catatan": "sebagian menunjukkan kuning/garis punggung",
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=2111728"
+   ]
+  },
+  {
+   "a": "Lesser",
+   "b": "Mocha",
+   "nama": "Blue Eyed Leucistic (BEL)",
+   "risiko": null,
+   "catatan": "sebagian menunjukkan kuning/garis punggung",
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=2111728"
+   ]
+  },
+  {
+   "a": "Mojave",
+   "b": "Mystic",
+   "nama": "Mystic Potion (bukan BEL)",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=2111728"
+   ]
+  },
+  {
+   "a": "Mojave",
+   "b": "Special",
+   "nama": "Crystal",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=1857364"
+   ]
+  },
+  {
+   "a": "Fire",
+   "b": "Vanilla",
+   "nama": "Black Eyed Leucistic",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://reptidex.com/genetics/ball-python"
+   ]
+  },
+  {
+   "a": "Fire",
+   "b": "Sulfur",
+   "nama": "Black Eyed Leucistic",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://reptidex.com/genetics/ball-python"
+   ]
+  },
+  {
+   "a": "Fire",
+   "b": "Flame",
+   "nama": "Black Eyed Leucistic",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://reptidex.com/genetics/ball-python"
+   ]
+  },
+  {
+   "a": "Yellow Belly",
+   "b": "Spark",
+   "nama": "Puma",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://ball-pythons.net/forums/showthread.php?p=1795823"
+   ]
+  },
+  {
+   "a": "Yellow Belly",
+   "b": "Specter",
+   "nama": "Super Stripe",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/specter"
+   ]
+  },
+  {
+   "a": "Yellow Belly",
+   "b": "Gravel",
+   "nama": "Highway",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://morphmarket.com/morphpedia/ball-pythons/gravel/?region=us"
+   ]
+  },
+  {
+   "a": "Albino",
+   "b": "Candy",
+   "nama": "Albino/Candy (visual, bukan normal)",
+   "risiko": null,
+   "catatan": null,
+   "sumber": [
+    "https://sites.google.com/emich.edu/ballpythongeneticsproject/current-progress"
+   ]
+  }
+ ],
+ "catatanUmum": [
+  "Tipe pewarisan masih tidak diketahui untuk: Mystic, Sulfur, Flame, Disco, Lemonback, Cypress, Daddy Gene, Honey, Asphalt, Huffman, Jolt, Razor, Cinder, Cryptic, Calico, Desert, GHI, Monsoon, McKenzie, Hieroglyphic, Rain, Odium, Black Axanthic.",
+  "Terverifikasi di halaman sumber: Pastel, Mojave, Spider, Champagne, HGW, Yellow Belly, Gravel, Spark, Specter, Lesser, Russo, Special, Web, Shatter, Fire, Hypo, Ultramel, Albino, Lavender Albino, Piebald, Clown, Leopard, Marvel, Arroyo, Orange Ghost, Whitewash, Wookie, Wrecking Ball, X-treme Gene, X-tremist, Splatter.",
+  "Konflik: Spider (MM = incomplete dominant, super letal; forum lama = dominan, tidak ada super yang dilaporkan).",
+  "Konflik: Pinstripe dominan (PMC) vs incomplete dominant (MM Encyclopedia).",
+  "Konflik: Super Mojave = BEL (MM) vs berkepala abu, beda dari BEL putih (forum).",
+  "Konflik: HGW di Spider Complex (daftar MM) vs 'diduga, belum terbukti' (Morphpedia).",
+  "Konflik: Enchi di 8 Ball Complex (daftar MM 2022) - janggal, cek ulang.",
+  "Konflik: Super Woma letal (forum) vs hanya wobble (tumblr).",
+  "Butter = Lesser (MM) vs beda line (forum).",
+  "Caramel Albino: hipotesis allelic dengan Ultramel (BPGP), belum terbukti; forum menyebut recessive terpisah.",
+  "Total hanya 78 gen dari ~288 morph dasar WoBP; WoBP morph list hanya terbaca 20 entri, MorphMarket Morphpedia tidak bisa dibaca sebagai daftar.",
+  "Urutan popularitas: hanya tersedia sebagai label ketersediaan Morphpedia untuk sebagian kecil gen.",
+  "Persentase hasil kawin tidak statis: dihitung engine dari tipe pewarisan."
+ ]
+}
