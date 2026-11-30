@@ -35,6 +35,7 @@ export async function panggilGemini(prompt: string): Promise<HasilGemini> {
       signal: AbortSignal.timeout(BATAS_MS),
       cache: "no-store",
     });
+    if (!res.ok) console.warn(`[ai] Gemini ${MODEL} → HTTP ${res.status}`); // diagnosa tanpa membocorkan key
     if (res.status === 429) return { ok: false, kode: "kuota", pesan: PESAN_AI.kuota };
     if (res.status === 400 || res.status === 401 || res.status === 403) {
       // key salah/diblokir: dari sisi pengguna sama dengan "belum aktif"
