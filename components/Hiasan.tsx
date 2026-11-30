@@ -18,13 +18,13 @@ export function Hiasan({ jenis, className = "" }: Props) {
   const gaya = "pointer-events-none absolute text-mocha-700 opacity-[.13]";
   if (jenis === "lepas")
     return (
-      <svg aria-hidden="true" viewBox="0 0 70 40" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={`${gaya} ${className}`}>
+      <svg aria-hidden="true" width="70" height="40" viewBox="0 0 70 40" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={`${gaya} ${className}`}>
         <Daun x={8} y={20} r={0} />
       </svg>
     );
   if (jenis === "daun")
     return (
-      <svg aria-hidden="true" viewBox="0 0 180 260" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={`${gaya} ${className}`}>
+      <svg aria-hidden="true" width="140" height="200" viewBox="0 0 180 260" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" className={`${gaya} ${className}`}>
         <path d="M24 250 C 40 190, 70 120, 150 14" />
         <Daun x={40} y={205} r={-150} />
         <Daun x={46} y={190} r={-20} />
@@ -37,7 +37,7 @@ export function Hiasan({ jenis, className = "" }: Props) {
       </svg>
     );
   return (
-    <svg aria-hidden="true" viewBox="0 0 320 150" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" className={`${gaya} ${className}`}>
+    <svg aria-hidden="true" width="200" height="94" viewBox="0 0 320 150" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" className={`${gaya} ${className}`}>
       <path d="M8 118 C 52 18, 104 18, 150 78 S 250 140, 292 58" strokeWidth="13" opacity=".55" />
       <path d="M8 118 C 52 18, 104 18, 150 78 S 250 140, 292 58" strokeWidth="1.2" strokeDasharray="1 9" />
       <path d="M292 58 C 304 40, 316 44, 314 52 C 312 60, 300 62, 292 58 Z" strokeWidth="1.2" />
