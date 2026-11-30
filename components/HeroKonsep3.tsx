@@ -2,7 +2,6 @@ import { ArrowRight, Camera } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
-import { BukaUlar } from "./PopupUlar";
 import type { KontenBeranda, UlarPublik } from "@/lib/types";
 
 const GRADASI = ["var(--g-kapsul-a)", "var(--g-kapsul-b)", "var(--g-kapsul-c)"];
@@ -10,7 +9,7 @@ const GRADASI = ["var(--g-kapsul-a)", "var(--g-kapsul-b)", "var(--g-kapsul-c)"];
 /** Hero Konsep 3 (DESIGN §3.5): teks di kiri, tiga kapsul tinggi bergradasi (ular unggulan 1–3) di kanan. */
 export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggulan: (UlarPublik | undefined)[] }) {
   return (
-    <section className="mx-auto flex max-w-[1280px] flex-col px-5 pb-0 pt-10 lg:flex-row lg:items-center lg:gap-[72px] lg:px-10 lg:pb-[72px] lg:pt-[88px]">
+    <section className="relative mx-auto flex max-w-[1280px] flex-col px-5 pb-0 pt-10 lg:flex-row lg:items-center lg:gap-[72px] lg:px-10 lg:pb-[72px] lg:pt-[88px]">
       <div className="flex flex-col gap-5 lg:flex-[1.1_1_460px] lg:gap-7">
         <p className="text-[11px] font-medium uppercase tracking-[3px] text-mocha-700 lg:text-xs">{konten.eyebrow}</p>
         <h1 className="font-display text-[52px] font-medium leading-[.95] tracking-[-0.8px] lg:text-[92px] lg:tracking-[-1.5px]">
@@ -57,9 +56,9 @@ export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggu
           }`;
           const gaya = { background: GRADASI[i], ["--i" as string]: i } as React.CSSProperties;
           return u ? (
-            <BukaUlar key={i} ular={u} className={kelas} style={gaya} aria-label={`${u.nama}, ${formatRupiah(u.harga)}`}>
+            <Link key={i} href={`/ular/${u.slug}`} className={kelas} style={gaya} aria-label={`${u.nama}, ${formatRupiah(u.harga)}`}>
               {kapsul}
-            </BukaUlar>
+            </Link>
           ) : (
             <div key={i} className={kelas} style={gaya} aria-hidden>
               {kapsul}

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { formatRupiah } from "@/lib/format";
 import type { UlarPublik } from "@/lib/types";
 import { FotoKosong } from "./FotoKosong";
-import { BukaUlar } from "./PopupUlar";
+import Link from "next/link";
 import { PilStatus } from "./PilStatus";
 
 /** Kartu ular 4:5. Tanpa border, tanpa bayangan (DESIGN §3.7). Sold: pudar + grayscale. */
@@ -12,7 +12,7 @@ export function KartuUlar({ ular, prioritas = false, sizes }: { ular: UlarPublik
   const sold = ular.status.kode === "sold";
   const gambar = cover?.tipe === "video" ? cover.poster_url : cover?.url;
   return (
-    <BukaUlar ular={ular} className={`kartu-ular flex flex-col gap-2.5 lg:gap-3.5 ${sold ? "opacity-55" : ""}`}>
+    <Link href={`/ular/${ular.slug}`} className={`kartu-ular flex flex-col gap-2.5 lg:gap-3.5 ${sold ? "opacity-55" : ""}`}>
       <div className="kartu-foto relative aspect-[4/5] overflow-hidden rounded-kartu-hp lg:rounded-kartu">
         {gambar ? (
           <Image
@@ -43,6 +43,6 @@ export function KartuUlar({ ular, prioritas = false, sizes }: { ular: UlarPublik
           </span>
         </div>
       </div>
-    </BukaUlar>
+    </Link>
   );
 }
