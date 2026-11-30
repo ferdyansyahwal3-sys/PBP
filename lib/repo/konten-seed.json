@@ -1,0 +1,106 @@
+{
+  "_catatan": "Isi FAQ di bawah HANYA mengulang aturan yang sudah tertulis di PRD §5.4–5.6 (nilai bawaan; admin bisa mengubahnya di pengaturan). Ferdy wajib memeriksa & melengkapi (garansi, pengiriman) sebelum tayang. Tidak ada klaim baru.",
+  "faqs": [
+    {
+      "kategori": "Booking",
+      "tampil_beranda": true,
+      "pertanyaan": "Bagaimana cara booking ular?",
+      "jawaban": "Pilih DP 30–90% (kelipatan 10) dari harga ular saja, lalu transfer dan upload bukti. Setelah DP dikonfirmasi admin, ular berstatus Dibooking dan masa booking mulai dihitung."
+    },
+    {
+      "kategori": "Booking",
+      "tampil_beranda": true,
+      "pertanyaan": "Berapa lama masa booking dan berapa biaya makannya?",
+      "jawaban": "Masa booking maksimal 35 hari sejak DP dikonfirmasi. Selama ular menunggu, ada biaya makan Rp15.000 per minggu (hari ke-1 sampai 7 dihitung 1 minggu, hari ke-10 dihitung 2 minggu), maksimal 5 minggu atau Rp75.000. Biaya makan dibayar saat pelunasan."
+    },
+    {
+      "kategori": "Booking",
+      "tampil_beranda": true,
+      "pertanyaan": "Bagaimana kalau booking lewat batas waktu tanpa pelunasan?",
+      "jawaban": "Booking dinyatakan kedaluwarsa dan ular kembali dijual. DP dikembalikan dipotong biaya makan yang sudah berjalan. Contoh: DP Rp1.000.000, lewat 35 hari (5 minggu) → refund Rp1.000.000 − Rp75.000 = Rp925.000. Transfer refund diurus lewat WhatsApp."
+    },
+    {
+      "kategori": "Booking",
+      "tampil_beranda": false,
+      "pertanyaan": "Bagaimana pelunasan booking?",
+      "jawaban": "Saat kamu siap melunasi, admin mengirim link tagihan lewat WhatsApp berisi sisa harga, ongkir, dan biaya makan. Nominal biaya makan dibekukan saat link dibuat. Link berlaku sampai batas booking."
+    },
+    {
+      "kategori": "PO",
+      "tampil_beranda": false,
+      "pertanyaan": "Apa itu PO dan apa bedanya dengan booking?",
+      "jawaban": "PO untuk ular yang belum tersedia dan punya estimasi tersedia. Kamu membayar DP PO (bawaan 50% dari harga), dan ular dicatat PO · Dipesan setelah DP dikonfirmasi. PO tidak ada biaya makan dan tidak ada batas 5 minggu. Saat ular ready, admin mengirim link tagihan berisi sisa harga dan ongkir."
+    },
+    {
+      "kategori": "PO",
+      "tampil_beranda": false,
+      "pertanyaan": "Bagaimana kalau PO gagal dari sisi toko?",
+      "jawaban": "Bila ular PO ternyata tidak jadi tersedia, DP dikembalikan utuh."
+    },
+    {
+      "kategori": "Pembayaran",
+      "tampil_beranda": true,
+      "pertanyaan": "Bagaimana cara membayar?",
+      "jawaban": "Transfer manual ke rekening yang tertera saat pesan, lalu upload bukti transfer. Admin memeriksa dan mengonfirmasi pembayaranmu; status pesanan bisa kamu cek kapan saja lewat halaman Lacak pesanan."
+    },
+    {
+      "kategori": "Pembayaran",
+      "tampil_beranda": false,
+      "pertanyaan": "Berapa lama ular dikunci setelah aku memesan?",
+      "jawaban": "Ular dikunci untukmu selama 24 jam sambil menunggu pembayaran, jadi tidak diambil pembeli lain selama kamu transfer dan upload bukti."
+    },
+    {
+      "kategori": "Pengiriman",
+      "tampil_beranda": false,
+      "pertanyaan": "Ongkir dihitung bagaimana?",
+      "jawaban": "Ongkir dihitung dari berat ular dan tarif wilayah tujuanmu, lalu ditambahkan ke total pesanan."
+    },
+    {
+      "kategori": "Garansi",
+      "tampil_beranda": false,
+      "pertanyaan": "Bagaimana kalau ada masalah dengan ular setelah sampai?",
+      "jawaban": "Hubungi kami lewat WhatsApp untuk klaim garansi hidup. Admin mencatat klaimmu dan, bila disetujui, memproses retur serta refund."
+    },
+    {
+      "kategori": "Refund",
+      "tampil_beranda": false,
+      "pertanyaan": "Bagaimana refund dikirim?",
+      "jawaban": "Refund ditransfer admin secara manual. Nomor rekeningmu ditanyakan lewat WhatsApp dan tidak disimpan di sistem."
+    }
+  ],
+  "perawatan": {
+    "diperbarui": "2026-11-30",
+    "bab": [
+      {
+        "id": "kandang",
+        "judul": "Kandang & suhu",
+        "isi": "Ball python butuh kandang yang aman dan punya dua zona suhu, supaya dia bisa pindah sendiri kalau kepanasan atau kedinginan.\n\n## Ukuran kandang\n- Anakan: kandang kecil (kotak 30–40 cm) sudah cukup. Kandang yang terlalu luas bikin anakan stres dan susah makan.\n- Dewasa: sekitar 120 × 60 × 45 cm atau lebih besar.\n- Pastikan tutupnya terkunci rapat. Ball python pandai kabur lewat celah kecil.\n\n## Suhu\n- Sisi hangat: 30–32 °C.\n- Sisi sejuk: 26–28 °C.\n- Malam hari boleh turun sedikit, tapi jangan di bawah 24 °C.\n- Pakai termometer digital dengan probe di dalam kandang, jangan menebak dengan tangan.\n\n**Pemanas wajib dipasang dengan termostat.** Tanpa termostat, suhu bisa naik tiba-tiba dan membakar ular. Jangan pakai batu panas (hot rock).\n\n## Isi kandang\n- Minimal dua tempat sembunyi: satu di sisi hangat, satu di sisi sejuk.\n- Wadah air minum yang cukup besar, ganti tiap hari atau kalau kotor.\n- Alas: tisu/kertas koran untuk anakan, atau kulit kayu/cocopeat untuk dewasa. Hindari serbuk kayu cedar dan pinus."
+      },
+      {
+        "id": "kelembapan",
+        "judul": "Kelembapan",
+        "isi": "Kelembapan yang pas bikin kulit ular sehat dan ganti kulit lancar.\n\n- Normal: 50–60%.\n- Saat mau ganti kulit (mata terlihat kebiruan/keruh): naikkan ke 60–70%.\n- Pakai higrometer untuk mengukur, jangan kira-kira.\n\n## Cara menjaganya\n- Semprot sedikit alas dan dinding kandang kalau terlalu kering.\n- Wadah air yang lebih besar di sisi hangat ikut menaikkan kelembapan.\n- Jaga sirkulasi udara. Kandang yang selalu basah dan pengap bisa bikin masalah pernapasan dan jamur kulit.\n\n**Tanda kelembapan kurang:** kulit lama tidak lepas utuh dan tersisa potongan, terutama di ekor dan mata."
+      },
+      {
+        "id": "makan",
+        "judul": "Makan",
+        "isi": "Ball python makan tikus atau mencit utuh. Yang paling aman dan praktis adalah pakan beku yang dicairkan (frozen-thawed).\n\n## Ukuran pakan\nPilih pakan seukuran bagian tubuh ular yang paling tebal. Pakan yang terlalu besar bisa bikin ular muntah.\n\n## Jadwal\n- Anakan: tiap 5–7 hari.\n- Remaja: tiap 7–10 hari.\n- Dewasa: tiap 10–14 hari.\n\n## Cara kasih makan\n- Cairkan pakan beku di air hangat sampai betul-betul lunak, jangan pakai microwave.\n- Jepit pakan dengan penjepit panjang dan gerakkan pelan di depan ular.\n- Taruh pakan di dalam kandang dan beri ruang tenang. Banyak ular lebih mau makan kalau tidak diganggu.\n- Jangan pegang ular 48 jam setelah makan, supaya tidak muntah.\n\n**Ular menolak makan itu cukup sering,** apalagi saat musim kawin atau mau ganti kulit. Selama berat badannya stabil dan dia terlihat sehat, tidak perlu panik. Coba lagi di jadwal berikutnya."
+      },
+      {
+        "id": "ganti-kulit",
+        "judul": "Ganti kulit",
+        "isi": "Ular ganti kulit secara berkala. Anakan lebih sering, dewasa lebih jarang.\n\n## Tandanya\n- Warna tubuh tampak pucat dan kusam.\n- Mata terlihat kebiruan atau keruh selama beberapa hari.\n- Nafsu makan turun.\n- Setelah mata kembali jernih, biasanya dalam 2–4 hari kulit lama lepas.\n\n## Yang perlu dilakukan\n- Naikkan kelembapan sedikit dan jangan diganggu.\n- Setelah selesai, cek apakah kulit lepas utuh, termasuk penutup mata dan ujung ekor.\n- Kalau ada sisa kulit yang menempel, taruh ular di kotak lembap sebentar atau rendam di air hangat dangkal. Jangan ditarik paksa."
+      },
+      {
+        "id": "pegang",
+        "judul": "Memegang & kebersihan",
+        "isi": "Beri ular waktu beradaptasi dulu sebelum sering dipegang.\n\n- Setelah ular baru sampai, biarkan 5–7 hari tanpa dipegang. Pastikan dia makan dulu.\n- Pegang dengan tenang, topang tubuh bagian tengah, jangan mencengkeram.\n- Cuci tangan sebelum dan sesudah memegang.\n- Hindari memegang saat ular mau ganti kulit atau setelah makan.\n\n## Kebersihan\n- Ambil kotoran dan alas basah segera.\n- Ganti air minum tiap hari.\n- Bersihkan total kandang tiap 1–2 bulan, atau lebih cepat kalau kotor."
+      },
+      {
+        "id": "sehat",
+        "judul": "Tanda ular sehat dan kapan ke dokter",
+        "isi": "## Tanda sehat\n- Mata jernih, tubuh padat dan berotot.\n- Lidah aktif, napas tenang.\n- Mau makan dengan wajar dan berat badan stabil.\n\n## Segera cek ke dokter hewan eksotis kalau:\n- Napas berbunyi, ada gelembung di hidung atau mulut terbuka terus.\n- Berat badan turun terus-menerus.\n- Ada luka, tungau, atau benjolan yang tidak biasa.\n- Muntah berulang atau tidak mau makan lebih dari beberapa kali jadwal dengan kondisi tubuh menurun.\n\nKalau ragu, foto kondisinya lalu hubungi kami lewat WhatsApp."
+      }
+    ]
+  }
+}
