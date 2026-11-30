@@ -10,8 +10,8 @@ import type { KontenBeranda, Media, SettingsPublik, Snake, UlarAdmin, UlarInput,
 import type { HasilSimpan, Repo } from "./types";
 
 /**
- * Implementasi Supabase. BELUM DIUJI terhadap project nyata (belum ada project, 2026-11-30):
- * ditulis mengikuti skema di supabase/migrations dan interface Repo yang sama dengan mock.
+ * Implementasi Supabase. Diuji end-to-end terhadap project nyata (kelompok H, 2026-11-30): login admin,
+ * tambah ular + upload, katalog, sembunyikan, hapus. Interface Repo sama dengan mock.
  */
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -32,6 +32,16 @@ export async function klienAdmin() {
       },
     },
   });
+}
+
+/** Nama berkas di bucket `media` dari URL publik Supabase (url lain, mis. foto demo, diabaikan). */
+function namaDiBucket(url: string): string | null {
+  const i = url.indexOf("/storage/v1/object/public/media/");
+  return i < 0 ? null : decodeURIComponent(url.slice(i + "/storage/v1/object/public/media/".length).split("?")[0]);
+}
+async function hapusBerkas(db: Awaited<ReturnType<typeof klienAdmin>>, urls: string[]) {
+  const nama = urls.map(namaDiBucket).filter((n): n is string => !!n);
+  if (nama.length) await db.storage.from("media").remove(nama);
 }
 
 function dengan(u: Snake, media: Media[], tx: Map<string, TransaksiAktif[]>): UlarAdmin {
@@ -101,7 +111,11 @@ export const supabaseRepo: Repo = {
       if (error?.code === "23505") return { ok: false, error: "Slug sudah dipakai ular lain", field: "slug" };
       return { ok: false, error: error?.message ?? "Gagal menyimpan" };
     }
+    const { data: lama } = await db.from("snake_media").select("url,poster_url").eq("snake_id", data.id);
     await db.from("snake_media").delete().eq("snake_id", data.id);
+    // berkas yang dibuang dari daftar media ikut dihapus dari Storage (supaya tidak menumpuk)
+    const dipakai = new Set(media.flatMap((m) => [m.url, m.poster_url].filter(Boolean) as string[]));
+    await hapusBerkas(db, (lama ?? []).flatMap((m) => [m.url, m.poster_url].filter(Boolean) as string[]).filter((u) => !dipakai.has(u)));
     if (media.length)
       await db.from("snake_media").insert(media.map((m, i) => ({ snake_id: data.id, tipe: m.tipe, url: m.url, poster_url: m.poster_url, urutan: i })));
     return { ok: true, id: data.id, slug };
@@ -115,7 +129,10 @@ export const supabaseRepo: Repo = {
   },
   async hapusUlar(id) {
     // orders.snake_id tidak cascade → ular yang punya transaksi gagal dihapus (hanya bisa disembunyikan)
-    const { error } = await (await klienAdmin()).from("snakes").delete().eq("id", id);
+    const db = await klienAdmin();
+    const { data: lama } = await db.from("snake_media").select("url,poster_url").eq("snake_id", id);
+    const { error } = await db.from("snakes").delete().eq("id", id);
+    if (!error) await hapusBerkas(db, (lama ?? []).flatMap((m) => [m.url, m.poster_url].filter(Boolean) as string[]));
     return error ? { ok: false, error: error.code === "23503" ? "Ular ini sudah punya transaksi. Sembunyikan saja." : error.message } : { ok: true };
   },
   async duplikatUlar(id): Promise<HasilSimpan> {
