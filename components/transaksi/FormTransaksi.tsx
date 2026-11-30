@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { buatPesanan } from "@/app/(toko)/order/aksi";
 import { formatRupiah } from "@/lib/format";
 import { biayaMakanSaatKedaluwarsa, hitungDP, simulasiBiayaMakan } from "@/lib/hitung/biaya";
+import { KOTA } from "@/lib/hitung/kota";
 import { hitungOngkir, kgDibulatkan } from "@/lib/hitung/ongkir";
 import type { TipeOrder } from "@/lib/hitung/types";
 import type { FormInfo } from "@/lib/repo/transaksi";
@@ -24,9 +25,12 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
   const [gal, setGal] = useState<Gal>({});
   const [proses, setProses] = useState(false);
   const [dariLokasi, setDariLokasi] = useState(false);
+  const [kotaManual, setKotaManual] = useState(false);
   const ubah = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF((s) => ({ ...s, [k]: e.target.value }));
 
   const w = wilayah.find((x) => x.provinsi === f.provinsi);
+  const daftarKota = KOTA[f.provinsi] ?? null;
+  const pakaiPilihan = !!daftarKota && !kotaManual;
   const kg = kgDibulatkan(ular.berat_gram);
   const ongkir = w?.tarif != null ? hitungOngkir(ular.berat_gram, w.tarif) : null;
   const persen = tipe === "po" ? set.po_dp_persen : tipe === "booking" ? dp : null;
@@ -72,19 +76,22 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
           <li className="text-mocha-700"><span className="font-display text-xl italic">2</span> Pembayaran</li>
         </ol>
 
-        <TombolLokasi onHasil={(h) => { setF((s) => ({ ...s, alamat: h.alamat || s.alamat, kota: h.kota || s.kota, kode_pos: h.kode_pos || s.kode_pos, provinsi: h.provinsi ?? s.provinsi })); setDariLokasi(true); }} />
+        <TombolLokasi onHasil={(h) => {
+          const prov = h.provinsi ?? f.provinsi;
+          const norm = (x: string) => x.toLowerCase().replace(/\s+/g, " ").trim();
+          const cocok = (KOTA[prov] ?? []).find((k) => norm(k) === norm(h.kota));
+          setKotaManual(!!h.kota && !cocok);
+          setF((s) => ({ ...s, alamat: h.alamat || s.alamat, kota: cocok ?? (h.kota || s.kota), kode_pos: h.kode_pos || s.kode_pos, provinsi: prov }));
+          setDariLokasi(true);
+        }} />
         {dariLokasi && <p className="-mt-2 rounded-[18px] bg-linen px-4 py-3 text-[13px] text-mocha-900">Cek dulu alamatnya. Lokasi dari GPS sering kurang tepat di level jalan, tambahkan nomor rumah atau patokan.</p>}
 
         <Kolom label="Nama lengkap" error={gal.nama}><input className={kelasInput(gal.nama)} value={f.nama} onChange={ubah("nama")} autoComplete="name" /></Kolom>
         <Kolom label="Nomor HP (WhatsApp)" error={gal.hp}><input className={kelasInput(gal.hp)} value={f.hp} onChange={ubah("hp")} inputMode="tel" autoComplete="tel" placeholder="08xx atau 62xx" /></Kolom>
         <Kolom label="Email (opsional)" error={gal.email}><input className={kelasInput(gal.email)} value={f.email} onChange={ubah("email")} type="email" autoComplete="email" /></Kolom>
         <Kolom label="Alamat lengkap" error={gal.alamat} hint="Jalan, nomor rumah, RT/RW, patokan."><textarea className={kelasTeks(gal.alamat)} rows={3} value={f.alamat} onChange={ubah("alamat")} autoComplete="street-address" /></Kolom>
-        <div className="grid grid-cols-[1fr_120px] gap-3">
-          <Kolom label="Kota/kabupaten" error={gal.kota}><input className={kelasInput(gal.kota)} value={f.kota} onChange={ubah("kota")} autoComplete="address-level2" /></Kolom>
-          <Kolom label="Kode pos" error={gal.kode_pos}><input className={kelasInput(gal.kode_pos)} value={f.kode_pos} onChange={ubah("kode_pos")} inputMode="numeric" maxLength={5} autoComplete="postal-code" /></Kolom>
-        </div>
         <Kolom label="Wilayah pengiriman" error={gal.provinsi}>
-          <select className={kelasInput(gal.provinsi)} value={f.provinsi} onChange={ubah("provinsi")}>
+          <select className={kelasInput(gal.provinsi)} value={f.provinsi} onChange={(e) => { setF((s) => ({ ...s, provinsi: e.target.value, kota: "" })); setKotaManual(false); }}>
             <option value="">Pilih provinsi</option>
             {(["jawa", "luar_jawa"] as const).map((p) => (
               <optgroup key={p} label={p === "jawa" ? "Pulau Jawa" : "Luar Pulau Jawa"}>
@@ -93,6 +100,20 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
             ))}
           </select>
         </Kolom>
+        <div className="grid grid-cols-[1fr_112px] gap-3">
+          <Kolom label="Kota/kabupaten" error={gal.kota}>
+            {pakaiPilihan ? (
+              <select className={kelasInput(gal.kota)} value={f.kota} onChange={(e) => { if (e.target.value === "__lain") { setKotaManual(true); setF((s) => ({ ...s, kota: "" })); } else setF((s) => ({ ...s, kota: e.target.value })); }}>
+                <option value="">Pilih kota/kabupaten</option>
+                {daftarKota!.map((k) => <option key={k} value={k}>{k}</option>)}
+                <option value="__lain">Lainnya, ketik sendiri</option>
+              </select>
+            ) : (
+              <input className={kelasInput(gal.kota)} value={f.kota} onChange={ubah("kota")} autoComplete="address-level2" placeholder={f.provinsi ? "Ketik kota/kabupaten" : "Pilih provinsi dulu"} />
+            )}
+          </Kolom>
+          <Kolom label="Kode pos" error={gal.kode_pos}><input className={kelasInput(gal.kode_pos)} value={f.kode_pos} onChange={ubah("kode_pos")} inputMode="numeric" maxLength={5} autoComplete="postal-code" /></Kolom>
+        </div>
 
         {tipe === "booking" && (
           <fieldset className="flex flex-col gap-3">
