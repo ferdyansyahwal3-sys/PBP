@@ -63,3 +63,6 @@
 - **Popup ular dibuang.** Klik kartu/kapsul = pindah ke halaman khusus `/ular/[slug]` ala referensi Ferdy (gambar `images/1.jpg` di sesi): tombol kembali + bagikan bulat, galeri dengan **kolom thumbnail vertikal di kiri**, nama, status, harga, 4 kotak spesifikasi (jenis kelamin, usia, berat, asal), badge, "Tentang ular ini", 3 tombol (bar tempel di HP). Isinya hanya tentang ular itu: "Ular lain" dan breadcrumb dibuang.
 - **Hiasan latar halus** (permintaan Ferdy, menggantikan larangan "hanya hiasan dari file" di DESIGN §7 untuk kasus ini): garis tipis daun dan ular, opasitas ±13%, di tepi saja, `components/Hiasan.tsx`. Dipakai: hero Beranda (daun kanan), katalog (daun kiri desktop, ular kanan-bawah), halaman ular (daun kanan-atas). Tidak boleh ditambah lebih ramai.
 - Catatan: cache browser Playwright hilang dari mesin ini; ronde ini diverifikasi lewat browser pane bawaan (375 dan 1280). Skrip `scripts/uji/*.mjs` perlu `npx playwright install chromium` (unduh ±150 MB) untuk dijalankan lagi; skrip revisi sudah disesuaikan tapi belum dijalankan ulang.
+
+## Push Fase 1
+2026-11-30: Ferdy acc Fase 1; main di-push ke origin (ferdyansyahwal3-sys/PBP), commit terakhir 9753e10.
