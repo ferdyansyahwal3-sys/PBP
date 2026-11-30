@@ -1,0 +1,28 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const MENU = [
+  { href: "/", label: "Beranda" },
+  { href: "/katalog", label: "Katalog" },
+];
+
+/** Menu header desktop; item aktif = garis bawah 1px (satu-satunya garis bawah yang boleh, DESIGN §7.1). */
+export function MenuAktif() {
+  const path = usePathname();
+  const aktif = (h: string) => (h === "/" ? path === "/" : path.startsWith(h) || (h === "/katalog" && path.startsWith("/ular")));
+  return (
+    <nav aria-label="Menu utama" className="flex items-center gap-8 text-[15px]">
+      {MENU.map((m) => (
+        <Link
+          key={m.href}
+          href={m.href}
+          aria-current={aktif(m.href) ? "page" : undefined}
+          className={`py-1.5 ${aktif(m.href) ? "border-b border-mocha-900 font-medium text-mocha-900" : "tautan text-mocha-700"}`}
+        >
+          {m.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}

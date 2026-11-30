@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBP Konsep 4, desktop</title>
+<!-- Acuan desain PBP (PBP Konsep 4, desktop). Data ular di sini contoh. Logo diambil dari ../logo-pbp.webp (aset/logo-pbp.webp di repo). -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+*{box-sizing:border-box}
+a{color:#553714;text-decoration:none}a:hover{color:#8E6D4E}
+button{font:inherit;cursor:pointer}
+input::placeholder{color:#9A8068}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid #8E6D4E;outline-offset:2px}
+.noscroll::-webkit-scrollbar{display:none}
+</style>
+
+</head>
+<body>
+<div style="min-height:100vh;background:radial-gradient(35% 18% at 100% 34%, rgba(234,214,180,0.45) 0%, rgba(234,214,180,0) 70%),radial-gradient(35% 18% at 0% 58%, rgba(235,222,206,0.65) 0%, rgba(235,222,206,0) 70%),radial-gradient(45% 14% at 60% 100%, rgba(224,206,178,0.5) 0%, rgba(224,206,178,0) 70%),#FFFFFF;color:#553714;font-family:'Jost',system-ui,sans-serif">
+<header style="max-width:1280px;margin:0 auto;padding:26px 40px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+<a href="#" aria-label="Presiden Ball Phyton, beranda" style="flex:1 1 180px;display:flex"><img src="../logo-pbp.webp" alt="PBP" style="height:34px;width:auto;display:block"></a>
+<nav aria-label="Menu utama" style="display:flex;gap:32px;flex-wrap:wrap;font-size:15px"><a href="#" style="padding:6px 0;color:#755234">Beranda</a><a href="#" aria-current="page" style="padding:6px 0;font-weight:500;border-bottom:1px solid #553714">Katalog</a><a href="#" style="padding:6px 0;color:#755234">Kalkulator gen</a><a href="#" style="padding:6px 0;color:#755234">Perawatan</a><a href="#" style="padding:6px 0;color:#755234">FAQ</a></nav>
+<div style="flex:1 1 180px;display:flex;justify-content:flex-end;align-items:center;gap:20px">
+<a href="#" style="font-size:15px">Lacak pesanan</a>
+<a href="#" style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg, #7A5636 0%, #553714 100%);color:#FBF3E4"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8.5 19z"></path></svg>Chat WA</a>
+</div>
+</header>
+
+<section style="padding:8px 24px 0">
+<div style="position:relative;overflow:hidden;max-width:1360px;margin:0 auto;border-radius:44px;background:radial-gradient(50% 80% at 100% 0%, #F6E2BC 0%, rgba(246,226,188,0) 70%),radial-gradient(45% 80% at 0% 100%, #3E260C 0%, rgba(62,38,12,0) 70%),linear-gradient(115deg, #553714 0%, #6E4B2B 34%, #9C7D58 62%, #D9BF93 100%);padding:72px 64px 72px 72px;display:flex;gap:56px;align-items:center;flex-wrap:wrap">
+<span aria-hidden="true" style="position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:999px;border:1px solid rgba(255,253,249,0.45)"></span>
+<span aria-hidden="true" style="position:absolute;right:-40px;top:-60px;width:360px;height:360px;border-radius:999px;border:1px solid rgba(255,253,249,0.35)"></span>
+<div style="position:relative;flex:1.05 1 440px;display:flex;flex-direction:column;gap:26px">
+<span style="font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#E0D1BA">Captive bred · garansi hidup</span>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:88px;line-height:0.95;font-weight:500;letter-spacing:-1.5px;color:#FBF3E4">Ball python pilihan, <em style="font-style:italic;color:#F2CF98">langsung dari breeder.</em></h1>
+<p style="margin:0;font-size:18px;line-height:1.7;color:#EBDECE;max-width:430px">Order langsung, booking dengan DP, atau PO anakan berikutnya. Status setiap ular selalu terbaru.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#katalog-mo" style="font-size:16px;font-weight:500;padding:17px 32px;border-radius:999px;background:#FBF3E4;color:#553714">Lihat yang ready</a>
+<a href="#" style="font-size:16px;font-weight:500;padding:17px 30px;border-radius:999px;background:rgba(255,253,249,0.12);border:1px solid rgba(255,253,249,0.35);color:#FBF3E4">Cara booking</a>
+</div>
+</div>
+<div style="position:relative;flex:1 1 440px;padding:36px 0 0 36px">
+<div style="background:rgba(255,253,249,0.72);border:1px solid rgba(255,255,255,0.85);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-radius:36px;padding:12px;box-shadow:0 24px 50px rgba(60,36,12,0.22)">
+<div style="aspect-ratio:5/4;border-radius:26px;background:linear-gradient(165deg, #F8ECD5 0%, #E3C79A 60%, #C9A26E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:rgba(85,55,20,0.4)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size:13px;letter-spacing:1px">Foto ular unggulan</span></div>
+<div style="padding:18px 12px 8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#755234">Unggulan minggu ini</span><span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:600;line-height:1;color:#553714">Banana Clown</span></div>
+<a href="#" style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;padding:8px 8px 8px 20px;border-radius:999px;background:linear-gradient(135deg, #7A5636 0%, #553714 100%);color:#FBF3E4">Rp3.500.000<span style="width:40px;height:40px;border-radius:999px;background:#FBF3E4;color:#553714;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+</div>
+</div>
+<div style="position:absolute;top:0;left:0;background:rgba(255,253,249,0.72);border:1px solid rgba(255,255,255,0.85);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-radius:22px;padding:12px 18px 12px 12px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 30px rgba(60,36,12,0.18)">
+<span style="width:50px;height:50px;border-radius:14px;background:linear-gradient(150deg, #EFE2CC 0%, #C9A57A 100%)"></span>
+<div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:12px;color:#755234">Baru masuk</span><span style="font-size:15px;font-weight:500;color:#553714">Pastel Enchi</span><span style="font-size:14px;font-weight:600;color:#553714">Rp2.200.000</span></div>
+</div>
+</div>
+</div>
+</section>
+
+
+<main id="katalog-mo" style="max-width:1280px;margin:0 auto;padding:104px 40px 40px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px">
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#755234">Koleksi</span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:64px;font-weight:500;line-height:0.95;letter-spacing:-0.5px">Katalog</h2></div>
+<div style="position:relative;flex:0 1 360px">
+<label for="cari-mo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Cari ular</label>
+<span style="position:absolute;left:18px;top:15px;color:#755234"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+<input id="cari-mo" type="search" placeholder="Cari morph atau nama" style="width:100%;height:50px;border-radius:999px;border:1px solid #E0D1BA;background:#FFFDF9;padding:0 20px 0 48px;font:inherit;font-size:15px;color:#553714">
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:36px">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" aria-pressed="true" style="flex:none;font-size:15px;font-weight:500;padding:10px 20px;border-radius:999px;border:1px solid #553714;background:linear-gradient(135deg, #7A5636 0%, #553714 100%);color:#FBF3E4">Semua 24</button><button type="button" style="flex:none;font-size:15px;padding:10px 20px;border-radius:999px;border:1px solid #E0D1BA;background:#FFFDF9;color:#553714">Ready 16</button><button type="button" style="flex:none;font-size:15px;padding:10px 20px;border-radius:999px;border:1px solid #E0D1BA;background:#FFFDF9;color:#553714">PO 3</button><button type="button" style="flex:none;font-size:15px;padding:10px 20px;border-radius:999px;border:1px solid #E0D1BA;background:#FFFDF9;color:#553714">Dibooking 2</button><button type="button" style="flex:none;font-size:15px;padding:10px 20px;border-radius:999px;border:1px solid #E0D1BA;background:#FFFDF9;color:#553714">Sold 3</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" style="display:flex;align-items:center;gap:8px;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid #E0D1BA;background:#FFFDF9;color:#553714">Jenis kelamin<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><button type="button" style="display:flex;align-items:center;gap:8px;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid #E0D1BA;background:#FFFDF9;color:#553714">Morph<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><button type="button" style="display:flex;align-items:center;gap:8px;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid #E0D1BA;background:#FFFDF9;color:#553714">Harga<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><button type="button" style="display:flex;align-items:center;gap:8px;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid #E0D1BA;background:#FFFDF9;color:#553714">Terbaru<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:44px 24px">
+
+<a href="#" style="display:flex;flex-direction:column;gap:14px;color:#553714;opacity:1">
+<div style="position:relative;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(170deg, #F3E6CF 0%, #D9BC8C 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(85,55,20,0.38);filter:none">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span>
+<span style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.86);color:#553714"><span style="width:7px;height:7px;border-radius:999px;background:#5B6A36"></span>Ready</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 2px">
+<h3 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;line-height:1.05">Banana Clown</h3>
+<p style="margin:0;font-size:14px;color:#755234">Jantan · 450 g · het Pied</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+<span style="font-size:17px;font-weight:600;letter-spacing:0.2px">Rp3.500.000</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#755234">Detail<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</div>
+</a>
+
+
+<a href="#" style="display:flex;flex-direction:column;gap:14px;color:#553714;opacity:1">
+<div style="position:relative;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(170deg, #EFE2CC 0%, #C9A57A 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(85,55,20,0.38);filter:none">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span>
+<span style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.86);color:#553714"><span style="width:7px;height:7px;border-radius:999px;background:#5B6A36"></span>Ready</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 2px">
+<h3 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;line-height:1.05">Pastel Enchi</h3>
+<p style="margin:0;font-size:14px;color:#755234">Betina · 620 g · Ko-dominan</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+<span style="font-size:17px;font-weight:600;letter-spacing:0.2px">Rp2.200.000</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#755234">Detail<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</div>
+</a>
+
+
+<a href="#" style="display:flex;flex-direction:column;gap:14px;color:#553714;opacity:1">
+<div style="position:relative;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(170deg, #F7F1E8 0%, #DCCDB8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(85,55,20,0.38);filter:none">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span>
+<span style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.86);color:#553714"><span style="width:7px;height:7px;border-radius:999px;background:#553714"></span>Dibooking</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 2px">
+<h3 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;line-height:1.05">Pied</h3>
+<p style="margin:0;font-size:14px;color:#755234">Betina · 380 g · Resesif</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+<span style="font-size:17px;font-weight:600;letter-spacing:0.2px">Rp4.800.000</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#755234">Detail<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</div>
+</a>
+
+
+<a href="#" style="display:flex;flex-direction:column;gap:14px;color:#553714;opacity:1">
+<div style="position:relative;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(170deg, #F2ECE2 0%, #CDBFA8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(85,55,20,0.38);filter:none">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span>
+<span style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.86);color:#553714"><span style="width:7px;height:7px;border-radius:999px;background:#8A5422"></span>PO · Januari</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 2px">
+<h3 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;line-height:1.05">Mojave Lesser</h3>
+<p style="margin:0;font-size:14px;color:#755234">Jantan · Estimasi Jan · BEL</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+<span style="font-size:17px;font-weight:600;letter-spacing:0.2px">Rp6.500.000</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#755234">Detail<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</div>
+</a>
+
+
+<a href="#" style="display:flex;flex-direction:column;gap:14px;color:#553714;opacity:1">
+<div style="position:relative;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(170deg, #E6D3BA 0%, #A98563 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(85,55,20,0.38);filter:none">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span>
+<span style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.86);color:#553714"><span style="width:7px;height:7px;border-radius:999px;background:#755234"></span>Diproses</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 2px">
+<h3 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;line-height:1.05">Clown</h3>
+<p style="margin:0;font-size:14px;color:#755234">Jantan · 410 g · Resesif</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+<span style="font-size:17px;font-weight:600;letter-spacing:0.2px">Rp2.900.000</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#755234">Detail<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</div>
+</a>
+
+
+<a href="#" style="display:flex;flex-direction:column;gap:14px;color:#553714;opacity:1">
+<div style="position:relative;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(170deg, #F6E7CC 0%, #DDB98A 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(85,55,20,0.38);filter:none">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span>
+<span style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.86);color:#553714"><span style="width:7px;height:7px;border-radius:999px;background:#5B6A36"></span>Ready</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 2px">
+<h3 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;line-height:1.05">Albino</h3>
+<p style="margin:0;font-size:14px;color:#755234">Betina · 500 g · Resesif</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+<span style="font-size:17px;font-weight:600;letter-spacing:0.2px">Rp2.400.000</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#755234">Detail<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</div>
+</a>
+
+
+<a href="#" style="display:flex;flex-direction:column;gap:14px;color:#553714;opacity:1">
+<div style="position:relative;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(170deg, #EDE1CB 0%, #BFA27E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(85,55,20,0.38);filter:none">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span>
+<span style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.86);color:#553714"><span style="width:7px;height:7px;border-radius:999px;background:#5B6A36"></span>Ready</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 2px">
+<h3 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;line-height:1.05">Yellowbelly</h3>
+<p style="margin:0;font-size:14px;color:#755234">Betina · 540 g · het Clown</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+<span style="font-size:17px;font-weight:600;letter-spacing:0.2px">Rp1.750.000</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#755234">Detail<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</div>
+</a>
+
+
+<a href="#" style="display:flex;flex-direction:column;gap:14px;color:#553714;opacity:0.55">
+<div style="position:relative;aspect-ratio:4/5;border-radius:22px;background:linear-gradient(170deg, #EFE3CD 0%, #C8AA80 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(85,55,20,0.38);filter:grayscale(1)">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span>
+<span style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,0.86);color:#553714"><span style="width:7px;height:7px;border-radius:999px;background:#9A8B76"></span>Sold</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 2px">
+<h3 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;line-height:1.05">Super Pastel</h3>
+<p style="margin:0;font-size:14px;color:#755234">Betina · 700 g · Ko-dominan</p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+<span style="font-size:17px;font-weight:600;letter-spacing:0.2px">Rp3.100.000</span>
+<span style="display:flex;align-items:center;gap:6px;font-size:14px;color:#755234">Detail<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</div>
+</a>
+
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:56px">
+<p style="margin:0;font-size:14px;color:#755234">Menampilkan 8 dari 24 ular</p>
+<button type="button" style="font-size:16px;font-weight:500;padding:15px 40px;border-radius:999px;border:1px solid #553714;background:transparent;color:#553714">Muat lagi</button>
+</div>
+</main>
+
+<section style="padding:72px 24px 0">
+<div style="position:relative;overflow:hidden;max-width:1360px;margin:0 auto;border-radius:44px;background:radial-gradient(55% 90% at 0% 0%, #FBEBCA 0%, rgba(251,235,202,0) 70%),radial-gradient(55% 90% at 100% 100%, #684B2D 0%, rgba(104,75,45,0) 75%),linear-gradient(125deg, #F3DFB8 0%, #C9AE84 42%, #AB9065 64%, #765939 100%);padding:80px 72px;display:flex;gap:56px;flex-wrap:wrap;align-items:center">
+<span aria-hidden="true" style="position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:999px;border:1px solid rgba(255,253,249,0.45)"></span>
+<span aria-hidden="true" style="position:absolute;right:-40px;top:-60px;width:360px;height:360px;border-radius:999px;border:1px solid rgba(255,253,249,0.35)"></span>
+<div style="position:relative;flex:1 1 360px;display:flex;flex-direction:column;gap:22px">
+<span style="font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#755234">Cara beli</span>
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:68px;font-weight:500;line-height:0.95;color:#553714">Tiga langkah, <em style="font-style:italic">tanpa ribet</em>.</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#5E3F1F;max-width:380px">Dari pilih ular sampai ular tiba di rumah, semuanya bisa dipantau dari web.</p>
+<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+<a href="#" style="font-size:16px;font-weight:500;padding:16px 28px;border-radius:999px;background:linear-gradient(135deg, #7A5636 0%, #553714 100%);color:#FBF3E4">Baca aturan booking</a>
+<a href="#" style="display:flex;align-items:center;gap:8px;font-size:16px;color:#553714;padding:16px 4px">Tanya via WA<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+<div style="position:relative;flex:1.25 1 480px;display:flex;flex-direction:column;gap:16px">
+<div style="margin-left:0px;border-radius:28px;padding:22px 28px;background:rgba(255,253,249,0.8);border:1px solid rgba(255,255,255,0.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 40px rgba(85,55,20,0.16);display:flex;gap:22px;align-items:center">
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:56px;font-style:italic;font-weight:500;line-height:1;color:#8E6D4E;flex:none">01</span>
+<div style="display:flex;flex-direction:column;gap:4px"><h3 style="margin:0;font-size:19px;font-weight:500;color:#553714">Pilih ular</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#6A4A2E">Order langsung, booking dengan DP mulai 30%, atau PO ular yang belum tersedia.</p></div>
+</div>
+<div style="margin-left:56px;border-radius:28px;padding:22px 28px;background:rgba(255,253,249,0.8);border:1px solid rgba(255,255,255,0.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 40px rgba(85,55,20,0.16);display:flex;gap:22px;align-items:center">
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:56px;font-style:italic;font-weight:500;line-height:1;color:#8E6D4E;flex:none">02</span>
+<div style="display:flex;flex-direction:column;gap:4px"><h3 style="margin:0;font-size:19px;font-weight:500;color:#553714">Transfer dan upload bukti</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#6A4A2E">Ular dikunci untukmu 24 jam sambil menunggu pembayaran.</p></div>
+</div>
+<div style="margin-left:112px;border-radius:28px;padding:22px 28px;background:rgba(255,253,249,0.8);border:1px solid rgba(255,255,255,0.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 40px rgba(85,55,20,0.16);display:flex;gap:22px;align-items:center">
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:56px;font-style:italic;font-weight:500;line-height:1;color:#8E6D4E;flex:none">03</span>
+<div style="display:flex;flex-direction:column;gap:4px"><h3 style="margin:0;font-size:19px;font-weight:500;color:#553714">Lacak sampai tiba</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#6A4A2E">Cek status dan resi pakai kode pesanan, tanpa perlu akun.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="max-width:1280px;margin:0 auto;padding:40px 40px 44px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;font-size:15px">
+<div style="display:flex;align-items:center;gap:14px"><img src="../logo-pbp.webp" alt="PBP" style="height:24px;width:auto"><span style="color:#755234">© 2026 Presiden Ball Phyton</span></div>
+<nav aria-label="Tautan bawah" style="display:flex;gap:24px;flex-wrap:wrap"><a href="#">Lacak pesanan</a><a href="#">FAQ</a><a href="#">Aturan booking</a><a href="#">WA 0822-4183-4495</a><a href="#">Instagram</a></nav>
+</footer>
+</div>
+</body>
+</html>

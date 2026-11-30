@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id" data-tema="konsep3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBP · Pratinjau token & komponen (DESIGN.md v1.0)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mocha-900:#553714;--mocha-800:#7A5636;--mocha-700:#755234;--mocha-500:#8E6D4E;--taupe:#B59A7C;--sand:#E0D1BA;--linen:#EBDECE;
+  --krem:#FBF3E4;--putih:#FFFDF9;--emas:#F2CF98;--zaitun:#5B6A36;--karamel:#8A5422;--bata:#A3402E;--sold:#9A8B76;
+  --g-tombol:linear-gradient(135deg,#7A5636 0%,#553714 100%);
+  --g-kapsul-a:linear-gradient(180deg,#8E6D4E 0%,#B59A7C 50%,#E0D1BA 100%);
+  --g-kapsul-b:linear-gradient(180deg,#EBDECE 0%,#C7AE98 50%,#755234 100%);
+  --g-foto-kosong:linear-gradient(170deg,#F3E6CF 0%,#D9BC8C 100%);
+  --g-foto-unggulan:linear-gradient(165deg,#F8ECD5 0%,#E3C79A 60%,#C9A26E 100%);
+  --g-hero-k4:radial-gradient(50% 80% at 100% 0%,#F6E2BC 0%,rgba(246,226,188,0) 70%),radial-gradient(45% 80% at 0% 100%,#3E260C 0%,rgba(62,38,12,0) 70%),linear-gradient(115deg,#553714 0%,#6E4B2B 34%,#9C7D58 62%,#D9BF93 100%);
+  --g-cara-beli:radial-gradient(55% 90% at 0% 0%,#FBEBCA 0%,rgba(251,235,202,0) 70%),radial-gradient(55% 90% at 100% 100%,#684B2D 0%,rgba(104,75,45,0) 75%),linear-gradient(125deg,#F3DFB8 0%,#C9AE84 42%,#AB9065 64%,#765939 100%);
+  --latar-dasar:#FBF3E4;
+  --latar:linear-gradient(180deg,#FBF3E4 0%,#F6EDDF 45%,#FBF3E4 100%);
+  --header-garis:1px solid #E0D1BA;
+  --serif:'Cormorant Garamond',Georgia,serif;
+}
+[data-tema="konsep4"]{
+  --latar-dasar:#FFFFFF;
+  --latar:radial-gradient(35% 18% at 100% 34%,rgba(234,214,180,.45) 0%,rgba(234,214,180,0) 70%),radial-gradient(35% 18% at 0% 58%,rgba(235,222,206,.65) 0%,rgba(235,222,206,0) 70%),radial-gradient(45% 14% at 60% 100%,rgba(224,206,178,.5) 0%,rgba(224,206,178,0) 70%),#FFFFFF;
+  --header-garis:0 none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--latar-dasar);color:var(--mocha-900);font-family:'Jost',system-ui,sans-serif;transition:none}
+a{color:var(--mocha-900);text-decoration:none}a:hover{color:var(--mocha-500)}
+button{font:inherit;cursor:pointer}
+input::placeholder{color:#9A8068}
+:is(input,button,a):focus-visible{outline:2px solid var(--mocha-500);outline-offset:2px}
+.noscroll::-webkit-scrollbar{display:none}
+.wrap{background:var(--latar);min-height:100vh}
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,253,249,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--sand);padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px}
+.bar b{font-weight:600}
+.bar button{padding:8px 18px;border-radius:999px;border:1px solid var(--sand);background:var(--putih);color:var(--mocha-900);font-size:14px}
+.bar button[aria-pressed="true"]{background:var(--g-tombol);color:var(--krem);border-color:var(--mocha-900)}
+main{max-width:1280px;margin:0 auto;padding:40px 40px 96px;display:flex;flex-direction:column;gap:72px}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--mocha-700)}
+h2.s{margin:8px 0 0;font-family:var(--serif);font-size:44px;font-weight:500;line-height:.98}
+.note{font-size:14px;color:var(--mocha-700);margin:8px 0 0;max-width:640px;line-height:1.6}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:24px}
+.sw div{border-radius:18px;border:1px solid var(--sand);background:var(--putih);overflow:hidden;font-size:13px}
+.sw i{display:block;height:64px}
+.sw span{display:block;padding:10px 12px}.sw span b{display:block;font-weight:600;font-size:14px}
+.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;padding:17px 32px;border-radius:999px;background:var(--g-tombol);color:var(--krem)}
+.btn:hover{color:var(--krem)}
+.btn.out{background:transparent;border:1px solid var(--mocha-900);color:var(--mocha-900);padding:15px 40px}
+.btn.krem{background:var(--krem);color:var(--mocha-900)}
+.btn.ghost{background:rgba(255,253,249,.12);border:1px solid rgba(255,253,249,.35);color:var(--krem);padding:17px 30px}
+.pil{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,253,249,.86);color:var(--mocha-900)}
+.pil u{width:7px;height:7px;border-radius:999px;display:inline-block}
+.chip{font-size:15px;padding:10px 20px;border-radius:999px;border:1px solid var(--sand);background:var(--putih);color:var(--mocha-900)}
+.chip[aria-pressed="true"]{font-weight:500;border-color:var(--mocha-900);background:var(--g-tombol);color:var(--krem)}
+.drop{display:inline-flex;gap:8px;align-items:center;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid var(--sand);background:var(--putih)}
+.in{width:100%;height:50px;border-radius:999px;border:1px solid var(--sand);background:var(--putih);padding:0 20px;font:inherit;font-size:15px;color:var(--mocha-900)}
+.in.err{border-color:var(--bata)}
+label.l{display:block;font-size:14px;font-weight:500;margin-bottom:8px}
+.kartu{display:flex;flex-direction:column;gap:14px;color:var(--mocha-900)}
+.kartu .foto{position:relative;aspect-ratio:4/5;border-radius:22px;background:var(--g-foto-kosong);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(85,55,20,.38)}
+.kartu .foto .pil{position:absolute;top:12px;left:12px}
+.kartu h3{margin:0;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.05}
+.kartu p{margin:0;font-size:14px;color:var(--mocha-700)}
+.kartu .h{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.kartu .h b{font-size:17px;font-weight:600;letter-spacing:.2px}
+.kartu.sold{opacity:.55}.kartu.sold .foto{filter:grayscale(1)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:44px 24px;margin-top:32px}
+.kap{flex:1;height:360px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px 12px 32px;box-shadow:0 18px 40px rgba(85,55,20,.14)}
+.glass{background:rgba(255,253,249,.72);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%)}
+.hero4{position:relative;overflow:hidden;border-radius:44px;background:var(--g-hero-k4);padding:56px 56px;display:flex;gap:40px;flex-wrap:wrap;align-items:center}
+.hero4 .c{position:absolute;border-radius:999px;border:1px solid rgba(255,253,249,.45)}
+.cb{position:relative;overflow:hidden;border-radius:44px;background:var(--g-cara-beli);padding:56px;display:flex;gap:40px;flex-wrap:wrap;align-items:center}
+.step{border-radius:28px;padding:22px 28px;background:rgba(255,253,249,.8);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(18px);box-shadow:0 18px 40px rgba(85,55,20,.16);display:flex;gap:22px;align-items:center}
+.step em{font-family:var(--serif);font-size:56px;font-style:italic;font-weight:500;line-height:1;color:var(--mocha-500)}
+.step h4{margin:0;font-size:19px;font-weight:500}.step p{margin:4px 0 0;font-size:15px;line-height:1.55;color:#6A4A2E}
+.hp{width:390px;max-width:100%;border-radius:36px;border:1px solid var(--sand);overflow:hidden;position:relative;background:var(--latar-dasar);padding:0 0 110px}
+.nav{position:absolute;left:16px;right:16px;bottom:16px;height:76px;border-radius:999px;background:rgba(85,55,20,.86);backdrop-filter:blur(20px) saturate(140%);border:1px solid rgba(251,243,228,.2);box-shadow:0 16px 40px rgba(85,55,20,.25);display:flex;align-items:center;padding:8px}
+.nav a{flex:1;height:58px;display:flex;align-items:center;justify-content:center;color:var(--sand)}
+.nav a.on{flex:1.4;border-radius:999px;background:var(--krem);color:var(--mocha-900)}
+.tl{list-style:none;margin:0;padding:0 0 0 24px;position:relative}
+.tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--sand)}
+.tl li{position:relative;padding:0 0 18px}.tl li:before{content:"";position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:999px;background:var(--sand)}
+.tl li.now:before{background:var(--mocha-900);box-shadow:0 0 0 4px var(--linen)}
+.tl b{font-size:15px;font-weight:500;display:block}.tl small{font-size:13px;color:var(--mocha-700)}
+.adm{border:1px solid var(--sand);border-radius:28px;background:var(--krem);display:flex;overflow:hidden;min-height:340px}
+.adm aside{width:220px;background:var(--putih);border-right:1px solid var(--sand);padding:20px 16px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.adm aside a{height:44px;border-radius:999px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;color:var(--mocha-700)}
+.adm aside a.on{background:var(--g-tombol);color:var(--krem)}
+.adm section{flex:1;padding:24px;min-width:0}
+.angka{background:var(--putih);border:1px solid var(--sand);border-radius:22px;padding:20px}
+.angka small{font-size:13px;color:var(--mocha-700)}.angka b{display:block;font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:14px}th{font-weight:500;color:var(--mocha-700);text-align:left;padding:10px 12px;font-size:13px}td{padding:12px;border-top:1px solid var(--sand)}
+.type{display:grid;gap:18px;margin-top:24px}
+.type div{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--sand);padding-top:14px}
+.type small{flex:0 0 190px;font-size:13px;color:var(--mocha-700)}
+@media (max-width:760px){main{padding:24px 16px 64px}.hero4,.cb{padding:32px 24px;border-radius:32px}.adm aside{display:none}.type small{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar"><b>Pratinjau DESIGN.md v1.0</b><span>Tema:</span>
+<button type="button" id="t3" aria-pressed="true">Konsep 3</button><button type="button" id="t4" aria-pressed="false">Konsep 4</button>
+<span style="color:var(--mocha-700)">Data ular = placeholder tanpa foto asli.</span></div>
+<main>
+
+<section>
+<span class="eyebrow">1 · Warna</span><h2 class="s">Mocha &amp; beige</h2>
+<p class="note">Hex dari PRD §8.2, dicocokkan dengan file konsep. Tidak ada warna lain di UI.</p>
+<div class="sw" id="sw"></div>
+<div class="row" style="gap:16px">
+<div style="flex:1 1 220px"><div class="kap" style="height:140px;background:var(--g-tombol);border-radius:22px;color:var(--krem);justify-content:center;gap:0;padding:0">Gradasi tombol</div></div>
+<div style="flex:1 1 220px"><div class="kap" style="height:140px;background:var(--g-hero-k4);border-radius:22px;color:var(--krem);justify-content:center;padding:0;box-shadow:none">Hero Konsep 4</div></div>
+<div style="flex:1 1 220px"><div class="kap" style="height:140px;background:var(--g-cara-beli);border-radius:22px;color:var(--mocha-900);justify-content:center;padding:0;box-shadow:none">Cara beli</div></div>
+</div>
+</section>
+
+<section>
+<span class="eyebrow">2 · Tipografi</span><h2 class="s">Cormorant Garamond + Jost</h2>
+<div class="type">
+<div><small>Hero 92 / HP 52 · 500</small><span style="font-family:var(--serif);font-size:72px;line-height:.95;font-weight:500;letter-spacing:-1.5px">Ball python <em style="color:var(--mocha-500)">pilihan</em></span></div>
+<div><small>Judul bagian 64 / HP 44</small><span style="font-family:var(--serif);font-size:64px;line-height:.95;font-weight:500">Katalog</span></div>
+<div><small>Nama kartu 26 / HP 20 · 600</small><span style="font-family:var(--serif);font-size:26px;font-weight:600">Banana Clown</span></div>
+<div><small>Eyebrow 12 · tracking 3px</small><span class="eyebrow">Captive bred · garansi hidup</span></div>
+<div><small>Isi 18/1,7 · Jost 400</small><span style="font-size:18px;line-height:1.7;color:var(--mocha-700);max-width:520px">Order langsung, booking dengan DP, atau PO anakan berikutnya. Status setiap ular selalu terbaru.</span></div>
+<div><small>Harga 17 · Jost 600</small><b style="font-size:17px;font-weight:600;letter-spacing:.2px">Rp3.500.000</b></div>
+</div>
+</section>
+
+<section>
+<span class="eyebrow">3 · Tombol, chip, pil status, input</span><h2 class="s">Kapsul semua</h2>
+<div class="row"><a class="btn" href="#">Lihat yang ready</a><a class="btn out" href="#">Muat lagi</a>
+<a href="#" style="display:inline-flex;gap:8px;align-items:center;font-size:16px;padding:17px 8px">Cara booking <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="row" style="background:var(--g-hero-k4);padding:24px;border-radius:32px"><a class="btn krem" href="#">Lihat yang ready</a><a class="btn ghost" href="#">Cara booking</a></div>
+<div class="row"><button class="chip" aria-pressed="true">Semua 24</button><button class="chip">Ready 16</button><button class="chip">PO 3</button><button class="chip">Dibooking 2</button><button class="chip">Sold 3</button><span class="drop">Jenis kelamin ⌄</span><span class="drop">Morph ⌄</span></div>
+<div class="row" style="align-items:center"><span class="pil"><u style="background:var(--zaitun)"></u>Ready</span><span class="pil"><u style="background:var(--karamel)"></u>PO · Januari</span><span class="pil"><u style="background:var(--mocha-900)"></u>Dibooking · 12 hari</span><span class="pil"><u style="background:var(--mocha-700)"></u>Diproses</span><span class="pil"><u style="background:var(--sold)"></u>Sold</span></div>
+<div class="row"><div style="flex:1 1 260px"><label class="l" for="a">Nama lengkap</label><input id="a" class="in" placeholder="Nama sesuai KTP"></div><div style="flex:1 1 260px"><label class="l" for="b">No. HP</label><input id="b" class="in err" value="0822"><p style="margin:6px 0 0 6px;font-size:13px;color:var(--bata)">⚠ Nomor HP belum lengkap (format 08… atau 62…)</p></div></div>
+</section>
+
+<section>
+<span class="eyebrow">4 · Hero</span><h2 class="s">Konsep 3 dan Konsep 4</h2>
+<p class="note">Ganti tema di bar atas untuk latar halaman. Dua hero ditampilkan berdampingan, yang aktif ditentukan admin.</p>
+<div class="row" style="gap:40px;align-items:center;margin-top:32px">
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:22px">
+<span class="eyebrow">Captive bred · garansi hidup</span>
+<h1 style="margin:0;font-family:var(--serif);font-size:64px;line-height:.95;font-weight:500;letter-spacing:-1.5px">Ball python <em style="color:var(--mocha-500)">pilihan</em>, langsung dari breeder.</h1>
+<p style="margin:0;font-size:18px;line-height:1.7;color:var(--mocha-700);max-width:440px">Order langsung, booking dengan DP, atau PO anakan berikutnya.</p>
+<div><a class="btn" href="#">Lihat yang ready</a></div></div>
+<div style="flex:1 1 380px;display:flex;gap:20px;align-items:flex-start">
+<div class="kap" style="background:var(--g-kapsul-a);margin-top:40px"><span style="color:rgba(85,55,20,.35)">▣</span><span style="text-align:center"><span style="display:block;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1">Banana Clown</span><span style="font-size:13px;color:var(--mocha-700)">Rp3.500.000</span></span></div>
+<div class="kap" style="background:var(--g-kapsul-b);color:var(--krem)"><span style="color:rgba(85,55,20,.35)">▣</span><span style="text-align:center"><span style="display:block;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1">Pied</span><span style="font-size:13px;color:var(--linen)">Rp4.800.000</span></span></div>
+<div class="kap" style="background:var(--g-kapsul-a);margin-top:40px"><span style="color:rgba(85,55,20,.35)">▣</span><span style="text-align:center"><span style="display:block;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1">Pastel Enchi</span><span style="font-size:13px;color:var(--mocha-700)">Rp2.200.000</span></span></div>
+</div></div>
+
+<div class="hero4" style="margin-top:56px">
+<span class="c" style="right:-120px;top:-140px;width:520px;height:520px"></span><span class="c" style="right:-40px;top:-60px;width:360px;height:360px;border-color:rgba(255,253,249,.35)"></span>
+<div style="position:relative;flex:1.05 1 340px;display:flex;flex-direction:column;gap:24px">
+<span class="eyebrow" style="color:var(--linen)">Captive bred · garansi hidup</span>
+<h1 style="margin:0;font-family:var(--serif);font-size:60px;line-height:.95;font-weight:500;letter-spacing:-1.5px;color:var(--krem)">Ball python pilihan, <em style="color:var(--emas)">langsung dari breeder.</em></h1>
+<p style="margin:0;font-size:18px;line-height:1.7;color:var(--linen);max-width:430px">Order langsung, booking dengan DP, atau PO anakan berikutnya.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn krem" href="#">Lihat yang ready</a><a class="btn ghost" href="#">Cara booking</a></div></div>
+<div style="position:relative;flex:1 1 340px;padding:36px 0 0 36px">
+<div class="glass" style="border-radius:36px;padding:12px;box-shadow:0 24px 50px rgba(60,36,12,.22)">
+<div style="aspect-ratio:5/4;border-radius:26px;background:var(--g-foto-unggulan);display:flex;align-items:center;justify-content:center;color:rgba(85,55,20,.4);font-size:13px;letter-spacing:1px">Foto ular unggulan</div>
+<div style="padding:18px 12px 8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><span style="font-size:13px;color:var(--mocha-700);display:block">Unggulan minggu ini</span><span style="font-family:var(--serif);font-size:34px;font-weight:600;line-height:1">Banana Clown</span></div>
+<a class="btn" href="#" style="padding:8px 8px 8px 20px;gap:10px">Rp3.500.000<span style="width:40px;height:40px;border-radius:999px;background:var(--krem);color:var(--mocha-900);display:flex;align-items:center;justify-content:center">→</span></a></div></div>
+<div class="glass" style="position:absolute;top:0;left:0;border-radius:22px;padding:12px 18px 12px 12px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 30px rgba(60,36,12,.18)"><span style="width:50px;height:50px;border-radius:14px;background:linear-gradient(150deg,#EFE2CC,#C9A57A)"></span><div><span style="font-size:12px;color:var(--mocha-700);display:block">Baru masuk</span><b style="font-size:15px;font-weight:500;display:block">Pastel Enchi</b><b style="font-size:14px;font-weight:600">Rp2.200.000</b></div></div>
+</div></div>
+</section>
+
+<section>
+<span class="eyebrow">5 · Kartu ular 4:5</span><h2 class="s">Katalog</h2>
+<div class="grid3">
+<a class="kartu" href="#"><div class="foto"><span class="pil"><u style="background:var(--zaitun)"></u>Ready</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span></div><div><h3>Banana Clown</h3><p>Jantan · 450 g · het Pied</p><div class="h"><b>Rp3.500.000</b><span style="font-size:14px;color:var(--mocha-700)">Detail →</span></div></div></a>
+<a class="kartu" href="#"><div class="foto"><span class="pil"><u style="background:var(--karamel)"></u>PO · Januari</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span></div><div><h3>Mojave Lesser</h3><p>Jantan · Estimasi Jan · BEL</p><div class="h"><b>Rp6.500.000</b><span style="font-size:14px;color:var(--mocha-700)">Detail →</span></div></div></a>
+<a class="kartu sold" href="#"><div class="foto"><span class="pil"><u style="background:var(--sold)"></u>Sold</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span style="font-size:12px;letter-spacing:1px">Foto ular</span></div><div><h3>Super Pastel</h3><p>Betina · 700 g · Ko-dominan</p><div class="h"><b>Rp3.100.000</b><span style="font-size:14px;color:var(--mocha-700)">Detail →</span></div></div></a>
+</div>
+</section>
+
+<section>
+<span class="eyebrow">6 · Blok Cara beli</span><h2 class="s">Gradasi + kaca</h2>
+<div class="cb" style="margin-top:32px">
+<span class="c" style="position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:999px;border:1px solid rgba(255,253,249,.45)"></span>
+<div style="position:relative;flex:1 1 300px;display:flex;flex-direction:column;gap:22px"><span class="eyebrow">Cara beli</span>
+<h2 style="margin:0;font-family:var(--serif);font-size:56px;font-weight:500;line-height:.95">Tiga langkah, <em>tanpa ribet</em>.</h2>
+<p style="margin:0;font-size:17px;line-height:1.7;color:#5E3F1F;max-width:380px">Dari pilih ular sampai ular tiba di rumah, semuanya bisa dipantau dari web.</p>
+<div><a class="btn" href="#" style="padding:16px 28px">Baca aturan booking</a></div></div>
+<div style="position:relative;flex:1.25 1 340px;display:flex;flex-direction:column;gap:16px">
+<div class="step"><em>01</em><div><h4>Pilih ular</h4><p>Order langsung, booking dengan DP mulai 30%, atau PO.</p></div></div>
+<div class="step" style="margin-left:40px"><em>02</em><div><h4>Transfer dan upload bukti</h4><p>Ular dikunci untukmu 24 jam sambil menunggu pembayaran.</p></div></div>
+<div class="step" style="margin-left:80px"><em>03</em><div><h4>Lacak sampai tiba</h4><p>Cek status dan resi pakai kode pesanan, tanpa perlu akun.</p></div></div>
+</div></div>
+</section>
+
+<section>
+<span class="eyebrow">7 · HP 390px</span><h2 class="s">Header, hero HP, nav kapsul</h2>
+<div class="row" style="margin-top:32px;gap:32px">
+<div class="hp" id="hp">
+<header style="padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:var(--header-garis)"><img src="../logo-pbp.png" alt="PBP" style="height:28px;mix-blend-mode:multiply"><span style="width:44px;height:44px;border-radius:999px;border:1px solid var(--sand);background:var(--putih);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span></header>
+<div style="padding:32px 20px 0;display:flex;flex-direction:column;gap:16px"><span class="eyebrow" style="font-size:11px">Captive bred · garansi hidup</span>
+<h1 style="margin:0;font-family:var(--serif);font-size:52px;line-height:.95;font-weight:500;letter-spacing:-.8px">Ball python <em style="color:var(--mocha-500)">pilihan</em>, langsung dari breeder.</h1></div>
+<div style="padding:28px 20px 0;display:flex;gap:12px;align-items:flex-start">
+<div class="kap" style="height:210px;margin-top:24px;padding:16px 8px 18px;background:var(--g-kapsul-a)"><span style="color:rgba(85,55,20,.35)">▣</span><span style="text-align:center"><span style="display:block;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1">Banana Clown</span><span style="font-size:11px;color:var(--mocha-700)">Rp3.500.000</span></span></div>
+<div class="kap" style="height:210px;padding:16px 8px 18px;background:var(--g-kapsul-b);color:var(--krem)"><span style="color:rgba(85,55,20,.35)">▣</span><span style="text-align:center"><span style="display:block;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1">Pied</span><span style="font-size:11px;color:var(--linen)">Rp4.800.000</span></span></div>
+<div class="kap" style="height:210px;margin-top:24px;padding:16px 8px 18px;background:var(--g-kapsul-a)"><span style="color:rgba(85,55,20,.35)">▣</span><span style="text-align:center"><span style="display:block;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1">Pastel Enchi</span><span style="font-size:11px;color:var(--mocha-700)">Rp2.200.000</span></span></div></div>
+<div style="padding:24px 20px 0"><a class="btn" href="#" style="display:block;text-align:center;padding:16px">Lihat yang ready</a></div>
+<nav class="nav" aria-label="Navigasi bawah (contoh)">
+<a href="#" aria-label="Beranda"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a>
+<a class="on" href="#" aria-label="Katalog" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></a>
+<a href="#" aria-label="Lacak pesanan"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></a>
+<a href="#" aria-label="Chat WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.4-4A8 8 0 1 1 8.5 19z"/></svg></a></nav>
+</div>
+<div style="flex:1 1 300px;max-width:520px">
+<span class="eyebrow">Halaman lacak (turunan)</span>
+<div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pil" style="background:var(--putih);border:1px solid var(--sand);padding:10px 18px;font-size:16px"><u style="background:var(--mocha-700)"></u>Menunggu konfirmasi</span></div>
+<h3 style="font-family:var(--serif);font-size:36px;font-weight:600;margin:14px 0 6px;line-height:1.05">Bukti kamu sedang dicek</h3>
+<p class="note" style="margin:0 0 20px">Admin akan mengonfirmasi dalam waktu dekat. Ular tetap ditahan untukmu.</p>
+<ul class="tl"><li class="now"><b>Bukti pembayaran masuk</b><small>30 Nov 2026, 14.05 WIB</small></li><li><b>Pesanan dibuat</b><small>30 Nov 2026, 13.52 WIB · PBP-7K3QX9M2</small></li></ul>
+</div></div>
+</section>
+
+<section>
+<span class="eyebrow">8 · Admin (tanpa gradasi hero)</span><h2 class="s">Palet sama, latar polos</h2>
+<div class="adm" style="margin-top:32px">
+<aside><img src="../logo-pbp.png" alt="PBP" style="height:26px;width:auto;align-self:flex-start;margin:0 0 16px 8px;mix-blend-mode:multiply"><a class="on" href="#">Dashboard</a><a href="#">Ular</a><a href="#">Transaksi <span style="font-size:11px;font-weight:600;min-width:20px;height:20px;border-radius:999px;background:var(--krem);color:var(--mocha-900);border:1px solid var(--mocha-900);display:inline-flex;align-items:center;justify-content:center">3</span></a><a href="#">Keuangan</a><a href="#">Pengaturan</a></aside>
+<section>
+<h3 style="margin:0 0 20px;font-family:var(--serif);font-size:36px;font-weight:600">Dashboard</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px"><div class="angka"><small>Ular ready</small><b>16</b></div><div class="angka"><small>Menunggu konfirmasi</small><b>3</b></div><div class="angka"><small>Booking aktif</small><b>2</b></div></div>
+<table style="margin-top:24px"><thead><tr><th>Kode</th><th>Ular</th><th>Status</th><th style="text-align:right">Aksi</th></tr></thead><tbody>
+<tr><td>PBP-7K3QX9M2</td><td>Banana Clown</td><td><span class="pil" style="background:var(--putih);border:1px solid var(--sand)"><u style="background:var(--mocha-700)"></u>Menunggu</span></td><td style="text-align:right"><a class="btn" href="#" style="font-size:14px;padding:9px 20px">Acc</a> <a href="#" class="btn out" style="font-size:14px;padding:8px 20px;border-color:var(--bata);color:var(--bata)">Tolak</a></td></tr></tbody></table>
+</section></div>
+</section>
+
+</main></div>
+<script>
+const W=[["mocha-900","#553714"],["mocha-700","#755234"],["mocha-500","#8E6D4E"],["taupe","#B59A7C"],["sand","#E0D1BA"],["linen","#EBDECE"],["krem","#FBF3E4"],["putih-hangat","#FFFDF9"],["emas","#F2CF98"],["zaitun","#5B6A36"],["karamel","#8A5422"],["bata","#A3402E"]];
+document.getElementById('sw').innerHTML=W.map(([n,h])=>`<div><i style="background:${h}"></i><span><b>${n}</b>${h}</span></div>`).join('');
+function tema(t){document.documentElement.dataset.tema=t;document.getElementById('t3').setAttribute('aria-pressed',t==='konsep3');document.getElementById('t4').setAttribute('aria-pressed',t==='konsep4')}
+document.getElementById('t3').onclick=()=>tema('konsep3');document.getElementById('t4').onclick=()=>tema('konsep4');
+</script>
+</body>
+</html>

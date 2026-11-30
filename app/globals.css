@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial; /* buang warna bawaan Tailwind: hanya token PBP (anti-slop) */
+  --color-white:#fff; --color-black:#000;
+  /* warna */
+  --color-mocha-900:#553714; --color-mocha-800:#7A5636; --color-mocha-700:#755234; --color-mocha-500:#8E6D4E;
+  --color-taupe:#B59A7C; --color-sand:#E0D1BA; --color-linen:#EBDECE;
+  --color-krem:#FBF3E4; --color-putih-hangat:#FFFDF9; --color-emas:#F2CF98;
+  --color-zaitun:#5B6A36; --color-karamel:#8A5422; --color-bata:#A3402E; --color-sold:#9A8B76;
+  --color-teks-langkah:#6A4A2E; --color-teks-langkah-2:#5E3F1F; --color-placeholder:#9A8068;
+
+
+  /* radius */
+  --radius-pil:999px; --radius-kartu:22px; --radius-kartu-hp:18px;
+  --radius-langkah:28px; --radius-langkah-hp:22px;
+  --radius-kaca:36px; --radius-kaca-dalam:26px; --radius-kaca-kecil:22px;
+  --radius-blok:44px; --radius-blok-hp:32px;
+
+  /* bayangan */
+  --shadow-kapsul:0 18px 40px rgba(85,55,20,.14);
+  --shadow-langkah:0 18px 40px rgba(85,55,20,.16);
+  --shadow-langkah-hp:0 12px 28px rgba(85,55,20,.14);
+  --shadow-kaca:0 24px 50px rgba(60,36,12,.22);
+  --shadow-kaca-hp:0 18px 40px rgba(60,36,12,.20);
+  --shadow-baru:0 14px 30px rgba(60,36,12,.18);
+  --shadow-nav:0 16px 40px rgba(85,55,20,.25);
+
+  /* gerak (cheatsheet motion) */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+
+  /* ukuran huruf (lihat 2) */
+  --text-hero:92px;  --text-hero-k4:88px; --text-hero-hp:52px;
+  --text-bagian:64px; --text-bagian-hp:44px;
+  --text-cara:68px;   --text-cara-hp:38px;
+  --text-nama-kartu:26px; --text-nama-kartu-hp:20px;
+  --text-eyebrow:12px; --text-eyebrow-hp:11px;
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+}
+
+:root {
+  --g-tombol:linear-gradient(135deg,#7A5636 0%,#553714 100%);
+  --g-kapsul-a:linear-gradient(180deg,#8E6D4E 0%,#B59A7C 50%,#E0D1BA 100%);
+  --g-kapsul-b:linear-gradient(180deg,#EBDECE 0%,#C7AE98 50%,#755234 100%);
+  --g-kapsul-c:linear-gradient(180deg,#8E6D4E 0%,#B59A7C 55%,#E0D1BA 100%);
+  --g-foto-kosong:linear-gradient(170deg,#F3E6CF 0%,#D9BC8C 100%);
+  --g-foto-unggulan:linear-gradient(165deg,#F8ECD5 0%,#E3C79A 60%,#C9A26E 100%);
+  --g-thumb-baru:linear-gradient(150deg,#EFE2CC 0%,#C9A57A 100%);
+  --g-hero-k4-desktop:radial-gradient(50% 80% at 100% 0%,#F6E2BC 0%,rgba(246,226,188,0) 70%),radial-gradient(45% 80% at 0% 100%,#3E260C 0%,rgba(62,38,12,0) 70%),linear-gradient(115deg,#553714 0%,#6E4B2B 34%,#9C7D58 62%,#D9BF93 100%);
+  --g-hero-k4-hp:radial-gradient(100% 40% at 100% 100%,#F6E2BC 0%,rgba(246,226,188,0) 70%),radial-gradient(100% 40% at 0% 0%,#3E260C 0%,rgba(62,38,12,0) 70%),linear-gradient(172deg,#553714 0%,#6E4B2B 38%,#9C7D58 66%,#D9BF93 100%);
+  --g-cara-beli-desktop:radial-gradient(55% 90% at 0% 0%,#FBEBCA 0%,rgba(251,235,202,0) 70%),radial-gradient(55% 90% at 100% 100%,#684B2D 0%,rgba(104,75,45,0) 75%),linear-gradient(125deg,#F3DFB8 0%,#C9AE84 42%,#AB9065 64%,#765939 100%);
+  --g-cara-beli-hp:radial-gradient(100% 40% at 0% 0%,#FBEBCA 0%,rgba(251,235,202,0) 70%),radial-gradient(100% 45% at 100% 100%,#684B2D 0%,rgba(104,75,45,0) 75%),linear-gradient(165deg,#F3DFB8 0%,#C9AE84 40%,#AB9065 64%,#765939 100%);
+  --kaca-terang-bg:rgba(255,253,249,.72);
+  --kaca-terang-border:rgba(255,255,255,.85);
+  --kaca-gelap-bg:rgba(85,55,20,.86);
+}
+
+/* tema: diset server-side di <html data-tema="konsep3|konsep4"> */
+:root,[data-tema="konsep3"] {
+  --latar-dasar:#FBF3E4;
+  --latar-desktop:linear-gradient(180deg,#FBF3E4 0%,#F6EDDF 45%,#FBF3E4 100%);
+  --latar-hp:radial-gradient(80% 16% at 100% 1%,rgba(247,224,182,.95) 0%,rgba(247,224,182,0) 70%),radial-gradient(90% 14% at 0% 30%,rgba(224,206,178,.75) 0%,rgba(224,206,178,0) 70%),radial-gradient(90% 14% at 100% 58%,rgba(214,188,148,.45) 0%,rgba(214,188,148,0) 70%),linear-gradient(180deg,#FCF5E8 0%,#F6ECDC 55%,#F2E4CE 100%);
+  --header-garis:1px solid #E0D1BA;
+}
+[data-tema="konsep4"] {
+  --latar-dasar:#FFFFFF;
+  --latar-desktop:radial-gradient(35% 18% at 100% 34%,rgba(234,214,180,.45) 0%,rgba(234,214,180,0) 70%),radial-gradient(35% 18% at 0% 58%,rgba(235,222,206,.65) 0%,rgba(235,222,206,0) 70%),radial-gradient(45% 14% at 60% 100%,rgba(224,206,178,.5) 0%,rgba(224,206,178,0) 70%),#FFFFFF;
+  --latar-hp:radial-gradient(90% 10% at 100% 40%,rgba(234,214,180,.5) 0%,rgba(234,214,180,0) 70%),radial-gradient(90% 10% at 0% 62%,rgba(235,222,206,.7) 0%,rgba(235,222,206,0) 70%),#FFFFFF;
+  --header-garis:0 none;
+}
+
+body { background:var(--latar-dasar); color:var(--color-mocha-900); font-family:var(--font-sans); }
+.latar-halaman { background:var(--latar-hp); min-height:100vh; }
+@media (min-width:1024px){ .latar-halaman { background:var(--latar-desktop); } }
+
+.tautan:hover { color:var(--color-mocha-500); }
+input::placeholder { color:var(--color-placeholder); }
+:is(input,select,textarea,button,a):focus-visible { outline:2px solid var(--color-mocha-500); outline-offset:2px; }
+.noscroll::-webkit-scrollbar { display:none; }
+
+@supports not (backdrop-filter:blur(1px)) {
+  :root { --kaca-terang-bg:rgba(255,253,249,.94); --kaca-gelap-bg:rgba(85,55,20,.97); }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+
+/* ——— tambahan implementasi ——— */
+html { -webkit-text-size-adjust:100%; }
+body { min-height:100vh; }
+button, [role="button"], a, select, summary, label[for] { cursor:pointer; }
+button:disabled { cursor:not-allowed; }
+.tabular { font-variant-numeric:tabular-nums; }
+.tombol-tekan { transition:transform 120ms ease; }
+.tombol-tekan:active { transform:scale(.97); }
+
+/* skeleton: linen + sapuan krem (DESIGN §3.17) */
+.skeleton { background:var(--color-linen); border-radius:12px; animation:denyut 1.4s linear infinite; }
+@keyframes denyut { 0%,100% { opacity:.6 } 50% { opacity:1 } }
+@media (prefers-reduced-motion:reduce) { .skeleton { animation:none; } }
+
+/* hero beranda: masuk sekali, stagger 60ms (DESIGN §5 #6) */
+@keyframes naik-masuk { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:none } }
+.hero-masuk { animation:naik-masuk 450ms var(--ease-out) both; animation-delay:calc(var(--i,0) * 60ms); }
+
+/* lembar filter, layar penuh, toast (DESIGN §5 #1-3) */
+@keyframes lembar-naik { from { transform:translateY(100%) } to { transform:none } }
+@keyframes pudar-masuk { from { opacity:0 } to { opacity:1 } }
+@keyframes skala-masuk { from { opacity:0; transform:scale(.95) } to { opacity:1; transform:none } }
+@keyframes toast-masuk { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:none } }
+.anim-lembar { animation:lembar-naik 300ms var(--ease-drawer) both; }
+.anim-latar { animation:pudar-masuk 200ms var(--ease-out) both; }
+.anim-skala { animation:skala-masuk 200ms var(--ease-out) both; }
+.anim-toast { animation:toast-masuk 200ms var(--ease-out) both; }
+
+/* hover foto kartu: hanya perangkat dengan hover (DESIGN §5 opsional) */
+@media (hover:hover) { .kartu-foto img { transition:transform 200ms ease; } .kartu-ular:hover .kartu-foto img { transform:scale(1.02); } }
+
+/* area admin: latar polos krem, tanpa tema */
+.admin-root { background:var(--color-krem); min-height:100vh; }
+
+/* kaca (DESIGN §1.3): dua resep saja */
+.kaca-terang { background:var(--kaca-terang-bg); border:1px solid var(--kaca-terang-border); backdrop-filter:blur(20px) saturate(140%); -webkit-backdrop-filter:blur(20px) saturate(140%); }
+.kaca-gelap { background:var(--kaca-gelap-bg); border:1px solid rgba(251,243,228,.20); backdrop-filter:blur(20px) saturate(140%); -webkit-backdrop-filter:blur(20px) saturate(140%); }
+
+.cara-beli-bg { background:var(--g-cara-beli-hp); }
+@media (min-width:1024px){ .cara-beli-bg { background:var(--g-cara-beli-desktop); } }

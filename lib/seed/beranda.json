@@ -1,0 +1,25 @@
+{
+ "eyebrow": "Captive bred · garansi hidup",
+ "judul_awal": "Ball python",
+ "judul_miring": "pilihan",
+ "judul_akhir": ", langsung dari breeder.",
+ "deskripsi": "Order langsung, booking dengan DP, atau PO anakan berikutnya. Status setiap ular selalu terbaru.",
+ "cara_judul_awal": "Tiga langkah, ",
+ "cara_judul_miring": "tanpa ribet",
+ "cara_judul_akhir": ".",
+ "cara_deskripsi": "Dari pilih ular sampai ular tiba di rumah, semuanya bisa dipantau dari web.",
+ "langkah": [
+  {
+   "judul": "Pilih ular",
+   "isi": "Order langsung, booking dengan DP mulai 30%, atau PO ular yang belum tersedia."
+  },
+  {
+   "judul": "Transfer dan upload bukti",
+   "isi": "Ular dikunci untukmu 24 jam sambil menunggu pembayaran."
+  },
+  {
+   "judul": "Lacak sampai tiba",
+   "isi": "Cek status dan resi pakai kode pesanan, tanpa perlu akun."
+  }
+ ]
+}

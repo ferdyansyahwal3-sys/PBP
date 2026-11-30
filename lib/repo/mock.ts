@@ -1,0 +1,170 @@
+import "server-only";
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import path from "node:path";
+import demo from "../../supabase/demo-snakes.json";
+import beranda from "../seed/beranda.json";
+import { hitungStatusUlar } from "../status";
+import { slugify } from "../format";
+import type { Media, SettingsPublik, Snake, UlarAdmin, UlarInput, UlarPublik } from "../types";
+import type { HasilSimpan, Repo } from "./types";
+
+/** Repository mock: seluruh data satu berkas JSON di .data/mock.json (diabaikan git). Hanya untuk pengembangan. */
+interface Store {
+  snakes: Snake[];
+  media: Media[];
+  settings: SettingsPublik;
+}
+
+const FILE = path.join(process.cwd(), ".data", "mock.json");
+
+function seed(): Store {
+  const snakes: Snake[] = [];
+  const media: Media[] = [];
+  for (const d of demo) {
+    snakes.push({
+      id: d.id, slug: d.slug, nama: d.nama, morph: d.morph, het_info: d.het_info,
+      jenis_kelamin: d.jenis_kelamin as Snake["jenis_kelamin"], usia: d.usia, berat_gram: d.berat_gram,
+      berat_diukur_pada: null, harga: d.harga, status_dasar: d.status_dasar as Snake["status_dasar"],
+      tampil: d.tampil, unggulan_urutan: d.unggulan_urutan as Snake["unggulan_urutan"],
+      po_estimasi: d.po_estimasi, asal: d.asal as Snake["asal"], garansi: d.garansi,
+      status_makan: d.status_makan, deskripsi: d.deskripsi, catatan_internal: null, modal: null,
+      dibuat_pada: new Date(Date.now() - d.dibuat_hari_lalu * 86_400_000).toISOString(),
+    });
+    d.media.forEach((url, i) =>
+      media.push({ id: randomUUID(), snake_id: d.id, tipe: "foto", url, poster_url: null, urutan: i }),
+    );
+  }
+  return {
+    snakes, media,
+    settings: { wa: "6282241834495", pesan_wa_default: "Halo Presiden Ball Phyton, saya mau tanya.", instagram: null, tiktok: null, tema_tampilan: "konsep3" },
+  };
+}
+
+async function muat(): Promise<Store> {
+  try {
+    return JSON.parse(await readFile(FILE, "utf8")) as Store;
+  } catch {
+    const s = seed();
+    await simpan(s);
+    return s;
+  }
+}
+async function simpan(s: Store) {
+  await mkdir(path.dirname(FILE), { recursive: true });
+  const tmp = FILE + "." + process.pid + ".tmp";
+  await writeFile(tmp, JSON.stringify(s, null, 1));
+  await rename(tmp, FILE);
+}
+
+function gabung(s: Store, u: Snake): UlarAdmin {
+  const media = s.media.filter((m) => m.snake_id === u.id).sort((a, b) => a.urutan - b.urutan);
+  return { ...u, media, status: hitungStatusUlar(u, []) };
+}
+
+function keWeb(a: UlarAdmin): UlarPublik {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { catatan_internal, modal, tampil, ...publik } = a;
+  return publik;
+}
+
+function slugUnik(s: Store, dasar: string, kecualiId?: string): string {
+  let slug = dasar || "ular";
+  let n = 2;
+  while (s.snakes.some((x) => x.slug === slug && x.id !== kecualiId)) slug = `${dasar}-${n++}`;
+  return slug;
+}
+
+export const mockRepo: Repo = {
+  mode: "mock",
+
+  async getSettingsPublik() {
+    return (await muat()).settings;
+  },
+  async getKontenBeranda() {
+    return beranda;
+  },
+  async listUlarPublik() {
+    const s = await muat();
+    return s.snakes
+      .filter((u) => u.tampil)
+      .sort((a, b) => b.dibuat_pada.localeCompare(a.dibuat_pada))
+      .map((u) => keWeb(gabung(s, u)));
+  },
+  async getUlarPublik(slug) {
+    const s = await muat();
+    const u = s.snakes.find((x) => x.slug === slug && x.tampil);
+    return u ? keWeb(gabung(s, u)) : null;
+  },
+
+  async listUlarAdmin() {
+    const s = await muat();
+    return s.snakes.sort((a, b) => b.dibuat_pada.localeCompare(a.dibuat_pada)).map((u) => gabung(s, u));
+  },
+  async getUlarAdmin(id) {
+    const s = await muat();
+    const u = s.snakes.find((x) => x.id === id);
+    return u ? gabung(s, u) : null;
+  },
+
+  async simpanUlar(input: UlarInput): Promise<HasilSimpan> {
+    const s = await muat();
+    const slug = slugify(input.slug || input.nama);
+    if (!slug) return { ok: false, error: "Slug tidak valid", field: "slug" };
+    if (s.snakes.some((x) => x.slug === slug && x.id !== input.id))
+      return { ok: false, error: "Slug sudah dipakai ular lain", field: "slug" };
+
+    // satu nomor unggulan hanya untuk satu ular: memilih nomor yang sudah dipakai memindahkannya
+    if (input.unggulan_urutan)
+      for (const x of s.snakes) if (x.id !== input.id && x.unggulan_urutan === input.unggulan_urutan) x.unggulan_urutan = null;
+
+    const { media, id: _id, ...kolom } = input;
+    void _id;
+    let id = input.id;
+    const ada = id ? s.snakes.find((x) => x.id === id) : undefined;
+    if (ada) Object.assign(ada, kolom, { slug });
+    else {
+      id = randomUUID();
+      s.snakes.push({ id, ...kolom, slug, dibuat_pada: new Date().toISOString() } as Snake);
+    }
+    s.media = s.media.filter((m) => m.snake_id !== id);
+    media.forEach((m, i) => s.media.push({ id: randomUUID(), snake_id: id!, tipe: m.tipe, url: m.url, poster_url: m.poster_url, urutan: i }));
+    await simpan(s);
+    return { ok: true, id: id!, slug };
+  },
+
+  async setTampil(id, tampil) {
+    const s = await muat();
+    const u = s.snakes.find((x) => x.id === id);
+    if (u) { u.tampil = tampil; await simpan(s); }
+  },
+  async setStatusDasar(id, status) {
+    const s = await muat();
+    const u = s.snakes.find((x) => x.id === id);
+    if (!u) return { ok: false, error: "Ular tidak ditemukan" };
+    if (status === "po" && !u.po_estimasi) return { ok: false, error: "Isi estimasi PO di form ular dulu" };
+    u.status_dasar = status;
+    await simpan(s);
+    return { ok: true };
+  },
+  async hapusUlar(id) {
+    const s = await muat();
+    // Fase 2: tolak bila sudah punya transaksi (PRD §5.1). Fase 1 belum ada transaksi.
+    s.snakes = s.snakes.filter((x) => x.id !== id);
+    s.media = s.media.filter((m) => m.snake_id !== id);
+    await simpan(s);
+    return { ok: true };
+  },
+  async duplikatUlar(id): Promise<HasilSimpan> {
+    const s = await muat();
+    const u = s.snakes.find((x) => x.id === id);
+    if (!u) return { ok: false, error: "Ular tidak ditemukan" };
+    const baru: Snake = {
+      ...u, id: randomUUID(), nama: `${u.nama} (salinan)`, slug: slugUnik(s, slugify(`${u.nama} salinan`)),
+      tampil: false, unggulan_urutan: null, dibuat_pada: new Date().toISOString(),
+    };
+    s.snakes.push(baru); // salin data tanpa media (PRD §4.3)
+    await simpan(s);
+    return { ok: true, id: baru.id, slug: baru.slug };
+  },
+};

@@ -1,0 +1,18 @@
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { HeaderHP } from "@/components/HeaderHP";
+import { NavBawah } from "@/components/NavBawah";
+import { repo } from "@/lib/repo";
+
+export default async function TokoLayout({ children }: { children: React.ReactNode }) {
+  const s = await repo.getSettingsPublik();
+  return (
+    <div className="latar-halaman">
+      <Header wa={s.wa} pesan={s.pesan_wa_default} />
+      <HeaderHP />
+      <main>{children}</main>
+      <Footer wa={s.wa} instagram={s.instagram} />
+      <NavBawah wa={s.wa} pesan={s.pesan_wa_default} />
+    </div>
+  );
+}
