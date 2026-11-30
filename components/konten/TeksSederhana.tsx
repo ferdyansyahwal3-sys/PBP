@@ -20,7 +20,8 @@ function sebaris(teks: string): ReactNode[] {
 }
 
 export function TeksSederhana({ isi }: { isi: string }) {
-  const blok = isi.replace(/\r\n/g, "\n").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+  // Heading "## " selalu jadi blok sendiri, walau tidak dipisah baris kosong dari daftar/paragraf di bawahnya.
+  const blok = isi.replace(/\r\n/g, "\n").replace(/^(## .*)\n(?!\n)/gm, "$1\n\n").split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   return (
     <div className="flex flex-col gap-4 text-base leading-[1.75] text-mocha-900 lg:text-[17px]">
       {blok.map((b, i) => {

@@ -31,7 +31,7 @@ type Simpanan = { perawatan: Perawatan; faqs: Faq[]; testimoni: Testimoni[] };
 
 function awal(): Simpanan {
   return {
-    perawatan: { bab: [], diperbarui: null }, // PRD tidak memuat teks perawatan: kosong sampai Ferdy mengisi lewat admin
+    perawatan: seed.perawatan as Perawatan, // teks awal panduan umum; admin bisa mengubahnya lewat editor (kelompok F)
     faqs: seed.faqs.map((f, i) => ({ id: `faq-${i + 1}`, ...f, urutan: i + 1 })),
     testimoni: [], // tidak ada testimoni karangan
   };
