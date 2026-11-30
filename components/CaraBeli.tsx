@@ -50,7 +50,7 @@ export function CaraBeli({ konten, wa }: { konten: KontenBeranda; wa: string }) 
           ))}
         </ol>
 
-        <Link href="/faq#booking" className="relative mt-3.5 rounded-pil bg-krem p-[15px] text-center text-base font-medium text-mocha-900 lg:hidden">
+        <Link href="/faq#booking" className="relative mt-3.5 block rounded-pil bg-krem p-[15px] text-center text-base font-medium text-mocha-900 lg:hidden">
           Baca aturan booking
         </Link>
       </div>

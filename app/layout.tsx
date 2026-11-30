@@ -18,6 +18,7 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100"),
   title: { default: "Presiden Ball Phyton", template: "%s · Presiden Ball Phyton" },
   description: "Ball python pilihan, langsung dari breeder. Order, booking, atau PO lewat web.",
   icons: { icon: "/brand/logo-pbp.png" },

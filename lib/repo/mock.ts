@@ -52,7 +52,7 @@ async function muat(): Promise<Store> {
 }
 async function simpan(s: Store) {
   await mkdir(path.dirname(FILE), { recursive: true });
-  const tmp = FILE + "." + process.pid + ".tmp";
+  const tmp = `${FILE}.${randomUUID()}.tmp`;
   await writeFile(tmp, JSON.stringify(s, null, 1));
   await rename(tmp, FILE);
 }

@@ -38,6 +38,7 @@ export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggu
                 <>
                   <Image src={foto.url} alt="" fill sizes="(min-width:1024px) 200px, 33vw" className="object-cover" priority />
                   <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,transparent 55%,rgba(85,55,20,.55))" }} aria-hidden />
+                  <span aria-hidden />
                 </>
               ) : (
                 <Camera size={26} strokeWidth={1.2} className="relative text-[rgba(85,55,20,.35)]" aria-hidden />
