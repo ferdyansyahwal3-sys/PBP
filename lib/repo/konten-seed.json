@@ -17,7 +17,7 @@
       "kategori": "Booking",
       "tampil_beranda": true,
       "pertanyaan": "Bagaimana kalau booking lewat batas waktu tanpa pelunasan?",
-      "jawaban": "Booking dinyatakan kedaluwarsa dan ular kembali dijual. DP dikembalikan dipotong biaya makan yang sudah berjalan. Contoh: DP Rp1.000.000, lewat 35 hari (5 minggu) → refund Rp1.000.000 − Rp75.000 = Rp925.000. Transfer refund diurus lewat WhatsApp."
+      "jawaban": "Booking dinyatakan kedaluwarsa dan ular kembali dijual. DP booking hangus dan tidak dikembalikan. Hal yang sama berlaku kalau kamu membatalkan booking lewat WhatsApp."
     },
     {
       "kategori": "Booking",
@@ -65,7 +65,7 @@
       "kategori": "Refund",
       "tampil_beranda": false,
       "pertanyaan": "Bagaimana refund dikirim?",
-      "jawaban": "Refund ditransfer admin secara manual. Nomor rekeningmu ditanyakan lewat WhatsApp dan tidak disimpan di sistem."
+      "jawaban": "Refund hanya untuk PO yang gagal dari sisi toko (DP dikembalikan utuh) dan retur atau klaim garansi. DP booking yang hangus tidak direfund. Refund ditransfer admin secara manual. Nomor rekeningmu ditanyakan lewat WhatsApp dan tidak disimpan di sistem."
     }
   ],
   "perawatan": {
