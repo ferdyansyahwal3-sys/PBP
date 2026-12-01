@@ -14,3 +14,6 @@ Ferdy menjelaskan: 8 foto itu untuk KATALOG ular, bukan kalkulator gen. Kalkulat
 ## Update: foto Ferdy ke katalog
 - Kalkulator tetap foto Wikimedia. Foto Ferdy masuk katalog: demo "Piebald" (`supabase/demo-snakes.json`, lalu `node scripts/gen-demo-sql.mjs` → `seed_demo.sql`) sekarang memakai `ular-07` dan `ular-01` (`public/foto/`). Hanya Piebald karena hanya itu yang pasti secara visual.
 - Foto 02-06 dan 08 menunggu nama morph dari Ferdy. Catatan dev: `.data/mock-ular.json` di-seed sekali; hapus berkasnya agar demo dimuat ulang.
+
+## Update 2: foto Ferdy acak untuk uji tampilan (permintaan Ferdy)
+Ferdy: nama morph tidak perlu dipatok, acak saja, hanya untuk menguji tampilan. Semua 14 ular demo di `supabase/demo-snakes.json` kini memakai `public/foto/ular-01..08.jpg` secara berputar (Piebald tetap 07 + 01). Hero Beranda (3 ular unggulan: Mojave Pastel, Lavender Albino, Killer Bee) otomatis ikut. **Foto tidak cocok dengan nama morph, ini DEMO**: ganti lewat editor admin sebelum tayang. `seed_demo.sql` sudah digenerate ulang.
