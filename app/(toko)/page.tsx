@@ -8,7 +8,6 @@ import { HeroKonsep4 } from "@/components/hero-k4/HeroKonsep4";
 import { pilihBaruMasuk } from "@/components/hero-k4/pilih";
 import { AjakanWA } from "@/components/konten/AjakanWA";
 import { FaqRingkas } from "@/components/konten/FaqRingkas";
-import { GaleriTerkirim } from "@/components/konten/GaleriTerkirim";
 import { TestimoniBeranda } from "@/components/konten/TestimoniBeranda";
 import { KartuUlar } from "@/components/KartuUlar";
 import { KatalogKontrol } from "@/components/KatalogKontrol";
@@ -77,9 +76,8 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
       </div>
 
       <CaraBeli konten={konten} wa={settings.wa} />
-      {/* Urutan PRD §4.2: Testimoni, Galeri terkirim, FAQ ringkas, Penutup. Tiga pertama otomatis hilang bila datanya kosong. */}
+      {/* Urutan: Testimoni, FAQ ringkas, Penutup. Galeri "sudah terkirim" dibuang dari halaman publik (permintaan Ferdy 2026-12-01). Testimoni dan FAQ otomatis hilang bila datanya kosong. */}
       <TestimoniBeranda />
-      <GaleriTerkirim />
       <FaqRingkas />
       <section className="mx-auto max-w-[1280px] px-5 pb-6 lg:px-10" aria-label="Penutup">
         <AjakanWA judul="Ada yang mau ditanyakan? Chat saja." wa={settings.wa} pesan={settings.pesan_wa_default} />

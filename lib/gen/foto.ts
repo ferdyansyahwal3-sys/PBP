@@ -4,19 +4,25 @@
  * public/mock/foto/CREDITS.json). Ganti dengan foto PBP sendiri bila sudah ada: cukup ubah berkas ini.
  */
 export interface FotoGen {
-  file: string;
-  pencipta: string;
-  lisensi: string;
+  /** Path publik berkas foto. */
+  src: string;
+  /** Foto Wikimedia punya kredit; foto PBP sendiri (bila nanti dipakai) tidak perlu. */
+  kredit?: { pencipta: string; lisensi: string };
 }
 
+const wiki = (file: string, pencipta: string): FotoGen => ({
+  src: `/mock/foto/${file}`,
+  kredit: { pencipta, lisensi: "CC BY-SA 3.0" },
+});
+
 export const FOTO_GEN: Record<string, FotoGen> = {
-  Albino: { file: "albino-ball-python.jpg", pencipta: "WingedWolfPsion", lisensi: "CC BY-SA 3.0" },
-  "Black Pastel": { file: "black-pastel-ball-python.jpg", pencipta: "Kaorte", lisensi: "CC BY-SA 3.0" },
-  "Lavender Albino": { file: "lavender-albino-ball-python.jpg", pencipta: "Kaorte", lisensi: "CC BY-SA 3.0" },
-  Pastel: { file: "hatchling-pastel-ball-python.jpg", pencipta: "Eclipse Exotics", lisensi: "CC BY-SA 3.0" },
-  Mojave: { file: "juvenilemojaveballpython.jpg", pencipta: "WingedWolfPsion", lisensi: "CC BY-SA 3.0" },
-  Piebald: { file: "piebald-pied-ball-python.jpg", pencipta: "Eclipse Exotics", lisensi: "CC BY-SA 3.0" },
-  Spider: { file: "spider-morph-ball-python.jpg", pencipta: "WingedWolfPsion", lisensi: "CC BY-SA 3.0" },
-  Woma: { file: "woma-morph-ball-python.jpg", pencipta: "Eclipse Exotics", lisensi: "CC BY-SA 3.0" },
-  Hypo: { file: "python-regius-hypomelanistic.jpg", pencipta: "WingedWolfPsion", lisensi: "CC BY-SA 3.0" },
+  Albino: wiki("albino-ball-python.jpg", "WingedWolfPsion"),
+  "Black Pastel": wiki("black-pastel-ball-python.jpg", "Kaorte"),
+  "Lavender Albino": wiki("lavender-albino-ball-python.jpg", "Kaorte"),
+  Pastel: wiki("hatchling-pastel-ball-python.jpg", "Eclipse Exotics"),
+  Mojave: wiki("juvenilemojaveballpython.jpg", "WingedWolfPsion"),
+  Piebald: wiki("piebald-pied-ball-python.jpg", "Eclipse Exotics"),
+  Spider: wiki("spider-morph-ball-python.jpg", "WingedWolfPsion"),
+  Woma: wiki("woma-morph-ball-python.jpg", "Eclipse Exotics"),
+  Hypo: wiki("python-regius-hypomelanistic.jpg", "WingedWolfPsion"),
 };
