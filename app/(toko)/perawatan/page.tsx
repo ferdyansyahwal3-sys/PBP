@@ -18,15 +18,15 @@ export default async function Perawatan() {
   return (
     <div className="relative isolate overflow-x-clip">
       {/* hiasan garis tipis di tepi saja, tersebar sepanjang halaman; arah cabang sama dengan halaman ular (dari pojok ke tengah) */}
-      <Hiasan jenis="daun" className="-right-8 top-6 h-[200px] w-[140px] lg:-scale-x-100 lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
+      <Hiasan jenis="daun" sisi="kanan" className="-right-8 top-6 h-[200px] w-[140px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
       <Hiasan jenis="lepas" className="-left-6 top-[22%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[26%] lg:h-[60px] lg:w-[106px]" />
-      {/* HP: satu daun lepas di kanan tiap ±satu layar; desktop: cabang besar bergantian kiri/kanan */}
+      {/* HP: satu daun lepas bergantian kiri/kanan; desktop: cabang besar bergantian kiri/kanan */}
       <Hiasan jenis="lepas" className="-right-6 top-[44%] h-[40px] w-[70px] rotate-[200deg] lg:hidden" />
-      <Hiasan jenis="daun" className="hidden lg:left-2 lg:top-[44%] lg:block lg:h-[250px] lg:w-[174px]" />
+      <Hiasan jenis="daun" sisi="kiri" className="hidden lg:left-2 lg:top-[44%] lg:block lg:h-[250px] lg:w-[174px]" />
       <Hiasan jenis="lepas" className="-left-6 top-[64%] h-[40px] w-[70px] rotate-[18deg] lg:hidden" />
-      <Hiasan jenis="daun" className="hidden lg:right-3 lg:top-[62%] lg:block lg:h-[250px] lg:w-[174px] lg:-scale-x-100" />
+      <Hiasan jenis="daun" sisi="kanan" className="hidden lg:right-3 lg:top-[62%] lg:block lg:h-[250px] lg:w-[174px]" />
       <Hiasan jenis="lepas" className="-right-6 top-[82%] h-[44px] w-[78px] -rotate-[20deg] lg:right-24 lg:top-[88%] lg:h-[56px] lg:w-[100px] lg:-rotate-[28deg]" />
-      <Hiasan jenis="daun" className="-left-10 bottom-16 h-[170px] w-[118px] -scale-x-100 lg:scale-x-100 lg:bottom-6 lg:left-2 lg:h-[250px] lg:w-[174px]" />
+      <Hiasan jenis="daun" sisi="kiri" className="-left-10 bottom-16 h-[170px] w-[118px] lg:bottom-6 lg:left-2 lg:h-[250px] lg:w-[174px]" />
     <section className="relative mx-auto max-w-[1280px] px-5 pb-8 pt-12 lg:px-10 lg:pt-20">
       <KepalaHalaman eyebrow="Perawatan" deskripsi={p.bab.length ? "Kandang, suhu dan kelembapan, pakan, ganti kulit, sampai tanda sakit." : undefined}>
         Cara <em className="text-mocha-500">merawat</em> ularmu.
