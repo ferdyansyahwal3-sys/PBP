@@ -35,7 +35,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
         <HeroKonsep4 konten={konten} unggulan={unggulan[0]} baru={pilihBaruMasuk(semua, unggulan[0])} />
       ) : (
         <>
-          <Hiasan jenis="daun" className="-right-10 top-2 h-[190px] w-[132px] lg:right-2 lg:top-6 lg:h-[300px] lg:w-[208px]" />
+          <Hiasan jenis="daun" sisi="kanan" className="-right-10 top-2 h-[190px] w-[132px] lg:right-2 lg:top-6 lg:h-[300px] lg:w-[208px]" />
           <Hiasan jenis="lepas" className="-left-5 top-[470px] h-[40px] w-[70px] rotate-[18deg] lg:left-5 lg:top-[440px] lg:h-[54px] lg:w-[96px]" />
           <HeroKonsep3 konten={konten} unggulan={unggulan} />
         </>
@@ -43,7 +43,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
 
       {/* Katalog = satu dengan Beranda (permintaan Ferdy 2026-11-30): cari, filter, urut, muat lagi, semua di sini */}
       <section id="katalog" className="relative mx-auto max-w-[1280px] scroll-mt-4 px-5 pb-8 pt-12 lg:px-10 lg:pt-8" aria-label="Katalog">
-        <Hiasan jenis="daun" className="-left-12 top-32 hidden h-[260px] w-[180px] -scale-x-100 lg:block xl:-left-20" />
+        <Hiasan jenis="daun" sisi="kiri" className="-left-12 top-32 hidden h-[260px] w-[180px] lg:block xl:-left-20" />
         <Suspense>
           <KatalogKontrol filter={f} morphList={morphList} jumlah={jumlah} tampil={tampil.length} cocok={cocok.length} />
         </Suspense>
