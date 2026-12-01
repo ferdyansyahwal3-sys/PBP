@@ -19,7 +19,7 @@ type Gal = Partial<Record<string, string>>;
 export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder }) {
   const router = useRouter();
   const { ular, pengaturan: set, wilayah } = info;
-  const [f, setF] = useState({ nama: "", hp: "", email: "", jalan: "", rt: "", rw: "", kecamatan: "", kelurahan: "", kota: "", kode_pos: "", provinsi: "" });
+  const [f, setF] = useState({ nama: "", hp: "", email: "", jalan: "", rt: "", rw: "", kecamatan: "", kelurahan: "", kelKode: "", kota: "", kode_pos: "", provinsi: "" });
   const [dp, setDp] = useState<number | null>(tipe === "booking" ? (set.dp_opsi.includes(50) ? 50 : set.dp_opsi[0] ?? null) : null);
   const [setuju, setSetuju] = useState(false);
   const [gal, setGal] = useState<Gal>({});
@@ -48,9 +48,12 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
     return () => { batal = true; };
   }, [kodeKab]);
   const daftarKec = kodeKab && muatKec?.kunci === kodeKab ? muatKec.data : null;
-  const kecDipilih = daftarKec?.find((k) => k.n === f.kecamatan);
+  // kelurahan dipilih dulu (semua kelurahan di kota itu); kecamatan terisi dari kelurahan yang dipilih
+  const semuaKel = useMemo(() => (daftarKec ?? []).flatMap((k) => k.kel.map((x) => ({ k: x.k, n: x.n, kec: k.n }))).sort((a, b) => a.n.localeCompare(b.n, "id")), [daftarKec]);
+  const namaKembar = useMemo(() => { const c = new Map<string, number>(); semuaKel.forEach((x) => c.set(x.n, (c.get(x.n) ?? 0) + 1)); return c; }, [semuaKel]);
+  const kelDipilih = semuaKel.find((x) => x.k === f.kelKode);
   const pakaiPilihan = !!daftarKota && !kotaManual;
-  const kecPilihan = !!daftarKec && !kotaManual;
+  const kelPilihan = !!daftarKec && !kotaManual;
   const kg = kgDibulatkan(ular.berat_gram);
   const ongkir = w?.tarif != null ? hitungOngkir(ular.berat_gram, w.tarif) : null;
   const persen = tipe === "po" ? set.po_dp_persen : tipe === "booking" ? dp : null;
@@ -69,8 +72,8 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
     if (!/^\d{1,3}$/.test(f.rt.trim())) g.rt = "RT angka";
     if (!/^\d{1,3}$/.test(f.rw.trim())) g.rw = "RW angka";
     if (!f.kota.trim()) g.kota = "Isi kota/kabupaten";
-    if (f.kecamatan.trim().length < 2) g.kecamatan = "Pilih kecamatan";
     if (f.kelurahan.trim().length < 2) g.kelurahan = "Pilih kelurahan/desa";
+    if (f.kecamatan.trim().length < 2) g.kecamatan = "Kecamatan terisi setelah memilih kelurahan";
     if (!/^\d{5}$/.test(f.kode_pos.trim())) g.kode_pos = "Kode pos 5 angka";
     if (!f.provinsi) g.provinsi = "Pilih wilayah pengiriman";
     else if (w?.tarif == null) g.provinsi = "Ongkir wilayah ini belum diatur. Tanyakan via WA.";
@@ -79,7 +82,8 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
     setGal(g);
     if (Object.keys(g).length) { document.querySelector<HTMLElement>("[role=alert]")?.scrollIntoView({ block: "center" }); return; }
     setProses(true);
-    const r = await buatPesanan({ slug: ular.slug, tipe, ...f, dp_persen: dp });
+    const { kelKode: _kk, ...kirimF } = f; // eslint-disable-line @typescript-eslint/no-unused-vars
+    const r = await buatPesanan({ slug: ular.slug, tipe, ...kirimF, dp_persen: dp });
     if (r.ok) { router.push(`/pesanan/${r.kode}?baru=1`); return; }
     setProses(false);
     setGal({ [r.field || "umum"]: r.error });
@@ -105,7 +109,7 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
           let cocok: string | undefined;
           try { cocok = cariProvinsi(await muatIndeks(), prov)?.kab.find((k) => norm(k.n) === norm(h.kota))?.n; } catch { /* data wilayah tidak termuat: isi manual */ }
           setKotaManual(!!h.kota && !cocok);
-          setF((s) => ({ ...s, jalan: h.alamat || s.jalan, kota: cocok ?? (h.kota || s.kota), kecamatan: "", kelurahan: "", kode_pos: h.kode_pos || s.kode_pos, provinsi: prov }));
+          setF((s) => ({ ...s, jalan: h.alamat || s.jalan, kota: cocok ?? (h.kota || s.kota), kecamatan: "", kelurahan: "", kelKode: "", kode_pos: h.kode_pos || s.kode_pos, provinsi: prov }));
           setDariLokasi(true);
         }} />
         {dariLokasi && <p className="-mt-2 rounded-[18px] bg-linen px-4 py-3 text-[13px] text-mocha-900">Cek dulu alamatnya. Lokasi dari GPS sering kurang tepat di level jalan, tambahkan nomor rumah atau patokan.</p>}
@@ -114,7 +118,7 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
         <Kolom label="Nomor HP (WhatsApp)" error={gal.hp}><input className={kelasInput(gal.hp)} value={f.hp} onChange={ubah("hp")} inputMode="tel" autoComplete="tel" placeholder="08xx atau 62xx" /></Kolom>
         <Kolom label="Email (opsional)" error={gal.email}><input className={kelasInput(gal.email)} value={f.email} onChange={ubah("email")} type="email" autoComplete="email" /></Kolom>
         <Kolom label="Wilayah pengiriman" error={gal.provinsi}>
-          <select className={kelasInput(gal.provinsi)} value={f.provinsi} onChange={(e) => { setF((s) => ({ ...s, provinsi: e.target.value, kota: "", kecamatan: "", kelurahan: "" })); setKotaManual(false); }}>
+          <select className={kelasInput(gal.provinsi)} value={f.provinsi} onChange={(e) => { setF((s) => ({ ...s, provinsi: e.target.value, kota: "", kecamatan: "", kelurahan: "", kelKode: "" })); setKotaManual(false); }}>
             <option value="">Pilih provinsi</option>
             {(["jawa", "luar_jawa"] as const).map((p) => (
               <optgroup key={p} label={p === "jawa" ? "Pulau Jawa" : "Luar Pulau Jawa"}>
@@ -125,7 +129,7 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
         </Kolom>
         <Kolom label="Kota/kabupaten" error={gal.kota}>
           {pakaiPilihan ? (
-            <select className={kelasInput(gal.kota)} value={f.kota} onChange={(e) => { if (e.target.value === "__lain") { setKotaManual(true); setF((s) => ({ ...s, kota: "", kecamatan: "", kelurahan: "" })); } else setF((s) => ({ ...s, kota: e.target.value, kecamatan: "", kelurahan: "" })); }}>
+            <select className={kelasInput(gal.kota)} value={f.kota} onChange={(e) => { if (e.target.value === "__lain") { setKotaManual(true); setF((s) => ({ ...s, kota: "", kecamatan: "", kelurahan: "", kelKode: "" })); } else setF((s) => ({ ...s, kota: e.target.value, kecamatan: "", kelurahan: "", kelKode: "" })); }}>
               <option value="">Pilih kota/kabupaten</option>
               {daftarKota!.map((k) => <option key={k.k} value={k.n}>{k.n}</option>)}
               <option value="__lain">Lainnya, ketik sendiri</option>
@@ -135,24 +139,23 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
           )}
         </Kolom>
         <div className="grid gap-3.5 sm:grid-cols-2">
-          <Kolom label="Kecamatan" error={gal.kecamatan}>
-            {kecPilihan ? (
-              <select className={kelasInput(gal.kecamatan)} value={f.kecamatan} onChange={(e) => setF((s) => ({ ...s, kecamatan: e.target.value, kelurahan: "" }))}>
-                <option value="">Pilih kecamatan</option>
-                {daftarKec!.map((k) => <option key={k.k} value={k.n}>{k.n}</option>)}
+          <Kolom label="Kelurahan/desa" error={gal.kelurahan}>
+            {kelPilihan ? (
+              <select className={kelasInput(gal.kelurahan)} value={f.kelKode} onChange={(e) => { const x = semuaKel.find((y) => y.k === e.target.value); setF((s) => ({ ...s, kelKode: x?.k ?? "", kelurahan: x?.n ?? "", kecamatan: x?.kec ?? "" })); }}>
+                <option value="">Pilih kelurahan/desa</option>
+                {semuaKel.map((x) => <option key={x.k} value={x.k}>{x.n}{(namaKembar.get(x.n) ?? 0) > 1 ? ` (Kec. ${x.kec})` : ""}</option>)}
               </select>
             ) : (
-              <input className={kelasInput(gal.kecamatan)} value={f.kecamatan} onChange={ubah("kecamatan")} placeholder={kab ? "Memuat kecamatan…" : "Pilih kota dulu"} disabled={!f.kota && !kotaManual} />
+              <input className={kelasInput(gal.kelurahan)} value={f.kelurahan} onChange={ubah("kelurahan")} placeholder={kab ? "Memuat kelurahan…" : "Pilih kota dulu"} disabled={!f.kota && !kotaManual} />
             )}
           </Kolom>
-          <Kolom label="Kelurahan/desa" error={gal.kelurahan}>
-            {kecPilihan && kecDipilih ? (
-              <select className={kelasInput(gal.kelurahan)} value={f.kelurahan} onChange={ubah("kelurahan")}>
-                <option value="">Pilih kelurahan/desa</option>
-                {kecDipilih.kel.map((k) => <option key={k.k} value={k.n}>{k.n}</option>)}
+          <Kolom label="Kecamatan" error={gal.kecamatan}>
+            {kelPilihan ? (
+              <select className={kelasInput(gal.kecamatan)} value={f.kecamatan} onChange={ubah("kecamatan")} disabled={!kelDipilih}>
+                {kelDipilih ? <option value={kelDipilih.kec}>{kelDipilih.kec}</option> : <option value="">Terisi sesuai kelurahan</option>}
               </select>
             ) : (
-              <input className={kelasInput(gal.kelurahan)} value={f.kelurahan} onChange={ubah("kelurahan")} placeholder={kecPilihan ? "Pilih kecamatan dulu" : "Ketik kelurahan/desa"} disabled={kecPilihan && !kecDipilih} />
+              <input className={kelasInput(gal.kecamatan)} value={f.kecamatan} onChange={ubah("kecamatan")} placeholder="Ketik kecamatan" />
             )}
           </Kolom>
         </div>

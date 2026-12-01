@@ -46,3 +46,8 @@ Kode A + FAQ C sudah "DP hangus" (keputusan Ferdy 2026-11-30 tercatat di `catata
   - Server (`app/(toko)/order/aksi.ts`) memvalidasi bagian-bagiannya lalu menyusun satu kolom `alamat` ("Jalan, RT 01/RW 02, Kel. X, Kec. Y"). **Tanpa migrasi**; admin, template WA, dan alamat lama tetap terbaca. Konsekuensi: RT/RW/kecamatan/kelurahan tidak tersimpan sebagai kolom terpisah (belum dibutuhkan laporan mana pun di PRD).
   - Data: `public/wilayah/` (4,3 MB: `index.json` provinsi→kab/kota, `kab/<kode>.json` kecamatan→kelurahan; 38 provinsi, 514 kab/kota, 7.285 kecamatan, 83.762 kelurahan/desa). Sumber: github.com/cahyadsn/wilayah `db/wilayah.sql` (MIT; Kepmendagri No 300.2.2-2138 Tahun 2025), dipecah oleh `node scripts/impor-wilayah.mjs <wilayah.sql>`. Dimuat di browser per kota saat dipilih. Menggantikan `lib/hitung/kota.ts` (dibuang): sekarang provinsi pemekaran Papua juga punya daftar kota.
   - Pemetaan provinsi aplikasi → dataset lewat nama (alias: DKI Jakarta, DI Yogyakarta) di `lib/wilayah-klien.ts`.
+
+## Tambahan 3 (2026-12-01, revisi Ferdy)
+- Alamat: urutan jadi **Kelurahan/desa dulu**, kecamatan terisi otomatis dari kelurahan (daftar kelurahan = semua kelurahan di kota itu; nama kembar diberi "(Kec. X)").
+- Aksen latar Perawatan/Kalkulator gen: arah cabang disamakan halaman ular (kiri normal, kanan dibalik di desktop), tata letak HP dan desktop dibedakan, Perawatan diberi aksen tersebar sepanjang halaman (bukan hanya atas).
+- Testimoni screenshot WA + alamat dipecah + DP hangus dicatat di PRD (v0.11, file PRD di main checkout, belum di-commit).
