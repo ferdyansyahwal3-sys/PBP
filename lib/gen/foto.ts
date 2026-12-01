@@ -6,7 +6,7 @@
 export interface FotoGen {
   /** Path publik berkas foto. */
   src: string;
-  /** Hanya foto Wikimedia yang punya kredit; foto Ferdy/PBP tidak. */
+  /** Foto Wikimedia punya kredit; foto PBP sendiri (bila nanti dipakai) tidak perlu. */
   kredit?: { pencipta: string; lisensi: string };
 }
 
@@ -15,16 +15,13 @@ const wiki = (file: string, pencipta: string): FotoGen => ({
   kredit: { pencipta, lisensi: "CC BY-SA 3.0" },
 });
 
-/** Foto asli dari Ferdy (public/foto, sumber aset/foto-ferdy). Hanya dipasang bila morph-nya pasti dari tampilan. */
-const ferdy = (file: string): FotoGen => ({ src: `/foto/${file}` });
-
 export const FOTO_GEN: Record<string, FotoGen> = {
   Albino: wiki("albino-ball-python.jpg", "WingedWolfPsion"),
   "Black Pastel": wiki("black-pastel-ball-python.jpg", "Kaorte"),
   "Lavender Albino": wiki("lavender-albino-ball-python.jpg", "Kaorte"),
   Pastel: wiki("hatchling-pastel-ball-python.jpg", "Eclipse Exotics"),
   Mojave: wiki("juvenilemojaveballpython.jpg", "WingedWolfPsion"),
-  Piebald: ferdy("ular-07.jpg"),
+  Piebald: wiki("piebald-pied-ball-python.jpg", "Eclipse Exotics"),
   Spider: wiki("spider-morph-ball-python.jpg", "WingedWolfPsion"),
   Woma: wiki("woma-morph-ball-python.jpg", "Eclipse Exotics"),
   Hypo: wiki("python-regius-hypomelanistic.jpg", "WingedWolfPsion"),

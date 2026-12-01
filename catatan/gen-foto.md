@@ -6,9 +6,7 @@ Branch `claude/gen-foto-d6d6cc`.
 - `components/gen/PanelInduk.tsx` (`BarisGen`): foto sekarang di ATAS (lebar penuh kartu, rasio 4:3, `object-cover`, `next/image fill`), keterangan di bawahnya (nama gen, tipe, penanda "Data belum pasti", kredit, tombol hapus, pilihan bentuk). Sebelumnya thumbnail 72px di samping teks.
 - `HasilGen.tsx` tidak memakai foto, jadi tidak diubah.
 - Dicek di 375px dan 1280px: tanpa scroll horizontal, tanpa error console.
+- `lib/gen/foto.ts`: `FotoGen = { src, kredit? }` (helper `wiki()`); foto kalkulator tetap Wikimedia + kredit.
 
-## Foto Ferdy
-- Sumber `aset/foto-ferdy/ular-01..08.jpg`; yang dipakai disalin terkompresi (800px, q72, ~115 KB) ke `public/foto/`.
-- `lib/gen/foto.ts`: `FotoGen = { src, kredit? }`. Helper `wiki()` (ada kredit) dan `ferdy()` (tanpa kredit).
-- Morph TIDAK ditebak. Baru ular-07 (putih dengan bercak oranye, jelas piebald) dipasang untuk **Piebald**; foto Wikimedia Piebald lama diganti. Gen lain tetap pakai foto Wikimedia + kredit.
-- Foto lain (01-06, 08) belum dipasang sampai Ferdy menyebut morph-nya.
+## Foto Ferdy (aset/foto-ferdy)
+Ferdy menjelaskan: 8 foto itu untuk KATALOG ular, bukan kalkulator gen. Kalkulator tetap memakai foto Wikimedia yang sudah dikelompokkan. Tidak ada foto Ferdy yang dipakai di sini.
