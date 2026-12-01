@@ -187,7 +187,8 @@
     "status_makan": "Belum makan sendiri",
     "deskripsi": "Piebald jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/piebald-pied-ball-python.jpg"
+      "/foto/ular-07.jpg",
+      "/foto/ular-01.jpg"
     ],
     "dibuat_hari_lalu": 7
   },

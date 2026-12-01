@@ -10,3 +10,7 @@ Branch `claude/gen-foto-d6d6cc`.
 
 ## Foto Ferdy (aset/foto-ferdy)
 Ferdy menjelaskan: 8 foto itu untuk KATALOG ular, bukan kalkulator gen. Kalkulator tetap memakai foto Wikimedia yang sudah dikelompokkan. Tidak ada foto Ferdy yang dipakai di sini.
+
+## Update: foto Ferdy ke katalog
+- Kalkulator tetap foto Wikimedia. Foto Ferdy masuk katalog: demo "Piebald" (`supabase/demo-snakes.json`, lalu `node scripts/gen-demo-sql.mjs` → `seed_demo.sql`) sekarang memakai `ular-07` dan `ular-01` (`public/foto/`). Hanya Piebald karena hanya itu yang pasti secara visual.
+- Foto 02-06 dan 08 menunggu nama morph dari Ferdy. Catatan dev: `.data/mock-ular.json` di-seed sekali; hapus berkasnya agar demo dimuat ulang.
