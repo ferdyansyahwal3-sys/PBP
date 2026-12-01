@@ -1,7 +1,59 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "pbp-konten", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3101"], "port": 3101 },
-    { "name": "pbp-transaksi", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3102"], "port": 3102 }
+    {
+      "name": "pbp-konten",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3101"
+      ],
+      "port": 3101
+    },
+    {
+      "name": "pbp-transaksi",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3102"
+      ],
+      "port": 3102
+    },
+    {
+      "name": "pbp-tema-k3",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PBP_TEMA_UJI=konsep3",
+        "PBP_DIST_DIR=.next-k3",
+        "npm",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3103"
+      ],
+      "port": 3103
+    },
+    {
+      "name": "pbp-tema-k4",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PBP_TEMA_UJI=konsep4",
+        "PBP_DIST_DIR=.next-k4",
+        "npm",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3106"
+      ],
+      "port": 3106
+    }
   ]
 }

@@ -34,7 +34,8 @@ export function hitungStatusUlar(
   );
   if (booking) {
     const sisa = Math.max(1, Math.ceil((new Date(booking.booking_batas!).getTime() - sekarang.getTime()) / HARI));
-    return { kode: "dibooking", label: `Dibooking · ${sisa} hari`, sisaHari: sisa };
+    // sisa hari tidak ditampilkan di publik (permintaan Ferdy), tetap dihitung untuk admin
+    return { kode: "dibooking", label: "Dibooking", sisaHari: sisa };
   }
 
   if (hidup.some((t) => t.tipe === "po" && t.dp_acc)) return { kode: "po_dipesan", label: "PO · Dipesan" };

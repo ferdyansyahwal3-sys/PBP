@@ -64,7 +64,10 @@ export const mockRepo: Repo = {
   mode: "mock",
 
   async getSettingsPublik() {
-    return (await muat()).settings;
+    const s = (await muat()).settings;
+    // pratinjau dev: PBP_TEMA_UJI=konsep3|konsep4 memaksa tema tanpa mengubah data (menjalankan dua desain berdampingan)
+    const t = process.env.PBP_TEMA_UJI;
+    return t === "konsep3" || t === "konsep4" ? { ...s, tema_tampilan: t } : s;
   },
   async getKontenBeranda() {
     return beranda;

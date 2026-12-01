@@ -5,6 +5,8 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   : null;
 
 const nextConfig: NextConfig = {
+  // folder build terpisah untuk dua server dev berdampingan (pratinjau dua tema); bawaan tetap `.next`
+  distDir: process.env.PBP_DIST_DIR ?? ".next",
   turbopack: {
     rules: {
       "*.css": {
