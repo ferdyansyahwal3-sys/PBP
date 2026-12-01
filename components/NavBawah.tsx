@@ -1,5 +1,5 @@
 "use client";
-import { Dna, House, MessageCircle, PackageSearch } from "lucide-react";
+import { Dna, House, Leaf, MessageCircle, PackageSearch } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -31,11 +31,12 @@ export function NavBawah({ wa, pesan }: { wa: string; pesan: string }) {
   const item = [
     { href: "/", label: "Beranda", Ikon: House, aktif: path === "/" },
     { href: "/kalkulator-gen", label: "Kalkulator gen", Ikon: Dna, aktif: path.startsWith("/kalkulator-gen") },
+    { href: "/perawatan", label: "Perawatan", Ikon: Leaf, aktif: path.startsWith("/perawatan") },
     { href: "/pesanan", label: "Lacak pesanan", Ikon: PackageSearch, aktif: path.startsWith("/pesanan") },
   ];
   const idx = item.findIndex((i) => i.aktif);
   return (
-    <nav className="nav-pbp" data-kecil={kecil ? "ya" : "tidak"} aria-label="Navigasi bawah" style={{ "--i": Math.max(idx, 0), "--n": 4 } as React.CSSProperties}>
+    <nav className="nav-pbp" data-kecil={kecil ? "ya" : "tidak"} aria-label="Navigasi bawah" style={{ "--i": Math.max(idx, 0), "--n": item.length + 1 } as React.CSSProperties}>
       {idx >= 0 && <span className="nav-lampu" aria-hidden><i className="nav-bar" /><i className="nav-sorot" /></span>}
       {item.map(({ href, label, Ikon, aktif }) => (
         <Link key={href} href={href} className="nav-item" aria-label={label} title={label} aria-current={aktif ? "page" : undefined}>

@@ -69,3 +69,4 @@
 
 ## Gabung publik (2026-12-01)
 - Branch `claude/fase-publik-gabung-e8a96b`: main + C + D + A digabung, Beranda memasang konten (testimoni, galeri, FAQ ringkas, penutup) dan hero per tema. DP booking = HANGUS (jawaban Ferdy). Rincian + daftar perubahan PRD: `catatan/publik-gabung.md`. Menunggu acc Ferdy; belum push/merge ke main.
+- Testimoni/galeri Beranda sementara DEMO palsu (`lib/repo/konten-demo.json`, mode mock saja): hapus sebelum tayang. Nav bawah HP + Perawatan.

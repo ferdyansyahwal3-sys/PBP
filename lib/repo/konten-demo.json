@@ -1,0 +1,122 @@
+{
+ "_catatan": "DEMO: testimoni PALSU + foto ular Wikimedia, hanya untuk pratinjau tampilan di mode mock. HAPUS sebelum tayang; isi asli lewat editor admin (kelompok F).",
+ "testimoni": [
+  {
+   "id": "demo-t1",
+   "nama": "Rizky A.",
+   "kota": "Bandung",
+   "isi": "Ularnya sehat dan makan lancar begitu sampai. Packing rapi, resi cepat dikirim.",
+   "foto_url": "/mock/foto/mochi-ball-python.jpg",
+   "urutan": 1,
+   "tampil": true
+  },
+  {
+   "id": "demo-t2",
+   "nama": "Dewi S.",
+   "kota": "Surabaya",
+   "isi": "Admin sabar jawab banyak pertanyaan saya sebagai pemula. Panduan perawatannya juga membantu.",
+   "foto_url": null,
+   "urutan": 2,
+   "tampil": true
+  },
+  {
+   "id": "demo-t3",
+   "nama": "Bagas P.",
+   "kota": "Jakarta",
+   "isi": "Booking pakai DP gampang, status bisa dilacak terus lewat kode. Pelunasan lewat link tagihan jelas rinciannya.",
+   "foto_url": "/mock/foto/lavender-albino-ball-python.jpg",
+   "urutan": 3,
+   "tampil": true
+  },
+  {
+   "id": "demo-t4",
+   "nama": "Maya L.",
+   "kota": "Denpasar",
+   "isi": "Foto di web sama persis dengan aslinya. Sudah ketiga kalinya beli di sini.",
+   "foto_url": null,
+   "urutan": 4,
+   "tampil": true
+  },
+  {
+   "id": "demo-t5",
+   "nama": "Fajar N.",
+   "kota": "Medan",
+   "isi": "Pengiriman luar pulau aman, ular sampai dalam kondisi baik.",
+   "foto_url": "/mock/foto/citrus-bumblebee-ball-python.jpg",
+   "urutan": 5,
+   "tampil": true
+  },
+  {
+   "id": "demo-g1",
+   "nama": "Pembeli",
+   "kota": "",
+   "isi": null,
+   "foto_url": "/mock/foto/albino-ball-python.jpg",
+   "urutan": 10,
+   "tampil": true
+  },
+  {
+   "id": "demo-g2",
+   "nama": "Pembeli",
+   "kota": "",
+   "isi": null,
+   "foto_url": "/mock/foto/black-pastel-ball-python.jpg",
+   "urutan": 11,
+   "tampil": true
+  },
+  {
+   "id": "demo-g3",
+   "nama": "Pembeli",
+   "kota": "",
+   "isi": null,
+   "foto_url": "/mock/foto/piebald-pied-ball-python.jpg",
+   "urutan": 12,
+   "tampil": true
+  },
+  {
+   "id": "demo-g4",
+   "nama": "Pembeli",
+   "kota": "",
+   "isi": null,
+   "foto_url": "/mock/foto/spider-morph-ball-python.jpg",
+   "urutan": 13,
+   "tampil": true
+  },
+  {
+   "id": "demo-g5",
+   "nama": "Pembeli",
+   "kota": "",
+   "isi": null,
+   "foto_url": "/mock/foto/woma-morph-ball-python.jpg",
+   "urutan": 14,
+   "tampil": true
+  },
+  {
+   "id": "demo-g6",
+   "nama": "Pembeli",
+   "kota": "",
+   "isi": null,
+   "foto_url": "/mock/foto/orange-ghost-hypomelanistic-ball-python.jpg",
+   "urutan": 15,
+   "tampil": true
+  },
+  {
+   "id": "demo-g7",
+   "nama": "Pembeli",
+   "kota": "",
+   "isi": null,
+   "foto_url": "/mock/foto/hatchling-pastel-ball-python.jpg",
+   "urutan": 16,
+   "tampil": true
+  },
+  {
+   "id": "demo-g8",
+   "nama": "Pembeli",
+   "kota": "",
+   "isi": null,
+   "foto_url": "/mock/foto/juvenilemojaveballpython.jpg",
+   "urutan": 17,
+   "tampil": true
+  }
+ ]
+}

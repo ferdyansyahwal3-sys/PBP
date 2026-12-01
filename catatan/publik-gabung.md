@@ -34,3 +34,8 @@ Kode A + FAQ C sudah "DP hangus" (keputusan Ferdy 2026-11-30 tercatat di `catata
 - Isi Perawatan, testimoni, foto terkirim kosong (butuh isi dari Ferdy / editor admin kelompok F).
 - Belum diuji ke Supabase nyata setelah A digabung (migrasi 0005 belum dijalankan di project; tugas H berikutnya).
 - Jalankan ulang skrip uji butuh dev server + `.data` baru (hapus `.data/mock-transaksi.json`, restart server).
+
+## Tambahan (2026-12-01, permintaan Ferdy)
+- Nav bawah HP: ditambah ikon **Perawatan** (daun) → Beranda, Kalkulator gen, Perawatan, Lacak, WA.
+- **Testimoni + galeri terkirim DEMO** (palsu): `lib/repo/konten-demo.json` (5 testimoni, 8 foto galeri, foto ular Wikimedia dari `public/mock/foto`), dipakai `lib/repo/konten.ts` HANYA di mode mock. **TODO sebelum tayang: hapus `konten-demo.json` dan baris `demo` di `konten.ts`, isi testimoni asli (+izin pembeli) lewat editor admin kelompok F.** Supabase nyata tidak menerima data demo ini.
+- Cache mock `.data/mock-konten.json` mengalahkan seed; hapus bila seed/demo berubah.

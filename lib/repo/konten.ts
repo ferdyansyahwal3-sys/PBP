@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { bacaJson } from "./mock-store";
 import { adaSupabase } from "./index";
 import seed from "./konten-seed.json";
+import demo from "./konten-demo.json";
 
 /**
  * Konten pembeli (kelompok C): sisi BACA untuk tabel `content` (kunci "merawat"), `faqs`, `testimonials`.
@@ -33,7 +34,7 @@ function awal(): Simpanan {
   return {
     perawatan: seed.perawatan as Perawatan, // teks awal panduan umum; admin bisa mengubahnya lewat editor (kelompok F)
     faqs: seed.faqs.map((f, i) => ({ id: `faq-${i + 1}`, ...f, urutan: i + 1 })),
-    testimoni: [], // tidak ada testimoni karangan
+    testimoni: demo.testimoni as Testimoni[], // DEMO (konten-demo.json, hanya mode mock): HAPUS sebelum tayang
   };
 }
 
