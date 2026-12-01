@@ -33,20 +33,31 @@ function BarisGen({ g, p, onBentuk, onHapus }: { g: Gen; p: Pilihan; onBentuk: (
   const bentuk = bentukTersedia(g);
   const foto = FOTO_GEN[g.nama];
   return (
-    <li className="rounded-[18px] border border-sand bg-krem p-3.5">
+    <li className="overflow-hidden rounded-[18px] border border-sand bg-krem">
+      {foto && (
+        <figure className="relative m-0 aspect-[4/3] w-full bg-linen">
+          <Image
+            src={foto.src}
+            alt={`Contoh morph ${g.nama}`}
+            fill
+            sizes="(min-width: 1024px) 520px, (min-width: 640px) 600px, 92vw"
+            className="object-cover object-[50%_55%]"
+          />
+        </figure>
+      )}
+      <div className="p-3.5">
       <div className="flex items-start justify-between gap-3">
-        {foto && (
-          <figure className="m-0 shrink-0">
-            <Image src={`/mock/foto/${foto.file}`} alt={`Contoh morph ${g.nama}`} width={72} height={72} sizes="72px" className="h-[72px] w-[72px] rounded-[14px] object-cover" />
-          </figure>
-        )}
         <div className="min-w-0 flex-1">
           <p className="text-base font-medium leading-tight text-mocha-900">{g.nama}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <span className="text-[13px] text-mocha-700">{labelTipe(g)}</span>
             <Tanda g={g} />
           </div>
-          {foto && <p className="mt-1.5 text-[11px] leading-[1.4] text-mocha-700">Foto: {foto.pencipta}, {foto.lisensi}. Contoh satu individu, bukan jaminan tampilan anak.</p>}
+          {foto && (
+            <p className="mt-1.5 text-[11px] leading-[1.4] text-mocha-700">
+              {foto.kredit ? `Foto: ${foto.kredit.pencipta}, ${foto.kredit.lisensi}. ` : ""}Contoh satu individu, bukan jaminan tampilan anak.
+            </p>
+          )}
         </div>
         <button
           type="button"
@@ -85,6 +96,7 @@ function BarisGen({ g, p, onBentuk, onHapus }: { g: Gen; p: Pilihan; onBentuk: (
       )}
 
       <Catatan g={g} bentuk={p.bentuk} />
+      </div>
     </li>
   );
 }
