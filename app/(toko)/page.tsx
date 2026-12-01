@@ -4,6 +4,12 @@ import { CaraBeli } from "@/components/CaraBeli";
 import { FotoKosong } from "@/components/FotoKosong";
 import { Hiasan } from "@/components/Hiasan";
 import { HeroKonsep3 } from "@/components/HeroKonsep3";
+import { HeroKonsep4 } from "@/components/hero-k4/HeroKonsep4";
+import { pilihBaruMasuk } from "@/components/hero-k4/pilih";
+import { AjakanWA } from "@/components/konten/AjakanWA";
+import { FaqRingkas } from "@/components/konten/FaqRingkas";
+import { GaleriTerkirim } from "@/components/konten/GaleriTerkirim";
+import { TestimoniBeranda } from "@/components/konten/TestimoniBeranda";
 import { KartuUlar } from "@/components/KartuUlar";
 import { KatalogKontrol } from "@/components/KatalogKontrol";
 import { hitungJumlahStatus, ke_query, parseFilter, PER_HALAMAN, pilihUnggulan, terapkanFilter } from "@/lib/katalog";
@@ -19,14 +25,21 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const morphList = [...new Set(semua.map((u) => u.morph))].sort((a, b) => a.localeCompare(b));
   const adaFilter = !!(f.q || f.jk || f.morph || f.harga || f.status !== "semua");
   const wa = linkWA(settings.wa, settings.pesan_wa_default);
-  // TODO Fase 4: bila settings.tema_tampilan === "konsep4" render HeroKonsep4.
+  const k4 = settings.tema_tampilan === "konsep4";
+  const unggulan = pilihUnggulan(semua);
   return (
     <>
       {/* hiasan daun/ular: garis tipis, opasitas rendah, hanya di tepi (permintaan Ferdy) */}
       <div className="relative isolate overflow-x-clip">
-      <Hiasan jenis="daun" className="-right-10 top-2 h-[190px] w-[132px] lg:right-2 lg:top-6 lg:h-[300px] lg:w-[208px]" />
-      <Hiasan jenis="lepas" className="-left-5 top-[470px] h-[40px] w-[70px] rotate-[18deg] lg:left-5 lg:top-[440px] lg:h-[54px] lg:w-[96px]" />
-      <HeroKonsep3 konten={konten} unggulan={pilihUnggulan(semua)} />
+      {k4 ? (
+        <HeroKonsep4 konten={konten} unggulan={unggulan[0]} baru={pilihBaruMasuk(semua, unggulan[0])} />
+      ) : (
+        <>
+          <Hiasan jenis="daun" className="-right-10 top-2 h-[190px] w-[132px] lg:right-2 lg:top-6 lg:h-[300px] lg:w-[208px]" />
+          <Hiasan jenis="lepas" className="-left-5 top-[470px] h-[40px] w-[70px] rotate-[18deg] lg:left-5 lg:top-[440px] lg:h-[54px] lg:w-[96px]" />
+          <HeroKonsep3 konten={konten} unggulan={unggulan} />
+        </>
+      )}
 
       {/* Katalog = satu dengan Beranda (permintaan Ferdy 2026-11-30): cari, filter, urut, muat lagi, semua di sini */}
       <section id="katalog" className="relative mx-auto max-w-[1280px] scroll-mt-4 px-5 pb-8 pt-12 lg:px-10 lg:pt-8" aria-label="Katalog">
@@ -64,6 +77,13 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
       </div>
 
       <CaraBeli konten={konten} wa={settings.wa} />
+      {/* Urutan PRD §4.2: Testimoni, Galeri terkirim, FAQ ringkas, Penutup. Tiga pertama otomatis hilang bila datanya kosong. */}
+      <TestimoniBeranda />
+      <GaleriTerkirim />
+      <FaqRingkas />
+      <section className="mx-auto max-w-[1280px] px-5 pb-6 lg:px-10" aria-label="Penutup">
+        <AjakanWA judul="Ada yang mau ditanyakan? Chat saja." wa={settings.wa} pesan={settings.pesan_wa_default} />
+      </section>
     </>
   );
 }

@@ -15,6 +15,7 @@ writeFileSync(path.join(stub, "index.js"), "");
 writeFileSync(path.join(tmp, "tsconfig.json"), JSON.stringify({
   compilerOptions: { target: "ES2020", module: "commonjs", moduleResolution: "node10", outDir: path.join(tmp, "build"), rootDir: root, esModuleInterop: true, resolveJsonModule: true, skipLibCheck: true, strict: false, noEmit: false, incremental: false, jsx: "preserve", types: ["node"], typeRoots: [path.join(root, "node_modules/@types")] },
   include: [path.join(root, "lib/**/*.ts")],
+  exclude: [path.join(root, "lib/ai/**"), path.join(root, "lib/repo/ai.ts")], // kelompok D memakai alias @/ dan tidak dibutuhkan uji ini
 }));
 execFileSync("npx", ["tsc", "-p", path.join(tmp, "tsconfig.json")], { cwd: root, stdio: "inherit" });
 const run = path.join(tmp, "run"); mkdirSync(run);

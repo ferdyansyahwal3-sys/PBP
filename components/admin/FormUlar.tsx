@@ -7,6 +7,7 @@ import { simpanUlarAksi } from "@/app/admin/(panel)/ular/aksi";
 import { slugify } from "@/lib/format";
 import { cekBerkas, kompresFoto, posterVideo, unggah } from "@/lib/unggah";
 import type { UlarAdmin } from "@/lib/types";
+import { TombolAnalisisAI } from "./TombolAnalisisAI";
 import { useToast } from "./Toast";
 
 interface Item { key: string; tipe: "foto" | "video"; url: string; poster_url: string | null; progress: number; status: "unggah" | "ok" | "gagal"; pratinjau?: string; pesan?: string }
@@ -225,6 +226,9 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
 
       <Bagian judul="Deskripsi">
         <Field label="Deskripsi (tampil di web)" lebar><textarea name="deskripsi" rows={5} value={v.deskripsi} onChange={(e) => set("deskripsi", e.target.value)} className={area} /></Field>
+        <div className="lg:col-span-2">
+          <TombolAnalisisAI morph={v.morph || v.nama} deskripsiSaatIni={v.deskripsi} onHasil={(t) => set("deskripsi", t)} />
+        </div>
       </Bagian>
 
       <Bagian judul="Internal (tidak tampil di web)">

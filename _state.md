@@ -66,3 +66,6 @@
 
 ## Push Fase 1
 2026-11-30: Ferdy acc Fase 1; main di-push ke origin (ferdyansyahwal3-sys/PBP), commit terakhir 9753e10.
+
+## Gabung publik (2026-12-01)
+- Branch `claude/fase-publik-gabung-e8a96b`: main + C + D + A digabung, Beranda memasang konten (testimoni, galeri, FAQ ringkas, penutup) dan hero per tema. DP booking = HANGUS (jawaban Ferdy). Rincian + daftar perubahan PRD: `catatan/publik-gabung.md`. Menunggu acc Ferdy; belum push/merge ke main.
