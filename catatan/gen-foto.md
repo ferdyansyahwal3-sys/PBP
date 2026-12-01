@@ -17,3 +17,6 @@ Ferdy menjelaskan: 8 foto itu untuk KATALOG ular, bukan kalkulator gen. Kalkulat
 
 ## Update 2: foto Ferdy acak untuk uji tampilan (permintaan Ferdy)
 Ferdy: nama morph tidak perlu dipatok, acak saja, hanya untuk menguji tampilan. Semua 14 ular demo di `supabase/demo-snakes.json` kini memakai `public/foto/ular-01..08.jpg` secara berputar (Piebald tetap 07 + 01). Hero Beranda (3 ular unggulan: Mojave Pastel, Lavender Albino, Killer Bee) otomatis ikut. **Foto tidak cocok dengan nama morph, ini DEMO**: ganti lewat editor admin sebelum tayang. `seed_demo.sql` sudah digenerate ulang.
+
+## Update 3: galeri 'sudah terkirim' dibuang
+Seluruh bagian (judul + grid) dihapus dari Beranda atas permintaan Ferdy: `<GaleriTerkirim />` dilepas dari `app/(toko)/page.tsx`, komponen `components/konten/GaleriTerkirim.tsx` dihapus. `getGaleriTerkirim` di `lib/repo/konten.ts` dan `GridGaleri` tidak disentuh. Foto galeri demo juga sudah dibuang dari `konten-demo.json`.
