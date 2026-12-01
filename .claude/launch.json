@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "pbp-konten", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3101"], "port": 3101 }
+    { "name": "pbp-konten", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3101"], "port": 3101 },
+    { "name": "pbp-transaksi", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3102"], "port": 3102 }
   ]
 }
