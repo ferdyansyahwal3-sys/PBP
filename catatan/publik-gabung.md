@@ -39,3 +39,10 @@ Kode A + FAQ C sudah "DP hangus" (keputusan Ferdy 2026-11-30 tercatat di `catata
 - Nav bawah HP: ditambah ikon **Perawatan** (daun) → Beranda, Kalkulator gen, Perawatan, Lacak, WA.
 - **Testimoni + galeri terkirim DEMO** (palsu): `lib/repo/konten-demo.json` (5 testimoni, 8 foto galeri, foto ular Wikimedia dari `public/mock/foto`), dipakai `lib/repo/konten.ts` HANYA di mode mock. **TODO sebelum tayang: hapus `konten-demo.json` dan baris `demo` di `konten.ts`, isi testimoni asli (+izin pembeli) lewat editor admin kelompok F.** Supabase nyata tidak menerima data demo ini.
 - Cache mock `.data/mock-konten.json` mengalahkan seed; hapus bila seed/demo berubah.
+
+## Tambahan 2 (2026-12-01, permintaan Ferdy)
+- **Aksen latar** (`Hiasan`) di `/perawatan` (baru) dan `/kalkulator-gen` (ditambah daun lepas + ular), gaya sama dengan Beranda.
+- **Alamat dipecah** di Order/PO/Booking: Provinsi → Kota/kabupaten → Kecamatan → Kelurahan/desa (daftar pilihan bertingkat), lalu Jalan/nomor/patokan, RT, RW, Kode pos. Kota "Lainnya, ketik sendiri" (dan data gagal dimuat) → kecamatan/kelurahan jadi isian teks. "Pakai lokasi saya" mengisi jalan/kota/kode pos; kecamatan dan kelurahan tetap dipilih pembeli.
+  - Server (`app/(toko)/order/aksi.ts`) memvalidasi bagian-bagiannya lalu menyusun satu kolom `alamat` ("Jalan, RT 01/RW 02, Kel. X, Kec. Y"). **Tanpa migrasi**; admin, template WA, dan alamat lama tetap terbaca. Konsekuensi: RT/RW/kecamatan/kelurahan tidak tersimpan sebagai kolom terpisah (belum dibutuhkan laporan mana pun di PRD).
+  - Data: `public/wilayah/` (4,3 MB: `index.json` provinsi→kab/kota, `kab/<kode>.json` kecamatan→kelurahan; 38 provinsi, 514 kab/kota, 7.285 kecamatan, 83.762 kelurahan/desa). Sumber: github.com/cahyadsn/wilayah `db/wilayah.sql` (MIT; Kepmendagri No 300.2.2-2138 Tahun 2025), dipecah oleh `node scripts/impor-wilayah.mjs <wilayah.sql>`. Dimuat di browser per kota saat dipilih. Menggantikan `lib/hitung/kota.ts` (dibuang): sekarang provinsi pemekaran Papua juga punya daftar kota.
+  - Pemetaan provinsi aplikasi → dataset lewat nama (alias: DKI Jakarta, DI Yogyakarta) di `lib/wilayah-klien.ts`.

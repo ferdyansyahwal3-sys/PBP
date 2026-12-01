@@ -1,6 +1,7 @@
 import { Camera } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Hiasan } from "@/components/Hiasan";
 import { AjakanWA } from "@/components/konten/AjakanWA";
 import { KepalaHalaman } from "@/components/konten/KepalaHalaman";
 import { TeksSederhana } from "@/components/konten/TeksSederhana";
@@ -15,7 +16,14 @@ const tgl = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", ye
 export default async function Perawatan() {
   const [p, s] = await Promise.all([getPerawatan(), repo.getSettingsPublik()]);
   return (
-    <section className="mx-auto max-w-[1280px] px-5 pb-8 pt-12 lg:px-10 lg:pt-20">
+    <div className="relative isolate overflow-x-clip">
+      {/* hiasan garis tipis di tepi saja, sama seperti Beranda (permintaan Ferdy) */}
+      <Hiasan jenis="daun" className="-right-9 top-3 h-[180px] w-[126px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
+      <Hiasan jenis="lepas" className="-left-5 top-[34%] h-[40px] w-[70px] rotate-[18deg] lg:left-5 lg:top-[30%] lg:h-[54px] lg:w-[96px]" />
+      <Hiasan jenis="daun" className="-left-10 top-[58%] hidden h-[250px] w-[174px] -scale-x-100 lg:block lg:left-2" />
+      <Hiasan jenis="lepas" className="-right-5 top-[70%] h-[40px] w-[70px] rotate-[200deg] lg:right-6 lg:h-[56px] lg:w-[100px]" />
+      <Hiasan jenis="ular" className="-bottom-4 -right-14 h-[84px] w-[180px] lg:bottom-6 lg:right-0 lg:h-[130px] lg:w-[280px]" />
+    <section className="relative mx-auto max-w-[1280px] px-5 pb-8 pt-12 lg:px-10 lg:pt-20">
       <KepalaHalaman eyebrow="Perawatan" deskripsi={p.bab.length ? "Kandang, suhu dan kelembapan, pakan, ganti kulit, sampai tanda sakit." : undefined}>
         Cara <em className="text-mocha-500">merawat</em> ularmu.
       </KepalaHalaman>
@@ -61,5 +69,6 @@ export default async function Perawatan() {
 
       {p.bab.length > 0 && <AjakanWA judul="Masih bingung?" wa={s.wa} pesan="Halo Presiden Ball Phyton, saya mau tanya cara merawat ular." />}
     </section>
+    </div>
   );
 }

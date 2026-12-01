@@ -19,14 +19,19 @@ async function masukAdmin(p) {
   await Promise.all([p.waitForURL("**/admin/ular"), p.click("button:has-text('Masuk')")]);
 }
 
-async function isiForm(p, nama, kode) {
+async function isiForm(p, nama, kodePos) {
   await p.getByLabel("Nama lengkap").fill(nama);
   await p.getByLabel("Nomor HP (WhatsApp)").fill("081234567890");
-  await p.getByLabel("Alamat lengkap").fill("Jl. Uji Coba No. 1 RT 01/02");
-  await p.getByLabel("Wilayah pengiriman").selectOption({ label: "Jawa Barat" }).catch(async () => { const o = await p.getByLabel("Wilayah pengiriman").locator("option").allTextContents(); console.log("opsi wilayah:", o.slice(0, 5)); throw new Error("provinsi"); });
-  const kota = p.getByLabel("Kota/kabupaten");
-  if (await kota.count()) { const t = kota.first(); if ((await t.evaluate((e) => e.tagName)) === "SELECT") await t.selectOption({ index: 1 }); else await t.fill("Bandung"); }
-  await p.getByLabel("Kode pos").fill(kode);
+  await p.getByLabel("Wilayah pengiriman").selectOption({ label: "Jawa Barat" });
+  await p.locator("option", { hasText: "Kota Bandung" }).first().waitFor({ state: "attached", timeout: 15000 });
+  await p.getByLabel("Kota/kabupaten").selectOption({ label: "Kota Bandung" });
+  const kec = p.getByLabel("Kecamatan"); await kec.locator("option").nth(1).waitFor({ state: "attached" });
+  await kec.selectOption({ index: 1 });
+  const kel = p.getByLabel("Kelurahan/desa"); await kel.locator("option").nth(1).waitFor({ state: "attached" });
+  await kel.selectOption({ index: 1 });
+  await p.getByLabel("Jalan, nomor rumah, patokan").fill("Jl. Uji Coba No. 1");
+  await p.getByLabel("RT", { exact: true }).fill("01"); await p.getByLabel("RW", { exact: true }).fill("02");
+  await p.getByLabel("Kode pos").fill(kodePos);
 }
 
 async function unggahBukti(p) {

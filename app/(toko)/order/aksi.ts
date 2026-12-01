@@ -10,7 +10,11 @@ const Skema = z.object({
   nama: z.string().trim().min(2, "Isi nama lengkap").max(80),
   hp: z.string().trim().min(8, "Isi nomor HP").max(20),
   email: z.union([z.literal(""), z.string().trim().email("Format email belum benar").max(120)]).optional(),
-  alamat: z.string().trim().min(10, "Alamat lengkap minimal 10 karakter").max(300),
+  jalan: z.string().trim().min(5, "Isi nama jalan dan nomor rumah").max(160),
+  rt: z.string().trim().regex(/^\d{1,3}$/, "RT angka"),
+  rw: z.string().trim().regex(/^\d{1,3}$/, "RW angka"),
+  kecamatan: z.string().trim().min(2, "Pilih kecamatan").max(80),
+  kelurahan: z.string().trim().min(2, "Pilih kelurahan/desa").max(80),
   kota: z.string().trim().min(2, "Isi kota/kabupaten").max(80),
   kode_pos: z.string().trim().regex(/^\d{5}$/, "Kode pos 5 angka"),
   provinsi: z.string().trim().min(2, "Pilih wilayah pengiriman").max(60),
@@ -27,5 +31,8 @@ export async function buatPesanan(input: InputForm): Promise<Hasil<{ kode: strin
   }
   const ip = await ipKlien();
   if (!batasi(`buat:${ip}`, 6, 600)) return { ok: false, error: "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." };
-  return repoTransaksi.buat({ ...p.data, ipHash: hashIp(ip) });
+  const { jalan, rt, rw, kecamatan, kelurahan, ...sisa } = p.data;
+  // satu kolom `alamat` tetap dipakai di seluruh sistem (admin, WA, resi); disusun dari bagian-bagiannya
+  const alamat = `${jalan}, RT ${rt}/RW ${rw}, Kel. ${kelurahan}, Kec. ${kecamatan}`;
+  return repoTransaksi.buat({ ...sisa, alamat, ipHash: hashIp(ip) });
 }
