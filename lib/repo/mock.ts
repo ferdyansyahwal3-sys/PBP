@@ -23,13 +23,13 @@ function seed(): Store {
   for (const d of demo) {
     snakes.push({
       id: d.id, slug: d.slug, nama: d.nama, morph: d.morph, het_info: d.het_info,
-      jenis_kelamin: d.jenis_kelamin as Snake["jenis_kelamin"], usia: null, berat_gram: d.berat_gram,
+      jenis_kelamin: d.jenis_kelamin as Snake["jenis_kelamin"], berat_gram: d.berat_gram,
       berat_diukur_pada: null, harga: d.harga, status_dasar: d.status_dasar as Snake["status_dasar"],
       tampil: d.tampil, unggulan_urutan: d.unggulan_urutan as Snake["unggulan_urutan"],
       tanggal_lahir: d.tanggal_lahir, parent_betina: d.parent_betina as Induk | null, parent_jantan: d.parent_jantan as Induk[],
       pakan: d.pakan as Pakan, minus_info: d.minus_info, po_estimasi_tanggal: d.po_estimasi_tanggal,
       po_estimasi: d.po_estimasi_tanggal ? formatTanggal(d.po_estimasi_tanggal) : null, asal: d.asal as Snake["asal"], garansi: d.garansi,
-      status_makan: null, deskripsi: d.deskripsi, catatan_internal: null, modal: null,
+      deskripsi: d.deskripsi, catatan_internal: null, modal: null,
       dibuat_pada: new Date(Date.now() - d.dibuat_hari_lalu * 86_400_000).toISOString(),
     });
     d.media.forEach((url, i) =>
@@ -42,7 +42,7 @@ function seed(): Store {
   };
 }
 
-/** Data mock yang dibuat sebelum Revisi 1 belum punya field baru. */
+/** Data mock yang dibuat sebelum Revisi 1 belum punya field baru (field lama usia/status_makan diabaikan). */
 const lengkapi = (u: Snake): Snake => ({
   ...u,
   tanggal_lahir: u.tanggal_lahir ?? null, parent_betina: u.parent_betina ?? null, parent_jantan: u.parent_jantan ?? [],
@@ -143,7 +143,7 @@ export const mockRepo: Repo = {
     const s = await muat();
     const u = s.snakes.find((x) => x.id === id);
     if (!u) return { ok: false, error: "Ular tidak ditemukan" };
-    if (status === "po" && !u.po_estimasi) return { ok: false, error: "Isi estimasi PO di form ular dulu" };
+    if (status === "po" && !u.po_estimasi) return { ok: false, error: "Isi tanggal estimasi PO di form ular dulu" };
     u.status_dasar = status;
     await simpan(s);
     return { ok: true };

@@ -2,6 +2,11 @@
  * Prompt tetap Analisis AI (PRD §5.7). Hanya nama morph yang masuk, karena hasilnya di-cache per morph
  * dan berisi penjelasan morph secara umum, bukan ular tertentu. Owner yang memutuskan isi akhir.
  */
+/** Prompt untuk disalin pemilik toko ke AI lain saat Analisis AI gagal (Revisi 1, S1a): menyebut nama ular. */
+export function bangunPromptManual(nama: string, morph: string): string {
+  return `${bangunPrompt(morph || nama)}\n\nNama ular di katalog: "${nama}".`;
+}
+
 export function bangunPrompt(morph: string): string {
   return [
     "Kamu penulis deskripsi produk untuk toko ball python (Python regius) bernama Presiden Ball Phyton.",

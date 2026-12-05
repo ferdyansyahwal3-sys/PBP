@@ -6,7 +6,10 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { simpanUlarAksi } from "@/app/admin/(panel)/ular/aksi";
 import { slugify } from "@/lib/format";
 import { cekBerkas, kompresFoto, posterVideo, unggah } from "@/lib/unggah";
-import type { UlarAdmin } from "@/lib/types";
+import type { Induk, Pakan, UlarAdmin } from "@/lib/types";
+import { hariIni, MAKS_JANTAN, pakanKosong } from "@/lib/ular-info";
+import { indukBaru, indukTerisi, InputInduk, type NilaiInduk } from "./InputInduk";
+import { PilihPakan } from "./PilihPakan";
 import { TombolAnalisisAI } from "./TombolAnalisisAI";
 import { useToast } from "./Toast";
 
@@ -34,6 +37,9 @@ function Bagian({ judul, children }: { judul: string; children: React.ReactNode 
   );
 }
 
+const keNilai = (i: Induk | null | undefined): NilaiInduk => ({ nama: i?.nama ?? "", morph: i?.morph ?? "", foto_url: i?.foto_url ?? "" });
+const keData = (i: NilaiInduk) => ({ nama: i.nama, morph: i.morph, foto_url: i.foto_url });
+
 export function FormUlar({ ular }: { ular?: UlarAdmin }) {
   const router = useRouter();
   const toast = useToast();
@@ -43,14 +49,19 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
   const [err, setErr] = useState<Record<string, string>>({});
   const [v, setV] = useState({
     nama: ular?.nama ?? "", slug: ular?.slug ?? "", morph: ular?.morph ?? "", het_info: ular?.het_info ?? "",
-    jenis_kelamin: (ular?.jenis_kelamin ?? "") as string, usia: ular?.usia ?? "", berat_gram: ular ? String(ular.berat_gram) : "",
+    jenis_kelamin: (ular?.jenis_kelamin ?? "") as string, tanggal_lahir: ular?.tanggal_lahir ?? "", berat_gram: ular ? String(ular.berat_gram) : "",
     berat_diukur_pada: ular?.berat_diukur_pada ?? "", harga: ular ? String(ular.harga) : "", status_dasar: ular?.status_dasar ?? "tersedia",
-    po_estimasi: ular?.po_estimasi ?? "", asal: (ular?.asal ?? "") as string, garansi: ular?.garansi ?? "", status_makan: ular?.status_makan ?? "",
+    po_estimasi_tanggal: ular?.po_estimasi_tanggal ?? "", asal: (ular?.asal ?? "") as string, garansi: ular?.garansi ?? "", minus_info: ular?.minus_info ?? "",
     deskripsi: ular?.deskripsi ?? "", tampil: ular?.tampil ?? true, unggulan_urutan: ular?.unggulan_urutan ? String(ular.unggulan_urutan) : "",
     catatan_internal: ular?.catatan_internal ?? "", modal: ular?.modal != null ? String(ular.modal) : "",
   });
   const [media, setMedia] = useState<Item[]>(
     (ular?.media ?? []).map((m) => ({ key: m.id, tipe: m.tipe, url: m.url, poster_url: m.poster_url, progress: 1, status: "ok" as const })),
+  );
+  const [pakan, setPakan] = useState<Pakan>(ular?.pakan ?? pakanKosong());
+  const [betina, setBetina] = useState<NilaiInduk>(keNilai(ular?.parent_betina));
+  const [jantan, setJantan] = useState<(NilaiInduk & { key: string })[]>(
+    (ular?.parent_jantan.length ? ular.parent_jantan : [null]).map((i, n) => ({ ...keNilai(i), key: `j${n}` })),
   );
   const fileRef = useRef<HTMLInputElement>(null);
   const set = <K extends keyof typeof v>(k: K, nilai: (typeof v)[K]) => {
@@ -103,12 +114,13 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
   };
 
   const simpan = (lagi: boolean) => {
-    if (media.some((m) => m.status === "unggah")) return toast("Tunggu upload selesai dulu", true);
+    if (media.some((m) => m.status === "unggah") || betina.mengunggah || jantan.some((j) => j.mengunggah)) return toast("Tunggu upload selesai dulu", true);
     const payload = {
       id: ular?.id, nama: v.nama, slug: slugManual ? v.slug : slugify(v.nama), morph: v.morph, het_info: v.het_info,
-      jenis_kelamin: v.jenis_kelamin || undefined, usia: v.usia, berat_gram: v.berat_gram, berat_diukur_pada: v.berat_diukur_pada,
-      harga: v.harga, status_dasar: v.status_dasar, po_estimasi: v.po_estimasi, asal: v.asal || null, garansi: v.garansi,
-      status_makan: v.status_makan, deskripsi: v.deskripsi, tampil: v.tampil,
+      jenis_kelamin: v.jenis_kelamin || undefined, tanggal_lahir: v.tanggal_lahir, berat_gram: v.berat_gram, berat_diukur_pada: v.berat_diukur_pada,
+      harga: v.harga, status_dasar: v.status_dasar, po_estimasi_tanggal: v.status_dasar === "po" ? v.po_estimasi_tanggal : "", asal: v.asal || null, garansi: v.garansi,
+      parent_betina: indukTerisi(betina) ? keData(betina) : null, parent_jantan: jantan.filter(indukTerisi).map(keData), pakan, minus_info: v.minus_info,
+      deskripsi: v.deskripsi, tampil: v.tampil,
       unggulan_urutan: v.unggulan_urutan ? Number(v.unggulan_urutan) : null,
       catatan_internal: v.catatan_internal, modal: v.modal === "" ? null : v.modal,
       media: media.filter((m) => m.status === "ok").map((m) => ({ tipe: m.tipe, url: m.url, poster_url: m.poster_url })),
@@ -153,9 +165,34 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
       </Bagian>
 
       <Bagian judul="Fisik">
-        <Field label="Usia" error={err.usia} hint="Contoh: 6 bulan"><input name="usia" value={v.usia} onChange={(e) => set("usia", e.target.value)} className={input} /></Field>
+        <Field label="Tanggal lahir" error={err.tanggal_lahir} hint="Pilih dari kalender"><input name="tanggal_lahir" type="date" max={hariIni()} value={v.tanggal_lahir} onChange={(e) => set("tanggal_lahir", e.target.value)} className={input} /></Field>
         <Field label="Berat (gram) *" error={err.berat_gram}><input name="berat_gram" inputMode="numeric" value={v.berat_gram} onChange={(e) => set("berat_gram", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
         <Field label="Tanggal ukur berat" error={err.berat_diukur_pada}><input name="berat_diukur_pada" type="date" value={v.berat_diukur_pada} onChange={(e) => set("berat_diukur_pada", e.target.value)} className={input} /></Field>
+      </Bagian>
+
+      <Bagian judul="Pakan">
+        <p className="text-[13px] text-mocha-700 lg:col-span-2">Pilih ukuran yang dimakan, maksimal 2 per jenis. Jenis yang kosong tidak tampil di web.</p>
+        {err.pakan && <p role="alert" className="flex items-center gap-1.5 text-[13px] text-bata lg:col-span-2"><AlertCircle size={14} aria-hidden /> {err.pakan}</p>}
+        <PilihPakan nilai={pakan} onUbah={(p) => { setPakan(p); setDirty(true); }} />
+      </Bagian>
+
+      <Bagian judul="Indukan">
+        <p className="text-[13px] text-mocha-700 lg:col-span-2">Satu betina dan sampai {MAKS_JANTAN} jantan. Kosongkan bila tidak diketahui.</p>
+        {(err.parent_betina || err.parent_jantan) && <p role="alert" className="flex items-center gap-1.5 text-[13px] text-bata lg:col-span-2"><AlertCircle size={14} aria-hidden /> {err.parent_betina ?? err.parent_jantan}</p>}
+        <InputInduk judul="Betina" nama="parent_betina" nilai={betina} onUbah={(p) => { setBetina((x) => ({ ...x, ...p })); setDirty(true); }} />
+        {jantan.map((j, n) => (
+          <InputInduk
+            key={j.key}
+            judul={jantan.length > 1 ? `Jantan ${n + 1}` : "Jantan"}
+            nama={n === 0 ? "parent_jantan" : `parent_jantan_${n}`}
+            nilai={j}
+            onUbah={(p) => { setJantan((x) => x.map((y) => (y.key === j.key ? { ...y, ...p } : y))); setDirty(true); }}
+            onHapus={jantan.length > 1 ? () => { setJantan((x) => x.filter((y) => y.key !== j.key)); setDirty(true); } : undefined}
+          />
+        ))}
+        {jantan.length < MAKS_JANTAN && (
+          <button type="button" onClick={() => { setJantan((x) => [...x, { ...indukBaru(), key: crypto.randomUUID() }]); setDirty(true); }} className="min-h-14 self-stretch rounded-[18px] border-[1.5px] border-dashed border-taupe text-[15px] font-medium">+ Tambah jantan kedua</button>
+        )}
       </Bagian>
 
       <Bagian judul="Penjualan">
@@ -166,7 +203,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
           </select>
         </Field>
         {v.status_dasar === "po" && (
-          <Field label="Estimasi tersedia *" error={err.po_estimasi} hint="Contoh: Januari, atau pertengahan Januari"><input name="po_estimasi" value={v.po_estimasi} onChange={(e) => set("po_estimasi", e.target.value)} className={input} /></Field>
+          <Field label="Estimasi tersedia *" error={err.po_estimasi_tanggal} hint="Perkiraan tanggal ular siap"><input name="po_estimasi_tanggal" type="date" value={v.po_estimasi_tanggal} onChange={(e) => set("po_estimasi_tanggal", e.target.value)} className={input} /></Field>
         )}
         <Field label="Asal">
           <select name="asal" value={v.asal} onChange={(e) => set("asal", e.target.value)} className={input}>
@@ -174,7 +211,6 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
           </select>
         </Field>
         <Field label="Garansi"><input name="garansi" value={v.garansi} onChange={(e) => set("garansi", e.target.value)} className={input} /></Field>
-        <Field label="Status makan"><input name="status_makan" value={v.status_makan} onChange={(e) => set("status_makan", e.target.value)} className={input} /></Field>
         <Field label="Urutan unggulan" hint="Tampil di hero beranda. Satu nomor hanya untuk satu ular; memilih nomor yang sudah dipakai memindahkannya.">
           <select name="unggulan_urutan" value={v.unggulan_urutan} onChange={(e) => set("unggulan_urutan", e.target.value)} className={input}>
             <option value="">Bukan unggulan</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
@@ -227,8 +263,9 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
       <Bagian judul="Deskripsi">
         <Field label="Deskripsi (tampil di web)" lebar><textarea name="deskripsi" rows={5} value={v.deskripsi} onChange={(e) => set("deskripsi", e.target.value)} className={area} /></Field>
         <div className="lg:col-span-2">
-          <TombolAnalisisAI morph={v.morph || v.nama} deskripsiSaatIni={v.deskripsi} onHasil={(t) => set("deskripsi", t)} />
+          <TombolAnalisisAI nama={v.nama} morph={v.morph || v.nama} deskripsiSaatIni={v.deskripsi} onHasil={(t) => set("deskripsi", t)} />
         </div>
+        <Field label="Keterangan minus (tampil di web)" error={err.minus_info} hint="Kosongkan bila ular tidak punya minus. Bila diisi, ular ditandai minus." lebar><textarea name="minus_info" rows={3} maxLength={1000} value={v.minus_info} onChange={(e) => set("minus_info", e.target.value)} className={area} /></Field>
       </Bagian>
 
       <Bagian judul="Internal (tidak tampil di web)">

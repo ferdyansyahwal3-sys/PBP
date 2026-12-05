@@ -29,6 +29,12 @@
 - Revisi Ferdy berikutnya: posisi Minus kembali ke kiri bawah foto; bentuk dan tembus pandang disamakan dengan pil Dibooking (alpha .86), warna merah tetap. Hero tetap tanpa Minus.
 - Revisi Ferdy berikutnya: latar label Minus jadi krem seperti blok "Cara beli" (#F3DFB8, alpha .86), tulisan merah bata.
 
+## Gabung dengan A+B
+- Entri PRD katalog dinomori ulang jadi **v0.15** (v0.14 dipakai entri gambar ular dari A+B).
+- Tautan "Kembali ke katalog" di halaman ular diarahkan ke `/katalog`.
+- Diuji pada gabungan: tsc bersih, eslint 0 error (2 warning lama), 44/44 tes unit, uji-migrasi, transaksi-servis, next build; `publik-gabung.mjs` lolos di kedua tema hero; `interaksi.mjs` 7/7 (salinan sementara memakai Chrome sistem, port 3111); alur sementara admin input ular PO + minus → Katalog → halaman ular → sembunyikan lolos di 375 dan 1280; ular hiasan utuh di 360/375/1280, K3 dan K4 (`/`, `/katalog`, halaman ular, FAQ, Cara merawat).
+- Tidak dijalankan: `admin.mjs`, `konten.mjs`, `ai.mjs`; `gabung.mjs`/`revisi.mjs` usang. Migrasi 0080/0081 belum dijalankan di Supabase asli.
+
 ## Status
 - **Ferdy acc kelompok C.** Belum di-push, belum di-merge ke `main`.
-- Uji gabung kering dengan `claude/rev1-ab-c65cce` (bf48656): hanya `PRD.md` yang bentrok (dua entri "v0.14", keduanya harus dipertahankan). Gabungan A+B + C belum di-build atau diuji.
+- Uji gabung kering dengan `claude/rev1-ab-c65cce` (bf48656): hanya `PRD.md` yang bentrok (dua entri "v0.14", keduanya harus dipertahankan). (Sudah digabung, lihat bagian di atas.)
