@@ -14,18 +14,18 @@ export type ModeAkun = "daftar" | "masuk";
 export function FormAkun({ mode, google, lanjut = "", awal }: { mode: ModeAkun; google: boolean; lanjut?: string; awal?: { nama?: string; email?: string } }) {
   return (
     <div className="flex flex-col gap-5">
+      {mode === "daftar" ? <Daftar lanjut={lanjut} awal={awal} /> : <Masuk lanjut={lanjut} email={awal?.email} />}
       {google && (
         <>
+          <p className="flex items-center gap-3 text-[13px] text-mocha-700 before:h-px before:flex-1 before:bg-sand after:h-px after:flex-1 after:bg-sand">atau</p>
           <form action={googleAksi}>
             <input type="hidden" name="lanjut" value={lanjut} />
             <button type="submit" className="tombol-tekan flex w-full items-center justify-center gap-3 rounded-pil border border-mocha-900 bg-putih-hangat px-6 py-3 text-[15px] font-medium">
               <LogoGoogle /> {mode === "daftar" ? "Daftar dengan Google" : "Masuk dengan Google"}
             </button>
           </form>
-          <p className="flex items-center gap-3 text-[13px] text-mocha-700 before:h-px before:flex-1 before:bg-sand after:h-px after:flex-1 after:bg-sand">atau pakai email</p>
         </>
       )}
-      {mode === "daftar" ? <Daftar lanjut={lanjut} awal={awal} /> : <Masuk lanjut={lanjut} email={awal?.email} />}
     </div>
   );
 }

@@ -16,7 +16,7 @@ export async function HalamanMasuk({ mode, lanjut, galat }: { mode: ModeAkun; la
           {mode === "daftar" ? <>Buat <em className="text-mocha-500">akun</em></> : <>Masuk <em className="text-mocha-500">akun</em></>}
         </KepalaHalaman>
         {galat === "google" && <p role="alert" className="mt-5 rounded-[18px] border border-bata bg-[#FBEDE9] px-4 py-3 text-sm text-bata">Masuk lewat Google belum berhasil. Coba lagi, atau pakai email.</p>}
-        <div className="mt-7"><FormAkun mode={mode} google={googleAktif()} lanjut={lanjut ? tujuanAman(lanjut) : ""} /></div>
+        <div className="mt-7 border-t border-sand pt-7"><FormAkun mode={mode} google={googleAktif()} lanjut={lanjut ? tujuanAman(lanjut) : ""} /></div>
         {mode === "masuk" && <Link href="/daftar" className="mt-6 inline-block text-[14px] underline underline-offset-4">Belum punya akun? Buat akun</Link>}
       </section>
     </LatarAkun>
