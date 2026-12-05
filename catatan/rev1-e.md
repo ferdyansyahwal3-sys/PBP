@@ -2,10 +2,11 @@
 
 2026-12-06 · agent w-web · branch `claude/rev1-e-3407b4` (dari `main` lokal 826b16a) · belum di-push, belum ke `main`, **menunggu acc Ferdy**
 
-D1 (Order & Lacak, T1–T3) **belum** dikerjakan.
+D1 (Order & Lacak, T1–T3) sudah masuk branch ini (merge `main` 1da6ee9; bentrok hanya di `FormTransaksi.tsx`, keduanya dipertahankan).
 
 ## Selesai (mode tiruan)
-- **T4:** setelah bukti bayar terkirim, popup "Buat akun" muncul dan tidak bisa ditutup (Esc, klik latar, pindah halaman tidak melewati). Hanya berisi buat akun (email + password atau Google), tanpa pilihan "Sudah punya akun" (permintaan Ferdy, juga di `/daftar`). Pemilik akun lama yang sedang keluar cukup isi email + password lamanya, langsung tersambung; `/masuk` tetap ada untuk login. Ada tautan chat admin bila kesulitan (tidak menutup popup).
+- **T4:** setelah bukti bayar terkirim, popup "Buat akun" muncul dan tidak bisa ditutup (Esc, klik latar, pindah halaman tidak melewati). Hanya berisi buat akun (email + password atau Google), tanpa pilihan "Sudah punya akun" (permintaan Ferdy, juga di `/daftar`). Pemilik akun lama yang sedang keluar cukup isi email + password lamanya, langsung tersambung; `/masuk` tetap ada untuk login. Ada tautan chat admin bila kesulitan (tidak menutup popup). Atas permintaan Ferdy: kotak kode pesanan dihilangkan, diberi aksen daun + ular, nama lengkap dan email terisi dari pesanan.
+- **Email jadi wajib di form Order/PO/Booking** (supaya popup bisa terisi otomatis).
 - **S6:** pesanan dan alamat tersimpan ke akun; Order/PO/Booking berikutnya terisi otomatis. `/akun`: daftar pesanan, ubah data, keluar. Halaman baru `/masuk`, `/daftar`. Tombol akun di header HP dan desktop.
 - **M6:** setelah akun jadi, popup di Beranda sekali: langkah per perangkat (iPhone, iPad, HP/tablet Android, laptop) dan browser, ditebak otomatis dan bisa diganti; tombol "Pasang sekarang" bila browser mendukung. Bisa dibuka lagi dari `/akun`. Ikon aplikasi (`public/ikon`, `scripts/buat-ikon.mjs`) + `app/manifest.ts`.
 - Latar daun + ular di Masuk, Daftar, Akun, Google tiruan (`components/akun/LatarAkun.tsx`).
@@ -41,12 +42,13 @@ Sebelumnya **setiap pengguna yang login dianggap admin** (policy `admin_semua`, 
 - §1/§2: "pembeli tanpa akun" → akun wajib setelah bayar (sudah di v0.12); §10 hapus "akun pembeli" dari luar scope.
 - Halaman baru: `/masuk`, `/daftar`, `/akun`.
 - §6: tabel `pembeli`, `admin_pengguna`; kolom `orders.akun_id`.
+- Form order: email dari opsional menjadi wajib.
 - §7: admin = tercatat di `admin_pengguna`; pendaftaran Supabase dinyalakan untuk pembeli; password minimal 8.
 - Belum diputuskan: lupa password pembeli (menunggu email), hapus akun.
 
 ## Cek
 - tsc bersih; eslint 0 error (2 warning lama); 56/56 tes unit; uji-migrasi (+ 9 cek akses pembeli vs admin), transaksi-db, transaksi-servis, gen-sql; `next build`.
-- `scripts/uji/akun.mjs` 76 cek lolos di 375 dan 1280 (Chrome sistem, port 3112); `publik-gabung.mjs` SEMUA LOLOS.
+- `scripts/uji/akun.mjs` 80 cek lolos di 375 dan 1280 (Chrome sistem, port 3112); `publik-gabung.mjs` SEMUA LOLOS.
 - Belum dicoba: perangkat iPhone/Android fisik (teks langkah pasang belum dicocokkan di perangkat nyata), Google asli, Supabase. Audit UI dan security review menyusul di kelompok H.
 
 ## Waktu & token

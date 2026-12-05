@@ -44,8 +44,8 @@ const urut = <T extends { urutan: number }>(a: T[]) => [...a].sort((x, y) => x.u
 async function simpananMock(): Promise<Simpanan> {
   const s = await bacaJson<Partial<Simpanan>>("konten", awal);
   const dasar = awal();
-  // data mock lama masih menyimpan jawaban "garansi hidup"; ganti dengan jawaban sesuai poster (di Supabase: migrasi 0080)
-  const faqs = (s.faqs ?? dasar.faqs).map((f) => (f.jawaban.includes("garansi hidup") ? { ...f, jawaban: dasar.faqs.find((d) => d.pertanyaan === f.pertanyaan)?.jawaban ?? f.jawaban } : f));
+  // data mock lama masih menyimpan jawaban bawaan yang sudah berubah ("garansi hidup", DP PO tetap 50%); di Supabase: migrasi 0080 dan 0082
+  const faqs = (s.faqs ?? dasar.faqs).map((f) => (["garansi hidup", "DP PO (bawaan 50% dari harga)"].some((x) => f.jawaban.includes(x)) ? { ...f, jawaban: dasar.faqs.find((d) => d.pertanyaan === f.pertanyaan)?.jawaban ?? f.jawaban } : f));
   return { perawatan: s.perawatan ?? dasar.perawatan, faqs, testimoni: s.testimoni ?? dasar.testimoni };
 }
 

@@ -2,7 +2,7 @@ import type { Order, Payment, EventOrder, StatusOrder, Rekening, TipeOrder, Jeni
 import type { AksiAdmin } from "../hitung/status";
 
 /** Tipe-tipe tampilan transaksi. Hanya tipe, aman diimpor dari komponen klien. */
-export interface RingkasUlar { id: string; nama: string; slug: string; morph: string; foto: string | null; berat_gram: number; harga: number }
+export interface RingkasUlar { id: string; nama: string; slug: string; morph: string; foto: string | null; berat_gram: number; harga: number; po_estimasi?: string | null }
 
 export interface Biaya {
   harga: number; ongkir: number; dp: number | null; biayaMakan: number | null;

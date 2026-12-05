@@ -39,14 +39,16 @@ async function slugReady(p) {
 
 async function pesan(p, nama) {
   await slugReady(p);
+  const surel = `isi.${Date.now().toString(36)}${Math.floor(Math.random() * 1e6)}@contoh.test`;
   await p.getByLabel("Nama lengkap").fill(nama);
+  await p.getByLabel("Email", { exact: false }).first().fill(surel);
   await p.getByLabel("Nomor HP (WhatsApp)").fill("08" + String(Math.floor(1e9 + Math.random() * 8e9)));
   await p.getByLabel("Wilayah pengiriman").selectOption({ label: "Jawa Barat" });
   await p.locator("option", { hasText: "Kota Bandung" }).first().waitFor({ state: "attached" });
   await p.getByLabel("Kota/kabupaten").selectOption({ label: "Kota Bandung" });
   const kel = p.getByLabel("Kelurahan/desa"); await kel.locator("option").nth(1).waitFor({ state: "attached" });
   await kel.selectOption({ index: 2 });
-  const isi = { kelurahan: await kel.inputValue(), kecamatan: await p.getByLabel("Kecamatan").inputValue() };
+  const isi = { surel, kelurahan: await kel.inputValue(), kecamatan: await p.getByLabel("Kecamatan").inputValue() };
   await p.getByLabel("Jalan, nomor rumah, patokan").fill("Jl. Uji Akun No. 7");
   await p.getByLabel("RT", { exact: true }).fill("03"); await p.getByLabel("RW", { exact: true }).fill("04");
   await p.getByLabel("Kode pos").fill("40111");
@@ -108,6 +110,8 @@ for (const lebar of [375, 1280]) {
   await p.goto(`${B}/pesanan/${o.kode}`); await wajib(p).waitFor();
   const d = wajib(p);
   cek("nama terisi dari pesanan", (await d.locator("input[name=nama]").inputValue()) === "Budi Uji");
+  cek("email terisi dari pesanan", (await d.locator("input[name=email]").inputValue()) === o.surel);
+  cek("tanpa kotak kode pesanan, ada hiasan", (await d.getByText("Kode pesanan").count()) === 0 && (await d.locator("svg.absolute").count()) === 4);
   cek("tombol Google tersedia", (await d.getByRole("button", { name: "Daftar dengan Google" }).count()) === 1);
   cek("popup hanya buat akun, tanpa pilihan masuk", (await d.getByText("Sudah punya akun").count()) === 0 && (await d.getByRole("button", { name: "Masuk", exact: true }).count()) === 0);
   await d.locator("input[name=email]").fill(email);

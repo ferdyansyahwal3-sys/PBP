@@ -21,6 +21,7 @@ async function masukAdmin(p) {
 
 async function isiForm(p, nama, kodePos) {
   await p.getByLabel("Nama lengkap").fill(nama);
+  await p.getByLabel("Email", { exact: false }).first().fill("uji.gabung@contoh.test");
   await p.getByLabel("Nomor HP (WhatsApp)").fill("081234567890");
   await p.getByLabel("Wilayah pengiriman").selectOption({ label: "Jawa Barat" });
   await p.locator("option", { hasText: "Kota Bandung" }).first().waitFor({ state: "attached", timeout: 15000 });

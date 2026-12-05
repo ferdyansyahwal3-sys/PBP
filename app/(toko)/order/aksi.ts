@@ -10,7 +10,7 @@ const Skema = z.object({
   tipe: z.enum(["order", "booking", "po"]),
   nama: z.string().trim().min(2, "Isi nama lengkap").max(80),
   hp: z.string().trim().min(8, "Isi nomor HP").max(20),
-  email: z.union([z.literal(""), z.string().trim().email("Format email belum benar").max(120)]).optional(),
+  email: z.string().trim().email("Isi email yang benar").max(120),
   jalan: z.string().trim().min(5, "Isi nama jalan dan nomor rumah").max(160),
   rt: z.string().trim().regex(/^\d{1,3}$/, "RT angka"),
   rw: z.string().trim().regex(/^\d{1,3}$/, "RW angka"),
