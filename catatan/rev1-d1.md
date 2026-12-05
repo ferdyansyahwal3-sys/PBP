@@ -16,3 +16,4 @@
 - Migrasi 0080–0082 belum dijalankan di Supabase asli.
 - PRD §3 masih menulis "DP PO (default 50%)"; aturan baru sudah ada di Changelog. PRD tidak disunting sesi ini.
 - D2 (ongkir per pulau, tambah ongkir, rekening tanpa batas) belum dikerjakan (tahap Admin).
+- Uji gabung kering dengan sesi E (`claude/rev1-e-3407b4`): bentrok hanya di `components/transaksi/FormTransaksi.tsx`. Yang digabung belakangan perlu menyelesaikannya dan menguji ulang.
