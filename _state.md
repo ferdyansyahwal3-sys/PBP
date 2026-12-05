@@ -66,3 +66,12 @@
 
 ## Push Fase 1
 2026-11-30: Ferdy acc Fase 1; main di-push ke origin (ferdyansyahwal3-sys/PBP), commit terakhir 9753e10.
+
+## Revisi 1 (2026-12-05, sesi w-web baru)
+- **Tahap:** poin revisi diterima, dikelompokkan di `REVISI-1.md` (kelompok 0 + A–H) → **menunggu acc + 9 jawaban Ferdy**. Belum ada kode diubah.
+- Kode terbaru: branch `claude/fase-publik-gabung-e8a96b` (belum digabung ke `main`). Catatan fase 2–4 ada di `catatan/` branch itu.
+- Poster garansi: `aset/revisi-1/poster-garansi.jpg`. Teks SOP: lampiran `REVISI-1.md`.
+
+| Tahap | Estimasi | Aktual |
+|---|---|---|
+| Kelompokkan Revisi 1 | tidak diestimasi di awal | baca proyek + dokumen; kuota awal 5 jam 7% / mingguan 5% terpakai |

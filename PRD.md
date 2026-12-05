@@ -1,6 +1,6 @@
 # PRD — Presiden Ball Phyton (PBP) Webapp
 
-Nov 30, 2026 · **v0.9 (siap diserahkan ke agent)** · @ferdy
+Nov 30, 2026 · **v0.10 (siap diserahkan ke agent)** · @ferdy
 Basis: v0.7 (acc Ferdy 2026-11-29). Perubahan ada di **Changelog** paling bawah. Desain acuan: §8.
 
 ---
@@ -36,7 +36,7 @@ Order, booking, dan PO memakai **satu tabel `orders`** dengan kolom `tipe`. Pelu
 
 ## 4. Peta halaman
 
-Total **20 halaman utama**: 10 web utama (tanpa login, `/`) dan 10 admin (login, `/admin`). Beberapa halaman punya **sub-halaman/tab** (dirinci di §4.1–4.4) yang tidak dihitung sebagai halaman terpisah: `/pesanan` (form cari kode), `/admin/reset-password`, `/admin/ular/baru`, tab Transaksi, tab Pengaturan, tab Konten.
+Total **20 halaman utama**: 10 web utama (tanpa login, `/`) dan 10 admin (login, `/admin`). Beberapa halaman punya **sub-halaman/tab** (dirinci di §4.1–4.4) yang tidak dihitung sebagai halaman terpisah: `/pesanan` (form cari kode), `/admin/ular/baru`, tab Transaksi, tab Pengaturan, tab Konten.
 
 Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 
@@ -51,7 +51,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 | 5 | Tata cara merawat `/perawatan` | Artikel: kandang, suhu & kelembapan, pakan, ganti kulit, tanda sakit. Diedit admin | 4 |
 | 6 | FAQ `/faq` | Garansi, pengiriman, pembayaran, aturan booking & PO, refund DP. Diedit admin | 4 (versi statis di Fase 3) |
 | 7 | Order `/order/[slug]` | Ringkasan ular, form data pembeli, pilih wilayah (ongkir otomatis), total, instruksi transfer, upload bukti. Juga dipakai untuk **PO** (`?tipe=po`): bayar DP PO, ongkir dibayar saat pelunasan. Selesai: kode pesanan + link lacak | 2 |
-| 8 | Booking `/booking/[slug]` | Pilih DP (opsi dari pengaturan), hitungan DP, estimasi biaya makan, aturan (maks 5 minggu, DP kembali dipotong biaya makan bila lewat batas), form data + wilayah, transfer DP, upload bukti. Selesai: kode booking + link lacak | 3 |
+| 8 | Booking `/booking/[slug]` | Pilih DP (opsi dari pengaturan), hitungan DP, estimasi biaya makan, aturan (maks 5 minggu, DP hangus bila lewat batas), form data + wilayah, transfer DP, upload bukti. Selesai: kode booking + link lacak | 3 |
 | 9 | Lacak pesanan `/pesanan/[kode]` | Status, riwayat (dibuat, bukti masuk, dikonfirmasi, dikemas, dikirim + resi, selesai/retur), sisa tagihan, hitung mundur (batas bayar / masa booking), upload ulang bukti bila ditolak. Data pribadi disamarkan | 2 |
 | 10 | Tagihan `/tagihan/[token]` | Link khusus pelunasan booking/PO: sisa harga + ongkir + biaya makan (booking), rincian minggu, instruksi transfer, upload bukti | 3 |
 
@@ -59,7 +59,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 
 | No | Halaman | Isi | Fase |
 | --- | --- | --- | --- |
-| 11 | Masuk `/admin/masuk` | Login email + password, lupa password. Pendaftaran akun dimatikan | 1 |
+| 11 | Masuk `/admin/masuk` | Login email + password. Akun admin tunggal, tanpa lupa password dan tanpa pendaftaran | 1 |
 | 12 | Dashboard `/admin` | Angka utama (ular ready, booking aktif, pembayaran menunggu konfirmasi, omzet bulan ini), booking hampir jatuh tempo (H-3), booking kedaluwarsa yang perlu refund, aksi cepat | 5 |
 | 13 | Katalog ular `/admin/ular` | Daftar, cari, filter, ubah status dasar cepat, **tampilkan/sembunyikan** dari katalog, hapus | 1 (versi daftar sederhana) |
 | 14 | Form ular `/admin/ular/[id]` | Nama, slug (otomatis dari nama, bisa diedit), morph + het/pos het, jenis kelamin, usia, berat (gram), harga, status dasar, estimasi PO, CB/WC, garansi, status makan, deskripsi, toggle tampil, **upload foto & video**, catatan internal (asal, induk, riwayat makan, kesehatan), tombol **Analisis AI** | 1 (AI di Fase 4) |
@@ -120,7 +120,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 - **Cek ongkir:** pilih wilayah → tampil berat dibulatkan × tarif = estimasi ongkir. Tarif kosong → "Tanyakan ongkir via WA".
 - **Tombol aksi** sesuai status (§5.1), menempel di bawah layar HP.
   - Ditahan: "Sedang diproses pembeli lain. Bila tidak dibayar, ular kembali tersedia."
-  - Dibooking: tampil sisa hari masa booking.
+  - Dibooking: label "Dibooking" saja, sisa hari masa booking **tidak** ditampilkan di publik (Ferdy 2026-12-01).
   - PO: tampil estimasi tersedia.
 - **Bagikan:** tombol salin link.
 - **Ular lain:** 4 kartu ular Ready lain (morph mirip didahulukan).
@@ -153,7 +153,8 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 **7. Order `/order/[slug]`** (juga untuk PO, `?tipe=po`)
 - **Langkah 1, Data pembeli**
   - Ringkasan ular (foto, nama, harga).
-  - Form: nama*, no HP* (format 08/62, divalidasi), email (opsional), alamat lengkap*, kota*, kode pos*, wilayah* (provinsi atau Jawa/Luar Jawa sesuai mode).
+  - Form: nama*, no HP* (format 08/62, divalidasi), email (opsional), alamat dipecah: provinsi/wilayah*, kota/kabupaten* (pilihan), kelurahan/desa* (pilihan, semua kelurahan di kota itu), kecamatan* (terisi otomatis sesuai kelurahan), jalan/nomor/patokan*, RT*, RW*, kode pos* (provinsi atau Jawa/Luar Jawa sesuai mode).
+  - Tombol **"Pakai lokasi saya"** di atas kolom alamat: mengisi alamat, kota, kode pos, dan wilayah dari lokasi terkini (§5.10). Pembeli tetap bisa mengedit semua kolom dan wajib mengisi nomor rumah/patokan sendiri. Ditolak atau gagal → form tetap diisi manual, tanpa menghalangi.
   - **Ringkasan biaya:**
     - Order: harga + ongkir (berat dibulatkan × tarif) = total.
     - PO: DP PO + sisa yang dibayar nanti + catatan "ongkir dibayar saat pelunasan".
@@ -174,7 +175,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 - Sama dengan Order (2 langkah), dengan tambahan di Langkah 1:
   - **Pilih DP:** chip 30%–90% → nominal DP dan sisa harga langsung terhitung.
   - **Simulasi biaya makan:** tabel minggu 1–5 (Rp15.000 s.d. Rp75.000) dan contoh total pelunasan.
-  - **Aturan booking:** maks 35 hari sejak DP di-acc, biaya makan per minggu, DP kembali dipotong biaya makan bila lewat batas. Wajib dicentang.
+  - **Aturan booking:** maks 35 hari sejak DP di-acc, biaya makan per minggu, DP hangus (tidak dikembalikan) bila lewat batas atau booking dibatalkan. Wajib dicentang.
   - Ongkir tampil sebagai **estimasi** (final saat tagihan).
 
 **9. Lacak pesanan**
@@ -204,8 +205,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 **11. Masuk `/admin/masuk`**
 - Email, password (tombol tampil/sembunyi), tombol **Masuk**.
 - Salah login → pesan umum ("Email atau password salah"), tanpa membedakan mana yang salah.
-- **Lupa password** → kirim email reset (Supabase Auth).
-- **Sub-halaman `/admin/reset-password`:** isi password baru dua kali → simpan → kembali ke masuk.
+- **Tanpa lupa password dan tanpa halaman reset.** Hanya ada satu akun admin (klien). Email dan password dibuat sekali lewat skrip seed dari environment (`ADMIN_EMAIL`, `ADMIN_PASSWORD`), bukan diketik di kode yang masuk GitHub. Mengganti password = jalankan ulang skrip atau ubah di dashboard Supabase.
 - Sudah login → langsung diarahkan ke dashboard.
 
 **12. Dashboard `/admin`**
@@ -254,7 +254,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 - **Progres pengiriman (setelah dibayar):** tombol berurutan **Dikemas** → **Dikirim** (isi kurir, resi, dan **ongkir aktual**) → **Selesai**. Dari Dikirim/Selesai ada tombol **Retur / klaim garansi** (§5.4). Juga: batalkan tahanan, batalkan transaksi.
 - **Booking/PO:**
   - **Link tagihan:** pratinjau rincian → buat link → salin / kirim via WA. Link bisa diambil ulang kapan saja atau dibuat ulang (link lama otomatis mati).
-  - **Refund:** nominal otomatis (§5.5), tombol WA ke pembeli, tombol "Tandai DP sudah dikembalikan".
+  - **Refund:** nominal otomatis (§5.5), tombol WA ke pembeli, tombol "Tandai refund sudah dikirim" (hanya untuk PO gagal dan Retur/klaim garansi; booking tidak ada refund karena DP hangus).
 - **Template WA siap kirim:** pesanan diterima, bukti ditolak (+ alasan), pembayaran diterima, sedang dikemas, resi, pengingat bayar, pengingat H-3, link tagihan, refund, retur/klaim garansi.
 - **Catatan admin** (internal).
 
@@ -268,14 +268,13 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 - **Booking & PO:** opsi DP booking, biaya makan per minggu, maks hari booking, DP PO.
 - **Penahanan:** jam tahan menunggu bayar.
 - **Tampilan:** pilih tema web utama, **Konsep 3** (default) atau **Konsep 4**, dengan gambar pratinjau masing-masing. Berlaku langsung untuk semua pengunjung tanpa deploy ulang.
-- **Akun:** ganti email dan password.
 - Simpan per tab. Catatan "berlaku untuk transaksi baru" di tab yang memengaruhi harga.
 
 **18. Konten dan data gen `/admin/konten`** (tab)
 - **Beranda:** teks kecil hero, judul (dua bagian: tegak + miring), deskripsi, teks 3 langkah Cara beli. Pilihan ular unggulan diatur dari form ular.
 - **Perawatan:** daftar bab (tambah/urutkan/hapus), editor teks sederhana (markdown) + gambar + pratinjau.
 - **FAQ:** item (pertanyaan, jawaban, kategori, centang "tampil di beranda"), urutkan.
-- **Testimoni & galeri:** tambah (nama, kota, isi, foto), tampil/sembunyi, urutkan.
+- **Testimoni & galeri:** tambah (nama, kota, isi, foto), tampil/sembunyi, urutkan. **Testimoni berupa screenshot chat WA** (diunggah dari admin sebagai gambar; kolom `jenis` = teks | screenshot | foto) tampil sebagai kartu geser terpisah di Beranda, ketuk untuk layar penuh; admin diingatkan menyamarkan nomor HP/nama pembeli dan meminta izin. *(dicatat 2026-12-01, dibangun nanti di kelompok F)*
 - **Data gen:**
   - daftar gen (cari, filter tipe pewarisan),
   - form gen (nama, tipe, kompleks alel, bentuk super, lethal, catatan risiko, sumber),
@@ -322,7 +321,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 
 Hal yang ditemukan saat merinci dan sudah ditambahkan di atas:
 - Halaman lacak butuh **form masukkan kode** (`/pesanan`); kalau tidak ada, pembeli yang kehilangan link tidak bisa melacak.
-- Lupa password butuh **halaman reset** (`/admin/reset-password`).
+- ~~Lupa password butuh halaman reset~~ → dibatalkan (v0.10): admin tunggal, akun dibuat skrip seed.
 - Pengaturan butuh **link medsos** untuk footer dan **ganti password** admin.
 - Ular satu clutch biasanya mirip, jadi ada **duplikat ular** supaya admin tidak mengetik ulang.
 - Dashboard menampilkan **booking kedaluwarsa yang belum direfund**, supaya refund tidak terlupa.
@@ -388,12 +387,11 @@ Satu ular = satu barang unik. Pemesan pertama mengunci ular.
 2. **Masa booking mulai saat DP di-acc** (`booking_mulai`), berakhir `booking_mulai + 35 hari` (bisa diatur admin).
 3. **Biaya makan Rp15.000 per minggu** (bisa diatur), dihitung `ceil(hari_berjalan / 7)`, minimal 1 minggu. Contoh: hari ke-1 s.d. 7 = 1 minggu, hari ke-10 = 2 minggu. Maksimal 5 × Rp15.000 = Rp75.000. Dibayar saat pelunasan.
 4. Saat pembeli siap melunasi, admin membuat **link tagihan** (sisa harga + ongkir + biaya makan) dari detail transaksi, lalu mengirimnya via WA. Nominal biaya makan **dibekukan saat link dibuat**. Link berlaku sampai batas booking dan bisa diambil/disalin ulang kapan saja dari admin.
-5. **Kedaluwarsa:** lewat batas tanpa pelunasan → booking Kedaluwarsa, ular kembali Ready, DP dikembalikan **dipotong biaya makan yang sudah berjalan**.
-   - `refund = max(0, dp_nominal − biaya_makan_berjalan)`. Contoh: DP Rp1.000.000, lewat 35 hari (5 minggu) → refund Rp1.000.000 − Rp75.000 = Rp925.000.
-   - Transfer refund diurus admin sendiri lewat WA (rekening pembeli ditanyakan di chat, tidak disimpan di sistem).
-   - Di detail transaksi ada tombol **Refund**: menampilkan nominal refund yang sudah dihitung, tombol WA siap kirim ke pembeli, dan menandai transaksi "DP dikembalikan" setelah admin selesai transfer.
+5. **Kedaluwarsa:** lewat batas tanpa pelunasan → booking Kedaluwarsa, ular kembali Ready, **DP hangus** (keputusan Ferdy 2026-11-30): tidak ada refund booking.
+   - Refund hanya untuk PO gagal dan Retur/klaim garansi; transfer refund diurus admin sendiri lewat WA (rekening pembeli ditanyakan di chat, tidak disimpan di sistem).
+   - Di detail transaksi booking yang kedaluwarsa/batal tampil keterangan "DP hangus" dan tombol WA pemberitahuan; tombol **Refund** tidak muncul untuk booking.
 6. Pengingat H-3: muncul di dashboard admin dengan tombol WA siap kirim.
-7. Aturan ini (termasuk potongan biaya makan) tertulis di halaman booking dan FAQ.
+7. Aturan ini (termasuk DP hangus) tertulis di halaman booking dan FAQ.
 
 ### 5.6 PO
 
@@ -444,7 +442,7 @@ Ada dua sudut pandang yang dipisah supaya angkanya tidak membingungkan:
 
 | Istilah | Rumus |
 | --- | --- |
-| Omzet kotor | Total dari transaksi lunas: harga ular + ongkir yang ditagih + biaya makan, ditambah potongan biaya makan dari booking kedaluwarsa |
+| Omzet kotor | Total dari transaksi lunas: harga ular + ongkir yang ditagih + biaya makan, ditambah DP booking yang hangus (kedaluwarsa/batal) |
 | Omzet bersih | Omzet kotor − ongkir aktual yang dibayar ke ekspedisi (bila ongkir aktual belum diisi, dianggap sama dengan ongkir yang ditagih) |
 | Laba kotor | Omzet bersih − modal ular yang terjual (modal kosong = 0, dan ditandai di peringatan) |
 | Laba bersih | Laba kotor − pengeluaran operasional dalam periode |
@@ -453,13 +451,25 @@ Ada dua sudut pandang yang dipisah supaya angkanya tidak membingungkan:
 **Kapan diakui**
 - Pendapatan diakui saat transaksi **lunas**: order di-acc, atau pelunasan booking/PO di-acc. Tanggalnya = tanggal acc.
 - DP booking/PO yang belum lunas = **uang titipan**, belum dihitung omzet.
-- Booking kedaluwarsa: potongan biaya makan diakui sebagai pendapatan pada tanggal refund ditandai selesai; sisa DP keluar sebagai refund.
+- Booking kedaluwarsa atau batal: seluruh DP hangus diakui sebagai pendapatan pada tanggal kedaluwarsa/batal; tidak ada refund.
 - PO gagal: DP keluar utuh sebagai refund, tidak ada pendapatan.
 - Retur / klaim garansi: pendapatan transaksi itu dibatalkan pada tanggal retur (baris "Retur" di laba rugi), refund keluar sebagai kas; modal ular tetap menjadi beban, jadi transaksi itu rugi sebesar modal (+ ongkir aktual).
 
 **Arus kas**
 - Kas masuk = semua pembayaran di-acc (penuh, DP, pelunasan), pada tanggal acc, dicatat ke rekening tujuan yang dipilih pembeli.
 - Kas keluar = refund + ongkir aktual + pengeluaran operasional.
+
+### 5.10 Isi alamat dari lokasi terkini
+
+Berlaku di form Order, PO, dan Booking (halaman 7 dan 8).
+
+1. Pembeli menekan **"Pakai lokasi saya"**. Browser meminta izin lokasi (`navigator.geolocation`, hanya jalan di HTTPS dan localhost).
+2. Koordinat dikirim ke route server `/api/lokasi` yang melakukan **reverse geocoding** lewat penyedia yang dipilih di env (`GEOCODER=nominatim` default; `google` bila `GOOGLE_MAPS_API_KEY` diisi). Nominatim (OpenStreetMap) gratis tanpa kunci, tetapi wajib dipanggil dari server dengan User-Agent yang jelas, maksimal 1 permintaan per detik, dan tanpa autocomplete.
+3. Hasil dipetakan ke form: jalan/kelurahan/kecamatan → alamat (draf), kota/kabupaten → kota, kode pos → kode pos (kosong bila tidak ada), provinsi → wilayah. Nama provinsi dicocokkan ke tabel `regions` lewat normalisasi nama (mis. "Daerah Khusus Jakarta" = DKI Jakarta, "Daerah Istimewa Yogyakarta" = DI Yogyakarta). Tidak cocok → wilayah dibiarkan kosong untuk dipilih manual.
+4. Ongkir langsung dihitung ulang setelah wilayah terisi (§5.3).
+5. Hasil adalah **perkiraan**: tampil label "Cek dulu alamatnya" dan tidak pernah dikirim otomatis. Akurasi level jalan di Indonesia sering kurang; kota dan provinsi umumnya benar.
+6. Izin ditolak, GPS mati, koneksi gagal, atau kuota penyedia habis → pesan ramah ("Lokasi tidak bisa dibaca, isi manual saja"), form tetap normal.
+7. Koordinat tidak disimpan (§7). Hasil dicache singkat per koordinat yang dibulatkan supaya tidak membebani penyedia.
 
 ## 6. Skema data
 
@@ -492,8 +502,9 @@ Ada dua sudut pandang yang dipisah supaya angkanya tidak membingungkan:
 - Halaman lacak **menyamarkan data pribadi** (HP `0822****4495`, alamat hanya kota/provinsi).
 - **Upload bukti:** bucket privat, hanya jpg/png/webp/heic, maks 5 MB, nama file acak, dikompres di browser sebelum upload. Admin melihat lewat signed URL.
 - **Upload media ular:** hanya admin. Foto dikompres/di-resize, video maks 20 MB dan 2 video per ular dan diputar senyap tanpa autoload berat.
-- **Admin:** Supabase Auth, pendaftaran dimatikan, semua route `/admin` dan `/api/admin/*` mengecek sesi di server (middleware).
-- **Rate limit:** pembuatan transaksi dan upload bukti dibatasi per IP/HP (§5.2).
+- **Admin:** Supabase Auth, satu akun yang dibuat skrip seed dari env (password tidak boleh ditulis literal di kode atau git), pendaftaran dimatikan, semua route `/admin` dan `/api/admin/*` mengecek sesi di server (middleware).
+- **Rate limit:** pembuatan transaksi dan upload bukti dibatasi per IP/HP (§5.2). Route `/api/lokasi` (§5.10) juga dibatasi per IP.
+- **Lokasi pembeli:** koordinat GPS hanya dipakai sesaat di browser dan route server untuk mencari alamat; **tidak disimpan** di database atau log. Yang tersimpan hanya teks alamat yang sudah dicek dan diedit pembeli.
 - **Secrets:** hanya di environment. `.env.example` berisi `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY` (semua kosong).
 
 ## 8. Tampilan
@@ -573,7 +584,7 @@ Lama pengerjaan perkiraan kasar, tergantung jam kerja harian. Tiap fase punya **
 **Fase 2, order dan ongkir (±1–1,5 hari).** Pengaturan minimal (rekening, WA, mode + tarif ongkir), cek ongkir di detail, halaman 7 Order (termasuk PO), 9 Lacak, transaksi minimal di admin (daftar menunggu konfirmasi, acc/tolak, kirim + resi), penguncian 24 jam via RPC, anti-iseng, kode lacak acak.
 → *Selesai kalau:* satu order bisa dibuat dari HP, bukti diupload, di-acc admin, ular jadi Sold; dua order bersamaan untuk ular yang sama, hanya satu yang berhasil.
 
-**Fase 3, booking (±1–1,5 hari).** Halaman 8 Booking, 10 Tagihan, hitung DP dan biaya makan, kedaluwarsa 35 hari, tombol Refund (nominal otomatis dipotong biaya makan), link tagihan untuk booking dan PO yang bisa diambil ulang dari admin, daftar H-3 sederhana + tombol WA, FAQ versi statis berisi aturan booking.
+**Fase 3, booking (±1–1,5 hari).** Halaman 8 Booking, 10 Tagihan, hitung DP dan biaya makan, kedaluwarsa 35 hari, DP hangus bila kedaluwarsa (tombol Refund hanya untuk PO gagal dan retur), link tagihan untuk booking dan PO yang bisa diambil ulang dari admin, daftar H-3 sederhana + tombol WA, FAQ versi statis berisi aturan booking.
 → *Selesai kalau:* booking dari DP sampai pelunasan lewat link tagihan berjalan; booking yang lewat batas otomatis tampil kedaluwarsa, ularnya kembali Ready, dan nominal refund benar.
 
 **Fase 4, kalkulator, konten, tema (±1,5 hari).** Halaman 4 Kalkulator, 5 Merawat, 6 FAQ (dari tabel `content`), testimoni, polish animasi, tombol Analisis AI (route server + cache + penanganan kuota habis), **tema Konsep 4** + pilihan tema minimal di pengaturan.
@@ -616,7 +627,7 @@ Payment gateway, multi-admin, marketplace/multi-penjual, akun pembeli, penjualan
 - (2026-11-29) Data gen dari `aset/data/ball-python-genes.json`; tambahan dicari agent dengan sumber tercatat (Fase 4).
 - (2026-11-29) API key Gemini dimasukkan Ferdy sendiri; agent menyiapkan `.env.example`.
 - (2026-11-29) Masa booking dan biaya makan dihitung sejak DP di-acc; biaya makan dibekukan saat link tagihan dibuat.
-- (2026-11-29) Refund DP booking kedaluwarsa **dipotong biaya makan berjalan**; transfer refund diurus admin via WA, sistem hanya menghitung nominal dan mencatat status lewat tombol Refund.
+- (2026-11-30) **DP booking hangus** bila kedaluwarsa atau dibatalkan (menggantikan keputusan 2026-11-29 "dipotong biaya makan"); refund hanya untuk PO gagal dan retur/klaim garansi.
 - (2026-11-29) Wilayah booking/PO dipilih di awal; ongkir final dihitung saat link tagihan dibuat (berat dan tarif saat itu).
 - (2026-11-29) Link tagihan booking/PO selalu bisa diambil ulang dari detail transaksi admin.
 - (2026-11-29) Email pembeli **opsional**.
@@ -643,6 +654,16 @@ Tidak ada yang menghalangi pengerjaan. Yang masih perlu disiapkan Ferdy (bukan a
 
 ## Changelog
 
+**v0.11 (2026-12-01, catatan penggabungan halaman publik)**
+- **DP booking hangus** (kedaluwarsa maupun batal): tidak ada refund booking, seluruh DP diakui pendapatan (§5.5, §5.9, hal. 8/16, FAQ). PO gagal tetap DP utuh; retur/klaim garansi tetap refund.
+- **Alamat dipecah** di Order/PO/Booking: provinsi, kota/kabupaten, kelurahan/desa, kecamatan (terisi dari kelurahan), jalan/nomor/patokan, RT, RW, kode pos. Data wilayah statis di repo (`public/wilayah`, sumber github.com/cahyadsn/wilayah, Kepmendagri 2025). Disimpan tetap sebagai satu kolom `alamat`.
+- **Testimoni screenshot WA** (dibuat nanti, kelompok F): diunggah dari admin, kolom baru `testimonials.jenis` (teks | screenshot | foto), kartu geser terpisah di Beranda, pengingat samarkan nomor/nama dan minta izin.
+- Menu header: ditambah FAQ; nav bawah HP: ditambah Perawatan.
+
+**v0.10 (2026-11-30)**
+- Admin tunggal: **lupa password dan `/admin/reset-password` dibatalkan**; tab Pengaturan › Akun dihapus. Akun dibuat sekali lewat skrip seed dari env, bukan password literal di kode.
+- Form Order/PO/Booking: tombol **"Pakai lokasi saya"** (§5.10) mengisi alamat, kota, kode pos, wilayah; koordinat tidak disimpan; route `/api/lokasi` + rate limit.
+
 **v0.9 (2026-11-30, siap ke agent)**
 - §8 Tampilan ditulis ulang: dua tema (Konsep 3 default, Konsep 4) yang dipilih admin, palet mocha & beige, font Cormorant Garamond + Jost, gradasi dan gaya kaca, aturan kontras, acuan gambar `aset/desain/`.
 - §4 mengikuti desain: header desktop/HP, navigasi bawah HP, footer tipis, hero per tema, ular unggulan, filter HP (tab status + tombol filter), spesifikasi kartu ular, blok Cara beli.
@@ -654,7 +675,7 @@ Tidak ada yang menghalangi pengerjaan. Yang masih perlu disiapkan Ferdy (bukan a
 - Status ular disatukan: tambah **Dibooking** dan **PO · Dipesan** yang sebelumnya tidak ada di tabel status; pisah **status dasar** (tersedia/po), **visibilitas** (tampil/sembunyi), dan **status tampil** (dihitung).
 - Alur PO dilengkapi: PO memakai halaman Order + link tagihan; link tagihan bisa diambil ulang dari admin.
 - Penguncian: hitung mundur berhenti saat bukti diupload, RPC dengan row lock, batas anti-iseng.
-- Booking: masa dihitung sejak DP di-acc, biaya makan dibekukan saat link tagihan dibuat, refund dipotong biaya makan lewat tombol Refund (transfer via WA).
+- Booking: masa dihitung sejak DP di-acc, biaya makan dibekukan saat link tagihan dibuat, DP hangus bila kedaluwarsa (v0.11).
 - Ongkir booking/PO dihitung ulang saat tagihan; tarif sudah termasuk packing.
 - Skema: tambah `order_events`, `testimonials`, kolom `tampil`, snapshot berat/tarif, alamat lengkap, resi, `refund_nominal`, `po_estimasi`, `status_dasar`; email opsional.
 - Kalkulator gen dihitung per lokus dengan langkah yang jelas; `pairing_rules` hanya pengecualian.
