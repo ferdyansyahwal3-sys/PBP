@@ -1,0 +1,104 @@
+import type { Metadata } from "next";
+import { ArrowLeft, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
+import { PanelAksi } from "@/components/transaksi/admin/PanelAksi";
+import { Baris } from "@/components/transaksi/Kolom";
+import { PilOrder } from "@/components/transaksi/PilOrder";
+import { RingkasUlar } from "@/components/transaksi/RingkasUlar";
+import { Salin } from "@/components/transaksi/Salin";
+import { Timeline } from "@/components/transaksi/Timeline";
+import { formatRupiah, formatWaktu, linkWA } from "@/lib/format";
+import { repoTransaksi } from "@/lib/repo/transaksi";
+
+export const metadata: Metadata = { title: "Detail transaksi" };
+const NAMA = { penuh: "Pembayaran penuh", dp: "DP", pelunasan: "Pelunasan" } as const;
+const kartu = "rounded-[22px] border border-sand bg-putih-hangat p-5";
+
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const d = await repoTransaksi.detail((await params).id);
+  if (!d) notFound();
+  const o = d.order, b = d.biaya;
+  const alamat = `${o.nama}\n${o.hp}\n${o.alamat}\n${o.kota}, ${o.wilayah_kunci ?? ""} ${o.kode_pos}`;
+  return (
+    <div className="mx-auto max-w-[1100px]">
+      <Link href="/admin/transaksi" className="mb-4 inline-flex items-center gap-1.5 text-sm text-mocha-700"><ArrowLeft size={15} aria-hidden /> Transaksi</Link>
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-[3px] text-mocha-700">{o.tipe === "order" ? "Order" : o.tipe === "po" ? "PO" : "Booking"}</p>
+          <h1 className="tabular mt-1 text-[28px] font-semibold tracking-[1px]">{o.kode}</h1>
+          <div className="mt-3 flex flex-wrap items-center gap-2"><PilOrder status={d.status} label={d.label} />{d.h3 && <span className="rounded-pil border border-bata px-3 py-1 text-[13px] text-bata">H-3, sisa {d.sisaHari} hari</span>}</div>
+        </div>
+        <a href={linkWA(o.hp, `Halo kak ${o.nama}, dari Presiden Ball Phyton soal pesanan ${o.kode}.`)} target="_blank" rel="noreferrer" className="tombol-tekan inline-flex items-center gap-2 rounded-pil border border-mocha-900 px-6 py-3 text-[15px] font-medium"><MessageCircle size={16} aria-hidden /> WA pembeli</a>
+      </header>
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
+        <div className="flex flex-col gap-6">
+          <section className={kartu}>
+            <h2 className="font-display text-2xl font-semibold">Pembeli</h2>
+            <dl className="mt-3 flex flex-col gap-1 text-[15px]">
+              <div>{o.nama}</div>
+              <a className="w-fit font-medium" href={linkWA(o.hp, "")} target="_blank" rel="noreferrer">{o.hp}</a>
+              {o.email && <div className="text-mocha-700">{o.email}</div>}
+              <p className="mt-2 whitespace-pre-line text-mocha-700">{o.alamat}{"\n"}{o.kota}, {o.wilayah_kunci} {o.kode_pos}</p>
+            </dl>
+            <div className="mt-3"><Salin teks={alamat} label="Salin alamat" /></div>
+          </section>
+
+          <RingkasUlar ular={d.ular} tautan={false} />
+          {d.ular && <Link href={`/admin/ular/${d.ular.id}`} className="-mt-3 w-fit text-sm font-medium">Buka di form ular →</Link>}
+
+          <section className={kartu}>
+            <h2 className="font-display text-2xl font-semibold">Biaya</h2>
+            <div className="mt-2 divide-y divide-sand">
+              <Baris label="Harga" nilai={formatRupiah(b.harga)} />
+              <Baris label="Ongkir (snapshot)" kecil={o.berat_gram_snapshot ? `${o.berat_gram_snapshot} g × ${formatRupiah(o.tarif_snapshot ?? 0)}/kg` : undefined} nilai={formatRupiah(b.ongkir)} />
+              {b.dp !== null && <Baris label={`DP${o.dp_persen ? ` ${o.dp_persen}%` : ""}`} nilai={formatRupiah(b.dp)} />}
+              {b.biayaMakan !== null && <Baris label="Biaya makan" nilai={formatRupiah(b.biayaMakan)} />}
+              <Baris label="Total" nilai={formatRupiah(b.total)} tebal />
+              <Baris label="Sudah dibayar" nilai={formatRupiah(b.dibayar)} />
+              <Baris label="Sisa" nilai={formatRupiah(b.sisa)} tebal />
+              {o.ongkir_aktual != null && <Baris label="Ongkir aktual (ekspedisi)" nilai={formatRupiah(o.ongkir_aktual)} />}
+            </div>
+          </section>
+
+          <section className={kartu}>
+            <h2 className="font-display text-2xl font-semibold">Pembayaran</h2>
+            {d.payments.length === 0 && <p className="mt-2 text-[15px] text-mocha-700">Belum ada bukti masuk.</p>}
+            <ul className="mt-3 flex flex-col gap-5">
+              {[...d.payments].reverse().map((p) => (
+                <li key={p.id} className="border-t border-sand pt-4 first:border-0 first:pt-0">
+                  {p.status === "menunggu" ? (
+                    <AksiBukti paymentId={p.id} jenis={p.jenis} nominal={p.nominal} path={p.bukti_path} rekening={p.rekening_tujuan} />
+                  ) : (
+                    <div className="flex gap-4">
+                      {p.bukti_path && (
+                        <a href={`/api/admin/bukti?p=${encodeURIComponent(p.bukti_path)}`} target="_blank" rel="noreferrer" aria-label="Buka bukti ukuran penuh">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={`/api/admin/bukti?p=${encodeURIComponent(p.bukti_path)}`} alt="Bukti transfer" className="h-24 w-[72px] rounded-[14px] border border-sand object-cover" />
+                        </a>
+                      )}
+                      <div className="text-[15px]">
+                        <p className="font-medium">{NAMA[p.jenis]} · {formatRupiah(p.nominal)}</p>
+                        <p className="text-mocha-700">{p.status === "acc" ? "Dikonfirmasi" : "Ditolak"}{p.dikonfirmasi_pada ? ` · ${formatWaktu(p.dikonfirmasi_pada)}` : ""}</p>
+                        {p.rekening_tujuan && <p className="text-[13px] text-mocha-700">Ke {p.rekening_tujuan}</p>}
+                        {p.alasan_tolak && <p className="mt-1 text-sm text-bata">{p.alasan_tolak}</p>}
+                      </div>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={kartu}>
+            <h2 className="font-display text-2xl font-semibold">Riwayat</h2>
+            <div className="mt-4"><Timeline events={d.events} /></div>
+          </section>
+        </div>
+        <PanelAksi d={d} />
+      </div>
+    </div>
+  );
+}

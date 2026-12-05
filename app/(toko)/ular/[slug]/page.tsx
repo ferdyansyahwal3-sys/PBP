@@ -7,8 +7,10 @@ import { Hiasan } from "@/components/Hiasan";
 import { PilStatus } from "@/components/PilStatus";
 import { SalinLink } from "@/components/SalinLink";
 import { TombolAksi } from "@/components/TombolAksi";
+import { CekOngkir } from "@/components/transaksi/CekOngkir";
 import { formatBerat, formatRupiah } from "@/lib/format";
 import { repo } from "@/lib/repo";
+import { repoTransaksi } from "@/lib/repo/transaksi";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function DetailUlar({ params }: Props) {
   const { slug } = await params;
-  const u = await repo.getUlarPublik(slug);
+  const [u, info] = await Promise.all([repo.getUlarPublik(slug), repoTransaksi.infoForm(slug)]);
   if (!u) notFound(); // slug tidak ada atau ular disembunyikan
 
 
@@ -44,10 +46,10 @@ export default async function DetailUlar({ params }: Props) {
 
   return (
     <div className="relative isolate overflow-x-clip">
-      <Hiasan jenis="daun" className="-right-8 top-6 h-[200px] w-[140px] lg:-scale-x-100 lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
+      <Hiasan jenis="daun" sisi="kanan" className="-right-8 top-6 h-[200px] w-[140px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
       <Hiasan jenis="lepas" className="-left-6 top-[46%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[38%] lg:h-[60px] lg:w-[106px]" />
       <Hiasan jenis="lepas" className="hidden lg:bottom-24 lg:right-24 lg:block lg:h-[56px] lg:w-[100px] -rotate-[28deg]" />
-      <Hiasan jenis="daun" className="-left-10 bottom-16 h-[170px] w-[118px] -scale-x-100 lg:scale-x-100 lg:bottom-10 lg:left-2 lg:h-[250px] lg:w-[174px]" />
+      <Hiasan jenis="daun" sisi="kiri" className="-left-10 bottom-16 h-[170px] w-[118px] lg:bottom-10 lg:left-2 lg:h-[250px] lg:w-[174px]" />
       <div className="relative mx-auto max-w-[1280px] px-5 pb-[168px] pt-5 lg:px-10 lg:pb-16 lg:pt-8">
         <div className="mb-5 flex items-center justify-between">
           <Link href="/#katalog" aria-label="Kembali ke katalog" className="flex h-11 items-center gap-2 rounded-full border border-sand bg-putih-hangat pl-3 pr-4 text-[15px] text-mocha-900">
@@ -83,7 +85,8 @@ export default async function DetailUlar({ params }: Props) {
               </section>
             )}
 
-            {/* Order/Booking/PO sementara membuka WA dengan pesan otomatis; halaman order di Fase 2–3. */}
+            {info && <CekOngkir wilayah={info.wilayah} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} />}
+
             <div className="mt-8 hidden lg:block"><TombolAksi ular={u} /></div>
           </div>
         </div>

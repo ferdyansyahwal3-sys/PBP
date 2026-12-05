@@ -67,6 +67,10 @@
 ## Push Fase 1
 2026-11-30: Ferdy acc Fase 1; main di-push ke origin (ferdyansyahwal3-sys/PBP), commit terakhir 9753e10.
 
+## Gabung publik (2026-12-01)
+- Branch `claude/fase-publik-gabung-e8a96b`: main + C + D + A digabung, Beranda memasang konten (testimoni, galeri, FAQ ringkas, penutup) dan hero per tema. DP booking = HANGUS (jawaban Ferdy). Rincian + daftar perubahan PRD: `catatan/publik-gabung.md`. Digabung ke main 2026-12-05 (Revisi 1, kelompok 0); belum di-push.
+- Testimoni/galeri Beranda sementara DEMO palsu (`lib/repo/konten-demo.json`, mode mock saja): hapus sebelum tayang. Nav bawah HP + Perawatan.
+
 ## Revisi 1 (2026-12-05, sesi w-web baru)
 - **Tahap:** poin revisi diterima, dikelompokkan di `REVISI-1.md` (kelompok 0 + A–H) → **menunggu acc + 9 jawaban Ferdy**. Belum ada kode diubah.
 - Kode terbaru: branch `claude/fase-publik-gabung-e8a96b` (belum digabung ke `main`). Catatan fase 2–4 ada di `catatan/` branch itu.

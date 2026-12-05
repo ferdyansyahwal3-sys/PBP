@@ -18,10 +18,8 @@
     "status_makan": "Makan tikus kecil, lancar",
     "deskripsi": "Mojave Pastel betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/mochi-ball-python.jpg",
-      "/mock/foto/python-regius-pastel.jpg",
-      "/mock/foto/hatchling-pastel-ball-python.jpg",
-      "/mock/foto/juvenilemojaveballpython.jpg"
+      "/foto/ular-01.jpg",
+      "/foto/ular-04.jpg"
     ],
     "dibuat_hari_lalu": 0
   },
@@ -44,9 +42,8 @@
     "status_makan": "Makan tikus fuzzy, lancar",
     "deskripsi": "Lavender Albino jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/lavender-albino-ball-python.jpg",
-      "/mock/foto/albino-ball-python.jpg",
-      "/mock/foto/lesser-and-lesser-axanthic-ball-python.jpg"
+      "/foto/ular-02.jpg",
+      "/foto/ular-05.jpg"
     ],
     "dibuat_hari_lalu": 1
   },
@@ -69,10 +66,8 @@
     "status_makan": "Makan rutin",
     "deskripsi": "Killer Bee jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/killer-bee-ball-python-snake.jpg",
-      "/mock/foto/citrus-bumblebee-ball-python.jpg",
-      "/mock/foto/python-regius-hypomelanistic.jpg",
-      "/mock/foto/woma-morph-ball-python.jpg"
+      "/foto/ular-03.jpg",
+      "/foto/ular-06.jpg"
     ],
     "dibuat_hari_lalu": 2
   },
@@ -95,7 +90,8 @@
     "status_makan": "Makan rutin",
     "deskripsi": "Butter Champagne betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/butter-champagne-ball-python-at-pinellas.jpg"
+      "/foto/ular-04.jpg",
+      "/foto/ular-07.jpg"
     ],
     "dibuat_hari_lalu": 3
   },
@@ -118,7 +114,7 @@
     "status_makan": "Makan tikus fuzzy",
     "deskripsi": "Citrus Bumblebee jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/citrus-bumblebee-ball-python.jpg"
+      "/foto/ular-05.jpg"
     ],
     "dibuat_hari_lalu": 4
   },
@@ -141,7 +137,7 @@
     "status_makan": "Makan rutin",
     "deskripsi": "Black Pastel jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/black-pastel-ball-python.jpg"
+      "/foto/ular-06.jpg"
     ],
     "dibuat_hari_lalu": 5
   },
@@ -164,7 +160,7 @@
     "status_makan": "Makan rutin",
     "deskripsi": "Albino betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/albino-ball-python.jpg"
+      "/foto/ular-07.jpg"
     ],
     "dibuat_hari_lalu": 6
   },
@@ -187,7 +183,8 @@
     "status_makan": "Belum makan sendiri",
     "deskripsi": "Piebald jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/piebald-pied-ball-python.jpg"
+      "/foto/ular-07.jpg",
+      "/foto/ular-01.jpg"
     ],
     "dibuat_hari_lalu": 7
   },
@@ -210,7 +207,7 @@
     "status_makan": "Makan rutin",
     "deskripsi": "Spider betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/spider-morph-ball-python.jpg"
+      "/foto/ular-01.jpg"
     ],
     "dibuat_hari_lalu": 8
   },
@@ -233,7 +230,7 @@
     "status_makan": "Makan rutin",
     "deskripsi": "Woma jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/woma-morph-ball-python.jpg"
+      "/foto/ular-02.jpg"
     ],
     "dibuat_hari_lalu": 9
   },
@@ -256,7 +253,7 @@
     "status_makan": "Makan tikus fuzzy",
     "deskripsi": "Orange Ghost Hypo betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/orange-ghost-hypomelanistic-ball-python.jpg"
+      "/foto/ular-03.jpg"
     ],
     "dibuat_hari_lalu": 10
   },
@@ -279,7 +276,7 @@
     "status_makan": "Makan rutin",
     "deskripsi": "Lesser Platinum Black Back jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/lesser-platinum-black-back-ball-python.jpg"
+      "/foto/ular-04.jpg"
     ],
     "dibuat_hari_lalu": 11
   },
@@ -302,7 +299,7 @@
     "status_makan": "Belum makan sendiri",
     "deskripsi": "Pastel betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/hatchling-pastel-ball-python.jpg"
+      "/foto/ular-05.jpg"
     ],
     "dibuat_hari_lalu": 12
   },
@@ -325,7 +322,7 @@
     "status_makan": "Makan tikus fuzzy",
     "deskripsi": "Mojave jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
-      "/mock/foto/juvenilemojaveballpython.jpg"
+      "/foto/ular-06.jpg"
     ],
     "dibuat_hari_lalu": 13
   }

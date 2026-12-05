@@ -1,0 +1,30 @@
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { TipeOrder } from "@/lib/hitung/types";
+import { repoTransaksi } from "@/lib/repo/transaksi";
+import { FormTransaksi } from "./FormTransaksi";
+
+/** Isi halaman /order/[slug] (+ ?tipe=po) dan /booking/[slug]. Ular tak lagi tersedia → pesan + kembali ke detail. */
+export async function HalamanForm({ slug, tipe }: { slug: string; tipe: TipeOrder }) {
+  const info = await repoTransaksi.infoForm(slug);
+  if (!info) notFound();
+  const bisa = tipe === "po" ? info.ular.status === "po" : info.ular.status === "ready";
+  const judul = tipe === "booking" ? "Booking" : tipe === "po" ? "Pesan PO" : "Order";
+  return (
+    <section className="mx-auto max-w-[1280px] px-5 pb-16 pt-4 lg:px-10 lg:pb-20 lg:pt-10">
+      <Link href={`/ular/${slug}`} className="mb-4 inline-flex h-11 lg:mb-6 items-center gap-2 rounded-full border border-sand bg-putih-hangat pl-3 pr-4 text-[15px]"><ArrowLeft size={18} strokeWidth={1.6} aria-hidden /> {info.ular.nama}</Link>
+      <header className="mb-5 lg:mb-8">
+        <p className="hidden text-xs font-medium uppercase tracking-[3px] text-mocha-700 lg:block">{tipe === "booking" ? "Amankan dengan DP" : tipe === "po" ? "Pesan di muka" : "Beli langsung"}</p>
+        <h1 className="font-display text-[36px] font-medium leading-none lg:mt-3 lg:text-[64px] lg:leading-[.95]">{judul}</h1>
+      </header>
+      {bisa ? <FormTransaksi info={info} tipe={tipe} /> : (
+        <div className="max-w-[520px] rounded-[22px] border border-sand bg-putih-hangat p-6">
+          <p className="font-display text-2xl font-semibold">Ular ini sedang tidak bisa dipesan</p>
+          <p className="mt-2 text-[15px] leading-[1.6] text-mocha-700">Statusnya sudah berubah: sedang diproses pembeli lain, sudah dibooking, atau sudah terjual. Lihat halaman ular untuk status terbaru.</p>
+          <Link href={`/ular/${slug}`} className="tombol-tekan mt-5 inline-block rounded-pil px-8 py-[15px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Kembali ke halaman ular</Link>
+        </div>
+      )}
+    </section>
+  );
+}

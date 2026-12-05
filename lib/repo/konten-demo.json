@@ -1,0 +1,50 @@
+{
+ "_catatan": "DEMO: testimoni PALSU + foto ular Wikimedia, hanya untuk pratinjau tampilan di mode mock. HAPUS sebelum tayang; isi asli lewat editor admin (kelompok F).",
+ "testimoni": [
+  {
+   "id": "demo-t1",
+   "nama": "Rizky A.",
+   "kota": "Bandung",
+   "isi": "Ularnya sehat dan makan lancar begitu sampai. Packing rapi, resi cepat dikirim.",
+   "foto_url": "/mock/foto/mochi-ball-python.jpg",
+   "urutan": 1,
+   "tampil": true
+  },
+  {
+   "id": "demo-t2",
+   "nama": "Dewi S.",
+   "kota": "Surabaya",
+   "isi": "Admin sabar jawab banyak pertanyaan saya sebagai pemula. Panduan perawatannya juga membantu.",
+   "foto_url": null,
+   "urutan": 2,
+   "tampil": true
+  },
+  {
+   "id": "demo-t3",
+   "nama": "Bagas P.",
+   "kota": "Jakarta",
+   "isi": "Booking pakai DP gampang, status bisa dilacak terus lewat kode. Pelunasan lewat link tagihan jelas rinciannya.",
+   "foto_url": "/mock/foto/lavender-albino-ball-python.jpg",
+   "urutan": 3,
+   "tampil": true
+  },
+  {
+   "id": "demo-t4",
+   "nama": "Maya L.",
+   "kota": "Denpasar",
+   "isi": "Foto di web sama persis dengan aslinya. Sudah ketiga kalinya beli di sini.",
+   "foto_url": null,
+   "urutan": 4,
+   "tampil": true
+  },
+  {
+   "id": "demo-t5",
+   "nama": "Fajar N.",
+   "kota": "Medan",
+   "isi": "Pengiriman luar pulau aman, ular sampai dalam kondisi baik.",
+   "foto_url": "/mock/foto/citrus-bumblebee-ball-python.jpg",
+   "urutan": 5,
+   "tampil": true
+  }
+ ]
+}

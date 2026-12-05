@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 /** Header HP (<1024px): logo + tombol cari bulat. Tanpa hamburger (DESIGN §3.2). */
 export function HeaderHP() {
   return (
-    <header className="flex items-center justify-between px-5 py-4 lg:hidden" style={{ borderBottom: "var(--header-garis)" }}>
+    <header data-header-hp className="flex items-center justify-between px-5 py-4 lg:hidden" style={{ borderBottom: "var(--header-garis)" }}>
       <Logo tinggi={28} />
       <Link
         href="/?fokus=cari#katalog"
