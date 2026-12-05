@@ -2,6 +2,7 @@
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { bakukanHarga, jumlahAktif, ke_query, labelHarga, RENTANG_HARGA, type FilterKatalog, type StatusFilter } from "@/lib/katalog";
 
 interface Props {
@@ -146,7 +147,7 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
             </Pilih>
           </div>
         </div>
-        {aktifChip}
+        {aktifChip && <div className="pb-6">{aktifChip}</div>}
       </div>
 
       {/* ——— HP ——— */}
@@ -199,7 +200,8 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
         </div>
       </div>
 
-      {lembar && (
+      {/* portal ke body: wadah latar memakai `isolate`, tanpa portal panel tertimpa nav bawah HP */}
+      {lembar && createPortal(
         <div className="fixed inset-0 z-30 flex items-end justify-center lg:items-center lg:p-6" role="dialog" aria-modal="true" aria-label="Filter">
           <button type="button" aria-label="Tutup filter" className="anim-latar absolute inset-0 bg-[rgba(85,55,20,.32)]" onClick={() => setLembar(false)} />
           <div className="anim-lembar relative flex max-h-[88vh] w-full flex-col rounded-t-[32px] bg-krem lg:max-w-[520px] lg:rounded-[32px] lg:shadow-kaca">
@@ -234,7 +236,8 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
               <button type="button" onClick={terapkan} className="tombol-tekan flex-[1.4] rounded-pil p-3.5 text-[15px] font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Terapkan</button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
