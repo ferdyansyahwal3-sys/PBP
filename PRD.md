@@ -1,6 +1,6 @@
 # PRD — Presiden Ball Phyton (PBP) Webapp
 
-Nov 30, 2026 · **v0.10 (siap diserahkan ke agent)** · @ferdy
+Nov 30, 2026 · **v0.12 (Revisi 1, lihat Changelog)** · @ferdy
 Basis: v0.7 (acc Ferdy 2026-11-29). Perubahan ada di **Changelog** paling bawah. Desain acuan: §8.
 
 ---
