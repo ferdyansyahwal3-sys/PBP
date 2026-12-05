@@ -16,8 +16,8 @@ export const metadata: Metadata = { title: "FAQ", description: "Pertanyaan umum 
 // latar FAQ: daun di pojok dan tepi, satu ular di bawah judul (desktop) / dekat penutup (HP)
 const LATAR: PropsHiasan[] = [
   { jenis: "daun", sisi: "kanan", className: "-right-8 top-4 h-[180px] w-[126px] lg:right-4 lg:top-8 lg:h-[300px] lg:w-[208px]" },
-  { jenis: "ular", className: "-right-14 top-[27%] h-[76px] w-[162px] lg:right-0 lg:top-[21%] lg:h-[120px] lg:w-[260px]" },
-  { jenis: "lepas", className: "-left-6 top-[48%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[46%] lg:h-[60px] lg:w-[106px]" },
+  { jenis: "ular", className: "right-1 top-[27%] h-[66px] w-[140px] lg:right-0 lg:top-[21%] lg:h-[120px] lg:w-[260px]" },
+  { jenis: "lepas", className: "-left-6 top-[48%] h-[44px] w-[78px] rotate-[24deg] lg:-left-12 lg:top-[46%] lg:h-[60px] lg:w-[106px]" },
   { jenis: "lepas", className: "-right-6 top-[73%] h-[40px] w-[70px] rotate-[200deg] lg:right-6 lg:h-[56px] lg:w-[100px]" },
   { jenis: "daun", sisi: "kiri", className: "-left-10 bottom-16 h-[170px] w-[118px] lg:bottom-10 lg:left-2 lg:h-[250px] lg:w-[174px]" },
 ];
@@ -34,7 +34,7 @@ export default async function Faq() {
       </KepalaHalaman>
       <nav aria-label="Di halaman ini" className="mt-6 flex flex-wrap gap-2">
         {LOMPAT.map(([href, label]) => (
-          <a key={href} href={href} className="tombol-tekan rounded-pil border border-mocha-900 px-5 py-2.5 text-[15px] font-medium">{label}</a>
+          <a key={href} href={href} className="tombol-tekan rounded-pil border border-mocha-900 px-4 py-2.5 text-sm font-medium lg:px-5 lg:text-[15px]">{label}</a>
         ))}
       </nav>
 

@@ -23,7 +23,7 @@ export function PeraturanGaransi({ id = "peraturan-garansi" }: { id?: string }) 
               <h3 className="font-display text-[26px] font-semibold leading-tight">{b.judul}</h3>
             </div>
             {b.masa && <p className="mt-3 inline-block rounded-pil border border-sand bg-putih-hangat px-3.5 py-1 text-[13px] font-medium">Berlaku {b.masa}</p>}
-            <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-base leading-[1.65] text-mocha-700 marker:text-sand">
+            <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-base leading-[1.65] text-mocha-700 marker:text-mocha-500">
               {b.poin.map((p) => <li key={p}><Tonjol teks={p} /></li>)}
             </ul>
           </li>

@@ -19,7 +19,7 @@ const tgl = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", ye
 const LATAR: PropsHiasan[] = [
   { jenis: "daun", sisi: "kanan", className: "-right-8 top-6 h-[200px] w-[140px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" },
   { jenis: "lepas", className: "-left-6 top-[22%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[26%] lg:h-[60px] lg:w-[106px]" },
-  { jenis: "ular", className: "-right-14 top-[41%] h-[76px] w-[162px] lg:right-0 lg:top-[36%] lg:h-[120px] lg:w-[260px]" },
+  { jenis: "ular", className: "right-1 top-[41%] h-[66px] w-[140px] lg:right-0 lg:top-[36%] lg:h-[120px] lg:w-[260px]" },
   { jenis: "lepas", className: "-left-6 top-[64%] h-[40px] w-[70px] rotate-[18deg] lg:hidden" },
   { jenis: "daun", sisi: "kanan", className: "hidden lg:right-3 lg:top-[66%] lg:block lg:h-[250px] lg:w-[174px]" },
   { jenis: "daun", sisi: "kiri", className: "-left-10 bottom-16 h-[170px] w-[118px] lg:bottom-6 lg:left-2 lg:h-[250px] lg:w-[174px]" },
