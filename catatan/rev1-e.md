@@ -1,6 +1,6 @@
 # Revisi 1 — kelompok E (Akun pembeli): T4, S6, M6
 
-2026-12-06 · agent w-web · branch `claude/rev1-e-3407b4` (dari `main` lokal 826b16a) · belum di-push, belum ke `main`, **di-acc Ferdy** (2026-12-06)
+2026-12-06 · agent w-web · branch `claude/rev1-e-3407b4` (dari `main` lokal 826b16a) · **di-acc Ferdy** dan digabung ke `main` lokal atas permintaannya (2026-12-06), belum di-push
 
 D1 (Order & Lacak, T1–T3) sudah masuk branch ini (merge `main` 1da6ee9; bentrok hanya di `FormTransaksi.tsx`, keduanya dipertahankan).
 
