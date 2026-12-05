@@ -36,5 +36,5 @@
 - Tidak dijalankan: `admin.mjs`, `konten.mjs`, `ai.mjs`; `gabung.mjs`/`revisi.mjs` usang. Migrasi 0080/0081 belum dijalankan di Supabase asli.
 
 ## Status
-- **Ferdy acc kelompok C.** Belum di-push, belum di-merge ke `main`.
+- **Ferdy acc kelompok C**, lalu acc merge gabungan A+B + C ke `main`. Belum di-push.
 - Uji gabung kering dengan `claude/rev1-ab-c65cce` (bf48656): hanya `PRD.md` yang bentrok (dua entri "v0.14", keduanya harus dipertahankan). (Sudah digabung, lihat bagian di atas.)
