@@ -22,7 +22,7 @@ const LATAR: PropsHiasan[] = [
   { jenis: "lepas", className: "-left-5 top-[470px] h-[40px] w-[70px] rotate-[18deg] lg:left-5 lg:top-[440px] lg:h-[54px] lg:w-[96px]" },
   { jenis: "daun", sisi: "kiri", className: "-left-12 bottom-[30%] h-[170px] w-[118px] lg:h-[260px] lg:w-[180px] xl:-left-8" },
   { jenis: "lepas", className: "-right-5 bottom-[46%] h-[40px] w-[70px] rotate-[200deg] lg:right-6 lg:h-[56px] lg:w-[100px]" },
-  { jenis: "ular", className: "-right-16 bottom-0 h-[84px] w-[180px] lg:right-0 lg:h-[130px] lg:w-[280px]" },
+  { jenis: "ular", className: "right-1 bottom-0 h-[66px] w-[140px] lg:right-0 lg:h-[130px] lg:w-[280px]" },
 ];
 
 /** Parameter lama katalog di Beranda (`/?status=po`, `/?fokus=cari`): pindahkan ke /katalog supaya link lama hidup. */

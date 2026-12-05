@@ -24,3 +24,4 @@
 - tsc bersih, eslint 0 error, `node --test scripts/uji/*.test.mjs` 44/44 (baru: `katalog.test.mjs`), `next build` lolos.
 - `publik-gabung.mjs` SEMUA LOLOS (375 + 1280), `interaksi.mjs` lolos (port/channel diganti sementara). `gabung.mjs` dan `revisi.mjs` sudah basi sejak popup dibuang, tidak dijalankan.
 - Visual 375 dan 1280, tema K3 dan K4.
+- Atas pesan sesi A+B (gambar ular baru di-acc Ferdy): posisi ular HP di Beranda dan Katalog digeser supaya kepala tidak terpotong; dicek 360/375/1280.

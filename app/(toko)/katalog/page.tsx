@@ -22,7 +22,7 @@ const LATAR: PropsHiasan[] = [
   { jenis: "lepas", className: "-right-5 top-[34%] h-[40px] w-[70px] rotate-[200deg] lg:right-6 lg:top-[30%] lg:h-[56px] lg:w-[100px]" },
   { jenis: "daun", sisi: "kanan", className: "-right-12 top-[62%] h-[170px] w-[118px] lg:right-0 lg:h-[250px] lg:w-[174px]" },
   { jenis: "lepas", className: "-left-5 bottom-[16%] h-[44px] w-[78px] -rotate-[20deg] lg:left-4 lg:h-[60px] lg:w-[106px]" },
-  { jenis: "ular", className: "-bottom-6 -right-16 h-[84px] w-[180px] lg:-bottom-8 lg:right-0 lg:h-[130px] lg:w-[280px]" },
+  { jenis: "ular", className: "-bottom-6 right-1 h-[66px] w-[140px] lg:-bottom-8 lg:right-0 lg:h-[130px] lg:w-[280px]" },
 ];
 
 export default async function Katalog({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
