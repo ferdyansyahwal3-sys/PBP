@@ -27,3 +27,4 @@
 - Revisi Ferdy: label Minus **tidak** ditampilkan di hero (hanya kartu ular), pindah ke kanan bawah foto, gaya kaca merah transparan.
 - Atas pesan sesi A+B (gambar ular baru di-acc Ferdy): posisi ular HP di Beranda dan Katalog digeser supaya kepala tidak terpotong; dicek 360/375/1280.
 - Revisi Ferdy berikutnya: posisi Minus kembali ke kiri bawah foto; bentuk dan tembus pandang disamakan dengan pil Dibooking (alpha .86), warna merah tetap. Hero tetap tanpa Minus.
+- Revisi Ferdy berikutnya: latar label Minus jadi krem seperti blok "Cara beli" (#F3DFB8, alpha .86), tulisan merah bata.
