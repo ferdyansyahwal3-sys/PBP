@@ -25,3 +25,4 @@
 
 ## Urutan baru (halaman publik dulu)
 - Pesan perubahan urutan datang setelah B selesai: B2 (form admin) sudah terlanjur dikerjakan dan satu commit dengan B1 (`333229e`). Form sudah memuat semua field baru, simpan/edit ular lama diuji. Belum diputuskan: tetap ikut sekarang, atau dipisah dan diparkir sampai tahap Admin.
+- Saat digabung dengan sesi C (`claude/rev1-c-be7559`): `PRD.md` akan konflik karena kedua branch punya entri "v0.14". Pertahankan kedua isi (salah satunya jadi v0.15). Menurut sesi C, `not-found.tsx` auto-merge bersih.
