@@ -10,7 +10,7 @@
 ## Hiasan ular — di-acc Ferdy
 - Digambar ulang jadi ular utuh (`components/Hiasan.tsx`), dipakai di semua halaman pembeli: `LatarHalaman`, `LatarDaun` (Order, Booking, Lacak, Tagihan), halaman tidak ditemukan. Kepala tidak boleh terpotong di HP. Dicatat di PRD Changelog v0.14 (diminta Ferdy). Admin tanpa latar.
 
-## Kelompok B (Ular) — selesai, menunggu acc Ferdy (2026-12-05)
+## Kelompok B (Ular) — B1 di-acc Ferdy, B2 tetap ikut (2026-12-05)
 - Data: commit `1e58a64` (REV1-DATA), migrasi `0081_rev1_ular.sql`; aturan bersama di `lib/ular-info.ts`.
 - Form admin: tanggal lahir (kalender), indukan (1 betina, maks 2 jantan, foto opsional), pakan ASF/Rat/Mencit (maks 2 ukuran), keterangan minus, tanggal estimasi PO; saat Analisis AI gagal muncul prompt + tombol salin + kotak tempel.
 - `/ular/[slug]`: jenis kelamin, tanggal lahir, berat, minus di bawah deskripsi, makan, indukan, ringkasan garansi + tautan FAQ, latar daun + ular.
@@ -24,5 +24,5 @@
 - Berkas di luar A/B yang disentuh: `FormTransaksi`, `LatarDaun`, `not-found`, `LatarHalaman`, `Hiasan`, `PRD.md`.
 
 ## Urutan baru (halaman publik dulu)
-- Pesan perubahan urutan datang setelah B selesai: B2 (form admin) sudah terlanjur dikerjakan dan satu commit dengan B1 (`333229e`). Form sudah memuat semua field baru, simpan/edit ular lama diuji. Belum diputuskan: tetap ikut sekarang, atau dipisah dan diparkir sampai tahap Admin.
+- Pesan perubahan urutan datang setelah B selesai: B2 (form admin) sudah terlanjur dikerjakan dan satu commit dengan B1 (`333229e`). Form sudah memuat semua field baru, simpan/edit ular lama diuji. Keputusan Ferdy: B2 tetap ikut, B1 di-acc.
 - Saat digabung dengan sesi C (`claude/rev1-c-be7559`): `PRD.md` akan konflik karena kedua branch punya entri "v0.14". Pertahankan kedua isi (salah satunya jadi v0.15). Menurut sesi C, `not-found.tsx` auto-merge bersih.
