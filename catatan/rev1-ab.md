@@ -22,3 +22,6 @@
 - Mode mock + `next start`: foto yang baru diunggah baru tampil setelah server di-restart (file `public/` ditambah saat jalan). Tidak diubah.
 - Kolom teks "Garansi" per ular di form admin masih ada tetapi tidak tampil di halaman pembeli.
 - Berkas di luar A/B yang disentuh: `FormTransaksi`, `LatarDaun`, `not-found`, `LatarHalaman`, `Hiasan`, `PRD.md`.
+
+## Urutan baru (halaman publik dulu)
+- Pesan perubahan urutan datang setelah B selesai: B2 (form admin) sudah terlanjur dikerjakan dan satu commit dengan B1 (`333229e`). Form sudah memuat semua field baru, simpan/edit ular lama diuji. Belum diputuskan: tetap ikut sekarang, atau dipisah dan diparkir sampai tahap Admin.
