@@ -15,7 +15,7 @@ export function MenuAktif() {
   const path = usePathname();
   const aktif = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (
-    <nav aria-label="Menu utama" className="flex items-center gap-8 text-[15px]">
+    <nav aria-label="Menu utama" className="flex items-center gap-5 whitespace-nowrap text-[15px] xl:gap-8">
       {MENU.map((m) => (
         <Link
           key={m.href}

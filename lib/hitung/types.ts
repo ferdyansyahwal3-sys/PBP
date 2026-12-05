@@ -59,6 +59,8 @@ export interface Order {
   retur_pada: string | null;
   catatan_admin: string | null;
   ip_hash: string | null;
+  /** akun pembeli pemilik pesanan (Revisi 1 E) */
+  akun_id?: string | null;
   kembali_ke_katalog: boolean;
   dibuat_pada: string;
 }

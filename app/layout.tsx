@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import { repo } from "@/lib/repo";
 import "./globals.css";
@@ -24,8 +24,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100"),
   title: { default: "Presiden Ball Phyton", template: "%s · Presiden Ball Phyton" },
   description: "Ball python pilihan, langsung dari breeder. Order, booking, atau PO lewat web.",
-  icons: { icon: "/brand/logo-pbp.png" },
+  icons: { icon: "/brand/logo-pbp.png", apple: "/ikon/apple-180.png" },
+  appleWebApp: { title: "PBP" },
 };
+
+export const viewport: Viewport = { themeColor: "#FBF3E4" };
 
 // Tema dibaca di server dari settings.tema_tampilan → data-tema di <html> (tanpa flash, tanpa deploy ulang).
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { HalamanMasuk } from "@/components/akun/HalamanMasuk";
+
+export const metadata: Metadata = { title: "Masuk", robots: { index: false } };
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ lanjut?: string; galat?: string }> }) {
+  return <HalamanMasuk mode="masuk" {...await searchParams} />;
+}

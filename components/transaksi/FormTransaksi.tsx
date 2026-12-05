@@ -7,6 +7,7 @@ import { formatRupiah } from "@/lib/format";
 import { biayaMakanSaatKedaluwarsa, hitungDP, simulasiBiayaMakan } from "@/lib/hitung/biaya";
 import { hitungOngkir, kgDibulatkan } from "@/lib/hitung/ongkir";
 import type { TipeOrder } from "@/lib/hitung/types";
+import type { Profil } from "@/lib/repo/akun-types";
 import type { FormInfo } from "@/lib/repo/transaksi";
 import { cariProvinsi, muatIndeks, muatKab, norm, type Kab, type Kec } from "@/lib/wilayah-klien";
 import { Baris, Kolom, kelasInput, kelasTeks } from "./Kolom";
@@ -16,10 +17,10 @@ import { TombolLokasi } from "./TombolLokasi";
 type Gal = Partial<Record<string, string>>;
 
 /** Langkah 1 Order / PO / Booking (PRD halaman 7–8). Langkah 2 (bayar) ada di halaman lacak setelah pesanan dibuat. */
-export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder }) {
+export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: TipeOrder; awal?: Profil | null }) {
   const router = useRouter();
   const { ular, pengaturan: set, wilayah } = info;
-  const [f, setF] = useState({ nama: "", hp: "", email: "", jalan: "", rt: "", rw: "", kecamatan: "", kelurahan: "", kelKode: "", kota: "", kode_pos: "", provinsi: "" });
+  const [f, setF] = useState({ nama: "", hp: "", email: "", jalan: "", rt: "", rw: "", kecamatan: "", kelurahan: "", kelKode: "", kota: "", kode_pos: "", provinsi: "", ...awal });
   const [dp, setDp] = useState<number | null>(tipe === "booking" ? (set.dp_opsi.includes(50) ? 50 : set.dp_opsi[0] ?? null) : null);
   const [setuju, setSetuju] = useState(false);
   const [gal, setGal] = useState<Gal>({});
@@ -51,9 +52,10 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
   // kelurahan dipilih dulu (semua kelurahan di kota itu); kecamatan terisi dari kelurahan yang dipilih
   const semuaKel = useMemo(() => (daftarKec ?? []).flatMap((k) => k.kel.map((x) => ({ k: x.k, n: x.n, kec: k.n }))).sort((a, b) => a.n.localeCompare(b.n, "id")), [daftarKec]);
   const namaKembar = useMemo(() => { const c = new Map<string, number>(); semuaKel.forEach((x) => c.set(x.n, (c.get(x.n) ?? 0) + 1)); return c; }, [semuaKel]);
-  const kelDipilih = semuaKel.find((x) => x.k === f.kelKode);
-  const pakaiPilihan = !!daftarKota && !kotaManual;
-  const kelPilihan = !!daftarKec && !kotaManual;
+  // data dari akun tidak membawa kode kelurahan: dicocokkan lewat nama; yang tidak cocok tampil sebagai isian ketik
+  const kelDipilih = semuaKel.find((x) => (f.kelKode ? x.k === f.kelKode : x.n === f.kelurahan && x.kec === f.kecamatan));
+  const pakaiPilihan = !!daftarKota && !kotaManual && (!f.kota || !!kab);
+  const kelPilihan = !!daftarKec && !kotaManual && (!f.kelurahan || !!kelDipilih);
   const kg = kgDibulatkan(ular.berat_gram);
   const ongkir = w?.tarif != null ? hitungOngkir(ular.berat_gram, w.tarif) : null;
   const persen = tipe === "po" ? set.po_dp_persen : tipe === "booking" ? dp : null;
@@ -104,6 +106,8 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
           <li className="text-mocha-700"><span className="font-display text-xl italic">2</span> Pembayaran</li>
         </ol>
 
+        {awal && <p className="rounded-[18px] bg-linen px-4 py-3 text-[13px] text-mocha-900">Data diisi otomatis dari akunmu. Ubah di sini bila ada yang berbeda, perubahan ikut tersimpan.</p>}
+
         <TombolLokasi onHasil={async (h) => {
           const prov = h.provinsi ?? f.provinsi;
           let cocok: string | undefined;
@@ -141,7 +145,7 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
         <div className="grid gap-3.5 sm:grid-cols-2">
           <Kolom label="Kelurahan/desa" error={gal.kelurahan}>
             {kelPilihan ? (
-              <select className={kelasInput(gal.kelurahan)} value={f.kelKode} onChange={(e) => { const x = semuaKel.find((y) => y.k === e.target.value); setF((s) => ({ ...s, kelKode: x?.k ?? "", kelurahan: x?.n ?? "", kecamatan: x?.kec ?? "" })); }}>
+              <select className={kelasInput(gal.kelurahan)} value={kelDipilih?.k ?? ""} onChange={(e) => { const x = semuaKel.find((y) => y.k === e.target.value); setF((s) => ({ ...s, kelKode: x?.k ?? "", kelurahan: x?.n ?? "", kecamatan: x?.kec ?? "" })); }}>
                 <option value="">Pilih kelurahan/desa</option>
                 {semuaKel.map((x) => <option key={x.k} value={x.k}>{x.n}{(namaKembar.get(x.n) ?? 0) > 1 ? ` (Kec. ${x.kec})` : ""}</option>)}
               </select>

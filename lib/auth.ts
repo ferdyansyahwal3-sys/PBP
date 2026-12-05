@@ -7,7 +7,8 @@ import { klienAdmin } from "./repo/supabase";
 
 /**
  * Auth admin.
- * - Supabase terisi → Supabase Auth (email + password, pendaftaran dimatikan di dashboard).
+ * - Supabase terisi → Supabase Auth. Pembeli juga punya akun di sana (Revisi 1 E), jadi "sudah login" TIDAK cukup:
+ *   admin = pengguna yang tercatat di tabel admin_pengguna (migrasi 0100, fungsi adalah_admin).
  * - Mock (dev) → satu akun dari env MOCK_ADMIN_EMAIL / MOCK_ADMIN_PASSWORD, sesi = cookie bertanda tangan HMAC.
  *   Tanpa env itu login mock mati (tidak ada password bawaan).
  */
@@ -25,8 +26,11 @@ function samaAman(a: string, b: string): boolean {
 
 export async function getAdmin(): Promise<{ email: string } | null> {
   if (adaSupabase) {
-    const { data } = await (await klienAdmin()).auth.getUser();
-    return data.user?.email ? { email: data.user.email } : null;
+    const db = await klienAdmin();
+    const { data } = await db.auth.getUser();
+    if (!data.user?.email) return null;
+    const { data: admin } = await db.rpc("adalah_admin");
+    return admin === true ? { email: data.user.email } : null; // gagal cek = bukan admin
   }
   if (!process.env.MOCK_SESSION_SECRET) return null;
   const v = (await cookies()).get(COOKIE)?.value;
@@ -48,8 +52,13 @@ export type HasilMasuk = { ok: true } | { ok: false; error: string };
 export async function masuk(email: string, password: string): Promise<HasilMasuk> {
   const umum: HasilMasuk = { ok: false, error: "Email atau password salah" };
   if (adaSupabase) {
-    const { error } = await (await klienAdmin()).auth.signInWithPassword({ email, password });
-    return error ? umum : { ok: true };
+    const db = await klienAdmin();
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) return umum;
+    const { data: admin } = await db.rpc("adalah_admin");
+    if (admin === true) return { ok: true };
+    await db.auth.signOut({ scope: "local" });
+    return umum;
   }
   const E = process.env.MOCK_ADMIN_EMAIL, P = process.env.MOCK_ADMIN_PASSWORD;
   if (!E || !P || !process.env.MOCK_SESSION_SECRET)

@@ -1,5 +1,6 @@
 "use server";
 import { z } from "zod";
+import { repoAkun } from "@/lib/repo/akun";
 import { batasi, hashIp, ipKlien } from "@/lib/repo/ratelimit";
 import { repoTransaksi } from "@/lib/repo/transaksi";
 import type { Hasil } from "@/lib/repo/transaksi-types";
@@ -34,5 +35,7 @@ export async function buatPesanan(input: InputForm): Promise<Hasil<{ kode: strin
   const { jalan, rt, rw, kecamatan, kelurahan, ...sisa } = p.data;
   // satu kolom `alamat` tetap dipakai di seluruh sistem (admin, WA, resi); disusun dari bagian-bagiannya
   const alamat = `${jalan}, RT ${rt}/RW ${rw}, Kel. ${kelurahan}, Kec. ${kecamatan}`;
-  return repoTransaksi.buat({ ...sisa, alamat, ipHash: hashIp(ip) });
+  const hasil = await repoTransaksi.buat({ ...sisa, alamat, ipHash: hashIp(ip) });
+  if (hasil.ok) await repoAkun.catatPesanan(hasil.kode, p.data); // S6: data tersimpan ke akun
+  return hasil;
 }

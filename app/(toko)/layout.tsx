@@ -1,13 +1,18 @@
+import { cookies } from "next/headers";
+import { GerbangAkun } from "@/components/akun/GerbangAkun";
+import { PopupPasang } from "@/components/akun/PopupPasang";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HeaderHP } from "@/components/HeaderHP";
 import { SembunyiDiHPUlar } from "@/components/SembunyiDiHPUlar";
 import { NavBawah } from "@/components/NavBawah";
 import { WaProvider } from "@/components/WaContext";
+import { COOKIE_PASANG } from "@/lib/akun-cookie";
 import { repo } from "@/lib/repo";
 
 export default async function TokoLayout({ children }: { children: React.ReactNode }) {
   const s = await repo.getSettingsPublik();
+  const pasang = (await cookies()).has(COOKIE_PASANG);
   return (
     <WaProvider wa={s.wa}>
     <div className="latar-halaman">
@@ -16,6 +21,9 @@ export default async function TokoLayout({ children }: { children: React.ReactNo
       <main>{children}</main>
       <SembunyiDiHPUlar><Footer wa={s.wa} instagram={s.instagram} /></SembunyiDiHPUlar>
       <NavBawah wa={s.wa} pesan={s.pesan_wa_default} />
+      {/* akun pembeli (Revisi 1 E): popup wajib setelah bayar, lalu panduan pasang di Beranda */}
+      <GerbangAkun wa={s.wa} />
+      <PopupPasang tawarkan={pasang} />
     </div>
     </WaProvider>
   );

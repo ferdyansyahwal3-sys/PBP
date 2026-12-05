@@ -14,6 +14,7 @@ process.on("unhandledRejection",(e)=>{console.log("ERR:",String(e&&e.message).sl
 for (let putaran = 1; putaran <= 2; putaran++) {
   const db = new PGlite();
   await db.exec(stub);
+  await db.exec(readFileSync("scripts/stub-auth.sql", "utf8"));
   for (const f of files) await db.exec(readFileSync(`${dir}/${f}`, "utf8"));
   await db.exec(readFileSync("supabase/seed_demo.sql", "utf8"));
   const pub = await db.query("select count(*)::int n from snakes_public");
@@ -28,5 +29,27 @@ for (let putaran = 1; putaran <= 2; putaran++) {
   await db.exec("reset role");
   let unik = "ok";
   try { await db.exec("update snakes set unggulan_urutan=1 where slug='lavender-albino'"); unik = "GAGAL"; } catch {}
+  // akun pembeli (0100): pengguna login yang BUKAN admin tidak boleh membaca atau mengubah apa pun
+  const A = "00000000-0000-0000-0000-00000000000a", B = "00000000-0000-0000-0000-00000000000b";
+  await db.exec(`insert into auth.users (id) values ('${A}'), ('${B}'); insert into admin_pengguna (user_id) values ('${A}');
+    insert into pembeli (user_id, nama) values ('${B}', 'Pembeli B')`);
+  const sebagai = async (id, sql) => {
+    await db.exec(`set role authenticated; set request.jwt.claim.sub = '${id}'`);
+    try { const r = await db.query(sql); return r.affectedRows || r.rows.length; } catch { return "ditolak"; } finally { await db.exec("reset role"); }
+  };
+  const harus = [
+    ["pembeli baca snakes", await sebagai(B, "select * from snakes"), 0],
+    ["pembeli ubah harga", await sebagai(B, "update snakes set harga=1"), 0],
+    ["pembeli ubah lewat view", await sebagai(B, "update snakes_public set harga=1"), "ditolak"],
+    ["pembeli hapus lewat view", await sebagai(B, "delete from snakes_public"), "ditolak"],
+    ["pembeli panggil RPC transaksi", await sebagai(B, "select a_buat_transaksi('{}'::jsonb)"), "ditolak"],
+    ["pembeli jadikan diri admin", await sebagai(B, `insert into admin_pengguna (user_id) values ('${B}')`), "ditolak"],
+    ["pembeli baca datanya sendiri", await sebagai(B, "select * from pembeli"), 1],
+    ["pembeli lain tidak melihatnya", await sebagai("00000000-0000-0000-0000-00000000000c", "select * from pembeli"), 0],
+    ["admin baca snakes", (await sebagai(A, "select * from snakes")) > 0, true],
+  ];
+  const meleset = harus.filter(([, dapat, mau]) => dapat !== mau);
+  if (meleset.length) { console.log("GAGAL akses akun:", meleset); process.exit(1); }
+  console.log(`putaran ${putaran}: akses akun pembeli vs admin ${harus.length}/${harus.length} sesuai`);
   console.log(`putaran ${putaran}: ular publik=${pub.rows[0].n} (14 total, 1 disembunyikan → 13), provinsi=${prov.rows[0].n}, bucket=${buckets.rows[0].n}, anon→orders ${anonOrders}, anon→snakes ${anonSnakes}, disembunyikan lewat view=${viaView.rows[0].n}, unggulan unik ${unik}`);
 }

@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { TipeOrder } from "@/lib/hitung/types";
+import { repoAkun, sesiPembeli } from "@/lib/repo/akun";
 import { repoTransaksi } from "@/lib/repo/transaksi";
 import { FormTransaksi } from "./FormTransaksi";
 
@@ -10,6 +11,8 @@ export async function HalamanForm({ slug, tipe }: { slug: string; tipe: TipeOrde
   const info = await repoTransaksi.infoForm(slug);
   if (!info) notFound();
   const bisa = tipe === "po" ? info.ular.status === "po" : info.ular.status === "ready";
+  const pembeli = await sesiPembeli();
+  const awal = pembeli ? await repoAkun.profil(pembeli.id) : null; // S6: terisi dari akun
   const judul = tipe === "booking" ? "Booking" : tipe === "po" ? "Pesan PO" : "Order";
   return (
     <section className="mx-auto max-w-[1280px] px-5 pb-16 pt-4 lg:px-10 lg:pb-20 lg:pt-10">
@@ -18,7 +21,7 @@ export async function HalamanForm({ slug, tipe }: { slug: string; tipe: TipeOrde
         <p className="hidden text-xs font-medium uppercase tracking-[3px] text-mocha-700 lg:block">{tipe === "booking" ? "Amankan dengan DP" : tipe === "po" ? "Pesan di muka" : "Beli langsung"}</p>
         <h1 className="font-display text-[36px] font-medium leading-none lg:mt-3 lg:text-[64px] lg:leading-[.95]">{judul}</h1>
       </header>
-      {bisa ? <FormTransaksi info={info} tipe={tipe} /> : (
+      {bisa ? <FormTransaksi info={info} tipe={tipe} awal={awal} /> : (
         <div className="max-w-[520px] rounded-[22px] border border-sand bg-putih-hangat p-6">
           <p className="font-display text-2xl font-semibold">Ular ini sedang tidak bisa dipesan</p>
           <p className="mt-2 text-[15px] leading-[1.6] text-mocha-700">Statusnya sudah berubah: sedang diproses pembeli lain, sudah dibooking, atau sudah terjual. Lihat halaman ular untuk status terbaru.</p>

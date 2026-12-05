@@ -41,6 +41,10 @@ async function unggahBukti(p) {
   const radio = panel.locator("input[type=radio]").first();
   if (await radio.count()) await radio.check({ force: true }).catch(() => {});
   await klik(panel.getByRole("button", { name: /Kirim bukti/ }));
+  // popup wajib buat akun (Revisi 1 E) diuji di akun.mjs; di sini penandanya dibuang supaya alur lain bisa lanjut
+  await p.locator("dialog[data-wajib][open]").waitFor({ timeout: 15000 });
+  await p.context().clearCookies({ name: "pbp_pesanan" });
+  await p.reload();
 }
 
 // --- siapkan pengaturan (rekening + ongkir) lewat admin
