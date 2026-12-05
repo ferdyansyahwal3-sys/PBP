@@ -11,8 +11,32 @@ export interface Media {
   urutan: number;
 }
 
+/** Indukan (Revisi 1): nama wajib, morph dan foto opsional. */
+export interface Induk {
+  nama: string;
+  morph: string | null;
+  foto_url: string | null;
+}
+
+/** Ukuran pakan yang dipilih per kategori, maksimal 2 (daftar sah: lib/ular-info.ts). */
+export interface Pakan {
+  asf: string[];
+  rat: string[];
+  mencit: string[];
+}
+
+/** Field Revisi 1 pada ular. */
+export interface DataUlarRev1 {
+  tanggal_lahir: string | null; // YYYY-MM-DD
+  parent_betina: Induk | null;
+  parent_jantan: Induk[]; // maks 2
+  pakan: Pakan;
+  minus_info: string | null; // ada isi = ular punya minus
+  po_estimasi_tanggal: string | null; // YYYY-MM-DD
+}
+
 /** Baris tabel `snakes` (hanya admin yang boleh membaca catatan_internal dan modal). */
-export interface Snake {
+export interface Snake extends DataUlarRev1 {
   id: string;
   slug: string;
   nama: string;
@@ -80,7 +104,7 @@ export interface MediaInput {
   poster_url: string | null;
 }
 
-export interface UlarInput {
+export interface UlarInput extends DataUlarRev1 {
   id?: string;
   nama: string;
   slug: string;
