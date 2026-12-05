@@ -109,6 +109,7 @@ for (const lebar of [375, 1280]) {
   const d = wajib(p);
   cek("nama terisi dari pesanan", (await d.locator("input[name=nama]").inputValue()) === "Budi Uji");
   cek("tombol Google tersedia", (await d.getByRole("button", { name: "Daftar dengan Google" }).count()) === 1);
+  cek("popup hanya buat akun, tanpa pilihan masuk", (await d.getByText("Sudah punya akun").count()) === 0 && (await d.getByRole("button", { name: "Masuk", exact: true }).count()) === 0);
   await d.locator("input[name=email]").fill(email);
   await d.locator("input[name=password]").fill(SANDI);
   await d.getByRole("button", { name: "Buat akun" }).click();
@@ -155,6 +156,21 @@ for (const lebar of [375, 1280]) {
   await p.locator("main input[name=password]").fill(SANDI);
   await p.locator("main form").getByRole("button", { name: "Masuk", exact: true }).click();
   await p.waitForURL("**/akun"); cek("masuk lagi berhasil", true);
+
+  // pemilik akun yang sedang keluar lalu memesan lagi: popup tetap bisa dilewati dengan email + password lamanya
+  const u = await baru(lebar);
+  const ou = await pesan(u.p, "Budi Uji");
+  await bayar(u.p); await wajib(u.p).waitFor();
+  await wajib(u.p).locator("input[name=email]").fill(email);
+  await wajib(u.p).locator("input[name=password]").fill("salah-sekali");
+  await wajib(u.p).getByRole("button", { name: "Buat akun" }).click();
+  await u.p.getByText("sudah punya akun").waitFor(); cek("email lama + password salah ditolak", (await wajib(u.p).count()) === 1);
+  await wajib(u.p).locator("input[name=password]").fill(SANDI);
+  await wajib(u.p).getByRole("button", { name: "Buat akun" }).click();
+  await wajib(u.p).waitFor({ state: "detached" });
+  await u.p.goto(B + "/akun");
+  cek("email lama + password benar → pesanan tersambung", (await u.p.locator(`a[href="/pesanan/${ou.kode}"]`).count()) === 1);
+  await u.c.close();
 
   // akun lain: lewat Google tiruan, dari popup wajib
   const g = await baru(lebar);

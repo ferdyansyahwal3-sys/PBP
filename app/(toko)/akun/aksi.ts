@@ -26,7 +26,15 @@ export async function daftarAksi(_: StatusForm, d: FormData): Promise<StatusForm
   if (!p.success) return { ...isi, error: p.error.issues[0].message };
   if (!batasi(`daftar:${await ipKlien()}`, 8, 600)) return { ...isi, error: TERLALU };
   const h = await repoAkun.daftar(p.data);
-  if (!h.ok) return h.konfirmasi ? { ...isi, info: h.error } : { ...isi, error: h.error };
+  if (!h.ok) {
+    if (h.konfirmasi) return { ...isi, info: h.error };
+    if (!h.terdaftar) return { ...isi, error: h.error };
+    // tidak ada tombol "masuk" di form ini: email lama + password yang benar langsung disambungkan
+    if (!batasi(`masuk:${p.data.email}`, 8, 600)) return { ...isi, error: TERLALU };
+    const m = await repoAkun.masuk(p.data.email, p.data.password);
+    if (!m.ok) return { ...isi, error: "Email ini sudah punya akun. Isi password akun itu, atau pakai email lain." };
+    redirect(tujuanAman(teks(d, "lanjut")));
+  }
   redirect("/"); // akun baru → Beranda, tempat panduan pasang (M6) muncul
 }
 

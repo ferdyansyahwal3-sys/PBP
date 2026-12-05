@@ -41,10 +41,10 @@ export const akunSupabase: PenyimpanAkun & { urlGoogle(balik: string): Promise<s
   async daftar({ nama, email, password }) {
     const { data, error } = await (await klienPembeli()).auth.signUp({ email, password, options: { data: { nama }, emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100"}/akun/oauth` } });
     if (error) {
-      if (/already registered/i.test(error.message)) return { ok: false, error: "Email ini sudah terdaftar. Pilih Masuk." };
+      if (/already registered/i.test(error.message)) return { ok: false, terdaftar: true, error: "Email ini sudah terdaftar." };
       return { ok: false, error: "Pendaftaran gagal. Coba lagi sebentar lagi." };
     }
-    if (!data.session || !data.user) return { ok: false, konfirmasi: true, error: "Cek email kamu, klik link konfirmasinya, lalu pilih Masuk di sini." };
+    if (!data.session || !data.user) return { ok: false, konfirmasi: true, error: "Cek email kamu, klik link konfirmasinya, lalu kembali ke sini." };
     return { ok: true, pembeli: jadiPembeli(data.user), baru: true };
   },
   async masuk(email, password) {

@@ -68,7 +68,7 @@ export const akunMock: PenyimpanAkun & { masukGoogleTiruan(nama: string, email: 
       s.akun.push(b);
       return b;
     });
-    if (!baru) return { ok: false, error: "Email ini sudah terdaftar. Pilih Masuk." };
+    if (!baru) return { ok: false, terdaftar: true, error: "Email ini sudah terdaftar." };
     await buatSesi(baru.id);
     return { ok: true, pembeli: publik(baru), baru: true };
   },

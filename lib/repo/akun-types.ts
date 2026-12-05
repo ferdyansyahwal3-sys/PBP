@@ -11,7 +11,7 @@ export function jadiProfil(x: Partial<Record<string, unknown>>): Profil {
 
 export type HasilAkun =
   | { ok: true; pembeli: Pembeli; baru: boolean }
-  | { ok: false; error: string; konfirmasi?: boolean };
+  | { ok: false; error: string; konfirmasi?: boolean; terdaftar?: boolean };
 
 export interface PesananAkun { kode: string; tipe: string; label: string; status: string; namaUlar: string; total: number; dibuat_pada: string }
 

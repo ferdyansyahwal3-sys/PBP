@@ -1,24 +1,19 @@
 "use client";
 import { Loader2 } from "lucide-react";
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { daftarAksi, googleAksi, masukAksi } from "@/app/(toko)/akun/aksi";
 import { Kolom, kelasInput } from "@/components/transaksi/Kolom";
 import { InputSandi } from "./InputSandi";
 
 export type ModeAkun = "daftar" | "masuk";
 
-/** Daftar / masuk akun pembeli: email + password, atau Google. Dipakai di popup wajib, /daftar, dan /masuk. */
-export function FormAkun({ modeAwal, google, lanjut = "", awal }: { modeAwal: ModeAkun; google: boolean; lanjut?: string; awal?: { nama?: string; email?: string } }) {
-  const [mode, setMode] = useState<ModeAkun>(modeAwal);
+/**
+ * Akun pembeli: email + password, atau Google. `daftar` (popup wajib dan /daftar) hanya berisi buat akun, tanpa
+ * pilihan pindah ke masuk (permintaan Ferdy); email yang sudah terdaftar + password yang benar langsung tersambung.
+ */
+export function FormAkun({ mode, google, lanjut = "", awal }: { mode: ModeAkun; google: boolean; lanjut?: string; awal?: { nama?: string; email?: string } }) {
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid grid-cols-2 rounded-pil border border-sand bg-putih-hangat p-1" role="group" aria-label="Daftar atau masuk">
-        {(["daftar", "masuk"] as const).map((m) => (
-          <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`h-11 rounded-pil text-[15px] ${mode === m ? "font-medium text-krem" : "text-mocha-700"}`} style={mode === m ? { background: "var(--g-tombol)" } : undefined}>
-            {m === "daftar" ? "Daftar baru" : "Sudah punya akun"}
-          </button>
-        ))}
-      </div>
       {google && (
         <>
           <form action={googleAksi}>
@@ -30,15 +25,16 @@ export function FormAkun({ modeAwal, google, lanjut = "", awal }: { modeAwal: Mo
           <p className="flex items-center gap-3 text-[13px] text-mocha-700 before:h-px before:flex-1 before:bg-sand after:h-px after:flex-1 after:bg-sand">atau pakai email</p>
         </>
       )}
-      {mode === "daftar" ? <Daftar awal={awal} /> : <Masuk lanjut={lanjut} email={awal?.email} />}
+      {mode === "daftar" ? <Daftar lanjut={lanjut} awal={awal} /> : <Masuk lanjut={lanjut} email={awal?.email} />}
     </div>
   );
 }
 
-function Daftar({ awal }: { awal?: { nama?: string; email?: string } }) {
+function Daftar({ lanjut, awal }: { lanjut: string; awal?: { nama?: string; email?: string } }) {
   const [s, aksi, proses] = useActionState(daftarAksi, undefined);
   return (
     <form action={aksi} className="flex flex-col gap-4">
+      <input type="hidden" name="lanjut" value={lanjut} />
       <Kolom label="Nama lengkap"><input name="nama" className={kelasInput()} defaultValue={s?.nama ?? awal?.nama} autoComplete="name" required /></Kolom>
       <Kolom label="Email"><input name="email" type="email" className={kelasInput()} defaultValue={s?.email ?? awal?.email} autoComplete="email" required /></Kolom>
       <InputSandi autoComplete="new-password" hint="Minimal 8 karakter" minLength={8} />
