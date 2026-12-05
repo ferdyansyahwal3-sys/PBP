@@ -1,6 +1,6 @@
 # PRD — Presiden Ball Phyton (PBP) Webapp
 
-Nov 30, 2026 · **v0.13 (Revisi 1, lihat Changelog)** · @ferdy
+Nov 30, 2026 · **v0.14 (Revisi 1, lihat Changelog)** · @ferdy
 Basis: v0.7 (acc Ferdy 2026-11-29). Perubahan ada di **Changelog** paling bawah. Desain acuan: §8.
 
 ---
@@ -94,7 +94,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
   - *Konsep 4:* blok gradasi mocha gelap → emas (sudut membulat; di HP blok atas dengan ujung bawah melengkung, header ada di dalamnya), judul krem + emas, tombol **Lihat yang ready** + **Cara booking**; di kanan kartu kaca **Ular unggulan** (foto, nama, harga + panah) dan kartu kecil mengambang **Baru masuk** (ular Ready terbaru). Di HP kartu unggulan punya tombol Order dan Booking.
   - Isi teks hero (teks kecil, judul, deskripsi) diedit admin. Klaim seperti "Captive bred" hanya ditulis bila memang berlaku.
 - **Ular unggulan:** diambil dari ular dengan `unggulan_urutan` 1–3 (Konsep 3 memakai 3, Konsep 4 memakai nomor 1). Kosong → otomatis ular Ready terbaru.
-- **Katalog ringkas:** 8 kartu (desktop) / 6 kartu (HP) dengan filter yang sama seperti `/katalog`, lalu tombol **Muat lagi** atau "Lihat semua".
+- **Ular di Beranda:** 8 ular terbaru, lalu tombol "Lihat semua" ke `/katalog` (v0.12, v0.14).
 - **Cara beli:** blok gradasi emas-beige → mocha dengan dua lingkaran garis tipis sebagai hiasan; judul serif dua warna "Tiga langkah, *tanpa ribet*.", tombol **Baca aturan booking** + link **Tanya via WA**; 3 kartu kaca putih bernomor serif miring (01–03). Desktop: kartu turun miring. HP: Konsep 3 kartu turun miring kecil, Konsep 4 kartu sejajar penuh.
 - **Testimoni:** kartu geser (nama, kota, isi, foto).
 - **Galeri sudah terkirim:** grid foto, tap untuk layar penuh.
@@ -108,7 +108,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 - **Sort:** terbaru, harga termurah, harga termahal. Sold selalu di akhir apa pun sort-nya.
 - Filter, sort, dan kata cari **tersimpan di URL** (bisa dibagikan, tidak hilang saat tombol back).
 - **Kartu ular:** foto cover (4:5, sudut membulat, tanpa bingkai), pil status dengan titik warna + teks di pojok foto, nama (serif, satu baris, terpotong "…" bila panjang), jenis kelamin · berat (· het di desktop), harga, link "Detail →" (desktop). Ular tanpa foto memakai **placeholder gradasi sand** + ikon kamera. Sold: foto abu-abu dan pudar. Tap → detail.
-- **Muat bertahap:** 12 kartu pertama, lalu tombol "Muat lagi".
+- **Tanpa muat bertahap:** semua ular yang tampil dimuat sekaligus, termasuk Sold (v0.14).
 - **Kosong:** hasil filter kosong → "Tidak ada ular yang cocok" + tombol reset filter. Katalog kosong total → "Belum ada ular, tanya stok via WA".
 
 **3. Detail ular `/ular/[slug]`**
@@ -221,6 +221,7 @@ Tabel di bawah adalah ringkasan. Rincian fitur per halaman ada di §4.1–4.4.
 **13. Katalog ular `/admin/ular`**
 - Cari (nama, morph), filter (status tampil, status dasar, tampil/sembunyi), sort (terbaru, harga, nama).
 - Tabel di desktop, kartu di HP: foto, nama, morph, harga, status, **toggle tampil**.
+- Saklar tampil berlaku untuk **semua status, termasuk Sold**: admin menentukan ular mana yang muncul di katalog (v0.14).
 - **Aksi per ular:** edit, ubah status dasar (tersedia ↔ po), tampil/sembunyi, duplikat (salin data tanpa media, untuk ular satu clutch), hapus (hanya bila belum punya transaksi).
 - Tombol **Tambah ular**.
 - Kosong → "Belum ada ular. Tambah ular pertama".
@@ -653,6 +654,12 @@ Payment gateway, multi-admin, marketplace/multi-penjual, akun pembeli, penjualan
 Tidak ada yang menghalangi pengerjaan. Yang masih perlu disiapkan Ferdy (bukan agent): taruh 4 file HTML desain di `aset/desain/`, nomor rekening dan tarif ongkir (diisi lewat admin), foto ular asli, dan API key Gemini.
 
 ## Changelog
+
+**v0.14 (2026-12-05, tampilan katalog; bila bentrok dengan bagian di atas, entri ini yang berlaku)**
+- `/katalog` menampilkan **semua** ular yang diizinkan tampil sekaligus, **tanpa** tombol "Muat lagi" atau muat bertahap.
+- Ular **Sold ikut tampil** di katalog (urutan paling akhir, foto abu-abu).
+- **Admin menentukan ular mana yang tampil di katalog**, apa pun statusnya (Ready, PO, Dibooking, Diproses, Sold), lewat saklar **Tampil / Disembunyikan** di `/admin/ular` dan form ular. Yang disembunyikan tidak muncul di katalog, Beranda, maupun halaman ularnya (404). Default: tampil.
+- Beranda tetap 8 ular terbaru + "Lihat semua".
 
 **v0.13 (2026-12-05, pakan ular; acuan ukuran `aset/revisi-1/ukuran-pakan.jpg`)**
 - Keterangan makan ular diisi lewat **3 dropdown terpisah**: ASF, Rat, Mencit. Tiap dropdown boleh dipilih **maksimal 2 ukuran**. Satu ular boleh memakai 1, 2, atau 3 kategori; kategori yang kosong tidak ditampilkan.

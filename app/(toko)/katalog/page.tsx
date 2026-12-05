@@ -7,7 +7,7 @@ import { KatalogKontrol } from "@/components/KatalogKontrol";
 import { Kosong } from "@/components/Kosong";
 import { LatarHalaman } from "@/components/LatarHalaman";
 import { linkWA } from "@/lib/format";
-import { hitungJumlahStatus, ke_query, parseFilter, PER_HALAMAN, terapkanFilter } from "@/lib/katalog";
+import { hitungJumlahStatus, parseFilter, terapkanFilter } from "@/lib/katalog";
 import { repo } from "@/lib/repo";
 
 export const metadata: Metadata = {
@@ -29,7 +29,6 @@ export default async function Katalog({ searchParams }: { searchParams: Promise<
   const f = parseFilter(await searchParams);
   const [semua, settings] = await Promise.all([repo.listUlarPublik(), repo.getSettingsPublik()]);
   const cocok = terapkanFilter(semua, f);
-  const tampil = cocok.slice(0, f.n);
   const jumlah = hitungJumlahStatus(semua);
   const morphList = [...new Set(semua.map((u) => u.morph))].sort((a, b) => a.localeCompare(b));
   const adaFilter = !!(f.q || f.jk || f.morph || f.harga || f.status !== "semua");
@@ -38,7 +37,7 @@ export default async function Katalog({ searchParams }: { searchParams: Promise<
     <LatarHalaman susunan={LATAR}>
       <section className="mx-auto min-h-[70vh] max-w-[1280px] px-5 pb-10 pt-8 lg:px-10 lg:pt-12" aria-label="Katalog">
         <Suspense>
-          <KatalogKontrol filter={f} morphList={morphList} jumlah={jumlah} tampil={tampil.length} cocok={cocok.length} />
+          <KatalogKontrol filter={f} morphList={morphList} jumlah={jumlah} cocok={cocok.length} />
         </Suspense>
 
         {semua.length === 0 ? (
@@ -50,17 +49,9 @@ export default async function Katalog({ searchParams }: { searchParams: Promise<
             {adaFilter && <Link href="/katalog" className="tombol-tekan rounded-pil border border-mocha-900 px-8 py-[15px] font-medium">Reset filter</Link>}
           </Kosong>
         ) : (
-          <>
-            <div className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-7 md:grid-cols-3 lg:mt-0 lg:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] lg:gap-x-6 lg:gap-y-11">
-              {tampil.map((u, i) => <KartuUlar key={u.id} ular={u} prioritas={i < 4} />)}
-            </div>
-            <div className="mt-10 flex flex-col items-center gap-4 lg:mt-14">
-              <p className="text-sm text-mocha-700">Menampilkan {tampil.length} dari {cocok.length} ular</p>
-              {cocok.length > tampil.length && (
-                <Link href={`/katalog${ke_query({ ...f, n: f.n + PER_HALAMAN })}`} scroll={false} className="tombol-tekan rounded-pil border border-mocha-900 px-10 py-[15px] text-base font-medium">Muat lagi</Link>
-              )}
-            </div>
-          </>
+          <div className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-7 md:grid-cols-3 lg:mt-0 lg:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] lg:gap-x-6 lg:gap-y-11">
+            {cocok.map((u, i) => <KartuUlar key={u.id} ular={u} prioritas={i < 4} />)}
+          </div>
         )}
       </section>
     </LatarHalaman>

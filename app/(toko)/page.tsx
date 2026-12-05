@@ -26,7 +26,7 @@ const LATAR: PropsHiasan[] = [
 ];
 
 /** Parameter lama katalog di Beranda (`/?status=po`, `/?fokus=cari`): pindahkan ke /katalog supaya link lama hidup. */
-const PARAM_KATALOG = ["q", "status", "jk", "morph", "harga", "urut", "n", "fokus"];
+const PARAM_KATALOG = ["q", "status", "jk", "morph", "harga", "urut", "fokus"];
 
 export default async function Beranda({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const lama = Object.entries(await searchParams).filter((e): e is [string, string] => PARAM_KATALOG.includes(e[0]) && typeof e[1] === "string");

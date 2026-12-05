@@ -1,9 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { formatRupiah } from "@/lib/format";
+import { formatTanggal } from "@/lib/ular-info";
 import type { UlarPublik } from "@/lib/types";
 import { FotoKosong } from "./FotoKosong";
 import Link from "next/link";
+import { PilMinus } from "./PilMinus";
 import { PilStatus } from "./PilStatus";
 
 /** Kartu ular 4:5. Tanpa border, tanpa bayangan (DESIGN §3.7). Sold: pudar + grayscale. */
@@ -11,6 +13,8 @@ export function KartuUlar({ ular, prioritas = false, sizes }: { ular: UlarPublik
   const cover = ular.media.find((m) => m.tipe === "foto") ?? ular.media[0];
   const sold = ular.status.kode === "sold";
   const gambar = cover?.tipe === "video" ? cover.poster_url : cover?.url;
+  // PO bertanggal: tanggal ditulis di baris sendiri, pil cukup "PO" supaya muat di kartu HP
+  const estimasi = ular.status.kode === "po" ? ular.po_estimasi_tanggal : null;
   return (
     <Link href={`/ular/${ular.slug}`} className={`kartu-ular flex flex-col gap-2.5 lg:gap-3.5 ${sold ? "opacity-55" : ""}`}>
       <div className="kartu-foto relative aspect-[4/5] overflow-hidden rounded-kartu-hp lg:rounded-kartu">
@@ -27,8 +31,9 @@ export function KartuUlar({ ular, prioritas = false, sizes }: { ular: UlarPublik
           <FotoKosong />
         )}
         <div className="absolute left-2 top-2 lg:left-3 lg:top-3">
-          <PilStatus status={ular.status} />
+          <PilStatus status={estimasi ? { ...ular.status, label: "PO" } : ular.status} />
         </div>
+        {ular.minus_info && <PilMinus className="absolute bottom-2 left-2 lg:bottom-3 lg:left-3" />}
       </div>
       <div className="px-0.5">
         <h3 className="truncate font-display text-xl font-semibold leading-[1.1] lg:text-[26px] lg:leading-[1.05]">{ular.nama}</h3>
@@ -36,6 +41,7 @@ export function KartuUlar({ ular, prioritas = false, sizes }: { ular: UlarPublik
           {ular.jenis_kelamin} · {ular.berat_gram} g
           {ular.het_info && <span className="hidden lg:inline"> · {ular.het_info}</span>}
         </p>
+        {estimasi && <p className="mt-0.5 text-xs font-medium text-karamel lg:text-sm">Estimasi {formatTanggal(estimasi)}</p>}
         <div className="mt-1 flex items-center justify-between lg:mt-2">
           <span className="text-sm font-semibold tracking-[.2px] lg:text-[17px]">{formatRupiah(ular.harga)}</span>
           <span className="hidden items-center gap-1 text-sm text-mocha-700 lg:flex">

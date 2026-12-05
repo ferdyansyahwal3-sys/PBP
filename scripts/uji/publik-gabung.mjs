@@ -75,7 +75,7 @@ for (const [w, h, tag, slugOrder, slugBooking] of [[375, 812, "hp", "mojave-past
   await p.goto(B + "/");
   cek(`[${tag}] Beranda: tidak scroll horizontal`, await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
   await p.screenshot({ path: `${OUT}/beranda-${tag}.png`, fullPage: true });
-  await p.goto(B + `/katalog?n=480`);
+  await p.goto(B + "/katalog");
   await p.locator(`a.kartu-ular[href="/ular/${slugOrder}"]`).first().click();
   await p.waitForURL(`**/ular/${slugOrder}`);
   cek(`[${tag}] kartu -> /ular/${slugOrder}`, true);

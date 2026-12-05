@@ -4,6 +4,7 @@ import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
 import type { KontenBeranda, UlarPublik } from "@/lib/types";
 import { Logo } from "../Logo";
+import { PilMinus } from "../PilMinus";
 import { PilStatus } from "../PilStatus";
 import { AksiHeroHP } from "./AksiHeroHP";
 
@@ -81,6 +82,7 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
                   </span>
                 )}
                 <span className="absolute left-3 top-3 lg:left-auto lg:right-3"><PilStatus status={unggulan.status} /></span>
+                {unggulan.minus_info && <PilMinus className="absolute bottom-3 left-3" />}
               </Link>
 
               <div className="flex flex-col gap-2.5 px-2 pb-1.5 pt-3.5 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-4 lg:px-3 lg:pb-2 lg:pt-[18px]">
@@ -117,7 +119,7 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
                   {fotoBaru && <Image src={fotoBaru.url} alt="" fill sizes="50px" className="object-cover" />}
                 </span>
                 <span className="flex flex-col gap-px">
-                  <span className="text-xs text-mocha-700">Baru masuk</span>
+                  <span className="text-xs text-mocha-700">Baru masuk{baru.minus_info && <span className="font-medium text-bata"> · Minus</span>}</span>
                   <span className="text-[15px] font-medium">{baru.nama}</span>
                   <span className="text-sm font-semibold">{formatRupiah(baru.harga)}</span>
                 </span>

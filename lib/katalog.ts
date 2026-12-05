@@ -12,10 +12,8 @@ export interface FilterKatalog {
   morph: string;
   harga: string; // "min-maks", sisi kosong = tanpa batas
   urut: Urutan;
-  n: number; // jumlah kartu ditampilkan
 }
 
-export const PER_HALAMAN = 12;
 /** Jumlah ular terbaru yang tampil di Beranda (Revisi 1). */
 export const JUMLAH_BERANDA = 8;
 
@@ -54,7 +52,6 @@ export function parseFilter(sp: SP): FilterKatalog {
   const jk = satu(sp.jk);
   const urut = satu(sp.urut);
   const harga = satu(sp.harga);
-  const n = parseInt(satu(sp.n), 10);
   return {
     q: satu(sp.q).trim().slice(0, 80),
     status: (["ready", "po", "dibooking", "sold"] as const).includes(status as KelompokStatus) ? (status as StatusFilter) : "semua",
@@ -62,7 +59,6 @@ export function parseFilter(sp: SP): FilterKatalog {
     morph: satu(sp.morph).slice(0, 120),
     harga: bakukanHarga(harga),
     urut: urut === "termurah" || urut === "termahal" ? urut : "terbaru",
-    n: Number.isFinite(n) && n > PER_HALAMAN ? Math.min(n, 480) : PER_HALAMAN,
   };
 }
 
@@ -74,7 +70,6 @@ export function ke_query(f: Partial<FilterKatalog>): string {
   if (f.morph) p.set("morph", f.morph);
   if (f.harga) p.set("harga", f.harga);
   if (f.urut && f.urut !== "terbaru") p.set("urut", f.urut);
-  if (f.n && f.n > PER_HALAMAN) p.set("n", String(f.n));
   const s = p.toString();
   return s ? `?${s}` : "";
 }

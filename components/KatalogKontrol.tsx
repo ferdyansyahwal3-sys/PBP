@@ -9,7 +9,6 @@ interface Props {
   filter: FilterKatalog;
   morphList: string[];
   jumlah: Record<StatusFilter, number>;
-  tampil: number;
   cocok: number;
 }
 
@@ -43,7 +42,7 @@ function Pilih({ label, nilai, onChange, children }: { label: string; nilai: str
 }
 
 /** Kontrol katalog: semua state hidup di URL (bisa dibagikan, aman untuk tombol back). */
-export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Props) {
+export function KatalogKontrol({ filter, morphList, jumlah, cocok }: Props) {
   const router = useRouter();
   const path = usePathname();
   const sp = useSearchParams();
@@ -56,7 +55,7 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
   const inputHP = useRef<HTMLInputElement>(null);
   const inputD = useRef<HTMLInputElement>(null);
 
-  const kirim = (f: Partial<FilterKatalog>) => mulai(() => router.replace(`${path}${ke_query({ ...filter, n: 0, ...f })}`, { scroll: false }));
+  const kirim = (f: Partial<FilterKatalog>) => mulai(() => router.replace(`${path}${ke_query({ ...filter, ...f })}`, { scroll: false }));
 
   // kata cari: tunda 300ms supaya tidak memuat ulang di tiap ketukan
   useEffect(() => {
@@ -189,7 +188,7 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
         </nav>
         <div className="mt-3">{aktifChip}</div>
         <div className="mt-4 flex items-center justify-between text-sm">
-          <span className="text-mocha-700">Menampilkan {tampil} dari {cocok}</span>
+          <span className="text-mocha-700">{cocok} ular ditampilkan</span>
           <label className="relative inline-flex items-center gap-1 font-medium text-mocha-900">
             <span className="sr-only">Urutkan</span>
             <select value={filter.urut} onChange={(e) => kirim({ urut: e.target.value as FilterKatalog["urut"] })} className="appearance-none bg-transparent pr-5 text-sm font-medium">

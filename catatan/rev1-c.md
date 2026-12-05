@@ -10,13 +10,15 @@
 - Latar: Beranda dan Katalog lewat `LatarHalaman` dengan susunan masing-masing.
 - Perbaikan: panel filter HP tertimpa nav bawah (sekarang portal ke `body`); chip filter aktif desktop menempel ke kartu.
 
-## Belum (menunggu commit `REV1-DATA` dari sesi A+B)
-- **U1:** keterangan "Minus" di kartu/poster ular ber-`minus_info` (`KartuUlar`, `HeroKonsep3`, `HeroKonsep4`).
-- **U4/T3:** estimasi PO bertanggal dari `po_estimasi_tanggal`. Label pil status PO dibuat di `lib/status.ts` (di luar daftar milik dua sesi): cek dulu apa yang diubah A+B.
+## Lanjutan (2026-12-05): data REV1-DATA di-merge (`1e58a64`)
+- Permintaan Ferdy di sesi ini: **tombol "Muat lagi" dibuang**, `/katalog` menampilkan semua ular yang tampil sekaligus termasuk Sold (parameter `n` dihapus).
+- **PRD v0.14** (disunting atas permintaan Ferdy): katalog tanpa muat bertahap; admin menentukan ular yang tampil untuk semua status. Saklar Tampil/Disembunyikan di admin sudah ada, tidak perlu kode baru; dites untuk ular Sold.
+- **U1:** `components/PilMinus.tsx` di kartu, kapsul hero K3, kartu unggulan + "Baru masuk" K4 (K4 belum terlihat dengan data demo: unggulannya tidak minus).
+- **U4/T3:** kartu PO: pil "PO" + baris "Estimasi <tanggal>"; kapsul hero K3 juga. `lib/status.ts` tidak diubah.
+- Cek: tsc, eslint 0 error, 44/44, build, `publik-gabung.mjs` SEMUA LOLOS, `interaksi.mjs` 7/7, cek browser 375 + 1280.
 
 ## Di luar berkas sesi C
 - `app/(toko)/ular/[slug]/page.tsx` (milik A+B): tombol "Kembali ke katalog" masih ke `/#katalog`; ganti ke `/katalog`.
-- Eyebrow hero masih "Captive bred · garansi hidup" di data mock lokal worktree ini (klaim dihapus oleh kelompok A).
 
 ## Cek
 - tsc bersih, eslint 0 error, `node --test scripts/uji/*.test.mjs` 44/44 (baru: `katalog.test.mjs`), `next build` lolos.
