@@ -33,7 +33,7 @@ export function KartuUlar({ ular, prioritas = false, sizes }: { ular: UlarPublik
         <div className="absolute left-2 top-2 lg:left-3 lg:top-3">
           <PilStatus status={estimasi ? { ...ular.status, label: "PO" } : ular.status} />
         </div>
-        {ular.minus_info && <PilMinus className="absolute bottom-2 left-2 lg:bottom-3 lg:left-3" />}
+        {ular.minus_info && <PilMinus className="absolute bottom-2 right-2 lg:bottom-3 lg:right-3" />}
       </div>
       <div className="px-0.5">
         <h3 className="truncate font-display text-xl font-semibold leading-[1.1] lg:text-[26px] lg:leading-[1.05]">{ular.nama}</h3>

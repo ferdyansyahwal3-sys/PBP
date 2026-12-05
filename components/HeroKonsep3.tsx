@@ -4,7 +4,6 @@ import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
 import { formatTanggal } from "@/lib/ular-info";
 import type { KontenBeranda, UlarPublik } from "@/lib/types";
-import { PilMinus } from "./PilMinus";
 
 const GRADASI = ["var(--g-kapsul-a)", "var(--g-kapsul-b)", "var(--g-kapsul-c)"];
 
@@ -47,7 +46,6 @@ export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggu
               )}
               {u && (
                 <div className={`relative flex flex-col items-center gap-0.5 text-center ${terang ? "text-krem" : "text-mocha-900"}`}>
-                  {u.minus_info && <PilMinus className="mb-1" />}
                   <span className="font-display text-[17px] font-semibold leading-none lg:text-2xl">{u.nama}</span>
                   <span className={`text-[11px] lg:text-[13px] ${i === 1 ? "text-linen" : ""}`}>{formatRupiah(u.harga)}</span>
                   {u.status.kode === "po" && u.po_estimasi_tanggal && <span className="text-[11px] leading-tight lg:text-[13px]">PO · estimasi {formatTanggal(u.po_estimasi_tanggal)}</span>}
@@ -60,7 +58,7 @@ export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggu
           }`;
           const gaya = { background: GRADASI[i], ["--i" as string]: i } as React.CSSProperties;
           return u ? (
-            <Link key={i} href={`/ular/${u.slug}`} className={kelas} style={gaya} aria-label={[u.nama, formatRupiah(u.harga), u.minus_info && "ada minus", u.status.kode === "po" && u.po_estimasi_tanggal && `PO estimasi ${formatTanggal(u.po_estimasi_tanggal)}`].filter(Boolean).join(", ")}>
+            <Link key={i} href={`/ular/${u.slug}`} className={kelas} style={gaya} aria-label={[u.nama, formatRupiah(u.harga), u.status.kode === "po" && u.po_estimasi_tanggal && `PO estimasi ${formatTanggal(u.po_estimasi_tanggal)}`].filter(Boolean).join(", ")}>
               {kapsul}
             </Link>
           ) : (
