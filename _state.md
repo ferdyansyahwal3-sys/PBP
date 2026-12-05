@@ -71,11 +71,16 @@
 - Branch `claude/fase-publik-gabung-e8a96b`: main + C + D + A digabung, Beranda memasang konten (testimoni, galeri, FAQ ringkas, penutup) dan hero per tema. DP booking = HANGUS (jawaban Ferdy). Rincian + daftar perubahan PRD: `catatan/publik-gabung.md`. Digabung ke main 2026-12-05 (Revisi 1, kelompok 0); belum di-push.
 - Testimoni/galeri Beranda sementara DEMO palsu (`lib/repo/konten-demo.json`, mode mock saja): hapus sebelum tayang. Nav bawah HP + Perawatan.
 
-## Revisi 1 (2026-12-05, sesi w-web baru)
-- **Tahap:** poin revisi diterima, dikelompokkan di `REVISI-1.md` (kelompok 0 + A–H) → **menunggu acc + 9 jawaban Ferdy**. Belum ada kode diubah.
-- Kode terbaru: branch `claude/fase-publik-gabung-e8a96b` (belum digabung ke `main`). Catatan fase 2–4 ada di `catatan/` branch itu.
-- Poster garansi: `aset/revisi-1/poster-garansi.jpg`. Teks SOP: lampiran `REVISI-1.md`.
+## Revisi 1 (2026-12-05, sesi w-web baru) — MULAI DARI SINI
+- **Rencana:** `REVISI-1.md` (kelompok 0 + A–H), di-acc Ferdy dengan 9 jawaban (ada di dokumen). Keputusan perilaku ditulis di PRD v0.12.
+- **Kelompok 0 SELESAI:** branch `claude/fase-publik-gabung-e8a96b` digabung ke `main` (belum di-push); komponen `components/LatarHalaman.tsx` (susunan baku daun + ular, bisa diganti per halaman). Tampilan halaman belum berubah.
+- Cek: tsc bersih, eslint 0 error, hitung 14/14, uji-migrasi, transaksi-servis, next build lolos; 9 halaman 200 di versi build. `publik-gabung.mjs` (Playwright) tidak dijalankan ulang.
+- `next dev` lewat browser pane gagal mengunduh font Google (500); pratinjau pakai `npm run build` lalu config `pbp-start` (port 3201).
+- Supabase nyata: migrasi 0005 belum dijalankan.
+- **Berikutnya:** kelompok A (Garansi & SOP). Poster `aset/revisi-1/poster-garansi.jpg`, teks SOP di lampiran `REVISI-1.md`.
+- Menyusul dari Ferdy: dropdown makanan, domain, akun email, kunci login Google. Pertanyaan latar halaman admin: sementara tidak dipasang.
 
 | Tahap | Estimasi | Aktual |
 |---|---|---|
 | Kelompokkan Revisi 1 | tidak diestimasi di awal | baca proyek + dokumen; kuota awal 5 jam 7% / mingguan 5% terpakai |
+| Kelompok 0 | ±60rb token | selesai; lihat catatan cek di atas |

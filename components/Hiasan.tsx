@@ -3,7 +3,7 @@
  * "aksen daun atau ular, jangan terlalu ramai"). Tidak interaktif, disembunyikan dari pembaca layar.
  * Pakai di dalam wadah `relative` + `overflow-x-clip`. Satu-dua per bagian, tidak lebih.
  */
-type Props = {
+export type PropsHiasan = {
   jenis: "daun" | "ular" | "lepas";
   /** Sisi layar tempat cabang daun berada. Arah cabang selalu dari pinggir ke tengah (HP, tab, laptop): `kiri` normal, `kanan` dibalik. */
   sisi?: "kiri" | "kanan";
@@ -19,7 +19,7 @@ function Daun({ x, y, r, s = 1 }: { x: number; y: number; r: number; s?: number 
   );
 }
 
-export function Hiasan({ jenis, sisi, className = "" }: Props) {
+export function Hiasan({ jenis, sisi, className = "" }: PropsHiasan) {
   if (sisi === "kanan" && jenis === "daun") className = `${className} -scale-x-100`;
   const gaya = "pointer-events-none absolute -z-10 text-mocha-700 opacity-[.13]";
   if (jenis === "lepas")

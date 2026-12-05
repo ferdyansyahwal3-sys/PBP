@@ -1,6 +1,6 @@
 # PBP — Revisi 1: kelompok pengerjaan
 
-2026-12-05 · agent w-web · **status: menunggu acc Ferdy, belum ada kode yang diubah**
+2026-12-05 · agent w-web · **status: acc 2026-12-05 · kelompok 0 selesai**
 
 Kode paling baru ada di branch `claude/fase-publik-gabung-e8a96b` (halaman order, PO, booking, lacak, admin transaksi). `main` belum memuatnya.
 
@@ -64,8 +64,7 @@ Data: migrasi baru (0080+) untuk tanggal lahir, parent, makan, minus, estimasi P
 - T1: setelah bayar, SOP "Setelah ball python sampai" tampil di halaman Lacak pesanan.
 - T2: DP PO jadi pilihan persentase kelipatan 10% seperti booking (sekarang tetap 50%).
 - T3: estimasi PO (tanggal) tampil di form PO dan Lacak.
-- S2a: pilihan dalam pulau / luar pulau ditambah Papua dan Sumatra.
-- S2b: tarif "per provinsi" diganti "per pulau".
+- S2a + S2b: tarif ongkir per pulau Indonesia (termasuk Sumatra dan Papua), nominal manual di admin.
 - S3: setelah pembayaran berhasil, admin bisa "Tambah ongkir" (nominal + keterangan, mis. sehari sampai / ONS) → muncul link untuk pembeli bayar dan upload bukti.
 - S5: jumlah rekening tidak dibatasi (sekarang maksimal 10).
 - Latar: Order, Booking, Lacak, Tagihan (sekarang baru daun, tambah ular).
@@ -95,18 +94,18 @@ Data: migrasi baru (0080+) untuk tanggal lahir, parent, makan, minus, estimasi P
 3. Biaya makan booking otomatis → manual lewat foto owner.
 4. "Rp3,5 jt" di hero (acc 30 Nov) → harga penuh.
 
-## Perlu dijawab Ferdy (usulan di dalam kurung)
-1. Setelah ada halaman Katalog, Beranda tetap menampilkan ular? (ya, 8 terbaru + tombol "Lihat semua")
-2. Pilihan DP PO berapa? (30–90%, sama dengan booking)
-3. Popup akun boleh dilewati? (selalu muncul, boleh "nanti saja"; daftar pakai email + password)
-4. Hitungan makan: 1 foto = 1 minggu, maksimal 5, tanpa foto tidak ditagih? (ya)
-5. Foto makan di Beranda hanya terlihat oleh pembeli yang booking ular itu? (ya)
-6. Daftar pulau untuk ongkir? (Jawa, Sumatra, Kalimantan, Sulawesi, Bali–Nusa Tenggara, Maluku, Papua)
-7. Parent diisi apa? (nama/morph, foto opsional)
-8. Latar daun + ular juga untuk halaman admin? (tidak, halaman pembeli saja)
-9. S1a "penjelasan ular menggunakan ular gabisa" dibaca sebagai "menggunakan AI gabisa". Benar?
+## Jawaban Ferdy (2026-12-05, acc)
+1. Beranda tetap menampilkan ular: 8 terbaru + "Lihat semua".
+2. DP PO 30–90%, sama dengan booking.
+3. Popup akun **tidak boleh dilewati**; daftar email + password **dan** tombol Google.
+4. 1 foto makan = 1 minggu, maks 5, tanpa foto tidak ditagih.
+5. Foto makan hanya terlihat oleh akun pembelinya masing-masing; owner mengunggah per pembeli.
+6. Tarif ongkir per pulau Indonesia, nominal diisi manual di admin.
+7. Parent: diserahkan ke agent → nama, morph, foto opsional.
+8. Latar halaman admin: ditanya balik Ferdy; sementara tidak dipasang.
+9. Benar, maksudnya penjelasan ular dengan AI.
 
-Menyusul dari Ferdy: data dropdown makanan ular, domain, akun email.
+Menyusul dari Ferdy: data dropdown makanan, domain, akun layanan email, kunci login Google (Google Cloud).
 
 ## Lampiran: teks SOP (dari Ferdy)
 🐍 SETELAH BALL PYTHON SAMPAI

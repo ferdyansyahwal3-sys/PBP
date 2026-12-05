@@ -654,6 +654,23 @@ Tidak ada yang menghalangi pengerjaan. Yang masih perlu disiapkan Ferdy (bukan a
 
 ## Changelog
 
+**v0.12 (2026-12-05, Revisi 1 dari Ferdy; rincian kerja di `REVISI-1.md`; bila bentrok dengan bagian di atas, entri ini yang berlaku)**
+- **Latar:** semua halaman pembeli punya aksen daun + ular yang tipis. Halaman admin tidak.
+- **Katalog** kembali punya halaman sendiri `/katalog`: urut termurah/termahal dan rentang harga min–maks. Beranda tetap menampilkan ular (8 terbaru + "Lihat semua").
+- **Harga** selalu ditulis penuh, termasuk ular unggulan di hero (aturan "Rp3,5 jt" dicabut).
+- **Data ular:** usia diganti tanggal lahir (kalender); parent 1 betina + maks 2 jantan (nama, morph, foto opsional); keterangan makan dropdown (daftar menyusul); keterangan minus (tampil di kartu katalog dan di bawah deskripsi); estimasi PO berupa tanggal.
+- **Detail ular:** jenis kelamin, tanggal lahir, berat, parent, makan, minus, keterangan garansi.
+- **Analisis AI gagal:** tampil prompt berisi nama ular (salin) + kolom tempel penjelasan manual.
+- **Garansi** mengikuti poster `aset/revisi-1/poster-garansi.jpg`; klaim "garansi hidup" dihapus. Garansi + SOP tampil di FAQ; SOP juga di Cara merawat dan di Lacak setelah bayar.
+- **PO:** DP dipilih pembeli, kelipatan 10% (30–90%) seperti booking.
+- **Ongkir:** tarif per pulau Indonesia (Sumatra, Jawa, Kalimantan, Sulawesi, Bali, Nusa Tenggara, Maluku, Papua), nominal diisi manual admin. Mode per provinsi dan dalam/luar Jawa dibuang.
+- **Tambah ongkir** setelah pembayaran berhasil: admin isi nominal + keterangan → link bayar + upload bukti untuk pembeli.
+- **Rekening** tidak dibatasi jumlahnya.
+- **Akun pembeli** (mencabut aturan "pembeli tanpa login"): popup daftar wajib muncul setelah bayar dan **tidak bisa dilewati**; email + password atau Google. Pesanan dan alamat tersimpan otomatis di akun.
+- Setelah daftar: popup di Beranda cara menaruh web di layar utama, sesuai perangkat dan browser.
+- **Makan booking:** tidak lagi otomatis per minggu. 1 foto makan dari owner = 1 minggu dihitung, maks 5; tanpa foto tidak ditagih. Foto + keterangan tampil di Lacak dan Beranda, hanya untuk akun pembeli pemilik booking.
+- **Email:** invoice/nota terkirim otomatis, admin bisa kirim ulang.
+
 **v0.11 (2026-12-01, catatan penggabungan halaman publik)**
 - **DP booking hangus** (kedaluwarsa maupun batal): tidak ada refund booking, seluruh DP diakui pendapatan (§5.5, §5.9, hal. 8/16, FAQ). PO gagal tetap DP utuh; retur/klaim garansi tetap refund.
 - **Alamat dipecah** di Order/PO/Booking: provinsi, kota/kabupaten, kelurahan/desa, kecamatan (terisi dari kelurahan), jalan/nomor/patokan, RT, RW, kode pos. Data wilayah statis di repo (`public/wilayah`, sumber github.com/cahyadsn/wilayah, Kepmendagri 2025). Disimpan tetap sebagai satu kolom `alamat`.
