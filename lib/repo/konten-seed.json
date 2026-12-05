@@ -29,7 +29,7 @@
       "kategori": "PO",
       "tampil_beranda": false,
       "pertanyaan": "Apa itu PO dan apa bedanya dengan booking?",
-      "jawaban": "PO untuk ular yang belum tersedia dan punya estimasi tersedia. Kamu membayar DP PO (bawaan 50% dari harga), dan ular dicatat PO · Dipesan setelah DP dikonfirmasi. PO tidak ada biaya makan dan tidak ada batas 5 minggu. Saat ular ready, admin mengirim link tagihan berisi sisa harga dan ongkir."
+      "jawaban": "PO untuk ular yang belum tersedia dan punya estimasi tersedia. Kamu memilih besar DP PO, 30% sampai 90% dari harga (kelipatan 10%), dan ular dicatat PO · Dipesan setelah DP dikonfirmasi. PO tidak ada biaya makan dan tidak ada batas 5 minggu. Saat ular ready, admin mengirim link tagihan berisi sisa harga dan ongkir."
     },
     {
       "kategori": "PO",

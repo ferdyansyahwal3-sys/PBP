@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
 import { KepalaHalaman } from "@/components/konten/KepalaHalaman";
+import { SopSampai } from "@/components/konten/SopSampai";
 import { CariKode } from "@/components/transaksi/CariKode";
 import { Hitung } from "@/components/transaksi/Hitung";
 import { PanelBayar } from "@/components/transaksi/PanelBayar";
@@ -35,6 +36,9 @@ export default async function Lacak({ params, searchParams }: Props) {
   }
   const b = v.biaya;
   const aktif = v.status === "menunggu_pembayaran" || v.status === "menunggu_konfirmasi";
+  // SOP tampil begitu pembeli sudah membayar (bukti masuk atau lebih jauh); tidak untuk pesanan yang batal/kedaluwarsa/retur
+  const sudahBayar = ["menunggu_konfirmasi", "dibayar", "dikemas", "dikirim", "selesai"].includes(v.status);
+  const estimasi = v.tipe === "po" && v.status !== "batal" && v.status !== "kedaluwarsa" && v.status !== "retur" && v.status !== "dikirim" && v.status !== "selesai" ? v.ular?.po_estimasi : null;
   return (
     <section className="mx-auto max-w-[1280px] px-5 pb-32 pt-8 lg:px-10 lg:pt-14">
       {baru && (
@@ -61,6 +65,12 @@ export default async function Lacak({ params, searchParams }: Props) {
               <p className="mt-1 text-[15px]">{v.alasanTolak}</p>
             </div>
           )}
+          {estimasi && (
+            <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+              <p className="text-[13px] text-mocha-700">Estimasi ular tersedia</p>
+              <p className="mt-1 text-xl font-semibold">{estimasi}</p>
+            </div>
+          )}
           {v.batasBayar && <Hitung sampai={v.batasBayar} judul="Sisa waktu untuk membayar" />}
           {v.bookingBatas && <Hitung sampai={v.bookingBatas} judul={`Sisa masa booking${v.sisaHari !== null ? ` (${v.sisaHari} hari)` : ""}`} />}
           {v.tokenTagihan && (
@@ -74,6 +84,7 @@ export default async function Lacak({ params, searchParams }: Props) {
             </div>
           )}
           {v.bolehUpload && v.nominalUpload !== null && <div className="lg:hidden"><PanelBayar kode={v.kode} nominal={v.nominalUpload} rekening={v.rekening} wa={v.wa} judul={v.bolehUpload === "dp" ? "Bayar DP" : "Bayar sekarang"} /></div>}
+          {sudahBayar && <SopSampai />}
           <RingkasUlar ular={v.ular} />
           <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">
             <h2 className="font-display text-2xl font-semibold">Biaya</h2>

@@ -20,7 +20,8 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
   const router = useRouter();
   const { ular, pengaturan: set, wilayah } = info;
   const [f, setF] = useState({ nama: "", hp: "", email: "", jalan: "", rt: "", rw: "", kecamatan: "", kelurahan: "", kelKode: "", kota: "", kode_pos: "", provinsi: "" });
-  const [dp, setDp] = useState<number | null>(tipe === "booking" ? (set.dp_opsi.includes(50) ? 50 : set.dp_opsi[0] ?? null) : null);
+  // booking dan PO memilih DP dari opsi yang sama; PO memakai po_dp_persen sebagai pilihan awal
+  const [dp, setDp] = useState<number | null>(tipe === "order" ? null : [tipe === "po" ? set.po_dp_persen : 50, 50, set.dp_opsi[0]].find((p) => set.dp_opsi.includes(p)) ?? null);
   const [setuju, setSetuju] = useState(false);
   const [gal, setGal] = useState<Gal>({});
   const [proses, setProses] = useState(false);
@@ -56,7 +57,7 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
   const kelPilihan = !!daftarKec && !kotaManual;
   const kg = kgDibulatkan(ular.berat_gram);
   const ongkir = w?.tarif != null ? hitungOngkir(ular.berat_gram, w.tarif) : null;
-  const persen = tipe === "po" ? set.po_dp_persen : tipe === "booking" ? dp : null;
+  const persen = tipe === "order" ? null : dp;
   const dpNominal = persen ? hitungDP(ular.harga, persen) : null;
   const bayarSekarang = tipe === "order" ? ular.harga + (ongkir ?? 0) : (dpNominal ?? 0);
   const sim = useMemo(() => simulasiBiayaMakan(set.biaya_makan_mingguan, set.booking_maks_hari), [set]);
@@ -77,7 +78,7 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
     if (!/^\d{5}$/.test(f.kode_pos.trim())) g.kode_pos = "Kode pos 5 angka";
     if (!f.provinsi) g.provinsi = "Pilih wilayah pengiriman";
     else if (w?.tarif == null) g.provinsi = "Ongkir wilayah ini belum diatur. Tanyakan via WA.";
-    if (tipe === "booking" && !dp) g.dp_persen = "Pilih besar DP";
+    if (tipe !== "order" && !dp) g.dp_persen = "Pilih besar DP";
     if (!setuju) g.setuju = "Centang dulu persetujuannya";
     setGal(g);
     if (Object.keys(g).length) { document.querySelector<HTMLElement>("[role=alert]")?.scrollIntoView({ block: "center" }); return; }
@@ -93,7 +94,7 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
   const aturan = tipe === "booking"
     ? `Saya paham aturan booking: maksimal ${set.booking_maks_hari} hari sejak DP dikonfirmasi, biaya makan ${formatRupiah(set.biaya_makan_mingguan)} per minggu dibayar saat pelunasan. Bila lewat batas atau booking dibatalkan, DP hangus dan tidak dikembalikan. Batas bayar DP ${set.tahan_jam} jam, dan garansi mengikuti Peraturan Garansi di halaman FAQ.`
     : tipe === "po"
-      ? `Saya paham aturan PO: bayar DP ${set.po_dp_persen}% sekarang, sisa dan ongkir dibayar saat ular siap lewat link tagihan. Batas bayar DP ${set.tahan_jam} jam.`
+      ? `Saya paham aturan PO: bayar DP ${dp ?? "–"}% sekarang, sisa dan ongkir dibayar saat ular siap lewat link tagihan. Batas bayar DP ${set.tahan_jam} jam.`
       : `Saya paham batas bayar ${set.tahan_jam} jam, dan garansi mengikuti Peraturan Garansi di halaman FAQ.`;
 
   return (
@@ -166,7 +167,15 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
           <Kolom label="Kode pos" error={gal.kode_pos}><input className={kelasInput(gal.kode_pos)} value={f.kode_pos} onChange={ubah("kode_pos")} inputMode="numeric" maxLength={5} autoComplete="postal-code" /></Kolom>
         </div>
 
-        {tipe === "booking" && (
+        {tipe === "po" && ular.po_estimasi && (
+          <div className="rounded-[22px] border border-sand bg-putih-hangat p-4">
+            <p className="text-[13px] text-mocha-700">Estimasi tersedia</p>
+            <p className="mt-0.5 text-lg font-semibold">{ular.po_estimasi}</p>
+            <p className="mt-1 text-[13px] text-mocha-700">Perkiraan tanggal ular siap. Pelunasan dan ongkir dibayar saat itu.</p>
+          </div>
+        )}
+
+        {tipe !== "order" && (
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-2 text-sm font-medium">Besar DP (dari harga ular)</legend>
             <div className="flex flex-wrap gap-2">
@@ -175,13 +184,13 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
               ))}
             </div>
             {gal.dp_persen && <p role="alert" className="text-[13px] text-bata">{gal.dp_persen}</p>}
-            <div className="rounded-[22px] border border-sand bg-putih-hangat p-4">
+            {tipe === "booking" && <div className="rounded-[22px] border border-sand bg-putih-hangat p-4">
               <p className="text-sm font-medium">Biaya makan selama booking</p>
               <table className="mt-2 w-full text-[15px]"><tbody>
                 {sim.map((s) => <tr key={s.minggu}><td className="py-1 text-mocha-700">Minggu {s.minggu}</td><td className="tabular py-1 text-right">{formatRupiah(s.nominal)}</td></tr>)}
               </tbody></table>
               <p className="mt-2 text-[13px] text-mocha-700">Dihitung sejak DP dikonfirmasi, dibayar saat pelunasan. Contoh pelunasan: sisa harga {formatRupiah(sisaHarga)} + ongkir + biaya makan {formatRupiah(set.biaya_makan_mingguan)}–{formatRupiah(maksMakan)}.</p>
-            </div>
+            </div>}
           </fieldset>
         )}
 

@@ -134,9 +134,11 @@ const h3 = (await T.perluTindakan()); assert.ok(Array.isArray(h3.h3));
 // --- PO
 const po = poList[0];
 assert.equal((await T.buat(dasar(po.slug, { tipe: "order", hp: H("087777"), ipHash: "p0" }))).ok, false);
-const rp = await T.buat(dasar(po.slug, { tipe: "po", hp: H("087777"), ipHash: "p1" }));
+assert.equal((await T.buat(dasar(po.slug, { tipe: "po", hp: H("087777"), ipHash: "p1" }))).field, "dp_persen");
+assert.equal((await T.buat(dasar(po.slug, { tipe: "po", dp_persen: 35, hp: H("087777"), ipHash: "p1" }))).field, "dp_persen");
+const rp = await T.buat(dasar(po.slug, { tipe: "po", dp_persen: 70, hp: H("087777"), ipHash: "p1" }));
 assert.ok(rp.ok);
-let op = await penyimpan.orderByKode(rp.kode); assert.equal(op.dp_persen, 50);
+let op = await penyimpan.orderByKode(rp.kode); assert.equal(op.dp_persen, 70); assert.equal((await T.lacak(rp.kode)).ular.po_estimasi, po.po_estimasi);
 await T.kirimBukti({ kode: rp.kode, buktiPath: "d", rekeningTujuan: "BCA" });
 await T.acc((await penyimpan.paymentsOf(op.id)).at(-1).id);
 assert.equal((await status(po.slug)).kode, "po_dipesan");

@@ -55,7 +55,7 @@ async function ambilUlar(ids: string[]): Promise<Map<string, RingkasUlar>> {
   if (adaSupabase) {
     const db = klienServis();
     const [{ data: u }, { data: m }] = await Promise.all([
-      db.from("snakes").select("id,nama,slug,morph,berat_gram,harga").in("id", ids),
+      db.from("snakes").select("id,nama,slug,morph,berat_gram,harga,po_estimasi").in("id", ids),
       db.from("snake_media").select("snake_id,url,tipe,urutan,poster_url").in("snake_id", ids).order("urutan"),
     ]);
     for (const r of (u ?? []) as Omit<RingkasUlar, "foto">[]) {
@@ -65,7 +65,7 @@ async function ambilUlar(ids: string[]): Promise<Map<string, RingkasUlar>> {
   } else {
     const { repo } = await import("./index");
     for (const u of await repo.listUlarAdmin())
-      if (ids.includes(u.id)) peta.set(u.id, { id: u.id, nama: u.nama, slug: u.slug, morph: u.morph, berat_gram: u.berat_gram, harga: u.harga, foto: u.media.find((m) => m.tipe === "foto")?.url ?? null });
+      if (ids.includes(u.id)) peta.set(u.id, { id: u.id, nama: u.nama, slug: u.slug, morph: u.morph, berat_gram: u.berat_gram, harga: u.harga, po_estimasi: u.po_estimasi, foto: u.media.find((m) => m.tipe === "foto")?.url ?? null });
   }
   return peta;
 }
@@ -122,10 +122,10 @@ export const repoTransaksi = {
     if (w.tarif === null) return { ok: false, error: "Ongkir ke wilayah ini belum diatur. Tanyakan ongkir via WA.", field: "provinsi" };
 
     let dpPersen: number | null = null, dpNominal: number | null = null;
-    if (input.tipe === "booking") {
+    if (input.tipe !== "order") {
       if (input.dp_persen == null || !dpValid(input.dp_persen, set.dp_opsi)) return { ok: false, error: "Pilih besar DP", field: "dp_persen" };
       dpPersen = input.dp_persen;
-    } else if (input.tipe === "po") dpPersen = set.po_dp_persen;
+    }
     if (dpPersen !== null) dpNominal = hitungDP(u.harga, dpPersen);
 
     const ongkir = hitungOngkir(u.berat_gram, w.tarif);
