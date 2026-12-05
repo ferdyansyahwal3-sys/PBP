@@ -1,5 +1,5 @@
 "use client";
-import { Dna, House, Leaf, MessageCircle, PackageSearch } from "lucide-react";
+import { Dna, House, LayoutGrid, Leaf, MessageCircle, PackageSearch } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -30,6 +30,7 @@ export function NavBawah({ wa, pesan }: { wa: string; pesan: string }) {
   if (/^\/(order|booking|tagihan|ular)\//.test(path)) return null;
   const item = [
     { href: "/", label: "Beranda", Ikon: House, aktif: path === "/" },
+    { href: "/katalog", label: "Katalog", Ikon: LayoutGrid, aktif: path.startsWith("/katalog") },
     { href: "/kalkulator-gen", label: "Kalkulator gen", Ikon: Dna, aktif: path.startsWith("/kalkulator-gen") },
     { href: "/perawatan", label: "Perawatan", Ikon: Leaf, aktif: path.startsWith("/perawatan") },
     { href: "/pesanan", label: "Lacak pesanan", Ikon: PackageSearch, aktif: path.startsWith("/pesanan") },

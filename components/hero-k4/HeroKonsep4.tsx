@@ -1,7 +1,7 @@
 import { ArrowRight, Camera, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { formatRupiah, formatRupiahRingkas } from "@/lib/format";
+import { formatRupiah } from "@/lib/format";
 import type { KontenBeranda, UlarPublik } from "@/lib/types";
 import { Logo } from "../Logo";
 import { PilStatus } from "../PilStatus";
@@ -35,7 +35,7 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
         <header className="relative flex items-center justify-between px-5 pt-4 lg:hidden">
           <Logo tinggi={26} className="[&_img]:brightness-0 [&_img]:invert" />
           <Link
-            href="/?fokus=cari#katalog"
+            href="/katalog?fokus=cari"
             aria-label="Cari ular"
             className="flex h-11 w-11 items-center justify-center rounded-pil bg-krem text-mocha-900"
           >
@@ -51,7 +51,7 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
           </h1>
           <p className="max-w-[430px] text-[15px] leading-[1.65] text-linen lg:text-lg lg:leading-[1.7]">{konten.deskripsi}</p>
           <div className="hidden flex-wrap gap-3 lg:flex">
-            <Link href="/?status=ready#katalog" scroll={false} className="tombol-tekan rounded-pil bg-krem px-8 py-[17px] text-base font-medium text-mocha-900">
+            <Link href="/katalog?status=ready" className="tombol-tekan rounded-pil bg-krem px-8 py-[17px] text-base font-medium text-mocha-900">
               Lihat yang ready
             </Link>
             <Link
@@ -91,8 +91,7 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
                       {unggulan.nama}
                     </Link>
                   </div>
-                  {/* HP: harga ringkas (satu-satunya tempat, keputusan Ferdy 2026-11-30) */}
-                  <span className="shrink-0 text-base font-semibold lg:hidden">{formatRupiahRingkas(unggulan.harga)}</span>
+                  <span className="shrink-0 text-base font-semibold lg:hidden">{formatRupiah(unggulan.harga)}</span>
                   <Link
                     href={`/ular/${unggulan.slug}`}
                     className="tombol-tekan hidden items-center gap-2.5 rounded-pil py-2 pl-5 pr-2 text-base font-medium text-krem lg:flex"

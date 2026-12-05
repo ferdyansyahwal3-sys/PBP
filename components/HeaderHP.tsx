@@ -8,7 +8,7 @@ export function HeaderHP() {
     <header data-header-hp className="flex items-center justify-between px-5 py-4 lg:hidden" style={{ borderBottom: "var(--header-garis)" }}>
       <Logo tinggi={28} />
       <Link
-        href="/?fokus=cari#katalog"
+        href="/katalog?fokus=cari"
         aria-label="Cari ular"
         className="flex h-11 w-11 items-center justify-center rounded-pil border border-sand bg-putih-hangat text-mocha-900"
       >

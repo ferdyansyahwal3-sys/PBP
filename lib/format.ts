@@ -5,17 +5,6 @@ export function formatRupiah(n: number): string {
   return "Rp" + rp.format(Math.round(n));
 }
 
-/**
- * Format ringkas "Rp3,5 jt" — HANYA untuk kartu unggulan HP Konsep 4 (keputusan Ferdy 2026-11-30).
- * Kelipatan Rp100.000 dari 1 juta ke atas diringkas, selain itu format penuh.
- */
-export function formatRupiahRingkas(n: number): string {
-  if (n >= 1_000_000 && n % 100_000 === 0) {
-    return "Rp" + String(n / 1_000_000).replace(".", ",") + " jt";
-  }
-  return formatRupiah(n);
-}
-
 export function formatBerat(g: number): string {
   return rp.format(g) + " g";
 }

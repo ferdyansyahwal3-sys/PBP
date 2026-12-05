@@ -2,7 +2,7 @@
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { jumlahAktif, ke_query, RENTANG_HARGA, type FilterKatalog, type StatusFilter } from "@/lib/katalog";
+import { bakukanHarga, jumlahAktif, ke_query, labelHarga, RENTANG_HARGA, type FilterKatalog, type StatusFilter } from "@/lib/katalog";
 
 interface Props {
   filter: FilterKatalog;
@@ -76,11 +76,13 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
   }, [lembar]);
 
   const aktif = jumlahAktif(filter);
-  const labelHarga = RENTANG_HARGA.find((r) => r.k === filter.harga)?.label;
+  const [draftMin = "", draftMaks = ""] = draft.harga.split("-");
+  const setHarga = (min: string, maks: string) => setDraft({ ...draft, harga: min || maks ? `${min}-${maks}` : "" });
+  const terapkan = () => { kirim({ jk: draft.jk, morph: draft.morph, harga: bakukanHarga(draft.harga), urut: draft.urut }); setLembar(false); };
   const aktifChip =
     aktif === 0 ? null : (
       <div className="flex flex-wrap items-center gap-2" aria-label="Filter aktif">
-        {([["jk", filter.jk], ["morph", filter.morph], ["harga", labelHarga]] as const).filter(([, v]) => v).map(([k, v]) => (
+        {([["jk", filter.jk], ["morph", filter.morph], ["harga", labelHarga(filter.harga)]] as const).filter(([, v]) => v).map(([k, v]) => (
           <button key={k} type="button" onClick={() => kirim({ [k]: "" })} aria-label={`Hapus filter ${v}`} className="flex items-center gap-1.5 rounded-pil border border-mocha-900 bg-putih-hangat py-1.5 pl-3.5 pr-2.5 text-[13px]">
             {v} <X size={14} strokeWidth={1.8} aria-hidden />
           </button>
@@ -110,7 +112,7 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
         <div className="flex flex-wrap items-end justify-between gap-6 pb-8">
           <div>
             <p className="text-xs font-medium uppercase tracking-[3px] text-mocha-700">Koleksi</p>
-            <h2 className="mt-2 font-display text-[64px] font-medium leading-[.95] tracking-[-0.5px]">Katalog</h2>
+            <h1 className="mt-2 font-display text-[64px] font-medium leading-[.95] tracking-[-0.5px]">Katalog</h1>
           </div>
           <div className="w-[360px] max-w-full">{kolomCari(inputD)}</div>
         </div>
@@ -150,7 +152,7 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
       {/* ——— HP ——— */}
       <div className="lg:hidden">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-display text-[44px] font-medium leading-[.95]">Katalog</h2>
+          <h1 className="font-display text-[44px] font-medium leading-[.95]">Katalog</h1>
           <span className="text-sm text-mocha-700">{jumlah.semua} ular</span>
         </div>
         <div className="mt-6 flex gap-2.5">
@@ -209,11 +211,16 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
               </div>
             </div>
             <div className="overflow-y-auto overscroll-contain px-5 pb-4 lg:px-7">
+              <Grup judul="Rentang harga">
+                <div className="flex w-full items-end gap-2.5">
+                  <IsiHarga label="Harga minimum" contoh="Min" nilai={draftMin} onChange={(v) => setHarga(v, draftMaks)} onEnter={terapkan} />
+                  <span className="pb-3 text-mocha-700" aria-hidden>–</span>
+                  <IsiHarga label="Harga maksimum" contoh="Maks" nilai={draftMaks} onChange={(v) => setHarga(draftMin, v)} onEnter={terapkan} />
+                </div>
+                {RENTANG_HARGA.map((r) => <Chip key={r.k} on={draft.harga === r.k} onClick={() => setDraft({ ...draft, harga: draft.harga === r.k ? "" : r.k })}>{r.label}</Chip>)}
+              </Grup>
               <Grup judul="Jenis kelamin">
                 {JK.map((j) => <Chip key={j} on={draft.jk === j} onClick={() => setDraft({ ...draft, jk: draft.jk === j ? "" : j })}>{j}</Chip>)}
-              </Grup>
-              <Grup judul="Rentang harga">
-                {RENTANG_HARGA.map((r) => <Chip key={r.k} on={draft.harga === r.k} onClick={() => setDraft({ ...draft, harga: draft.harga === r.k ? "" : r.k })}>{r.label}</Chip>)}
               </Grup>
               <Grup judul="Morph">
                 {morphList.map((m) => <Chip key={m} on={draft.morph === m} onClick={() => setDraft({ ...draft, morph: draft.morph === m ? "" : m })}>{m}</Chip>)}
@@ -224,12 +231,30 @@ export function KatalogKontrol({ filter, morphList, jumlah, tampil, cocok }: Pro
             </div>
             <div className="flex shrink-0 gap-2.5 border-t border-sand px-5 pb-[calc(16px+env(safe-area-inset-bottom))] pt-4 lg:px-7 lg:pb-6">
               <button type="button" onClick={() => { kirim({ jk: "", morph: "", harga: "", urut: "terbaru" }); setLembar(false); }} className="flex-1 rounded-pil border border-mocha-900 p-3.5 text-[15px] font-medium">Reset</button>
-              <button type="button" onClick={() => { kirim({ jk: draft.jk, morph: draft.morph, harga: draft.harga, urut: draft.urut }); setLembar(false); }} className="tombol-tekan flex-[1.4] rounded-pil p-3.5 text-[15px] font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Terapkan</button>
+              <button type="button" onClick={terapkan} className="tombol-tekan flex-[1.4] rounded-pil p-3.5 text-[15px] font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Terapkan</button>
             </div>
           </div>
         </div>
       )}
     </>
+  );
+}
+
+function IsiHarga({ label, contoh, nilai, onChange, onEnter }: { label: string; contoh: string; nilai: string; onChange: (v: string) => void; onEnter: () => void }) {
+  return (
+    <label className="relative flex min-w-0 flex-1 items-center">
+      <span className="sr-only">{label}</span>
+      <span className="pointer-events-none absolute left-4 text-[15px] text-mocha-700" aria-hidden>Rp</span>
+      <input
+        inputMode="numeric"
+        autoComplete="off"
+        placeholder={contoh}
+        value={nilai ? Number(nilai).toLocaleString("id-ID") : ""}
+        onChange={(e) => onChange(e.target.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 12))}
+        onKeyDown={(e) => e.key === "Enter" && onEnter()}
+        className="h-12 w-full rounded-pil border border-sand bg-putih-hangat pl-11 pr-4 text-base text-mocha-900"
+      />
+    </label>
   );
 }
 

@@ -11,6 +11,7 @@ export function Footer({ wa, instagram }: { wa: string; instagram: string | null
         <span>© {new Date().getFullYear()} Presiden Ball Phyton</span>
       </div>
       <nav aria-label="Tautan footer" className="flex flex-wrap gap-x-5 gap-y-3 lg:gap-x-6">
+        <Link href="/katalog" className="tautan">Katalog</Link>
         <Link href="/pesanan" className="tautan">Lacak pesanan</Link>
         <Link href="/faq" className="tautan">FAQ</Link>
         <Link href="/faq#booking" className="tautan">Aturan booking</Link>

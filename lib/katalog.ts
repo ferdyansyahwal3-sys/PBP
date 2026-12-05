@@ -1,3 +1,4 @@
+import { formatRupiah } from "./format";
 import { kelompokStatus, sortSoldTerakhir, type KelompokStatus } from "./status";
 import type { JenisKelamin, UlarPublik } from "./types";
 
@@ -15,13 +16,34 @@ export interface FilterKatalog {
 }
 
 export const PER_HALAMAN = 12;
+/** Jumlah ular terbaru yang tampil di Beranda (Revisi 1). */
+export const JUMLAH_BERANDA = 8;
 
+/** Pintasan rentang harga; min dan maks juga bisa diisi bebas. Kedua batas ikut dihitung. */
 export const RENTANG_HARGA = [
-  { k: "-1000000", label: "Di bawah Rp1.000.000" },
+  { k: "-1000000", label: "Sampai Rp1.000.000" },
   { k: "1000000-2500000", label: "Rp1.000.000 – 2.500.000" },
   { k: "2500000-5000000", label: "Rp2.500.000 – 5.000.000" },
-  { k: "5000000-", label: "Di atas Rp5.000.000" },
+  { k: "5000000-", label: "Mulai Rp5.000.000" },
 ];
+
+/** "min-maks" dari URL → bentuk baku (angka saja, min ≤ maks). Selain itu "". */
+export function bakukanHarga(v: string): string {
+  const m = /^(\d{0,12})-(\d{0,12})$/.exec(v);
+  if (!m) return "";
+  let [min, maks] = [m[1], m[2]].map((x) => (x ? String(Number(x)) : ""));
+  if (min && maks && Number(min) > Number(maks)) [min, maks] = [maks, min];
+  return min || maks ? `${min}-${maks}` : "";
+}
+
+export function labelHarga(harga: string): string {
+  if (!harga) return "";
+  const preset = RENTANG_HARGA.find((r) => r.k === harga);
+  if (preset) return preset.label;
+  const [min, maks] = harga.split("-");
+  if (min && maks) return `${formatRupiah(Number(min))} – ${formatRupiah(Number(maks))}`;
+  return min ? `Mulai ${formatRupiah(Number(min))}` : `Sampai ${formatRupiah(Number(maks))}`;
+}
 
 type SP = Record<string, string | string[] | undefined>;
 const satu = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -38,7 +60,7 @@ export function parseFilter(sp: SP): FilterKatalog {
     status: (["ready", "po", "dibooking", "sold"] as const).includes(status as KelompokStatus) ? (status as StatusFilter) : "semua",
     jk: (["Jantan", "Betina", "Belum diketahui"] as const).includes(jk as JenisKelamin) ? (jk as JenisKelamin) : "",
     morph: satu(sp.morph).slice(0, 120),
-    harga: RENTANG_HARGA.some((r) => r.k === harga) ? harga : "",
+    harga: bakukanHarga(harga),
     urut: urut === "termurah" || urut === "termahal" ? urut : "terbaru",
     n: Number.isFinite(n) && n > PER_HALAMAN ? Math.min(n, 480) : PER_HALAMAN,
   };
@@ -79,7 +101,7 @@ export function terapkanFilter(semua: UlarPublik[], f: FilterKatalog): UlarPubli
     if (f.morph && u.morph !== f.morph) return false;
     if (kata && !(u.nama.toLowerCase().includes(kata) || u.morph.toLowerCase().includes(kata))) return false;
     if (min !== null && u.harga < min) return false;
-    if (maks !== null && u.harga >= maks) return false;
+    if (maks !== null && u.harga > maks) return false;
     return true;
   });
   if (f.urut === "termurah") hasil = [...hasil].sort((a, b) => a.harga - b.harga);
