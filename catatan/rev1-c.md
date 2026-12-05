@@ -28,3 +28,7 @@
 - Atas pesan sesi A+B (gambar ular baru di-acc Ferdy): posisi ular HP di Beranda dan Katalog digeser supaya kepala tidak terpotong; dicek 360/375/1280.
 - Revisi Ferdy berikutnya: posisi Minus kembali ke kiri bawah foto; bentuk dan tembus pandang disamakan dengan pil Dibooking (alpha .86), warna merah tetap. Hero tetap tanpa Minus.
 - Revisi Ferdy berikutnya: latar label Minus jadi krem seperti blok "Cara beli" (#F3DFB8, alpha .86), tulisan merah bata.
+
+## Status
+- **Ferdy acc kelompok C.** Belum di-push, belum di-merge ke `main`.
+- Uji gabung kering dengan `claude/rev1-ab-c65cce` (bf48656): hanya `PRD.md` yang bentrok (dua entri "v0.14", keduanya harus dipertahankan). Gabungan A+B + C belum di-build atau diuji.
