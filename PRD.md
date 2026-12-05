@@ -1,6 +1,6 @@
 # PRD — Presiden Ball Phyton (PBP) Webapp
 
-Nov 30, 2026 · **v0.12 (Revisi 1, lihat Changelog)** · @ferdy
+Nov 30, 2026 · **v0.13 (Revisi 1, lihat Changelog)** · @ferdy
 Basis: v0.7 (acc Ferdy 2026-11-29). Perubahan ada di **Changelog** paling bawah. Desain acuan: §8.
 
 ---
@@ -654,11 +654,19 @@ Tidak ada yang menghalangi pengerjaan. Yang masih perlu disiapkan Ferdy (bukan a
 
 ## Changelog
 
+**v0.13 (2026-12-05, pakan ular; acuan ukuran `aset/revisi-1/ukuran-pakan.jpg`)**
+- Keterangan makan ular diisi lewat **3 dropdown terpisah**: ASF, Rat, Mencit. Tiap dropdown boleh dipilih **maksimal 2 ukuran**. Satu ular boleh memakai 1, 2, atau 3 kategori; kategori yang kosong tidak ditampilkan.
+- Pilihan **ASF** dan **Rat** (urut): Pinkies, Pinkbul, Sapih, Jumper, Small, Medium, Dewasa, Afkir.
+- Pilihan **Mencit** (urut, tanpa Sapih): Pinkies, Pinkbul, Jumper, Small, Medium, Dewasa, Afkir.
+- Halaman ular menampilkan hanya yang dipilih, per kategori, mis. "ASF: Jumper, Small · Mencit: Dewasa". Tidak ada yang dipilih → baris makan tidak tampil.
+- Menggantikan isian teks bebas "status makan" di form ular (§4.3 hal. 14). Rentang gram tiap ukuran belum ditetapkan dan tidak ditampilkan.
+- Data: kolom baru di `snakes` berisi daftar pilihan per kategori; server menolak lebih dari 2 per kategori dan ukuran di luar daftar.
+
 **v0.12 (2026-12-05, Revisi 1 dari Ferdy; rincian kerja di `REVISI-1.md`; bila bentrok dengan bagian di atas, entri ini yang berlaku)**
 - **Latar:** semua halaman pembeli punya aksen daun + ular yang tipis. Halaman admin tidak.
 - **Katalog** kembali punya halaman sendiri `/katalog`: urut termurah/termahal dan rentang harga min–maks. Beranda tetap menampilkan ular (8 terbaru + "Lihat semua").
 - **Harga** selalu ditulis penuh, termasuk ular unggulan di hero (aturan "Rp3,5 jt" dicabut).
-- **Data ular:** usia diganti tanggal lahir (kalender); parent 1 betina + maks 2 jantan (nama, morph, foto opsional); keterangan makan dropdown (daftar menyusul); keterangan minus (tampil di kartu katalog dan di bawah deskripsi); estimasi PO berupa tanggal.
+- **Data ular:** usia diganti tanggal lahir (kalender); parent 1 betina + maks 2 jantan (nama, morph, foto opsional); keterangan makan 3 dropdown (rincian di v0.13); keterangan minus (tampil di kartu katalog dan di bawah deskripsi); estimasi PO berupa tanggal.
 - **Detail ular:** jenis kelamin, tanggal lahir, berat, parent, makan, minus, keterangan garansi.
 - **Analisis AI gagal:** tampil prompt berisi nama ular (salin) + kolom tempel penjelasan manual.
 - **Garansi** mengikuti poster `aset/revisi-1/poster-garansi.jpg`; klaim "garansi hidup" dihapus. Garansi + SOP tampil di FAQ; SOP juga di Cara merawat dan di Lacak setelah bayar.

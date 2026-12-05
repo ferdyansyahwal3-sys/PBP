@@ -78,7 +78,8 @@
 - `next dev` lewat browser pane gagal mengunduh font Google (500); pratinjau pakai `npm run build` lalu config `pbp-start` (port 3201).
 - Supabase nyata: migrasi 0005 belum dijalankan.
 - **Berikutnya:** kelompok A (Garansi & SOP). Poster `aset/revisi-1/poster-garansi.jpg`, teks SOP di lampiran `REVISI-1.md`.
-- Menyusul dari Ferdy: dropdown makanan, domain, akun email, kunci login Google. Pertanyaan latar halaman admin: sementara tidak dipasang.
+- Data pakan sudah masuk (PRD v0.13: 3 dropdown ASF/Rat/Mencit, maks 2 per kategori), dikerjakan di kelompok B. Belum di-commit.
+- Menyusul dari Ferdy: domain, akun email, kunci login Google. Pertanyaan latar halaman admin: sementara tidak dipasang.
 
 | Tahap | Estimasi | Aktual |
 |---|---|---|

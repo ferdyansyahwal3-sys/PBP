@@ -41,7 +41,9 @@ Admin form ular:
 - S1a: bila penjelasan AI gagal, muncul prompt berisi nama ular (tombol salin) + kolom tempel penjelasan manual.
 - S1b: "Usia" diganti **tanggal lahir** dengan kalender.
 - S1c: parent: 1 betina + sampai 2 jantan.
-- S1d: keterangan makan berbentuk dropdown (data menyusul dari Ferdy; sementara daftar bisa diisi belakangan).
+- S1d: keterangan makan = 3 dropdown (ASF, Rat, Mencit), tiap dropdown maksimal 2 pilihan, boleh dipakai 1–3 kategori. Hanya yang dipilih yang tampil (PRD v0.13, `aset/revisi-1/ukuran-pakan.jpg`).
+  - ASF & Rat: Pinkies, Pinkbul, Sapih, Jumper, Small, Medium, Dewasa, Afkir.
+  - Mencit: Pinkies, Pinkbul, Jumper, Small, Medium, Dewasa, Afkir (tanpa Sapih).
 - S1e: kolom teks keterangan minus.
 - T3 (sisi input): estimasi PO jadi pilihan tanggal.
 
@@ -105,7 +107,7 @@ Data: migrasi baru (0080+) untuk tanggal lahir, parent, makan, minus, estimasi P
 8. Latar halaman admin: ditanya balik Ferdy; sementara tidak dipasang.
 9. Benar, maksudnya penjelasan ular dengan AI.
 
-Menyusul dari Ferdy: data dropdown makanan, domain, akun layanan email, kunci login Google (Google Cloud).
+Menyusul dari Ferdy: domain, akun layanan email, kunci login Google (Google Cloud).
 
 ## Lampiran: teks SOP (dari Ferdy)
 🐍 SETELAH BALL PYTHON SAMPAI
