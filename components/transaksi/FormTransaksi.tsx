@@ -91,10 +91,10 @@ export function FormTransaksi({ info, tipe }: { info: FormInfo; tipe: TipeOrder 
 
   const judulTombol = tipe === "booking" ? "Buat booking" : tipe === "po" ? "Buat pesanan PO" : "Buat pesanan";
   const aturan = tipe === "booking"
-    ? `Saya paham aturan booking: maksimal ${set.booking_maks_hari} hari sejak DP dikonfirmasi, biaya makan ${formatRupiah(set.biaya_makan_mingguan)} per minggu dibayar saat pelunasan. Bila lewat batas atau booking dibatalkan, DP hangus dan tidak dikembalikan. Batas bayar DP ${set.tahan_jam} jam dan garansi hidup sesuai aturan toko.`
+    ? `Saya paham aturan booking: maksimal ${set.booking_maks_hari} hari sejak DP dikonfirmasi, biaya makan ${formatRupiah(set.biaya_makan_mingguan)} per minggu dibayar saat pelunasan. Bila lewat batas atau booking dibatalkan, DP hangus dan tidak dikembalikan. Batas bayar DP ${set.tahan_jam} jam, dan garansi mengikuti Peraturan Garansi di halaman FAQ.`
     : tipe === "po"
       ? `Saya paham aturan PO: bayar DP ${set.po_dp_persen}% sekarang, sisa dan ongkir dibayar saat ular siap lewat link tagihan. Batas bayar DP ${set.tahan_jam} jam.`
-      : `Saya paham batas bayar ${set.tahan_jam} jam dan garansi hidup sesuai aturan toko.`;
+      : `Saya paham batas bayar ${set.tahan_jam} jam, dan garansi mengikuti Peraturan Garansi di halaman FAQ.`;
 
   return (
     <form id="form-pesan" onSubmit={kirim} noValidate className="grid gap-8 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-14">

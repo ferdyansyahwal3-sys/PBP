@@ -44,6 +44,18 @@ async function hapusBerkas(db: Awaited<ReturnType<typeof klienAdmin>>, urls: str
   if (nama.length) await db.storage.from("media").remove(nama);
 }
 
+type Db = Awaited<ReturnType<typeof klienAdmin>>;
+const fotoInduk = (u: Partial<Pick<Snake, "parent_betina" | "parent_jantan">> | null) =>
+  [u?.parent_betina, ...(u?.parent_jantan ?? [])].map((i) => i?.foto_url).filter((x): x is string => !!x);
+
+/** Foto parent yang sudah tidak dipakai ular mana pun (salinan ular berbagi foto parent) dihapus dari Storage. */
+async function hapusFotoIndukYatim(db: Db, urls: string[]) {
+  if (!urls.length) return;
+  const { data } = await db.from("snakes").select("parent_betina,parent_jantan");
+  const dipakai = new Set((data ?? []).flatMap((u) => fotoInduk(u as Snake)));
+  await hapusBerkas(db, urls.filter((u) => !dipakai.has(u)));
+}
+
 function dengan(u: Snake, media: Media[], tx: Map<string, TransaksiAktif[]>): UlarAdmin {
   return { ...u, media: media.filter((m) => m.snake_id === u.id).sort((a, b) => a.urutan - b.urutan), status: hitungStatusUlar(u, tx.get(u.id) ?? []) };
 }
@@ -103,6 +115,7 @@ export const supabaseRepo: Repo = {
     const { media, id: idLama, ...kolom } = input;
     if (input.unggulan_urutan)
       await db.from("snakes").update({ unggulan_urutan: null }).eq("unggulan_urutan", input.unggulan_urutan).neq("id", idLama ?? "00000000-0000-0000-0000-000000000000");
+    const { data: indukLama } = idLama ? await db.from("snakes").select("parent_betina,parent_jantan").eq("id", idLama).maybeSingle() : { data: null };
     const q = idLama
       ? db.from("snakes").update({ ...kolom, slug }).eq("id", idLama).select("id").single()
       : db.from("snakes").insert({ ...kolom, slug }).select("id").single();
@@ -116,6 +129,7 @@ export const supabaseRepo: Repo = {
     // berkas yang dibuang dari daftar media ikut dihapus dari Storage (supaya tidak menumpuk)
     const dipakai = new Set(media.flatMap((m) => [m.url, m.poster_url].filter(Boolean) as string[]));
     await hapusBerkas(db, (lama ?? []).flatMap((m) => [m.url, m.poster_url].filter(Boolean) as string[]).filter((u) => !dipakai.has(u)));
+    await hapusFotoIndukYatim(db, fotoInduk(indukLama as Snake | null));
     if (media.length)
       await db.from("snake_media").insert(media.map((m, i) => ({ snake_id: data.id, tipe: m.tipe, url: m.url, poster_url: m.poster_url, urutan: i })));
     return { ok: true, id: data.id, slug };
@@ -131,8 +145,12 @@ export const supabaseRepo: Repo = {
     // orders.snake_id tidak cascade → ular yang punya transaksi gagal dihapus (hanya bisa disembunyikan)
     const db = await klienAdmin();
     const { data: lama } = await db.from("snake_media").select("url,poster_url").eq("snake_id", id);
+    const { data: induk } = await db.from("snakes").select("parent_betina,parent_jantan").eq("id", id).maybeSingle();
     const { error } = await db.from("snakes").delete().eq("id", id);
-    if (!error) await hapusBerkas(db, (lama ?? []).flatMap((m) => [m.url, m.poster_url].filter(Boolean) as string[]));
+    if (!error) {
+      await hapusBerkas(db, (lama ?? []).flatMap((m) => [m.url, m.poster_url].filter(Boolean) as string[]));
+      await hapusFotoIndukYatim(db, fotoInduk(induk as Snake | null));
+    }
     return error ? { ok: false, error: error.code === "23503" ? "Ular ini sudah punya transaksi. Sembunyikan saja." : error.message } : { ok: true };
   },
   async duplikatUlar(id): Promise<HasilSimpan> {

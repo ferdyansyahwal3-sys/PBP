@@ -18,7 +18,7 @@ select * from (values
   ('Bagaimana cara membayar?', 'Transfer manual ke rekening yang tertera saat pesan, lalu upload bukti transfer. Admin memeriksa dan mengonfirmasi pembayaranmu; status pesanan bisa kamu cek kapan saja lewat halaman Lacak pesanan.', 'Pembayaran', true, 7),
   ('Berapa lama ular dikunci setelah aku memesan?', 'Ular dikunci untukmu selama 24 jam sambil menunggu pembayaran, jadi tidak diambil pembeli lain selama kamu transfer dan upload bukti.', 'Pembayaran', false, 8),
   ('Ongkir dihitung bagaimana?', 'Ongkir dihitung dari berat ular dan tarif wilayah tujuanmu, lalu ditambahkan ke total pesanan.', 'Pengiriman', false, 9),
-  ('Bagaimana kalau ada masalah dengan ular setelah sampai?', 'Hubungi kami lewat WhatsApp untuk klaim garansi hidup. Admin mencatat klaimmu dan, bila disetujui, memproses retur serta refund.', 'Garansi', false, 10),
+  ('Bagaimana kalau ada masalah dengan ular setelah sampai?', 'Segera hubungi kami lewat WhatsApp dan sertakan foto atau video. Garansi DOA diklaim maksimal 3 jam setelah barang diterima atau 1 x 24 jam setelah status delivered, wajib dengan video unboxing penuh tanpa jeda. Garansi kesehatan, genetik (morph), dan jenis kelamin berlaku 3 x 24 jam setelah ular diterima. Syarat lengkapnya ada di bagian Peraturan Garansi di halaman FAQ.', 'Garansi', false, 10),
   ('Bagaimana refund dikirim?', 'Refund hanya untuk PO yang gagal dari sisi toko (DP dikembalikan utuh) dan retur atau klaim garansi. DP booking yang hangus tidak direfund. Refund ditransfer admin secara manual. Nomor rekeningmu ditanyakan lewat WhatsApp dan tidak disimpan di sistem.', 'Refund', false, 11)
 ) as v(pertanyaan, jawaban, kategori, tampil_beranda, urutan)
 where not exists (select 1 from faqs);

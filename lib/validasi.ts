@@ -1,8 +1,33 @@
 import { z } from "zod";
 import { slugify } from "./format";
+import { formatTanggal, hariIni, KATEGORI_PAKAN, MAKS_JANTAN, MAKS_PAKAN, pakanKosong, tanggalSah } from "./ular-info";
 
 const teks = (maks: number) =>
   z.string().trim().max(maks).transform((v) => (v === "" ? null : v)).nullable().optional().transform((v) => v ?? null);
+
+const tanggal = z
+  .string()
+  .trim()
+  .refine((t) => t === "" || tanggalSah(t), "Tanggal tidak valid")
+  .transform((v) => (v === "" ? null : v))
+  .nullable()
+  .optional()
+  .transform((v) => v ?? null);
+
+const indukSchema = z.object({
+  nama: z.string().trim().min(1, "Nama parent wajib diisi").max(80),
+  morph: teks(120),
+  foto_url: teks(600),
+});
+
+const pilihanPakan = (kunci: "asf" | "rat" | "mencit") => {
+  const k = KATEGORI_PAKAN.find((x) => x.kunci === kunci)!;
+  return z
+    .array(z.string().refine((u) => k.ukuran.includes(u), `Ukuran ${k.label} tidak dikenal`))
+    .max(MAKS_PAKAN, `${k.label}: maksimal ${MAKS_PAKAN} ukuran`)
+    .default([])
+    .transform((v) => k.ukuran.filter((u) => v.includes(u))); // urut baku, tanpa duplikat
+};
 
 export const ularSchema = z
   .object({
@@ -17,7 +42,12 @@ export const ularSchema = z
     berat_diukur_pada: teks(10),
     harga: z.coerce.number({ message: "Harga wajib diisi" }).int().min(1, "Harga wajib diisi").max(1_000_000_000),
     status_dasar: z.enum(["tersedia", "po"]),
-    po_estimasi: teks(80),
+    po_estimasi_tanggal: tanggal,
+    tanggal_lahir: tanggal.refine((t) => !t || t <= hariIni(), "Tanggal lahir tidak boleh di masa depan"),
+    parent_betina: indukSchema.nullable().optional().transform((v) => v ?? null),
+    parent_jantan: z.array(indukSchema).max(MAKS_JANTAN, `Maksimal ${MAKS_JANTAN} parent jantan`).default([]),
+    pakan: z.object({ asf: pilihanPakan("asf"), rat: pilihanPakan("rat"), mencit: pilihanPakan("mencit") }).default(pakanKosong),
+    minus_info: teks(1000),
     asal: z.enum(["CB", "WC"]).nullable().optional().transform((v) => v ?? null),
     garansi: teks(120),
     status_makan: teks(120),
@@ -37,11 +67,12 @@ export const ularSchema = z
       .max(30),
   })
   .superRefine((v, ctx) => {
-    if (v.status_dasar === "po" && !v.po_estimasi)
-      ctx.addIssue({ code: "custom", path: ["po_estimasi"], message: "Estimasi wajib diisi untuk ular PO" });
+    if (v.status_dasar === "po" && !v.po_estimasi_tanggal)
+      ctx.addIssue({ code: "custom", path: ["po_estimasi_tanggal"], message: "Tanggal estimasi wajib diisi untuk ular PO" });
     if (v.media.filter((m) => m.tipe === "video").length > 2)
       ctx.addIssue({ code: "custom", path: ["media"], message: "Maksimal 2 video per ular" });
   })
-  .transform((v) => ({ ...v, slug: slugify(v.slug || v.nama) }));
+  // po_estimasi (teks, dipakai label status & form pesanan) selalu diturunkan dari tanggalnya
+  .transform((v) => ({ ...v, slug: slugify(v.slug || v.nama), po_estimasi: v.po_estimasi_tanggal ? formatTanggal(v.po_estimasi_tanggal) : null }));
 
 export type UlarTervalidasi = z.output<typeof ularSchema>;

@@ -6,7 +6,8 @@ import { hitungStatusUlar, type TransaksiAktif } from "../status";
 import { bacaJson, tulisJson } from "./mock-store";
 import { ambilTransaksiAktif } from "./transaksi-aktif";
 import { slugify } from "../format";
-import type { Media, SettingsPublik, Snake, UlarAdmin, UlarInput, UlarPublik } from "../types";
+import { formatTanggal, pakanKosong } from "../ular-info";
+import type { Induk, Media, Pakan, SettingsPublik, Snake, UlarAdmin, UlarInput, UlarPublik } from "../types";
 import type { HasilSimpan, Repo } from "./types";
 
 /** Repository mock: seluruh data satu berkas JSON di .data/mock.json (diabaikan git). Hanya untuk pengembangan. */
@@ -22,11 +23,13 @@ function seed(): Store {
   for (const d of demo) {
     snakes.push({
       id: d.id, slug: d.slug, nama: d.nama, morph: d.morph, het_info: d.het_info,
-      jenis_kelamin: d.jenis_kelamin as Snake["jenis_kelamin"], usia: d.usia, berat_gram: d.berat_gram,
+      jenis_kelamin: d.jenis_kelamin as Snake["jenis_kelamin"], usia: null, berat_gram: d.berat_gram,
       berat_diukur_pada: null, harga: d.harga, status_dasar: d.status_dasar as Snake["status_dasar"],
       tampil: d.tampil, unggulan_urutan: d.unggulan_urutan as Snake["unggulan_urutan"],
-      po_estimasi: d.po_estimasi, asal: d.asal as Snake["asal"], garansi: d.garansi,
-      status_makan: d.status_makan, deskripsi: d.deskripsi, catatan_internal: null, modal: null,
+      tanggal_lahir: d.tanggal_lahir, parent_betina: d.parent_betina as Induk | null, parent_jantan: d.parent_jantan as Induk[],
+      pakan: d.pakan as Pakan, minus_info: d.minus_info, po_estimasi_tanggal: d.po_estimasi_tanggal,
+      po_estimasi: d.po_estimasi_tanggal ? formatTanggal(d.po_estimasi_tanggal) : null, asal: d.asal as Snake["asal"], garansi: d.garansi,
+      status_makan: null, deskripsi: d.deskripsi, catatan_internal: null, modal: null,
       dibuat_pada: new Date(Date.now() - d.dibuat_hari_lalu * 86_400_000).toISOString(),
     });
     d.media.forEach((url, i) =>
@@ -39,7 +42,17 @@ function seed(): Store {
   };
 }
 
-const muat = () => bacaJson<Store>("ular", seed);
+/** Data mock yang dibuat sebelum Revisi 1 belum punya field baru. */
+const lengkapi = (u: Snake): Snake => ({
+  ...u,
+  tanggal_lahir: u.tanggal_lahir ?? null, parent_betina: u.parent_betina ?? null, parent_jantan: u.parent_jantan ?? [],
+  pakan: u.pakan ?? pakanKosong(), minus_info: u.minus_info ?? null, po_estimasi_tanggal: u.po_estimasi_tanggal ?? null,
+});
+const muat = async () => {
+  const s = await bacaJson<Store>("ular", seed);
+  s.snakes = s.snakes.map(lengkapi);
+  return s;
+};
 const simpan = (s: Store) => tulisJson("ular", s);
 
 function gabung(s: Store, u: Snake, tx: Map<string, TransaksiAktif[]>): UlarAdmin {

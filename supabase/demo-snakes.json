@@ -6,22 +6,47 @@
     "morph": "Mojave Pastel",
     "het_info": null,
     "jenis_kelamin": "Betina",
-    "usia": "6 bulan",
     "berat_gram": 650,
     "harga": 2750000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": 1,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan tikus kecil, lancar",
+    "garansi": null,
     "deskripsi": "Mojave Pastel betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-01.jpg",
       "/foto/ular-04.jpg"
     ],
-    "dibuat_hari_lalu": 0
+    "dibuat_hari_lalu": 0,
+    "tanggal_lahir": "2026-06-06",
+    "pakan": {
+      "asf": [
+        "Jumper",
+        "Small"
+      ],
+      "rat": [],
+      "mencit": []
+    },
+    "parent_betina": {
+      "nama": "Induk contoh A",
+      "morph": "Mojave",
+      "foto_url": "/foto/ular-05.jpg"
+    },
+    "parent_jantan": [
+      {
+        "nama": "Pejantan contoh B",
+        "morph": "Pastel",
+        "foto_url": "/foto/ular-06.jpg"
+      },
+      {
+        "nama": "Pejantan contoh C",
+        "morph": "Normal",
+        "foto_url": null
+      }
+    ],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-02",
@@ -30,22 +55,32 @@
     "morph": "Lavender Albino",
     "het_info": null,
     "jenis_kelamin": "Jantan",
-    "usia": "5 bulan",
     "berat_gram": 480,
     "harga": 3500000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": 2,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan tikus fuzzy, lancar",
+    "garansi": null,
     "deskripsi": "Lavender Albino jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-02.jpg",
       "/foto/ular-05.jpg"
     ],
-    "dibuat_hari_lalu": 1
+    "dibuat_hari_lalu": 1,
+    "tanggal_lahir": "2026-07-05",
+    "pakan": {
+      "asf": [],
+      "rat": [],
+      "mencit": [
+        "Jumper",
+        "Small"
+      ]
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-03",
@@ -54,22 +89,35 @@
     "morph": "Killer Bee",
     "het_info": null,
     "jenis_kelamin": "Jantan",
-    "usia": "10 bulan",
     "berat_gram": 900,
     "harga": 2200000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": 3,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan rutin",
+    "garansi": null,
     "deskripsi": "Killer Bee jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-03.jpg",
       "/foto/ular-06.jpg"
     ],
-    "dibuat_hari_lalu": 2
+    "dibuat_hari_lalu": 2,
+    "tanggal_lahir": "2026-02-02",
+    "pakan": {
+      "asf": [
+        "Medium"
+      ],
+      "rat": [
+        "Small"
+      ],
+      "mencit": [
+        "Dewasa"
+      ]
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": "Contoh keterangan minus: ada bekas sisik lecet kecil di dekat ekor.",
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-04",
@@ -78,22 +126,32 @@
     "morph": "Butter Champagne",
     "het_info": null,
     "jenis_kelamin": "Betina",
-    "usia": "8 bulan",
     "berat_gram": 720,
     "harga": 1850000,
     "status_dasar": "tersedia",
     "tampil": false,
     "unggulan_urutan": null,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan rutin",
+    "garansi": null,
     "deskripsi": "Butter Champagne betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-04.jpg",
       "/foto/ular-07.jpg"
     ],
-    "dibuat_hari_lalu": 3
+    "dibuat_hari_lalu": 3,
+    "tanggal_lahir": "2026-04-03",
+    "pakan": {
+      "asf": [],
+      "rat": [
+        "Pinkbul",
+        "Sapih"
+      ],
+      "mencit": []
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-05",
@@ -102,21 +160,31 @@
     "morph": "Citrus Bumblebee",
     "het_info": null,
     "jenis_kelamin": "Jantan",
-    "usia": "4 bulan",
     "berat_gram": 410,
     "harga": 1250000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan tikus fuzzy",
+    "garansi": null,
     "deskripsi": "Citrus Bumblebee jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-05.jpg"
     ],
-    "dibuat_hari_lalu": 4
+    "dibuat_hari_lalu": 4,
+    "tanggal_lahir": "2026-08-02",
+    "pakan": {
+      "asf": [
+        "Jumper",
+        "Small"
+      ],
+      "rat": [],
+      "mencit": []
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-06",
@@ -125,21 +193,31 @@
     "morph": "Black Pastel",
     "het_info": null,
     "jenis_kelamin": "Jantan",
-    "usia": "1 tahun",
     "berat_gram": 1100,
     "harga": 950000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan rutin",
+    "garansi": null,
     "deskripsi": "Black Pastel jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-06.jpg"
     ],
-    "dibuat_hari_lalu": 5
+    "dibuat_hari_lalu": 5,
+    "tanggal_lahir": "2025-12-01",
+    "pakan": {
+      "asf": [],
+      "rat": [],
+      "mencit": [
+        "Jumper",
+        "Small"
+      ]
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-07",
@@ -148,21 +226,34 @@
     "morph": "Albino",
     "het_info": null,
     "jenis_kelamin": "Betina",
-    "usia": "7 bulan",
     "berat_gram": 580,
     "harga": 1450000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan rutin",
+    "garansi": null,
     "deskripsi": "Albino betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-07.jpg"
     ],
-    "dibuat_hari_lalu": 6
+    "dibuat_hari_lalu": 6,
+    "tanggal_lahir": "2026-05-01",
+    "pakan": {
+      "asf": [
+        "Medium"
+      ],
+      "rat": [
+        "Small"
+      ],
+      "mencit": [
+        "Dewasa"
+      ]
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-08",
@@ -171,22 +262,32 @@
     "morph": "Piebald",
     "het_info": null,
     "jenis_kelamin": "Jantan",
-    "usia": "Baru menetas",
     "berat_gram": 350,
     "harga": 4200000,
     "status_dasar": "po",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": "Januari",
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Belum makan sendiri",
+    "garansi": null,
     "deskripsi": "Piebald jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-07.jpg",
       "/foto/ular-01.jpg"
     ],
-    "dibuat_hari_lalu": 7
+    "dibuat_hari_lalu": 7,
+    "tanggal_lahir": "2026-05-30",
+    "pakan": {
+      "asf": [],
+      "rat": [
+        "Pinkbul",
+        "Sapih"
+      ],
+      "mencit": []
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": "2027-02-04"
   },
   {
     "id": "demo-09",
@@ -195,21 +296,31 @@
     "morph": "Spider",
     "het_info": null,
     "jenis_kelamin": "Betina",
-    "usia": "6 bulan",
     "berat_gram": 520,
     "harga": 1100000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan rutin",
+    "garansi": null,
     "deskripsi": "Spider betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-01.jpg"
     ],
-    "dibuat_hari_lalu": 8
+    "dibuat_hari_lalu": 8,
+    "tanggal_lahir": "2026-05-29",
+    "pakan": {
+      "asf": [
+        "Jumper",
+        "Small"
+      ],
+      "rat": [],
+      "mencit": []
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-10",
@@ -218,21 +329,31 @@
     "morph": "Woma",
     "het_info": null,
     "jenis_kelamin": "Jantan",
-    "usia": "8 bulan",
     "berat_gram": 630,
     "harga": 2900000,
     "status_dasar": "po",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": "Januari",
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan rutin",
+    "garansi": null,
     "deskripsi": "Woma jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-02.jpg"
     ],
-    "dibuat_hari_lalu": 9
+    "dibuat_hari_lalu": 9,
+    "tanggal_lahir": "2026-03-28",
+    "pakan": {
+      "asf": [],
+      "rat": [],
+      "mencit": [
+        "Jumper",
+        "Small"
+      ]
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": "2027-02-10"
   },
   {
     "id": "demo-11",
@@ -241,21 +362,34 @@
     "morph": "Orange Ghost Hypo",
     "het_info": null,
     "jenis_kelamin": "Betina",
-    "usia": "5 bulan",
     "berat_gram": 460,
     "harga": 1750000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan tikus fuzzy",
+    "garansi": null,
     "deskripsi": "Orange Ghost Hypo betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-03.jpg"
     ],
-    "dibuat_hari_lalu": 10
+    "dibuat_hari_lalu": 10,
+    "tanggal_lahir": "2026-06-26",
+    "pakan": {
+      "asf": [
+        "Medium"
+      ],
+      "rat": [
+        "Small"
+      ],
+      "mencit": [
+        "Dewasa"
+      ]
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-12",
@@ -264,21 +398,31 @@
     "morph": "Lesser Platinum Black Back",
     "het_info": null,
     "jenis_kelamin": "Jantan",
-    "usia": "9 bulan",
     "berat_gram": 780,
     "harga": 2050000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan rutin",
+    "garansi": null,
     "deskripsi": "Lesser Platinum Black Back jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-04.jpg"
     ],
-    "dibuat_hari_lalu": 11
+    "dibuat_hari_lalu": 11,
+    "tanggal_lahir": "2026-02-24",
+    "pakan": {
+      "asf": [],
+      "rat": [
+        "Pinkbul",
+        "Sapih"
+      ],
+      "mencit": []
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-13",
@@ -287,21 +431,31 @@
     "morph": "Pastel",
     "het_info": null,
     "jenis_kelamin": "Betina",
-    "usia": "Hatchling",
     "berat_gram": 120,
     "harga": 650000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Belum makan sendiri",
+    "garansi": null,
     "deskripsi": "Pastel betina. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-05.jpg"
     ],
-    "dibuat_hari_lalu": 12
+    "dibuat_hari_lalu": 12,
+    "tanggal_lahir": "2026-05-25",
+    "pakan": {
+      "asf": [
+        "Jumper",
+        "Small"
+      ],
+      "rat": [],
+      "mencit": []
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   },
   {
     "id": "demo-14",
@@ -310,20 +464,30 @@
     "morph": "Mojave",
     "het_info": null,
     "jenis_kelamin": "Jantan",
-    "usia": "3 bulan",
     "berat_gram": 300,
     "harga": 850000,
     "status_dasar": "tersedia",
     "tampil": true,
     "unggulan_urutan": null,
-    "po_estimasi": null,
     "asal": "CB",
-    "garansi": "Garansi hidup 7 hari",
-    "status_makan": "Makan tikus fuzzy",
+    "garansi": null,
     "deskripsi": "Mojave jantan. Data contoh untuk demo, bukan stok asli.",
     "media": [
       "/foto/ular-06.jpg"
     ],
-    "dibuat_hari_lalu": 13
+    "dibuat_hari_lalu": 13,
+    "tanggal_lahir": "2026-08-23",
+    "pakan": {
+      "asf": [],
+      "rat": [],
+      "mencit": [
+        "Jumper",
+        "Small"
+      ]
+    },
+    "parent_betina": null,
+    "parent_jantan": [],
+    "minus_info": null,
+    "po_estimasi_tanggal": null
   }
 ]

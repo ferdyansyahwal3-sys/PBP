@@ -1,9 +1,11 @@
 import { Camera } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Hiasan } from "@/components/Hiasan";
+import type { PropsHiasan } from "@/components/Hiasan";
+import { LatarHalaman } from "@/components/LatarHalaman";
 import { AjakanWA } from "@/components/konten/AjakanWA";
 import { KepalaHalaman } from "@/components/konten/KepalaHalaman";
+import { SopSampai } from "@/components/konten/SopSampai";
 import { TeksSederhana } from "@/components/konten/TeksSederhana";
 import { linkWA } from "@/lib/format";
 import { repo } from "@/lib/repo";
@@ -13,20 +15,22 @@ export const metadata: Metadata = { title: "Cara merawat ular", description: "Pa
 
 const tgl = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 
+// latar Cara merawat: cabang daun bergantian di tepi, satu ular di sekitar tengah halaman
+const LATAR: PropsHiasan[] = [
+  { jenis: "daun", sisi: "kanan", className: "-right-8 top-6 h-[200px] w-[140px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" },
+  { jenis: "lepas", className: "-left-6 top-[22%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[26%] lg:h-[60px] lg:w-[106px]" },
+  { jenis: "ular", className: "right-1 top-[41%] h-[66px] w-[140px] lg:right-0 lg:top-[36%] lg:h-[120px] lg:w-[260px]" },
+  { jenis: "lepas", className: "-left-6 top-[64%] h-[40px] w-[70px] rotate-[18deg] lg:hidden" },
+  { jenis: "daun", sisi: "kanan", className: "hidden lg:right-3 lg:top-[66%] lg:block lg:h-[250px] lg:w-[174px]" },
+  { jenis: "daun", sisi: "kiri", className: "-left-10 bottom-16 h-[170px] w-[118px] lg:bottom-6 lg:left-2 lg:h-[250px] lg:w-[174px]" },
+];
+
+const ISI = "tombol-tekan shrink-0 whitespace-nowrap rounded-pil border border-sand bg-putih-hangat px-5 py-2.5 text-[15px] lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-0 lg:py-3 lg:whitespace-normal lg:hover:text-mocha-500";
+
 export default async function Perawatan() {
   const [p, s] = await Promise.all([getPerawatan(), repo.getSettingsPublik()]);
   return (
-    <div className="relative isolate overflow-x-clip">
-      {/* hiasan garis tipis di tepi saja, tersebar sepanjang halaman; arah cabang sama dengan halaman ular (dari pojok ke tengah) */}
-      <Hiasan jenis="daun" sisi="kanan" className="-right-8 top-6 h-[200px] w-[140px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
-      <Hiasan jenis="lepas" className="-left-6 top-[22%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[26%] lg:h-[60px] lg:w-[106px]" />
-      {/* HP: satu daun lepas bergantian kiri/kanan; desktop: cabang besar bergantian kiri/kanan */}
-      <Hiasan jenis="lepas" className="-right-6 top-[44%] h-[40px] w-[70px] rotate-[200deg] lg:hidden" />
-      <Hiasan jenis="daun" sisi="kiri" className="hidden lg:left-2 lg:top-[44%] lg:block lg:h-[250px] lg:w-[174px]" />
-      <Hiasan jenis="lepas" className="-left-6 top-[64%] h-[40px] w-[70px] rotate-[18deg] lg:hidden" />
-      <Hiasan jenis="daun" sisi="kanan" className="hidden lg:right-3 lg:top-[62%] lg:block lg:h-[250px] lg:w-[174px]" />
-      <Hiasan jenis="lepas" className="-right-6 top-[82%] h-[44px] w-[78px] -rotate-[20deg] lg:right-24 lg:top-[88%] lg:h-[56px] lg:w-[100px] lg:-rotate-[28deg]" />
-      <Hiasan jenis="daun" sisi="kiri" className="-left-10 bottom-16 h-[170px] w-[118px] lg:bottom-6 lg:left-2 lg:h-[250px] lg:w-[174px]" />
+    <LatarHalaman susunan={LATAR}>
     <section className="relative mx-auto max-w-[1280px] px-5 pb-8 pt-12 lg:px-10 lg:pt-20">
       <KepalaHalaman eyebrow="Perawatan" deskripsi={p.bab.length ? "Kandang, suhu dan kelembapan, pakan, ganti kulit, sampai tanda sakit." : undefined}>
         Cara <em className="text-mocha-500">merawat</em> ularmu.
@@ -42,18 +46,21 @@ export default async function Perawatan() {
           <a href={linkWA(s.wa, "Halo Presiden Ball Phyton, saya mau tanya cara merawat ular.")} className="tombol-tekan mt-2 rounded-pil px-8 py-[17px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
             Tanya via WA
           </a>
+          <SopSampai className="mt-10 w-full" />
         </div>
       ) : (
         <div className="mt-8 lg:mt-14 lg:grid lg:grid-cols-[260px_1fr] lg:gap-16">
           <nav aria-label="Daftar isi" className="noscroll -mx-5 mb-8 flex gap-2 overflow-x-auto px-5 lg:sticky lg:top-6 lg:m-0 lg:mb-0 lg:flex-col lg:gap-0 lg:self-start lg:overflow-visible lg:p-0">
             <p className="mb-3 hidden text-xs font-medium uppercase tracking-[3px] text-mocha-700 lg:block">Daftar isi</p>
+            <a href="#sop-sampai" className={ISI}>Setelah ular sampai</a>
             {p.bab.map((b, i) => (
-              <a key={b.id} href={`#${b.id}`} className="tombol-tekan shrink-0 whitespace-nowrap rounded-pil border border-sand bg-putih-hangat px-5 py-2.5 text-[15px] lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-0 lg:py-3 lg:whitespace-normal lg:hover:text-mocha-500">
+              <a key={b.id} href={`#${b.id}`} className={ISI}>
                 <span className="hidden font-display italic text-mocha-500 lg:inline">{String(i + 1).padStart(2, "0")}&ensp;</span>{b.judul}
               </a>
             ))}
           </nav>
           <article className="flex max-w-[720px] flex-col gap-12 lg:gap-16">
+            <SopSampai />
             {p.bab.map((b, i) => (
               <section key={b.id} id={b.id} className="scroll-mt-6" aria-labelledby={`h-${b.id}`}>
                 <p className="font-display text-4xl font-medium italic leading-none text-mocha-500 lg:text-[56px]" aria-hidden>{String(i + 1).padStart(2, "0")}</p>
@@ -73,6 +80,6 @@ export default async function Perawatan() {
 
       {p.bab.length > 0 && <AjakanWA judul="Masih bingung?" wa={s.wa} pesan="Halo Presiden Ball Phyton, saya mau tanya cara merawat ular." />}
     </section>
-    </div>
+    </LatarHalaman>
   );
 }
