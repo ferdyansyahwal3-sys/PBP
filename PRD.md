@@ -1,6 +1,6 @@
 # PRD — Presiden Ball Phyton (PBP) Webapp
 
-Nov 30, 2026 · **v0.13 (Revisi 1, lihat Changelog)** · @ferdy
+Nov 30, 2026 · **v0.14 (Revisi 1, lihat Changelog)** · @ferdy
 Basis: v0.7 (acc Ferdy 2026-11-29). Perubahan ada di **Changelog** paling bawah. Desain acuan: §8.
 
 ---
@@ -653,6 +653,11 @@ Payment gateway, multi-admin, marketplace/multi-penjual, akun pembeli, penjualan
 Tidak ada yang menghalangi pengerjaan. Yang masih perlu disiapkan Ferdy (bukan agent): taruh 4 file HTML desain di `aset/desain/`, nomor rekening dan tarif ongkir (diisi lewat admin), foto ular asli, dan API key Gemini.
 
 ## Changelog
+
+**v0.14 (2026-12-05, gambar hiasan ular; permintaan Ferdy setelah melihat kelompok A)**
+- Hiasan ular lama (garis tebal melengkung) dicabut karena terlihat seperti lengkungan saja, bukan ular.
+- Pengganti: **ular utuh** bergaya garis tipis: badan meruncing dari ekor, kepala lebih lebar dari leher dengan mata dan lidah bercabang, bercak punggung khas ball python. Tetap samar dan tidak ramai.
+- Berlaku di **semua halaman pembeli** (termasuk Order, Booking, Lacak, Tagihan) lewat satu komponen `components/Hiasan.tsx`. Kepala ular **tidak boleh terpotong** tepi layar, di HP maupun desktop. Halaman admin tetap tanpa latar.
 
 **v0.13 (2026-12-05, pakan ular; acuan ukuran `aset/revisi-1/ukuran-pakan.jpg`)**
 - Keterangan makan ular diisi lewat **3 dropdown terpisah**: ASF, Rat, Mencit. Tiap dropdown boleh dipilih **maksimal 2 ukuran**. Satu ular boleh memakai 1, 2, atau 3 kategori; kategori yang kosong tidak ditampilkan.

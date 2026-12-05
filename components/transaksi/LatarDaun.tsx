@@ -1,8 +1,6 @@
-import { LatarHalaman, SUSUNAN_BAKU } from "@/components/LatarHalaman";
+import { LatarHalaman } from "@/components/LatarHalaman";
 
-/** Latar halaman transaksi. Susunannya masih tanpa ular; desain khususnya dikerjakan Revisi 1 kelompok D. */
-const SUSUNAN = SUSUNAN_BAKU.filter((h) => h.jenis !== "ular");
-
+/** Latar halaman transaksi: susunan baku daun + ular. */
 export function LatarDaun({ children }: { children: React.ReactNode }) {
-  return <LatarHalaman susunan={SUSUNAN}>{children}</LatarHalaman>;
+  return <LatarHalaman>{children}</LatarHalaman>;
 }

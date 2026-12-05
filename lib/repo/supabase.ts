@@ -139,7 +139,7 @@ export const supabaseRepo: Repo = {
   },
   async setStatusDasar(id, status) {
     const { error } = await (await klienAdmin()).from("snakes").update({ status_dasar: status }).eq("id", id);
-    return error ? { ok: false, error: error.code === "23514" ? "Isi estimasi PO di form ular dulu" : error.message } : { ok: true };
+    return error ? { ok: false, error: error.code === "23514" ? "Isi tanggal estimasi PO di form ular dulu" : error.message } : { ok: true };
   },
   async hapusUlar(id) {
     // orders.snake_id tidak cascade → ular yang punya transaksi gagal dihapus (hanya bisa disembunyikan)

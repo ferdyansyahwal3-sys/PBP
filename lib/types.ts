@@ -43,7 +43,6 @@ export interface Snake extends DataUlarRev1 {
   morph: string;
   het_info: string | null;
   jenis_kelamin: JenisKelamin;
-  usia: string | null;
   berat_gram: number;
   berat_diukur_pada: string | null;
   harga: number;
@@ -53,7 +52,6 @@ export interface Snake extends DataUlarRev1 {
   po_estimasi: string | null;
   asal: Asal | null;
   garansi: string | null;
-  status_makan: string | null;
   deskripsi: string | null;
   catatan_internal: string | null;
   modal: number | null;
@@ -111,7 +109,6 @@ export interface UlarInput extends DataUlarRev1 {
   morph: string;
   het_info: string | null;
   jenis_kelamin: JenisKelamin;
-  usia: string | null;
   berat_gram: number;
   berat_diukur_pada: string | null;
   harga: number;
@@ -119,7 +116,6 @@ export interface UlarInput extends DataUlarRev1 {
   po_estimasi: string | null;
   asal: Asal | null;
   garansi: string | null;
-  status_makan: string | null;
   deskripsi: string | null;
   tampil: boolean;
   unggulan_urutan: 1 | 2 | 3 | null;

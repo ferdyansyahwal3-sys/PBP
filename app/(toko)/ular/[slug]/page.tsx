@@ -3,7 +3,10 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GaleriUlar } from "@/components/GaleriUlar";
-import { Hiasan } from "@/components/Hiasan";
+import { Hiasan, type PropsHiasan } from "@/components/Hiasan";
+import { GaransiRingkas } from "@/components/konten/GaransiRingkas";
+import { InfoIndukPakan } from "@/components/ular/InfoIndukPakan";
+import { LatarHalaman } from "@/components/LatarHalaman";
 import { PilStatus } from "@/components/PilStatus";
 import { SalinLink } from "@/components/SalinLink";
 import { TombolAksi } from "@/components/TombolAksi";
@@ -11,8 +14,17 @@ import { CekOngkir } from "@/components/transaksi/CekOngkir";
 import { formatBerat, formatRupiah } from "@/lib/format";
 import { repo } from "@/lib/repo";
 import { repoTransaksi } from "@/lib/repo/transaksi";
+import { formatTanggal } from "@/lib/ular-info";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// latar halaman ular: daun di tepi; ularnya diletakkan di samping label status (lihat di bawah)
+const LATAR: PropsHiasan[] = [
+  { jenis: "daun", sisi: "kanan", className: "-right-8 top-6 h-[200px] w-[140px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" },
+  { jenis: "lepas", className: "-left-6 top-[46%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[38%] lg:h-[60px] lg:w-[106px]" },
+  { jenis: "lepas", className: "hidden lg:bottom-24 lg:right-24 lg:block lg:h-[56px] lg:w-[100px] -rotate-[28deg]" },
+  { jenis: "daun", sisi: "kiri", className: "-left-10 bottom-16 h-[170px] w-[118px] lg:bottom-10 lg:left-2 lg:h-[250px] lg:w-[174px]" },
+];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const u = await repo.getUlarPublik((await params).slug);
@@ -34,7 +46,7 @@ export default async function DetailUlar({ params }: Props) {
 
   const tile: [string, string][] = [
     [u.jenis_kelamin, "Jenis kelamin"],
-    ...(u.usia ? [[u.usia, "Usia"] as [string, string]] : []),
+    ...(u.tanggal_lahir ? [[formatTanggal(u.tanggal_lahir), "Tanggal lahir"] as [string, string]] : []),
     [formatBerat(u.berat_gram), u.berat_diukur_pada ? `Berat · ${u.berat_diukur_pada}` : "Berat"],
     ...(u.asal ? [[u.asal, u.asal === "CB" ? "Captive bred" : "Wild caught"] as [string, string]] : []),
   ];
@@ -45,11 +57,7 @@ export default async function DetailUlar({ params }: Props) {
     : null;
 
   return (
-    <div className="relative isolate overflow-x-clip">
-      <Hiasan jenis="daun" sisi="kanan" className="-right-8 top-6 h-[200px] w-[140px] lg:right-4 lg:top-10 lg:h-[300px] lg:w-[208px]" />
-      <Hiasan jenis="lepas" className="-left-6 top-[46%] h-[44px] w-[78px] rotate-[24deg] lg:left-3 lg:top-[38%] lg:h-[60px] lg:w-[106px]" />
-      <Hiasan jenis="lepas" className="hidden lg:bottom-24 lg:right-24 lg:block lg:h-[56px] lg:w-[100px] -rotate-[28deg]" />
-      <Hiasan jenis="daun" sisi="kiri" className="-left-10 bottom-16 h-[170px] w-[118px] lg:bottom-10 lg:left-2 lg:h-[250px] lg:w-[174px]" />
+    <LatarHalaman susunan={LATAR}>
       <div className="relative mx-auto max-w-[1280px] px-5 pb-[168px] pt-5 lg:px-10 lg:pb-16 lg:pt-8">
         <div className="mb-5 flex items-center justify-between">
           <Link href="/#katalog" aria-label="Kembali ke katalog" className="flex h-11 items-center gap-2 rounded-full border border-sand bg-putih-hangat pl-3 pr-4 text-[15px] text-mocha-900">
@@ -62,14 +70,14 @@ export default async function DetailUlar({ params }: Props) {
           <GaleriUlar media={u.media} alt={`${u.nama}, ${u.morph}`} />
 
           <div className="relative mt-6 lg:sticky lg:top-6 lg:mt-0 lg:self-start">
-            <Hiasan jenis="lepas" className="right-2 top-[84px] h-[38px] w-[66px] -rotate-[20deg] lg:right-4 lg:top-[100px] lg:h-[44px] lg:w-[78px]" />
+            <Hiasan jenis="ular" className="right-0 -top-3 h-[58px] w-[124px] lg:right-0 lg:-top-5 lg:h-[80px] lg:w-[170px]" />
             <PilStatus status={u.status} solid />
             <h1 className="mt-4 font-display text-[40px] font-semibold leading-none lg:text-[56px]">{u.nama}</h1>
             <p className="mt-2 text-base text-mocha-700">{u.morph}{u.het_info ? ` · ${u.het_info}` : ""}</p>
             <p className="mt-4 text-2xl font-semibold lg:text-[28px]">{formatRupiah(u.harga)}</p>
             {catatanStatus && <p className="mt-3 text-[15px] text-mocha-700">{catatanStatus}</p>}
 
-            <dl className={`mt-6 grid gap-2 ${tile.length >= 4 ? "grid-cols-4" : tile.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+            <dl className={`mt-6 grid grid-cols-2 gap-2 ${tile.length >= 4 ? "lg:grid-cols-4" : tile.length === 3 ? "lg:grid-cols-3" : ""}`}>
               {tile.map(([nilai, label]) => (
                 <div key={label} className="flex flex-col items-center justify-between rounded-[18px] border border-sand bg-putih-hangat px-2 py-3 text-center">
                   <dt className="mb-1 text-[11px] leading-tight text-mocha-700 lg:text-xs">{label}</dt>
@@ -84,6 +92,16 @@ export default async function DetailUlar({ params }: Props) {
                 <p className="mt-2 whitespace-pre-line text-base leading-[1.7] text-mocha-700">{u.deskripsi}</p>
               </section>
             )}
+
+            {u.minus_info && (
+              <section className="mt-4 rounded-[18px] border border-bata/40 bg-putih-hangat px-5 py-4" aria-labelledby="minus">
+                <h2 id="minus" className="text-xs font-semibold uppercase tracking-[2px] text-bata">Minus</h2>
+                <p className="mt-1.5 whitespace-pre-line text-[15px] leading-[1.65]">{u.minus_info}</p>
+              </section>
+            )}
+
+            <InfoIndukPakan pakan={u.pakan} betina={u.parent_betina} jantan={u.parent_jantan} />
+            <GaransiRingkas />
 
             {info && <CekOngkir wilayah={info.wilayah} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} />}
 
@@ -100,6 +118,6 @@ export default async function DetailUlar({ params }: Props) {
         </div>
         <TombolAksi ular={u} baris />
       </div>
-    </div>
+    </LatarHalaman>
   );
 }
