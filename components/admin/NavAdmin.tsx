@@ -21,6 +21,16 @@ export function NavAdmin({ keluar, badge = {} }: { keluar: () => Promise<void>; 
   const item = "flex h-11 items-center gap-3 rounded-pil px-4 text-[15px]";
   const sisa = MENU_ADMIN.filter((m) => !m.utamaHP);
   const lainnyaAktif = sisa.some((m) => aktif(m.href));
+  const utama = MENU_ADMIN.filter((m) => m.utamaHP);
+  const idx = lainnyaAktif ? utama.length : Math.max(utama.findIndex((m) => aktif(m.href)), 0);
+  // Bar mengecil saat digulir ke bawah, sama dengan navigasi halaman publik.
+  const [kecil, setKecil] = useState(false);
+  useEffect(() => {
+    let terakhir = window.scrollY;
+    const f = () => { const y = window.scrollY, d = y - terakhir; if (Math.abs(d) < 8) return; setKecil(d > 0 && y > 48); terakhir = y; };
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
   const Badge = ({ n }: { n?: number }) => (n ? <span className="ml-auto rounded-pil border border-mocha-900 bg-krem px-2 text-[11px] font-semibold leading-5 text-mocha-900">{n}</span> : null);
   return (
     <>
@@ -39,15 +49,16 @@ export function NavAdmin({ keluar, badge = {} }: { keluar: () => Promise<void>; 
         </div>
       </aside>
 
-      <nav aria-label="Menu admin" className="kaca-gelap fixed bottom-4 left-1/2 z-10 flex h-[68px] w-[min(358px,calc(100%-32px))] -translate-x-1/2 items-center gap-1 rounded-pil p-2 shadow-nav lg:hidden">
-        {MENU_ADMIN.filter((m) => m.utamaHP).map(({ href, label, ikon: Ikon }) => (
-          <Link key={href} href={href} aria-label={label} aria-current={aktif(href) ? "page" : undefined} className={`relative flex h-[52px] items-center justify-center gap-2 rounded-pil ${aktif(href) ? "flex-[1.6] bg-krem text-mocha-900" : "flex-1 text-sand"}`}>
-            <Ikon size={22} strokeWidth={1.6} aria-hidden /> {aktif(href) && <span className="text-sm font-medium">{label}</span>}
-            {badge[href] ? <span className="absolute right-2 top-1.5 min-w-[18px] rounded-pil border border-mocha-900 bg-krem px-1 text-center text-[10px] font-semibold leading-4 text-mocha-900">{badge[href]}</span> : null}
+      <nav className="nav-pbp" data-kecil={kecil ? "ya" : "tidak"} aria-label="Menu admin" style={{ "--i": idx, "--n": utama.length + 1 } as React.CSSProperties}>
+        <span className="nav-lampu" aria-hidden><i className="nav-bar" /><i className="nav-sorot" /></span>
+        {utama.map(({ href, label, ikon: Ikon }) => (
+          <Link key={href} href={href} className="nav-item" aria-label={label} title={label} aria-current={aktif(href) ? "page" : undefined}>
+            <Ikon strokeWidth={1.7} aria-hidden />
+            {badge[href] ? <span className="absolute right-[22%] top-1.5 min-w-[16px] rounded-pil border border-mocha-900 bg-krem px-1 text-center text-[10px] font-semibold leading-[14px] text-mocha-900">{badge[href]}</span> : null}
           </Link>
         ))}
-        <button type="button" aria-label="Lainnya" aria-expanded={lainnya} aria-haspopup="dialog" onClick={() => setLainnya(true)} className={`flex h-[52px] items-center justify-center gap-2 rounded-pil ${lainnyaAktif ? "flex-[1.6] bg-krem text-mocha-900" : "flex-1 text-sand"}`}>
-          <Ellipsis size={22} strokeWidth={1.6} aria-hidden /> {lainnyaAktif && <span className="text-sm font-medium">Lainnya</span>}
+        <button type="button" className="nav-item" aria-label="Lainnya" title="Lainnya" aria-expanded={lainnya} aria-haspopup="dialog" aria-current={lainnyaAktif ? "page" : undefined} onClick={() => setLainnya(true)}>
+          <Ellipsis strokeWidth={1.7} aria-hidden />
         </button>
       </nav>
 
