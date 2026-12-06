@@ -31,19 +31,10 @@ export default async function Masuk() {
         <div className="ms-skrim" />
         <div className="ms-mesh"><i /><i /><i /></div>
         <div className="ms-logo ms-logo-putih"><Logo tinggi={34} /></div>
-        <div className="ms-ruang" />
-        <div className="ms-bawah">
-          <span className="ms-pilbadge"><span className="dot" />Ruang kendali pengelola</span>
-          <div className="ms-judul">
-            <span>Kelola ular, <em>tanpa ribet.</em></span>
-            <span>Stok dan pesanan <em>terhitung sendiri.</em></span>
-            <span>Kamu tinggal <em>ACC.</em></span>
-          </div>
-          <div className="ms-stat">
-            {chip.map((c) => (
-              <span key={c.t} className="ms-ob ms-chipstat"><span className="dot" /><b>{c.n}</b> {c.t}</span>
-            ))}
-          </div>
+        <div className="ms-ruang">
+          {chip.map((c, i) => (
+            <span key={c.t} className={`ms-ob ms-chipstat ms-pos${i + 1}`}><span className="dot" /><b>{c.n}</b> {c.t}</span>
+          ))}
         </div>
       </aside>
 

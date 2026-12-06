@@ -113,7 +113,10 @@
   .ms-judul span:nth-child(3) { animation-delay: -3.4s; }
   .ms-judul em { font-style: italic; color: #FFD27A; }
   .ms-stat { display: flex; flex-wrap: wrap; gap: 10px; }
-  .ms-chipstat { position: static; animation: none; padding: 10px 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+  .ms-chipstat { padding: 10px 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+  .ms-pos1 { left: 4%; top: 20%; animation-duration: 7s; }
+  .ms-pos2 { right: 4%; top: 9%; animation-duration: 8s; animation-delay: -2.5s; }
+  .ms-pos3 { left: 8%; bottom: 8%; animation-duration: 6.5s; animation-delay: -1s; }
   .ms-chipstat b { font-weight: 700; font-size: 15px; }
   .ms-chipstat .dot { width: 8px; height: 8px; border-radius: 50%; background: #5DB34A; box-shadow: 0 0 10px #9ACD32; }
   .ms-langkah { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
