@@ -17,6 +17,7 @@ export default async function Masuk() {
       {/* Panel samping (laptop): taman, ular di pohon */}
       <aside className="ms-side" aria-hidden="true">
         <TamanLogin className="ms-taman" />
+        <div className="ms-foto" />
         <div className="ms-skrim" />
         <div className="ms-mesh"><i /><i /><i /></div>
         <div className="ms-logo ms-logo-putih"><Logo tinggi={34} /></div>
