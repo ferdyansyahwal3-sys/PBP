@@ -5,6 +5,7 @@ import {
 import { buatKodeLacak, buatTokenTagihan, normalisasiHP, normalisasiKode, samarkanHP } from "../hitung/kode";
 import { labelStatus, penjelasanStatus } from "../hitung/label";
 import { cariTarif, hitungOngkir } from "../hitung/ongkir";
+import type { PulauKunci } from "../hitung/pulau";
 import { aksiAdmin, dpDiterima, jenisBayarBerikut, statusOrder, sudahLunas, tokenTagihanBerlaku, totalDibayar } from "../hitung/status";
 import * as T from "../hitung/transisi";
 import type { HasilTransisi, Order, Payment, PengaturanTransaksi, Region } from "../hitung/types";
@@ -13,7 +14,7 @@ import { penyimpan } from "./penyimpan";
 import { repoPengaturan } from "./pengaturan";
 import { klienServis } from "./supabase-servis";
 import type {
-  Biaya, BarisTransaksi, DetailAdmin, Hasil, HasilTagihan, InputBuat, LacakView, RingkasUlar, TabTransaksi, TagihanView,
+  Biaya, BarisTransaksi, DetailAdmin, Hasil, HasilTagihan, HasilTambahan, InputBuat, LacakView, RingkasUlar, TabTransaksi, TagihanView,
 } from "./transaksi-types";
 
 /** Layanan transaksi (PRD §5): satu pintu untuk pembeli dan admin. Aturan hitung di lib/hitung, penyimpanan di adapter. */
@@ -88,10 +89,15 @@ export function refundDefault(o: Order, payments: Payment[]): number {
   return bayar; // batal / PO gagal: DP utuh
 }
 
+/** Tambah ongkir (S3): hanya setelah pembayaran berhasil (lunas) dan transaksi belum batal/retur/kedaluwarsa. */
+export function bolehTambahOngkir(o: Order, payments: Payment[]): boolean {
+  return sudahLunas(payments) && !["batal", "retur", "kedaluwarsa"].includes(statusOrder(o, payments));
+}
+
 export interface FormInfo {
   ular: { id: string; nama: string; slug: string; morph: string; foto: string | null; harga: number; berat_gram: number; status: string; po_estimasi: string | null };
-  pengaturan: Pick<PengaturanTransaksi, "ongkir_mode" | "dp_opsi" | "po_dp_persen" | "biaya_makan_mingguan" | "booking_maks_hari" | "tahan_jam" | "wa">;
-  wilayah: { provinsi: string; pulau: "jawa" | "luar_jawa"; tarif: number | null }[];
+  pengaturan: Pick<PengaturanTransaksi, "dp_opsi" | "po_dp_persen" | "biaya_makan_mingguan" | "booking_maks_hari" | "tahan_jam" | "wa">;
+  wilayah: { provinsi: string; pulau: PulauKunci; tarif: number | null }[];
 }
 
 export const repoTransaksi = {
@@ -104,8 +110,8 @@ export const repoTransaksi = {
     const [set, regions, tarif] = await Promise.all([repoPengaturan.get(), repoPengaturan.regions(), repoPengaturan.tarif()]);
     return {
       ular: { id: u.id, nama: u.nama, slug: u.slug, morph: u.morph, foto: u.media.find((m) => m.tipe === "foto")?.url ?? null, harga: u.harga, berat_gram: u.berat_gram, status: u.status.kode, po_estimasi: u.po_estimasi },
-      pengaturan: { ongkir_mode: set.ongkir_mode, dp_opsi: set.dp_opsi, po_dp_persen: set.po_dp_persen, biaya_makan_mingguan: set.biaya_makan_mingguan, booking_maks_hari: set.booking_maks_hari, tahan_jam: set.tahan_jam, wa: set.wa },
-      wilayah: regions.map((r) => ({ provinsi: r.provinsi, pulau: r.pulau, tarif: cariTarif(tarif, set.ongkir_mode, r) })),
+      pengaturan: { dp_opsi: set.dp_opsi, po_dp_persen: set.po_dp_persen, biaya_makan_mingguan: set.biaya_makan_mingguan, booking_maks_hari: set.booking_maks_hari, tahan_jam: set.tahan_jam, wa: set.wa },
+      wilayah: regions.map((r) => ({ provinsi: r.provinsi, pulau: r.pulau, tarif: cariTarif(tarif, r) })),
     };
   },
 
@@ -137,7 +143,7 @@ export const repoTransaksi = {
         hasil = await penyimpan.buat({
           snake_id: u.id, tipe: input.tipe, nama: input.nama.trim(), hp, email: input.email?.trim() || null,
           alamat: input.alamat.trim(), kota: input.kota.trim(), kode_pos: input.kode_pos.trim(),
-          wilayah_mode: set.ongkir_mode, wilayah_kunci: input.provinsi, harga: u.harga, berat_gram: u.berat_gram,
+          wilayah_mode: "pulau", wilayah_kunci: input.provinsi, harga: u.harga, berat_gram: u.berat_gram,
           tarif: w.tarif, ongkir, dp_persen: dpPersen, dp_nominal: dpNominal, total: u.harga + ongkir,
           batas_bayar: tambahJam(new Date(), set.tahan_jam).toISOString(), kode, ip_hash: input.ipHash, maks_menunggu: MAKS_MENUNGGU,
         });
@@ -177,7 +183,7 @@ export const repoTransaksi = {
   async lacak(kodeMentah: string): Promise<LacakView | null> {
     const o0 = await penyimpan.orderByKode(normalisasiKode(kodeMentah));
     if (!o0) return null;
-    const [payments, events, set, ular] = await Promise.all([penyimpan.paymentsOf(o0.id), penyimpan.eventsOf(o0.id), repoPengaturan.get(), ambilUlar([o0.snake_id])]);
+    const [payments, events, set, ular, tambahan] = await Promise.all([penyimpan.paymentsOf(o0.id), penyimpan.eventsOf(o0.id), repoPengaturan.get(), ambilUlar([o0.snake_id]), penyimpan.tambahanOf(o0.id)]);
     const o = await sinkron(o0, payments);
     const st = statusOrder(o, payments);
     const lunas = sudahLunas(payments), dp = dpDiterima(payments);
@@ -198,6 +204,7 @@ export const repoTransaksi = {
       bolehUpload: jenis, nominalUpload: jenis === "penuh" ? o.total : jenis === "dp" ? o.dp_nominal : null,
       alasanTolak: adaPenolakan ? tolak!.alasan_tolak : null, tokenTagihan: token,
       kurir: o.kurir, noResi: o.no_resi, rekening: set.rekening_list, wa: set.wa,
+      ongkirTambahan: tambahan.filter((t) => t.status !== "dibatalkan").map((t) => ({ nominal: t.nominal, catatan: t.catatan, status: t.status, token: t.status === "menunggu_bayar" ? t.token : null, alasanTolak: t.status === "menunggu_bayar" ? t.alasan_tolak : null })),
     };
   },
 
@@ -281,7 +288,7 @@ export const repoTransaksi = {
   async detail(id: string): Promise<DetailAdmin | null> {
     const o0 = await penyimpan.orderById(id);
     if (!o0) return null;
-    const [payments, events, set, regions, tarif] = await Promise.all([penyimpan.paymentsOf(id), penyimpan.eventsOf(id), repoPengaturan.get(), repoPengaturan.regions(), repoPengaturan.tarif()]);
+    const [payments, events, set, regions, tarif, tambahan] = await Promise.all([penyimpan.paymentsOf(id), penyimpan.eventsOf(id), repoPengaturan.get(), repoPengaturan.regions(), repoPengaturan.tarif(), penyimpan.tambahanOf(id)]);
     const o = await sinkron(o0, payments);
     const sekarang = new Date();
     const st = statusOrder(o, payments, sekarang);
@@ -291,7 +298,7 @@ export const repoTransaksi = {
     let rincian: DetailAdmin["rincianTagihan"] = null;
     if (aksi.buatTagihan && ular) {
       const r = regionDari(regions, o.wilayah_kunci ?? "");
-      const t = r ? cariTarif(tarif, set.ongkir_mode, r) : null;
+      const t = r ? cariTarif(tarif, r) : null;
       const berat = ular.berat_gram;
       const ongkir = t !== null ? hitungOngkir(berat, t) : (o.ongkir ?? 0);
       const bil = o.tipe === "booking" && o.booking_mulai ? mingguBerjalan(o.booking_mulai, sekarang, set.booking_maks_hari) : 0;
@@ -306,6 +313,7 @@ export const repoTransaksi = {
       refundDefault: refundDefault({ ...o, status: st }, payments), sisaHari: o.booking_batas && dp && !lunas && st !== "kedaluwarsa" ? sisaHari(o.booking_batas, sekarang) : null,
       h3: !!o.booking_batas && dp && !lunas && st !== "kedaluwarsa" && o.tipe === "booking" && hampirJatuhTempo(o.booking_batas, sekarang),
       linkTagihan: tokenTagihanBerlaku(o, payments) ? `/tagihan/${o.token_tagihan}` : null, rincianTagihan: rincian,
+      tambahan, bolehTambahOngkir: bolehTambahOngkir(o, payments),
     };
   },
 
@@ -394,7 +402,7 @@ export const repoTransaksi = {
     } else {
       const berat = ular.get(o.snake_id)?.berat_gram ?? o.berat_gram_snapshot ?? 0;
       const r = regionDari(regions, o.wilayah_kunci ?? "");
-      const t = r ? cariTarif(tarif, set.ongkir_mode, r) : null;
+      const t = r ? cariTarif(tarif, r) : null;
       if (t === null) return { ok: false, error: "Tarif ongkir wilayah ini belum diisi di Pengaturan" };
       const minggu = o.tipe === "booking" && o.booking_mulai ? mingguBerjalan(o.booking_mulai, c.sekarang, set.booking_maks_hari) : 0;
       const rincian = rincianTagihan({ tipe: o.tipe as "booking" | "po", harga: o.harga, dp: o.dp_nominal ?? 0, ongkir: hitungOngkir(berat, t), minggu, perMinggu: set.biaya_makan_mingguan });
@@ -402,6 +410,68 @@ export const repoTransaksi = {
     }
     await terapkan(o, h);
     return { ok: true, path: `/tagihan/${token}` };
+  },
+
+  // ---------- ongkir tambahan (S3) ----------
+  /** Admin: buat ongkir tambahan + link bayar untuk pembeli. */
+  async tambahOngkir(id: string, p: { nominal: number; catatan: string }): Promise<Hasil<{ path: string }>> {
+    const catatan = p.catatan.trim();
+    if (!Number.isInteger(p.nominal) || p.nominal < 1 || p.nominal > 50_000_000) return { ok: false, error: "Isi nominal ongkir tambahan (angka bulat, maks Rp50.000.000)", field: "nominal" };
+    if (catatan.length < 3 || catatan.length > 200) return { ok: false, error: "Isi keterangan (3–200 huruf), mis. sehari sampai atau ONS", field: "catatan" };
+    const o = await penyimpan.orderById(id);
+    if (!o) return { ok: false, error: "Pesanan tidak ditemukan" };
+    const ps = await penyimpan.paymentsOf(id);
+    if (!bolehTambahOngkir(await sinkron(o, ps), ps)) return { ok: false, error: "Ongkir tambahan hanya bisa dibuat setelah pembayaran berhasil" };
+    const t = await penyimpan.buatTambahan({ order_id: id, nominal: p.nominal, catatan, token: buatTokenTagihan() });
+    await penyimpan.tambahEvent(id, "tagihan", `Ongkir tambahan Rp${p.nominal.toLocaleString("id-ID")}: ${catatan}`);
+    return { ok: true, path: `/ongkir/${t.token}` };
+  },
+
+  /** Admin: batalkan ongkir tambahan yang belum dibayar. */
+  async batalkanTambahan(tambahanId: string): Promise<Hasil> {
+    const t = await penyimpan.tambahanById(tambahanId);
+    if (!t || t.status !== "menunggu_bayar") return { ok: false, error: "Hanya ongkir tambahan yang belum dibayar yang bisa dibatalkan" };
+    await penyimpan.patchTambahan(t.id, { status: "dibatalkan" });
+    await penyimpan.tambahEvent(t.order_id, "tagihan", `Ongkir tambahan Rp${t.nominal.toLocaleString("id-ID")} dibatalkan`);
+    return { ok: true };
+  },
+
+  async accTambahan(tambahanId: string): Promise<Hasil> {
+    const t = await penyimpan.tambahanById(tambahanId);
+    if (!t || t.status !== "menunggu_konfirmasi") return { ok: false, error: "Bukti ini sudah diproses" };
+    await penyimpan.patchTambahan(t.id, { status: "acc", dikonfirmasi_pada: new Date().toISOString(), alasan_tolak: null });
+    await penyimpan.tambahEvent(t.order_id, "acc", `Ongkir tambahan Rp${t.nominal.toLocaleString("id-ID")} dikonfirmasi`);
+    return { ok: true };
+  },
+
+  async tolakTambahan(tambahanId: string, alasan: string): Promise<Hasil> {
+    if (!alasan.trim()) return { ok: false, error: "Pilih atau tulis alasan penolakan", field: "alasan" };
+    const t = await penyimpan.tambahanById(tambahanId);
+    if (!t || t.status !== "menunggu_konfirmasi") return { ok: false, error: "Bukti ini sudah diproses" };
+    await penyimpan.patchTambahan(t.id, { status: "menunggu_bayar", alasan_tolak: alasan.trim() });
+    await penyimpan.tambahEvent(t.order_id, "ditolak", `Bukti ongkir tambahan ditolak: ${alasan.trim()}`);
+    return { ok: true };
+  },
+
+  /** Pembeli: halaman bayar ongkir tambahan lewat token. */
+  async tambahanView(token: string): Promise<HasilTambahan> {
+    const set = await repoPengaturan.get();
+    const t = token.length >= 20 ? await penyimpan.tambahanByToken(token) : null;
+    const o = t ? await penyimpan.orderById(t.order_id) : null;
+    if (!t || !o || t.status === "dibatalkan") return { ok: false, wa: set.wa };
+    const ular = (await ambilUlar([o.snake_id])).get(o.snake_id) ?? null;
+    return { ok: true, data: { kode: o.kode, nominal: t.nominal, catatan: t.catatan, status: t.status, alasanTolak: t.status === "menunggu_bayar" ? t.alasan_tolak : null, ular, rekening: set.rekening_list, wa: set.wa } };
+  },
+
+  /** Pembeli: kirim bukti ongkir tambahan. */
+  async kirimBuktiTambahan(p: { token: string; buktiPath: string; rekeningTujuan: string }): Promise<Hasil> {
+    const t = await penyimpan.tambahanByToken(p.token);
+    if (!t || t.status === "dibatalkan") return { ok: false, error: "Link ongkir tambahan tidak berlaku. Hubungi admin lewat WA." };
+    if (t.status === "acc") return { ok: false, error: "Ongkir tambahan ini sudah lunas" };
+    if (t.status === "menunggu_konfirmasi") return { ok: false, error: "Bukti sudah dikirim dan sedang dicek admin" };
+    await penyimpan.patchTambahan(t.id, { status: "menunggu_konfirmasi", bukti_path: p.buktiPath, rekening_tujuan: p.rekeningTujuan, alasan_tolak: null });
+    await penyimpan.tambahEvent(t.order_id, "bukti_masuk", `Bukti ongkir tambahan Rp${t.nominal.toLocaleString("id-ID")} diterima, menunggu konfirmasi`);
+    return { ok: true };
   },
 
   async simpanCatatan(id: string, catatan: string): Promise<void> { await penyimpan.patchOrder(id, { catatan_admin: catatan.trim() || null }); },

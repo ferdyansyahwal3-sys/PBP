@@ -20,6 +20,10 @@ export async function kirimAksi(id: string, kurir: string, resi: string, ongkirA
 export async function returAksi(id: string, alasan: string, nominal: number | null) { return jalan(() => repoTransaksi.retur(id, { alasan, nominal })); }
 export async function refundAksi(id: string) { return jalan(() => repoTransaksi.refundSelesai(id)); }
 export async function tagihanAksi(id: string, hitungUlang = false) { return jalan(() => repoTransaksi.buatTagihan(id, { hitungUlang })); }
+export async function tambahOngkirAksi(id: string, nominal: number, catatan: string) { return jalan(() => repoTransaksi.tambahOngkir(id, { nominal, catatan })); }
+export async function batalTambahanAksi(tambahanId: string) { return jalan(() => repoTransaksi.batalkanTambahan(tambahanId)); }
+export async function accTambahanAksi(tambahanId: string) { return jalan(() => repoTransaksi.accTambahan(tambahanId)); }
+export async function tolakTambahanAksi(tambahanId: string, alasan: string) { return jalan(() => repoTransaksi.tolakTambahan(tambahanId, alasan)); }
 export async function catatanAksi(id: string, catatan: string) {
   await requireAdmin();
   await repoTransaksi.simpanCatatan(id, catatan.slice(0, 1000));

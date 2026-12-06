@@ -6,6 +6,7 @@ import { buatPesanan } from "@/app/(toko)/order/aksi";
 import { formatRupiah } from "@/lib/format";
 import { biayaMakanSaatKedaluwarsa, hitungDP, simulasiBiayaMakan } from "@/lib/hitung/biaya";
 import { hitungOngkir, kgDibulatkan } from "@/lib/hitung/ongkir";
+import { PULAU } from "@/lib/hitung/pulau";
 import type { TipeOrder } from "@/lib/hitung/types";
 import type { Profil } from "@/lib/repo/akun-types";
 import type { FormInfo } from "@/lib/repo/transaksi";
@@ -126,9 +127,9 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
         <Kolom label="Wilayah pengiriman" error={gal.provinsi}>
           <select className={kelasInput(gal.provinsi)} value={f.provinsi} onChange={(e) => { setF((s) => ({ ...s, provinsi: e.target.value, kota: "", kecamatan: "", kelurahan: "", kelKode: "" })); setKotaManual(false); }}>
             <option value="">Pilih provinsi</option>
-            {(["jawa", "luar_jawa"] as const).map((p) => (
-              <optgroup key={p} label={p === "jawa" ? "Pulau Jawa" : "Luar Pulau Jawa"}>
-                {wilayah.filter((x) => x.pulau === p).map((x) => <option key={x.provinsi} value={x.provinsi} disabled={x.tarif === null}>{x.provinsi}{x.tarif === null ? " (tanya ongkir via WA)" : ""}</option>)}
+            {PULAU.map((p) => (
+              <optgroup key={p.kunci} label={p.label}>
+                {wilayah.filter((x) => x.pulau === p.kunci).map((x) => <option key={x.provinsi} value={x.provinsi} disabled={x.tarif === null}>{x.provinsi}{x.tarif === null ? " (tanya ongkir via WA)" : ""}</option>)}
               </optgroup>
             ))}
           </select>

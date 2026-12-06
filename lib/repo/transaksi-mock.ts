@@ -1,12 +1,12 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { ringkasAktif, statusOrder } from "../hitung/status";
-import type { EventOrder, Order, Payment } from "../hitung/types";
+import type { EventOrder, Order, OngkirTambahan, Payment } from "../hitung/types";
 import { bacaJson, tulisJson } from "./mock-store";
 import type { Penyimpan } from "./transaksi-penyimpan";
 
-interface Store { orders: Order[]; payments: Payment[]; events: EventOrder[] }
-const muat = () => bacaJson<Store>("transaksi", () => ({ orders: [], payments: [], events: [] }));
+interface Store { orders: Order[]; payments: Payment[]; events: EventOrder[]; tambahan?: OngkirTambahan[] }
+const muat = () => bacaJson<Store>("transaksi", () => ({ orders: [], payments: [], events: [], tambahan: [] }));
 
 /** Antrean tulis dalam proses: dua permintaan bersamaan tidak saling menimpa (setara row lock untuk mode mock). */
 let antre: Promise<unknown> = Promise.resolve();
@@ -79,4 +79,14 @@ export const penyimpanMock: Penyimpan = {
   tambahEvent: (orderId, jenis, catatan = null) => ubah((s) => {
     s.events.push({ id: randomUUID(), order_id: orderId, jenis, catatan, dibuat_pada: new Date().toISOString() });
   }),
+
+  async tambahanOf(orderId) { return ((await muat()).tambahan ?? []).filter((t) => t.order_id === orderId).sort((a, b) => a.dibuat_pada.localeCompare(b.dibuat_pada)); },
+  async tambahanById(id) { return ((await muat()).tambahan ?? []).find((t) => t.id === id) ?? null; },
+  async tambahanByToken(token) { return ((await muat()).tambahan ?? []).find((t) => t.token === token) ?? null; },
+  buatTambahan: (p) => ubah((s) => {
+    const baru: OngkirTambahan = { ...p, id: randomUUID(), status: "menunggu_bayar", bukti_path: null, rekening_tujuan: null, alasan_tolak: null, dikonfirmasi_pada: null, dibuat_pada: new Date().toISOString() };
+    (s.tambahan ??= []).push(baru);
+    return baru;
+  }),
+  patchTambahan: (id, patch) => ubah((s) => { const t = (s.tambahan ?? []).find((x) => x.id === id); if (t) Object.assign(t, patch); }),
 };

@@ -1,10 +1,10 @@
 import "server-only";
-import type { EventOrder, JenisEvent, Order, Payment } from "../hitung/types";
+import type { EventOrder, JenisEvent, Order, OngkirTambahan, Payment } from "../hitung/types";
 
 /** Pintu penyimpanan mentah transaksi. Logika bisnis ada di transaksi.ts; adapter hanya baca/tulis. */
 export interface ParamBuat {
   snake_id: string; tipe: Order["tipe"]; nama: string; hp: string; email: string | null; alamat: string; kota: string;
-  kode_pos: string; wilayah_mode: "provinsi" | "kelompok"; wilayah_kunci: string; harga: number; berat_gram: number;
+  kode_pos: string; wilayah_mode: "pulau" | "provinsi" | "kelompok"; wilayah_kunci: string; harga: number; berat_gram: number;
   tarif: number; ongkir: number; dp_persen: number | null; dp_nominal: number | null; total: number;
   batas_bayar: string; kode: string; ip_hash: string | null; maks_menunggu: number;
 }
@@ -24,4 +24,10 @@ export interface Penyimpan {
   tambahPayment(p: Omit<Payment, "id" | "dibuat_pada" | "dikonfirmasi_pada" | "alasan_tolak"> & Partial<Payment>): Promise<Payment>;
   patchPayment(id: string, patch: Partial<Payment>): Promise<void>;
   tambahEvent(orderId: string, jenis: JenisEvent, catatan?: string | null): Promise<void>;
+  // ongkir tambahan (Revisi 1 S3)
+  tambahanOf(orderId: string): Promise<OngkirTambahan[]>;
+  tambahanById(id: string): Promise<OngkirTambahan | null>;
+  tambahanByToken(token: string): Promise<OngkirTambahan | null>;
+  buatTambahan(p: Pick<OngkirTambahan, "order_id" | "nominal" | "catatan" | "token">): Promise<OngkirTambahan>;
+  patchTambahan(id: string, patch: Partial<OngkirTambahan>): Promise<void>;
 }

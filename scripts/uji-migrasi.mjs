@@ -47,6 +47,10 @@ for (let putaran = 1; putaran <= 2; putaran++) {
     ["pembeli baca datanya sendiri", await sebagai(B, "select * from pembeli"), 1],
     ["pembeli lain tidak melihatnya", await sebagai("00000000-0000-0000-0000-00000000000c", "select * from pembeli"), 0],
     ["admin baca snakes", (await sebagai(A, "select * from snakes")) > 0, true],
+    ["pembeli baca ongkir tambahan", await sebagai(B, "select * from ongkir_tambahan"), 0],
+    ["pembeli tulis ongkir tambahan", await sebagai(B, "insert into ongkir_tambahan (order_id, nominal, token) values (gen_random_uuid(), 1, 'x')"), "ditolak"],
+    ["anon baca ongkir tambahan", await (async () => { await db.exec("set role anon"); try { await db.query("select * from ongkir_tambahan"); return "BOCOR"; } catch { return "ditolak"; } finally { await db.exec("reset role"); } })(), "ditolak"],
+    ["tujuh pulau terisi", (await db.query("select count(distinct pulau)::int n from regions")).rows[0].n, 7],
   ];
   const meleset = harus.filter(([, dapat, mau]) => dapat !== mau);
   if (meleset.length) { console.log("GAGAL akses akun:", meleset); process.exit(1); }

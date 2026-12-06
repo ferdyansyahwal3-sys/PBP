@@ -3,6 +3,7 @@ import { ArrowLeft, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
+import { OngkirTambahan } from "@/components/transaksi/admin/OngkirTambahan";
 import { PanelAksi } from "@/components/transaksi/admin/PanelAksi";
 import { Baris } from "@/components/transaksi/Kolom";
 import { PilOrder } from "@/components/transaksi/PilOrder";
@@ -59,6 +60,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <Baris label="Total" nilai={formatRupiah(b.total)} tebal />
               <Baris label="Sudah dibayar" nilai={formatRupiah(b.dibayar)} />
               <Baris label="Sisa" nilai={formatRupiah(b.sisa)} tebal />
+              {d.tambahan.some((t) => t.status === "acc") && <Baris label="Ongkir tambahan (sudah lunas)" nilai={formatRupiah(d.tambahan.filter((t) => t.status === "acc").reduce((a, t) => a + t.nominal, 0))} />}
               {o.ongkir_aktual != null && <Baris label="Ongkir aktual (ekspedisi)" nilai={formatRupiah(o.ongkir_aktual)} />}
             </div>
           </section>
@@ -91,6 +93,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               ))}
             </ul>
           </section>
+
+          <OngkirTambahan id={o.id} boleh={d.bolehTambahOngkir} daftar={d.tambahan} nama={o.nama} kode={o.kode} hp={o.hp} />
 
           <section className={kartu}>
             <h2 className="font-display text-2xl font-semibold">Riwayat</h2>

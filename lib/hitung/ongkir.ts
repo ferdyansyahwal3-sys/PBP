@@ -9,14 +9,8 @@ export function hitungOngkir(beratGram: number, tarifPerKg: number): number {
   return kgDibulatkan(beratGram) * tarifPerKg;
 }
 
-/** Kunci tarif untuk satu provinsi: nama provinsi (mode provinsi) atau jawa/luar_jawa (mode kelompok). */
-export function kunciTarif(mode: "provinsi" | "kelompok", region: Pick<Region, "provinsi" | "pulau">): string {
-  return mode === "provinsi" ? region.provinsi : region.pulau;
-}
-
-/** null = tarif belum diisi admin → "Tanyakan ongkir via WA", order tidak bisa dilanjutkan. */
-export function cariTarif(tarif: Tarif[], mode: "provinsi" | "kelompok", region: Pick<Region, "provinsi" | "pulau">): number | null {
-  const kunci = kunciTarif(mode, region);
-  const t = tarif.find((x) => x.jenis === mode && x.kunci === kunci);
+/** null = tarif pulau belum diisi admin → "Tanyakan ongkir via WA", order tidak bisa dilanjutkan. */
+export function cariTarif(tarif: Tarif[], region: Pick<Region, "pulau">): number | null {
+  const t = tarif.find((x) => x.jenis === "pulau" && x.kunci === region.pulau);
   return t ? t.tarif_per_kg : null;
 }

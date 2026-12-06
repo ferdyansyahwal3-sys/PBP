@@ -9,8 +9,9 @@ export type JenisEvent =
   | "dibuat" | "bukti_masuk" | "acc" | "ditolak" | "dikemas" | "dikirim"
   | "selesai" | "batal" | "kedaluwarsa" | "retur" | "refund" | "tagihan";
 
-export interface Region { kode: string; provinsi: string; pulau: "jawa" | "luar_jawa" }
-export interface Tarif { jenis: "provinsi" | "kelompok"; kunci: string; tarif_per_kg: number }
+export interface Region { kode: string; provinsi: string; pulau: import("./pulau").PulauKunci }
+/** Tarif ongkir per pulau (jenis "pulau", kunci = PulauKunci). Jenis lama hanya ada di data sebelum Revisi 1. */
+export interface Tarif { jenis: "pulau" | "provinsi" | "kelompok"; kunci: string; tarif_per_kg: number }
 export interface Rekening { bank: string; no: string; atas_nama: string }
 
 export interface PengaturanTransaksi {
@@ -19,7 +20,8 @@ export interface PengaturanTransaksi {
   instagram: string | null;
   tiktok: string | null;
   rekening_list: Rekening[];
-  ongkir_mode: "provinsi" | "kelompok";
+  /** Selalu "pulau" sejak Revisi 1 (kolom lama dipertahankan). */
+  ongkir_mode: "pulau" | "provinsi" | "kelompok";
   dp_opsi: number[];
   po_dp_persen: number;
   biaya_makan_mingguan: number;
@@ -35,7 +37,7 @@ export interface Order {
   status: StatusOrder;
   nama: string; hp: string; email: string | null;
   alamat: string; kota: string; kode_pos: string;
-  wilayah_mode: "provinsi" | "kelompok" | null;
+  wilayah_mode: "pulau" | "provinsi" | "kelompok" | null;
   wilayah_kunci: string | null;
   harga: number;
   berat_gram_snapshot: number | null;
@@ -88,3 +90,19 @@ export interface EventOrder {
 
 export interface PatchEvent { jenis: JenisEvent; catatan?: string | null }
 export interface HasilTransisi { order: Partial<Order>; events: PatchEvent[] }
+
+/** Ongkir tambahan setelah pembayaran berhasil (Revisi 1 S3): link bayar + bukti sendiri, terpisah dari `payments`. */
+export type StatusTambahan = "menunggu_bayar" | "menunggu_konfirmasi" | "acc" | "dibatalkan";
+export interface OngkirTambahan {
+  id: string;
+  order_id: string;
+  nominal: number;
+  catatan: string;
+  token: string;
+  status: StatusTambahan;
+  bukti_path: string | null;
+  rekening_tujuan: string | null;
+  alasan_tolak: string | null;
+  dikonfirmasi_pada: string | null;
+  dibuat_pada: string;
+}

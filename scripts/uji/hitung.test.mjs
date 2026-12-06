@@ -27,11 +27,17 @@ test("ongkir §5.3: 1.250 g → 2 kg × tarif; minimal 1 kg", () => {
   assert.equal(hitungOngkir(1250, 30000), 60000);
   assert.equal(hitungOngkir(450, 45000), 45000);
 });
-test("tarif: kosong → null (tanyakan via WA)", () => {
-  const rates = [{ jenis: "kelompok", kunci: "jawa", tarif_per_kg: 30000 }];
-  assert.equal(cariTarif(rates, "kelompok", { provinsi: "Jawa Barat", pulau: "jawa" }), 30000);
-  assert.equal(cariTarif(rates, "kelompok", { provinsi: "Bali", pulau: "luar_jawa" }), null);
-  assert.equal(cariTarif([{ jenis: "provinsi", kunci: "Bali", tarif_per_kg: 50000 }], "provinsi", { provinsi: "Bali", pulau: "luar_jawa" }), 50000);
+test("tarif: per pulau, kosong → null (tanyakan via WA)", () => {
+  const rates = [{ jenis: "pulau", kunci: "jawa", tarif_per_kg: 30000 }, { jenis: "kelompok", kunci: "luar_jawa", tarif_per_kg: 99 }];
+  assert.equal(cariTarif(rates, { pulau: "jawa" }), 30000);
+  assert.equal(cariTarif(rates, { pulau: "bali_nusa_tenggara" }), null);
+  assert.equal(cariTarif(rates, { pulau: "papua" }), null);
+});
+test("pulau: kode provinsi terpetakan ke 7 pulau", async () => {
+  const { pulauDariKode } = await import("../../lib/hitung/regions.ts");
+  const peta = { 11: "sumatra", 21: "sumatra", 31: "jawa", 36: "jawa", 51: "bali_nusa_tenggara", 53: "bali_nusa_tenggara", 61: "kalimantan", 65: "kalimantan", 71: "sulawesi", 76: "sulawesi", 81: "maluku", 82: "maluku", 91: "papua", 96: "papua" };
+  for (const [k, v] of Object.entries(peta)) assert.equal(pulauDariKode(k), v);
+  assert.equal(new Set(Object.values(peta)).size, 7);
 });
 test("DP & opsi", () => {
   assert.equal(b.hitungDP(3_500_000, 30), 1_050_000);

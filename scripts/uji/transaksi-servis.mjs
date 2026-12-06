@@ -32,7 +32,7 @@ const { repo } = B("repo/index.js");
 const { ambilTransaksiAktif } = B("repo/transaksi-aktif.js");
 
 await P.simpan({ rekening_list: [{ bank: "BCA", no: "1234567890", atas_nama: "PBP" }] });
-await P.simpanTarif([{ jenis: "kelompok", kunci: "jawa", tarif_per_kg: 30000 }]); // luar_jawa sengaja kosong
+await P.simpanTarif([{ jenis: "pulau", kunci: "jawa", tarif_per_kg: 30000 }]); // pulau lain sengaja kosong
 const ready = (await repo.listUlarPublik()).filter((u) => u.status.kode === "ready");
 const poList = (await repo.listUlarPublik()).filter((u) => u.status.kode === "po");
 const status = async (slug) => (await repo.getUlarPublik(slug)).status;
@@ -70,6 +70,32 @@ assert.equal((await T.kirim(id1, { kurir: "", resi: "" })).ok, false);
 assert.equal((await T.kirim(id1, { kurir: "JNE", resi: "JN123", ongkirAktual: 55000 })).ok, true);
 assert.equal((await T.aksiStatus(id1, "selesai")).ok, true);
 v = await T.lacak(kode); assert.equal(v.status, "selesai"); assert.equal(v.noResi, "JN123"); ok("kirim + resi → selesai");
+// ongkir per pulau
+const inf = await T.infoForm(ready[1].slug);
+assert.equal(inf.wilayah.find((w) => w.provinsi === "Bali").pulau, "bali_nusa_tenggara");
+assert.equal(inf.wilayah.find((w) => w.provinsi === "Aceh").tarif, null);
+assert.equal(inf.wilayah.find((w) => w.provinsi === "DKI Jakarta").tarif, 30000); ok("ongkir per pulau: provinsi ikut tarif pulaunya");
+// tambah ongkir (S3): hanya setelah lunas, link + bukti sendiri
+assert.equal((await T.tambahOngkir(id1, { nominal: 0, catatan: "ONS" })).ok, false);
+assert.equal((await T.tambahOngkir(id1, { nominal: 50000, catatan: "" })).ok, false);
+const tt = await T.tambahOngkir(id1, { nominal: 50000, catatan: "Sehari sampai" });
+assert.equal(tt.ok, true); const tok = tt.path.split("/").pop();
+let tmb = await T.tambahanView(tok); assert.equal(tmb.data.nominal, 50000); assert.equal(tmb.data.status, "menunggu_bayar");
+assert.equal((await T.lacak(kode)).ongkirTambahan[0].token, tok);
+assert.equal((await T.kirimBuktiTambahan({ token: tok, buktiPath: "t.webp", rekeningTujuan: "BCA" })).ok, true);
+assert.equal((await T.kirimBuktiTambahan({ token: tok, buktiPath: "t2.webp", rekeningTujuan: "BCA" })).ok, false);
+const tid = (await T.detail(id1)).tambahan[0].id;
+assert.equal((await T.tolakTambahan(tid, "Nominal kurang")).ok, true);
+tmb = await T.tambahanView(tok); assert.equal(tmb.data.status, "menunggu_bayar"); assert.equal(tmb.data.alasanTolak, "Nominal kurang");
+await T.kirimBuktiTambahan({ token: tok, buktiPath: "t3.webp", rekeningTujuan: "BCA" });
+assert.equal((await T.accTambahan(tid)).ok, true);
+assert.equal((await T.tambahanView(tok)).data.status, "acc");
+assert.equal((await T.batalkanTambahan(tid)).ok, false);
+assert.equal((await T.lacak(kode)).biaya.total, ready[0].harga + Math.ceil(ready[0].berat_gram / 1000) * 30000);
+ok("tambah ongkir: link, bukti, tolak, acc; total pesanan tidak berubah");
+const belumLunas = await T.buat(dasar(ready[2].slug, { hp: H("083333"), ipHash: "ipC" }));
+assert.equal((await T.tambahOngkir((await penyimpan.orderByKode(belumLunas.kode)).id, { nominal: 1000, catatan: "ONS" })).ok, false); ok("tambah ongkir ditolak sebelum bayar");
+await T.aksiStatus((await penyimpan.orderByKode(belumLunas.kode)).id, "batal", "uji");
 // retur
 assert.equal((await T.retur(id1, { alasan: "Sakit", nominal: null })).ok, true);
 assert.equal((await status(ready[0].slug)).kode, "sold"); ok("retur: ular tetap Sold");

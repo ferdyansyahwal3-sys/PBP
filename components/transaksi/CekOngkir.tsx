@@ -5,7 +5,7 @@ import { hitungOngkir, kgDibulatkan } from "@/lib/hitung/ongkir";
 
 /** Cek ongkir di Detail ular (PRD halaman 3): pilih wilayah → berat dibulatkan × tarif. Tarif kosong → tanya via WA. */
 export function CekOngkir({ wilayah, beratGram, wa, namaUlar }: {
-  wilayah: { provinsi: string; pulau: "jawa" | "luar_jawa"; tarif: number | null }[]; beratGram: number; wa: string; namaUlar: string;
+  wilayah: { provinsi: string; pulau: string; tarif: number | null }[]; beratGram: number; wa: string; namaUlar: string;
 }) {
   const [prov, setProv] = useState("");
   const w = wilayah.find((x) => x.provinsi === prov);

@@ -1,4 +1,4 @@
-import type { Order, Payment, EventOrder, StatusOrder, Rekening, TipeOrder, JenisPayment } from "../hitung/types";
+import type { Order, OngkirTambahan, Payment, EventOrder, StatusOrder, StatusTambahan, Rekening, TipeOrder, JenisPayment } from "../hitung/types";
 import type { AksiAdmin } from "../hitung/status";
 
 /** Tipe-tipe tampilan transaksi. Hanya tipe, aman diimpor dari komponen klien. */
@@ -22,7 +22,15 @@ export interface LacakView {
   tokenTagihan: string | null;
   kurir: string | null; noResi: string | null;
   rekening: Rekening[]; wa: string;
+  /** ongkir tambahan yang diminta admin (S3); `token` hanya ada bila masih perlu dibayar */
+  ongkirTambahan: { nominal: number; catatan: string; status: StatusTambahan; token: string | null; alasanTolak: string | null }[];
 }
+
+export interface TambahanView {
+  kode: string; nominal: number; catatan: string; status: StatusTambahan; alasanTolak: string | null;
+  ular: RingkasUlar | null; rekening: Rekening[]; wa: string;
+}
+export type HasilTambahan = { ok: true; data: TambahanView } | { ok: false; wa: string };
 
 export interface TagihanView {
   kode: string; ular: RingkasUlar | null; tipe: "booking" | "po";
@@ -46,6 +54,7 @@ export interface DetailAdmin {
   order: Order; status: StatusOrder; label: string; payments: Payment[]; events: EventOrder[];
   ular: RingkasUlar | null; aksi: AksiAdmin; biaya: Biaya;
   refundDefault: number; sisaHari: number | null; h3: boolean; linkTagihan: string | null;
+  tambahan: OngkirTambahan[]; bolehTambahOngkir: boolean;
   rincianTagihan: { harga: number; dp: number; sisaHarga: number; ongkir: number; biayaMakan: number; minggu: number; total: number; beratGram: number; tarif: number | null } | null;
 }
 

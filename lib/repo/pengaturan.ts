@@ -19,7 +19,7 @@ export interface RepoPengaturan {
 
 export const PENGATURAN_AWAL: PengaturanTransaksi = {
   wa: "6282241834495", pesan_wa_default: "Halo Presiden Ball Phyton, saya mau tanya.", instagram: null, tiktok: null,
-  rekening_list: [], ongkir_mode: "kelompok", dp_opsi: [30, 40, 50, 60, 70, 80, 90], po_dp_persen: 50,
+  rekening_list: [], ongkir_mode: "pulau", dp_opsi: [30, 40, 50, 60, 70, 80, 90], po_dp_persen: 50,
   biaya_makan_mingguan: 15000, booking_maks_hari: 35, tahan_jam: 24,
 };
 

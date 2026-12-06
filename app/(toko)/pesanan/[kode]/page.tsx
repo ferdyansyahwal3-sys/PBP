@@ -76,6 +76,21 @@ export default async function Lacak({ params, searchParams }: Props) {
           {v.tokenTagihan && (
             <Link href={`/tagihan/${v.tokenTagihan}`} className="tombol-tekan rounded-pil px-8 py-3 text-center text-[15px] font-medium text-krem lg:py-[17px] lg:text-base" style={{ background: "var(--g-tombol)" }}>Bayar pelunasan</Link>
           )}
+          {v.ongkirTambahan.length > 0 && (
+            <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+              <h2 className="font-display text-2xl font-semibold">Ongkir tambahan</h2>
+              <ul className="mt-3 flex flex-col gap-4">
+                {v.ongkirTambahan.map((t, i) => (
+                  <li key={i} className="text-[15px]">
+                    <div className="flex items-baseline justify-between gap-3"><span>{t.catatan}</span><b className="tabular">{formatRupiah(t.nominal)}</b></div>
+                    <p className="text-[13px] text-mocha-700">{t.status === "acc" ? "Lunas" : t.status === "menunggu_konfirmasi" ? "Bukti masuk, menunggu konfirmasi admin" : "Belum dibayar"}</p>
+                    {t.alasanTolak && <p className="text-sm text-bata">Bukti ditolak: {t.alasanTolak}</p>}
+                    {t.token && <Link href={`/ongkir/${t.token}`} className="tombol-tekan mt-2 inline-flex rounded-pil border border-mocha-900 px-5 py-2.5 text-[15px] font-medium">Bayar ongkir tambahan</Link>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {v.noResi && (
             <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">
               <p className="text-[13px] text-mocha-700">Pengiriman {v.kurir}</p>

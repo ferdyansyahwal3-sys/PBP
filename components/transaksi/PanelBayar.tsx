@@ -9,8 +9,8 @@ import { Salin } from "./Salin";
 import css from "./transaksi.module.css";
 
 /** Instruksi transfer + pilih rekening tujuan + upload bukti (kompres di browser, progres, pratinjau). PRD halaman 7, 9, 10. */
-export function PanelBayar({ kode, token, nominal, rekening, wa, judul = "Bayar sekarang", tombol = "Kirim bukti" }: {
-  kode?: string; token?: string; nominal: number; rekening: Rekening[]; wa: string; judul?: string; tombol?: string;
+export function PanelBayar({ kode, token, tambahan, nominal, rekening, wa, judul = "Bayar sekarang", tombol = "Kirim bukti" }: {
+  kode?: string; token?: string; /** token ongkir tambahan */ tambahan?: string; nominal: number; rekening: Rekening[]; wa: string; judul?: string; tombol?: string;
 }) {
   const router = useRouter();
   const [pilih, setPilih] = useState(rekening.length === 1 ? 0 : -1);
@@ -52,6 +52,7 @@ export function PanelBayar({ kode, token, nominal, rekening, wa, judul = "Bayar 
     const fd = new FormData();
     if (kode) fd.set("kode", kode);
     if (token) fd.set("token", token);
+    if (tambahan) fd.set("tambahan", tambahan);
     fd.set("rekening", `${rekening[pilih].bank} ${rekening[pilih].no}`);
     fd.set("file", file, "bukti.webp");
     const x = new XMLHttpRequest();

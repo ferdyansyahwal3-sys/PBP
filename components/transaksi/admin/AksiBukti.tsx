@@ -2,15 +2,16 @@
 import { Check, X } from "lucide-react";
 import { useState, useTransition } from "react";
 import { useToast } from "@/components/admin/Toast";
-import { accAksi, tolakAksi } from "@/app/admin/(panel)/transaksi/aksi";
+import { accAksi, accTambahanAksi, tolakAksi, tolakTambahanAksi } from "@/app/admin/(panel)/transaksi/aksi";
 import { formatRupiah } from "@/lib/format";
 import { Dialog, tombolBahaya, tombolUtama } from "./Dialog";
 
 const ALASAN = ["Nominal kurang", "Bukti buram", "Transfer belum masuk", "Lainnya"];
 
 /** Pratinjau bukti + Acc / Tolak sekali klik (PRD halaman 15–16). */
-export function AksiBukti({ paymentId, jenis, nominal, path, rekening, ringkas = false }: {
-  paymentId: string; jenis: string; nominal: number; path: string | null; rekening: string | null; ringkas?: boolean;
+export function AksiBukti({ paymentId, jenis, nominal, path, rekening, ringkas = false, tambahan = false }: {
+  /** id pembayaran, atau id ongkir tambahan bila `tambahan` */
+  paymentId: string; jenis: string; nominal: number; path: string | null; rekening: string | null; ringkas?: boolean; tambahan?: boolean;
 }) {
   const toast = useToast();
   const [proses, mulai] = useTransition();
@@ -20,12 +21,12 @@ export function AksiBukti({ paymentId, jenis, nominal, path, rekening, ringkas =
   const gambar = path ? `/api/admin/bukti?p=${encodeURIComponent(path)}` : null;
 
   function acc() {
-    mulai(async () => { const h = await accAksi(paymentId); toast(h.ok ? "Pembayaran dikonfirmasi" : h.error, !h.ok); });
+    mulai(async () => { const h = await (tambahan ? accTambahanAksi(paymentId) : accAksi(paymentId)); toast(h.ok ? "Pembayaran dikonfirmasi" : h.error, !h.ok); });
   }
   function kirimTolak() {
     const teks = alasan === "Lainnya" ? catatan.trim() : catatan.trim() ? `${alasan}. ${catatan.trim()}` : alasan;
     mulai(async () => {
-      const h = await tolakAksi(paymentId, teks);
+      const h = await (tambahan ? tolakTambahanAksi(paymentId, teks) : tolakAksi(paymentId, teks));
       toast(h.ok ? "Bukti ditolak, pembeli diberi batas baru" : h.error, !h.ok);
       if (h.ok) setTolak(false);
     });
@@ -40,7 +41,7 @@ export function AksiBukti({ paymentId, jenis, nominal, path, rekening, ringkas =
         </a>
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-sm text-mocha-700">{jenis === "dp" ? "DP" : jenis === "pelunasan" ? "Pelunasan" : "Pembayaran penuh"}{rekening ? ` · ke ${rekening}` : ""}</p>
+        <p className="text-sm text-mocha-700">{tambahan ? "Ongkir tambahan" : jenis === "dp" ? "DP" : jenis === "pelunasan" ? "Pelunasan" : "Pembayaran penuh"}{rekening ? ` · ke ${rekening}` : ""}</p>
         <p className="tabular text-xl font-semibold">{formatRupiah(nominal)}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={acc} disabled={proses} className={tombolUtama} style={{ background: "var(--g-tombol)" }}><Check size={16} strokeWidth={1.8} aria-hidden /> Acc</button>
@@ -49,7 +50,7 @@ export function AksiBukti({ paymentId, jenis, nominal, path, rekening, ringkas =
       </div>
       {tolak && (
         <Dialog judul="Tolak bukti pembayaran" onTutup={() => setTolak(false)}>
-          <p className="mb-3 text-[15px] text-mocha-700">Pembeli melihat alasan ini di halaman lacak dan mendapat batas bayar baru.</p>
+          <p className="mb-3 text-[15px] text-mocha-700">{tambahan ? "Pembeli melihat alasan ini di halaman bayar ongkir tambahan dan bisa mengunggah bukti baru." : "Pembeli melihat alasan ini di halaman lacak dan mendapat batas bayar baru."}</p>
           <div className="mb-3 flex flex-wrap gap-2">
             {ALASAN.map((a) => (
               <button key={a} type="button" aria-pressed={alasan === a} onClick={() => setAlasan(a)} className={`rounded-pil border px-4 py-2 text-sm ${alasan === a ? "border-mocha-900 font-medium text-krem" : "border-sand bg-putih-hangat"}`} style={alasan === a ? { background: "var(--g-tombol)" } : undefined}>{a}</button>

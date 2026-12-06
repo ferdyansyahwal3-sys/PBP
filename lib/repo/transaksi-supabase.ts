@@ -1,5 +1,5 @@
 import "server-only";
-import type { EventOrder, Order, Payment } from "../hitung/types";
+import type { EventOrder, Order, OngkirTambahan, Payment } from "../hitung/types";
 import { klienServis } from "./supabase-servis";
 import type { HasilBuat, ParamBuat, Penyimpan } from "./transaksi-penyimpan";
 
@@ -31,4 +31,10 @@ export const penyimpanSupabase: Penyimpan = {
   async tambahEvent(orderId, jenis, catatan = null) {
     const { error } = await klienServis().from("order_events").insert({ order_id: orderId, jenis, catatan }); gagal(error);
   },
+
+  async tambahanOf(orderId) { const { data } = await klienServis().from("ongkir_tambahan").select("*").eq("order_id", orderId).order("dibuat_pada"); return (data ?? []) as OngkirTambahan[]; },
+  async tambahanById(id) { const { data } = await klienServis().from("ongkir_tambahan").select("*").eq("id", id).maybeSingle(); return (data as OngkirTambahan) ?? null; },
+  async tambahanByToken(token) { const { data } = await klienServis().from("ongkir_tambahan").select("*").eq("token", token).maybeSingle(); return (data as OngkirTambahan) ?? null; },
+  async buatTambahan(p) { const { data, error } = await klienServis().from("ongkir_tambahan").insert(p).select("*").single(); gagal(error); return data as OngkirTambahan; },
+  async patchTambahan(id, patch) { const { error } = await klienServis().from("ongkir_tambahan").update(patch).eq("id", id); gagal(error); },
 };
