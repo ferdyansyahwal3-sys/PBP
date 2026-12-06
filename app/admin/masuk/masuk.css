@@ -40,7 +40,8 @@
 .ms-sub { margin: 0; font-size: 13.5px; color: var(--ms-teks2); }
 .ms-form { display: flex; flex-direction: column; gap: 12px; }
 .ms-fld { display: flex; flex-direction: column; }
-.ms-lbl { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ms-form { gap: 14px; }
+.ms-lbl { margin: 0 0 7px 6px; font-size: 13px; font-weight: 600; color: var(--ms-teks2); }
 .ms-pil { position: relative; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 8px 0 20px; border-radius: 999px; background: var(--ms-pil); border: 1px solid var(--ms-pil-b); transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease; }
 .ms-pil:focus-within { border-color: var(--ms-aksen); box-shadow: 0 0 0 4px rgba(229, 154, 50, 0.25), 0 0 22px rgba(229, 154, 50, 0.3); }
 .ms-pil input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ms-teks); font: inherit; font-size: 15px; font-weight: 500; }
@@ -81,7 +82,7 @@
   .ms-kepala { text-align: left; }
   .ms-h1 { font-size: 42px; }
   .ms-fld { gap: 7px; }
-  .ms-lbl { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; font-size: 13px; font-weight: 600; color: var(--ms-teks2); }
+  .ms-lbl { margin: 0; }
   .ms-pil { height: 52px; padding: 0 8px 0 16px; border-radius: 14px; }
   .ms-btn { border-radius: 14px; }
   .ms-legal { margin-left: 0; text-align: left; }
