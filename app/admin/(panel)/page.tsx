@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, CalendarClock, CheckCircle2, Clock, PackageCheck, Plus, ReceiptText, RotateCcw, Store, TrendingUp, Wallet, Worm } from "lucide-react";
+import { ArrowRight, CalendarClock, CheckCircle2, Clock, Plus, ReceiptText, RotateCcw, Store, TrendingUp, Wallet, Worm } from "lucide-react";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { Hiasan } from "@/components/Hiasan";
@@ -90,7 +90,6 @@ export default async function Page() {
     <div className={`${s.root} -mx-5 -mb-[120px] -mt-8 min-h-screen px-5 pb-[120px] pt-8 lg:-mx-10 lg:-mb-12 lg:px-10 lg:pb-12`}>
       {/* Daun HP: di belakang kartu (kartu kaca tembus pandang), bukan di dalamnya. Ular tidak dipakai di HP. */}
       <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-30px] !top-[1.5%] !h-[200px] !w-[140px] !text-[var(--d-daun)] !opacity-[.5]" />
-      <Hiasan jenis="daun" sisi="kiri" className="lg:!hidden !left-[-34px] !top-[9%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
       <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[34%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
       <Hiasan jenis="daun" sisi="kiri" className="lg:!hidden !left-[-38px] !top-[58%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
       <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[80%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
@@ -98,6 +97,7 @@ export default async function Page() {
         <header className={`${s.banner} relative isolate overflow-hidden p-6 lg:p-8`}>
           <Hiasan jenis="daun" sisi="kanan" className="!hidden lg:!block !right-24 !top-[-10px] !h-[300px] !w-[208px] !text-[var(--d-daun)] !opacity-[.22]" />
           <Hiasan jenis="ular" className="!hidden lg:!block !bottom-6 !right-8 !h-[110px] !w-[236px] !text-[var(--d-daun)] !opacity-[.24]" />
+          <Link href="/" target="_blank" aria-label="Lihat toko" title="Lihat toko" className={`${s.tombolKaca} tombol-tekan absolute right-16 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full lg:hidden`}><Store size={18} strokeWidth={1.6} aria-hidden /></Link>
           <TombolMode awal={mode} className="absolute right-4 top-4 z-10 lg:right-6 lg:top-6" />
           <p className="text-[13px]" style={redup}>{hari}</p>
           <h1 className="mt-2 font-display text-[40px] font-semibold leading-[1.02] lg:text-[56px]">{sapa}.</h1>
@@ -105,16 +105,16 @@ export default async function Page() {
             {jumlah > 0 ? <>Ada <b style={{ color: "var(--d-teks)" }}>{jumlah} hal</b> yang perlu tindakan hari ini.</> : <>Semua beres. Tidak ada yang menunggu tindakan.</>} Berikut ringkasan toko Presiden Ball Phyton.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3 lg:flex lg:flex-wrap">
-            <Link href="/admin/ular/baru" className={`${s.tombolEmas} tombol-tekan col-span-2 inline-flex h-11 items-center justify-center gap-2 rounded-pil px-4 text-[14px] lg:col-span-1 lg:px-5 lg:text-[15px] font-semibold`}><Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah ular</Link>
+            <Link href="/admin/ular/baru" className={`${s.tombolEmas} tombol-tekan inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-pil px-2 text-[13.5px] font-semibold lg:gap-2 lg:px-5 lg:text-[15px]`}><Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah ular</Link>
             <Link href="/admin/transaksi" className={`${s.tombolKaca} tombol-tekan inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-pil px-2 text-[13.5px] lg:gap-2 lg:px-5 lg:text-[15px] font-medium`}><ReceiptText size={18} strokeWidth={1.6} aria-hidden /> Lihat transaksi</Link>
-            <Link href="/" target="_blank" className={`${s.tombolKaca} tombol-tekan inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-pil px-2 text-[13.5px] lg:gap-2 lg:px-5 lg:text-[15px] font-medium`}><Store size={18} strokeWidth={1.6} aria-hidden /> Lihat toko</Link>
+            <Link href="/" target="_blank" className={`${s.tombolKaca} tombol-tekan hidden lg:inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-pil px-2 text-[13.5px] lg:gap-2 lg:px-5 lg:text-[15px] font-medium`}><Store size={18} strokeWidth={1.6} aria-hidden /> Lihat toko</Link>
           </div>
         </header>
-        {/* HP: ular setengah badan mengintip dari balik kartu, di celah antara hero dan omzet. */}
-        <div className="relative -my-2 h-0 lg:hidden" aria-hidden><Hiasan jenis="ular" className="!right-[-26px] !top-[-34px] !h-[70px] !w-[150px] !text-[var(--d-daun)] !opacity-[.6]" /></div>
+        {/* HP: ular setengah badan mengintip dari balik kartu, di celah kiri antara hero dan omzet. */}
+        <div className="relative -my-2 h-0 lg:hidden" aria-hidden><Hiasan jenis="ular" className="!left-[-34px] !top-[-34px] !h-[70px] !w-[150px] !text-[var(--d-daun)] !opacity-[.6]" /></div>
 
         <section aria-label="Angka utama" className="grid grid-cols-3 gap-3 lg:grid-cols-4 lg:gap-5">
-          <KartuAngka ikon={Worm} label="Ular ready" nilai={String(angka.ularReady)} ket={`dari ${angka.ularTotal} ular`} batang={angka.ularTotal ? angka.ularReady / angka.ularTotal : 0} href="/admin/ular" />
+          <KartuAngka ikon={Worm} label="Ular ready" nilai={String(angka.ularReady)} ket={`dari ${angka.ularTotal} ular`} href="/admin/ular" />
           <KartuAngka ikon={CalendarClock} label="Booking aktif" nilai={String(angka.bookingAktif)} ket={h3.length ? `${h3.length} hampir jatuh tempo` : "masa booking berjalan"} href="/admin/transaksi?tab=booking" />
           <KartuAngka ikon={Wallet} label="Menunggu konfirmasi" nilai={String(angka.menungguKonfirmasi)} ket="bukti bayar" delta={angka.menungguKonfirmasi > 0 ? { teks: "Perlu dicek", arah: "netral" } : undefined} href="/admin/transaksi?tab=menunggu" />
           <KartuAngka ikon={TrendingUp} lebar label="Omzet bersih" nilai={formatRupiah(angka.omzetBersih)} delta={deltaOmzet} spark={d.tren.map((t) => Math.max(t.bersih, 0))} ket={`${bulan} · vs bulan lalu`} href="/admin/transaksi?tab=pembelian&status=semua" />
@@ -181,7 +181,7 @@ export default async function Page() {
                         <span className="flex min-w-0 items-center gap-3"><Avatar nama={b.nama} /><span className="min-w-0"><span className="block truncate text-[15px] font-semibold">{b.nama}</span><span className="block text-[12px] lg:hidden" style={redup}>{b.ular?.nama} · {JENIS[b.tipe]}</span><span className="hidden text-[12px] lg:block" style={redup}>{tgl(b.dibuat_pada)}</span></span></span>
                         <span className="hidden truncate text-[14px] lg:block">{b.ular?.nama ?? "Ular dihapus"}</span>
                         <span className="hidden text-[14px] lg:block">{JENIS[b.tipe]}</span>
-                        <span className="flex items-center justify-between lg:block"><span className={`${s.chip} ${chipStatus(b.status)}`}>{b.label}</span><span className="tabular text-[14px] font-semibold lg:hidden">{formatRupiah(b.nominal)}</span></span>
+                        <span className="order-first flex items-center justify-between lg:order-none lg:block"><span className={`${s.chip} ${chipStatus(b.status)}`}>{b.label}</span><span className="tabular text-[14px] font-semibold lg:hidden">{formatRupiah(b.nominal)}</span></span>
                         <span className="tabular hidden text-right text-[14px] font-semibold lg:block">{formatRupiah(b.nominal)}</span>
                       </Link>
                     </li>
@@ -198,7 +198,6 @@ export default async function Page() {
             <Donat total={jalurTotal} labelTotal="transaksi" bagian={[
               { label: "Order langsung", nilai: d.jalur.order, warna: "var(--d-s1)" }, { label: "Booking", nilai: d.jalur.booking, warna: "var(--d-s2)" }, { label: "PO", nilai: d.jalur.po, warna: "var(--d-s3)" },
             ]} />
-            <p className="mt-5 flex items-center gap-2 text-[13px]" style={redup}><PackageCheck size={15} aria-hidden /> {angka.terjual} ular terjual (Sold)</p>
           </Kartu>
           <Kartu judul="Transaksi per bulan" aksi={{ href: "/admin/transaksi?status=semua", teks: "Lihat semua" }} className="lg:col-span-2 lg:col-start-1 lg:row-start-4">
             <GrafikTransaksi data={d.transaksiBulanan} />

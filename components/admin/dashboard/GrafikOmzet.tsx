@@ -27,7 +27,7 @@ export function GrafikOmzet({ data }: { data: Titik[] }) {
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-24px)]" aria-hidden>
             {[0, 25, 50, 75, 100].map((f) => <i key={f} className="absolute inset-x-0 border-t border-dashed" style={{ top: `${f}%`, borderColor: "var(--d-trek)" }} />)}
           </div>
-          <ul className="relative flex h-[210px] items-stretch justify-between gap-1.5" role="list" aria-label="Omzet bersih per bulan" onPointerLeave={() => setTip(null)}>
+          <ul className="relative flex h-[210px] items-stretch justify-between gap-1.5" role="list" aria-label="Omzet bersih per bulan" onPointerLeave={() => { setTip(null); setAktif(data.length - 1); }}>
             {data.map((d, i) => {
               const tinggi = Math.max((d.bersih / atas) * 100, d.bersih > 0 ? 4 : 0), on = i === aktif;
               return (
