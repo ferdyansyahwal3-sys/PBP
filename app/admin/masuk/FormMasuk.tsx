@@ -25,7 +25,7 @@ export function FormMasuk() {
       {state?.error && (
         <p role="alert" className="flex items-center gap-2 text-[13px] text-bata"><AlertCircle size={16} aria-hidden /> {state.error}</p>
       )}
-      <button disabled={pending} className="tombol-tekan rounded-pil p-4 text-base font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>
+      <button disabled={pending} className="tombol-tekan rounded-pil p-4 text-base font-medium text-krem disabled:opacity-60" style={{ background: "linear-gradient(135deg,#B06A22 0%,#553714 100%)" }}>
         {pending ? "Memeriksa…" : "Masuk"}
       </button>
     </form>
