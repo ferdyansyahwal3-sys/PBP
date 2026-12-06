@@ -31,21 +31,22 @@ export function NavAdmin({ keluar, badge = {} }: { keluar: () => Promise<void>; 
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  const Badge = ({ n }: { n?: number }) => (n ? <span className="ml-auto rounded-pil border border-mocha-900 bg-krem px-2 text-[11px] font-semibold leading-5 text-mocha-900">{n}</span> : null);
+  const Badge = ({ n }: { n?: number }) => (n ? <span className="ml-auto rounded-pil bg-emas px-2 text-[11px] font-semibold leading-5 text-mocha-900">{n}</span> : null);
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-sand bg-putih-hangat p-5 lg:flex">
-        <Logo tinggi={30} className="mb-8 px-2" />
+      <aside className="fixed inset-y-0 left-0 hidden w-[248px] flex-col border-r border-[rgba(251,243,228,.1)] p-5 text-krem lg:flex" style={{ background: "linear-gradient(180deg,#3A2410 0%,#4A2E14 55%,#5A3A1B 100%)" }}>
+        <Logo tinggi={30} className="mb-8 px-2 [&_img]:brightness-0 [&_img]:invert" />
+        <p className="mb-2 px-4 text-[11px] font-medium uppercase tracking-[1.2px] text-[rgba(251,243,228,.5)]">Menu</p>
         <nav aria-label="Menu admin" className="flex flex-col gap-1">
           {MENU_ADMIN.map(({ href, label, ikon: Ikon }) => (
-            <Link key={href} href={href} aria-current={aktif(href) ? "page" : undefined} className={`${item} ${aktif(href) ? "text-krem" : "text-mocha-900"}`} style={aktif(href) ? { background: "var(--g-tombol)" } : undefined}>
+            <Link key={href} href={href} aria-current={aktif(href) ? "page" : undefined} className={`${item} transition-colors ${aktif(href) ? "font-medium text-krem" : "text-[rgba(251,243,228,.72)] hover:bg-[rgba(251,243,228,.07)]"}`} style={aktif(href) ? { background: "linear-gradient(135deg,rgba(251,243,228,.18),rgba(251,243,228,.08))", boxShadow: "inset 0 0 0 1px rgba(242,207,152,.3)" } : undefined}>
               <Ikon size={20} strokeWidth={1.6} aria-hidden /> {label} <Badge n={badge[href]} />
             </Link>
           ))}
         </nav>
         <div className="mt-auto flex flex-col gap-1">
-          <Link href="/" target="_blank" className={`${item} text-mocha-700`}><ExternalLink size={20} strokeWidth={1.6} aria-hidden /> Lihat toko</Link>
-          <form action={keluar}><button className={`${item} w-full text-mocha-700`}><LogOut size={20} strokeWidth={1.6} aria-hidden /> Keluar</button></form>
+          <Link href="/" target="_blank" className={`${item} text-[rgba(251,243,228,.72)] hover:bg-[rgba(251,243,228,.07)]`}><ExternalLink size={20} strokeWidth={1.6} aria-hidden /> Lihat toko</Link>
+          <form action={keluar}><button className={`${item} w-full text-[rgba(251,243,228,.72)] hover:bg-[rgba(251,243,228,.07)]`}><LogOut size={20} strokeWidth={1.6} aria-hidden /> Keluar</button></form>
         </div>
       </aside>
 

@@ -19,7 +19,7 @@ for (const [nm, w, h] of [["hp", 375, 760], ["desk", 1280, 860]]) {
   await p.fill('input[name=password]', process.env.MOCK_ADMIN_PASSWORD);
   await p.getByRole("button", { name: /^Masuk/ }).click(); await p.waitForURL(/\/admin\/ular/, { waitUntil: "commit" });
   await p.goto(`${BASE}/admin`); await p.waitForLoadState("networkidle");
-  cek(`${nm} dashboard judul`, await p.getByRole("heading", { name: "Dashboard", exact: true }).isVisible());
+  cek(`${nm} dashboard judul`, await p.getByRole("heading", { level: 1 }).isVisible());
   cek(`${nm} 4 kartu angka`, (await p.locator('section[aria-label="Angka utama"] a').count()) === 4);
   const sw = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   cek(`${nm} tanpa scroll horizontal`, sw <= 0, `selisih ${sw}`);

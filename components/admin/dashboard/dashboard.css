@@ -1,0 +1,48 @@
+/* Dashboard admin: latar gradasi caramel + kartu kaca cokelat (arahan Ferdy 2026-12-06: referensi dashboard gelap + gradasi foto Fore).
+   Token turunan dari palet PBP (mocha #553714, emas #F2CF98, krem #FBF3E4); aksen kecil: jingga karamel, hijau/merah lembut untuk delta. */
+.d-root {
+  --d-teks: #FBF3E4;
+  --d-redup: rgba(251, 243, 228, .66);
+  --d-garis: rgba(251, 243, 228, .16);
+  --d-emas: #F2CF98;
+  --d-jingga: #E9A25B;
+  --d-hijau: #A9D69A;
+  --d-merah: #F29B86;
+  color: var(--d-teks);
+  background:
+    radial-gradient(60% 46% at 100% 0%, rgba(246, 214, 160, .62) 0%, rgba(246, 214, 160, 0) 70%),
+    radial-gradient(55% 50% at 0% 100%, rgba(52, 30, 10, .78) 0%, rgba(52, 30, 10, 0) 72%),
+    linear-gradient(140deg, #4F3318 0%, #7E5830 42%, #B88B5A 78%, #D4AE80 100%);
+}
+.d-kaca {
+  background: linear-gradient(160deg, rgba(52, 31, 12, .66) 0%, rgba(52, 31, 12, .46) 100%);
+  border: 1px solid var(--d-garis);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px rgba(40, 22, 6, .22), inset 0 1px 0 rgba(251, 243, 228, .08);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+.d-kacaTautan { transition: border-color .2s ease-out, transform .2s var(--ease-out, ease-out); }
+.d-kacaTautan:hover { border-color: rgba(242, 207, 152, .55); }
+.d-kacaTautan:active { transform: scale(.985); }
+.d-banner {
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgba(246, 214, 160, .55) 0%, rgba(246, 214, 160, 0) 65%),
+    linear-gradient(120deg, rgba(52, 31, 12, .78) 0%, rgba(98, 66, 34, .62) 60%, rgba(168, 122, 72, .5) 100%);
+  border: 1px solid var(--d-garis);
+  border-radius: 28px;
+  box-shadow: 0 22px 48px rgba(40, 22, 6, .26);
+}
+.d-ikon { background: rgba(242, 207, 152, .16); border: 1px solid rgba(242, 207, 152, .28); color: var(--d-emas); }
+.d-krem { background: #FFFDF9; color: #553714; border-radius: 18px; }
+.d-krem .d-ikon { background: #F3E6CF; border-color: #E0D1BA; color: #553714; }
+.d-chip { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 18px; }
+.d-naik { background: rgba(169, 214, 154, .16); color: var(--d-hijau); }
+.d-turun { background: rgba(242, 155, 134, .16); color: var(--d-merah); }
+.d-netral { background: rgba(251, 243, 228, .12); color: var(--d-redup); }
+.d-jingga { background: rgba(233, 162, 91, .2); color: #F6C48B; }
+.d-tombolEmas { background: linear-gradient(135deg, #F6DDB0 0%, #E8B976 100%); color: #3B2610; }
+.d-tombolKaca { background: rgba(251, 243, 228, .1); border: 1px solid var(--d-garis); color: var(--d-teks); }
+.d-tombolKaca:hover { background: rgba(251, 243, 228, .18); }
+.d-baris:hover { background: rgba(251, 243, 228, .06); }
+@media (prefers-reduced-motion: reduce) { .d-kacaTautan { transition: none; } }
