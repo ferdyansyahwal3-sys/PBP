@@ -97,10 +97,9 @@ export default async function Page() {
         <header className={`${s.banner} relative isolate overflow-hidden p-6 lg:p-8`}>
           <Hiasan jenis="daun" sisi="kanan" className="!hidden lg:!block !right-24 !top-[-10px] !h-[300px] !w-[208px] !text-[var(--d-daun)] !opacity-[.22]" />
           <Hiasan jenis="ular" className="!hidden lg:!block !bottom-6 !right-8 !h-[110px] !w-[236px] !text-[var(--d-daun)] !opacity-[.24]" />
-          <Link href="/" target="_blank" aria-label="Lihat toko" title="Lihat toko" className={`${s.tombolKaca} tombol-tekan absolute right-16 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full lg:hidden`}><Store size={18} strokeWidth={1.6} aria-hidden /></Link>
           <TombolMode awal={mode} className="absolute right-4 top-4 z-10 lg:right-6 lg:top-6" />
           <p className="text-[13px]" style={redup}>{hari}</p>
-          <h1 className="mt-2 font-display text-[40px] font-semibold leading-[1.02] lg:text-[56px]">{sapa}.</h1>
+          <h1 className="mt-5 font-display text-[40px] font-semibold leading-[1.02] lg:mt-2 lg:text-[56px]">{sapa}.</h1>
           <p className="mt-3 max-w-[440px] text-[15px] lg:text-[16px]" style={{ color: "var(--d-redup)" }}>
             {jumlah > 0 ? <>Ada <b style={{ color: "var(--d-teks)" }}>{jumlah} hal</b> yang perlu tindakan hari ini.</> : <>Semua beres. Tidak ada yang menunggu tindakan.</>} Berikut ringkasan toko Presiden Ball Phyton.
           </p>
@@ -111,7 +110,7 @@ export default async function Page() {
           </div>
         </header>
         {/* HP: ular setengah badan mengintip dari balik kartu, di celah kiri antara hero dan omzet. */}
-        <div className="relative -my-2 h-0 lg:hidden" aria-hidden><Hiasan jenis="ular" className="!left-[-34px] !top-[-34px] !h-[70px] !w-[150px] !text-[var(--d-daun)] !opacity-[.6]" /></div>
+        <div className="relative -my-2 h-0 lg:hidden" aria-hidden><div className="absolute -left-5 top-[-34px] h-[70px] w-[66px] overflow-hidden"><Hiasan jenis="ular" className="!left-[-84px] !top-0 !h-[70px] !w-[150px] !text-[var(--d-daun)] !opacity-[.6]" /></div></div>
 
         <section aria-label="Angka utama" className="grid grid-cols-3 gap-3 lg:grid-cols-4 lg:gap-5">
           <KartuAngka ikon={Worm} label="Ular ready" nilai={String(angka.ularReady)} ket={`dari ${angka.ularTotal} ular`} href="/admin/ular" />
@@ -181,7 +180,7 @@ export default async function Page() {
                         <span className="flex min-w-0 items-center gap-3"><Avatar nama={b.nama} /><span className="min-w-0"><span className="block truncate text-[15px] font-semibold">{b.nama}</span><span className="block text-[12px] lg:hidden" style={redup}>{b.ular?.nama} · {JENIS[b.tipe]}</span><span className="hidden text-[12px] lg:block" style={redup}>{tgl(b.dibuat_pada)}</span></span></span>
                         <span className="hidden truncate text-[14px] lg:block">{b.ular?.nama ?? "Ular dihapus"}</span>
                         <span className="hidden text-[14px] lg:block">{JENIS[b.tipe]}</span>
-                        <span className="order-first flex items-center justify-between lg:order-none lg:block"><span className={`${s.chip} ${chipStatus(b.status)}`}>{b.label}</span><span className="tabular text-[14px] font-semibold lg:hidden">{formatRupiah(b.nominal)}</span></span>
+                        <span className="mt-2 flex items-center justify-between border-t pt-2.5 lg:mt-0 lg:block lg:border-0 lg:pt-0" style={{ borderColor: "var(--d-garis)" }}><span className={`${s.chip} ${chipStatus(b.status)}`}>{b.label}</span><span className="tabular text-[14px] font-semibold lg:hidden">{formatRupiah(b.nominal)}</span></span>
                         <span className="tabular hidden text-right text-[14px] font-semibold lg:block">{formatRupiah(b.nominal)}</span>
                       </Link>
                     </li>
