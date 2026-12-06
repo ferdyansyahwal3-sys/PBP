@@ -3,7 +3,9 @@ import { LatarHalaman } from "@/components/LatarHalaman";
 import type { PropsHiasan } from "@/components/Hiasan";
 import { keluar, requireAdmin } from "@/lib/auth";
 import { repoTransaksi } from "@/lib/repo/transaksi";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import "@/components/admin/dashboard/dashboard.css";
 
 /**
  * Latar admin (keputusan Ferdy 2026-12-06): daun + ular hanya di tepi, lebih tipis dari halaman pembeli (opasitas ±7% vs 13%).
@@ -13,7 +15,6 @@ const TIPIS = "!opacity-[.07]";
 const LATAR_ADMIN: PropsHiasan[] = [
   { jenis: "daun", sisi: "kanan", className: `${TIPIS} -right-10 top-2 h-[150px] w-[104px] lg:right-0 lg:top-6 lg:h-[240px] lg:w-[166px]` },
   { jenis: "daun", sisi: "kiri", className: `${TIPIS} -left-12 bottom-28 h-[130px] w-[90px] lg:bottom-6 lg:left-2 lg:h-[210px] lg:w-[146px]` },
-  { jenis: "ular", className: `${TIPIS} -right-2 bottom-6 h-[52px] w-[110px] lg:right-0 lg:h-[100px] lg:w-[214px]` },
 ];
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
@@ -24,14 +25,15 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     redirect("/admin/masuk");
   }
   const tab = await repoTransaksi.hitungTab();
+  const mode = (await cookies()).get("pbp_adm_mode")?.value === "terang" ? "terang" : "gelap";
   return (
-    <>
+    <div data-adm-mode={mode}>
       <NavAdmin keluar={keluarAksi} badge={{ "/admin/transaksi": tab.menunggu }} />
       <main className="lg:ml-[248px]">
         <LatarHalaman susunan={LATAR_ADMIN}>
           <div className="min-h-screen px-5 pb-[120px] pt-8 lg:px-10 lg:pb-12">{children}</div>
         </LatarHalaman>
       </main>
-    </>
+    </div>
   );
 }

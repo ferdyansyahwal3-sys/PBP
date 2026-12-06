@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowRight, CalendarClock, CheckCircle2, Clock, PackageCheck, Plus, ReceiptText, RotateCcw, Store, TrendingUp, Wallet, Worm } from "lucide-react";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { Hiasan } from "@/components/Hiasan";
 import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
@@ -7,6 +8,7 @@ import { Donat } from "@/components/admin/dashboard/Donat";
 import { GrafikOmzet } from "@/components/admin/dashboard/GrafikOmzet";
 import { GrafikTransaksi } from "@/components/admin/dashboard/GrafikTransaksi";
 import { KalenderBooking } from "@/components/admin/dashboard/KalenderBooking";
+import { TombolMode } from "@/components/admin/dashboard/TombolMode";
 import { KartuAngka, type Delta } from "@/components/admin/dashboard/KartuAngka";
 import { s } from "@/components/admin/dashboard/estetika";
 import { formatRupiah, linkWA } from "@/lib/format";
@@ -18,7 +20,7 @@ export const metadata: Metadata = { title: "Dashboard" };
 export const dynamic = "force-dynamic";
 
 const redup = { color: "var(--d-redup)" } as const;
-const tombolKrem = "tombol-tekan inline-flex h-10 items-center justify-center rounded-pil border border-[#E0D1BA] bg-putih-hangat px-4 text-[14px] font-medium text-mocha-900";
+const tombolKrem = "d-tombolSub tombol-tekan inline-flex h-10 items-center justify-center rounded-pil px-4 text-[14px] font-medium";
 const JENIS = { order: "Order", booking: "Booking", po: "PO" } as const;
 
 function chipStatus(st: BarisTransaksi["status"]) {
@@ -38,22 +40,22 @@ const tgl = (iso: string) => new Intl.DateTimeFormat("id-ID", { day: "numeric", 
 function Avatar({ nama }: { nama: string }) {
   return <span className={`${s.ikon} flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[14px] font-semibold`} aria-hidden>{nama.trim().charAt(0).toUpperCase() || "?"}</span>;
 }
-function Kartu({ judul, aksi, children, className = "" }: { judul: string; aksi?: { href: string; teks: string }; children: React.ReactNode; className?: string }) {
+function Kartu({ judul, sub, aksi, children, className = "" }: { judul: string; sub?: string; aksi?: { href: string; teks: string }; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`${s.kaca} flex flex-col p-4 lg:p-5 ${className}`}>
-      <header className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="font-display text-[24px] font-semibold leading-tight">{judul}</h2>
-        {aksi && <Link href={aksi.href} className="flex shrink-0 items-center gap-1 text-[13px] hover:underline" style={redup}>{aksi.teks} <ArrowRight size={14} aria-hidden /></Link>}
+    <section className={`${s.kaca} flex flex-col p-5 ${className}`}>
+      <header className="mb-5 flex items-start justify-between gap-3">
+        <div className="min-w-0"><h2 className="font-display text-[24px] font-semibold leading-tight">{judul}</h2>{sub && <p className="mt-1 text-[13px]" style={redup}>{sub}</p>}</div>
+        {aksi && <Link href={aksi.href} className="mt-1.5 flex shrink-0 items-center gap-1 text-[13px] hover:underline" style={redup}>{aksi.teks} <ArrowRight size={14} aria-hidden /></Link>}
       </header>
-      <div className="flex-1">{children}</div>
+      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
     </section>
   );
 }
 function Sub({ ikon: Ikon, teks, n }: { ikon: typeof Clock; teks: string; n: number }) {
-  return <h3 className="mb-2 mt-4 flex items-center gap-2 text-[13px] font-semibold first:mt-0" style={redup}><Ikon size={15} strokeWidth={1.7} aria-hidden /> {teks} <span className={`${s.chip} ${s.netral}`}>{n}</span></h3>;
+  return <h3 className="mb-3 mt-6 flex items-center gap-2 text-[13px] font-semibold first:mt-0" style={redup}><Ikon size={15} strokeWidth={1.7} aria-hidden /> {teks} <span className={`${s.chip} ${s.netral}`}>{n}</span></h3>;
 }
 const Tindakan = ({ b, info, children }: { b: BarisTransaksi; info: string; children: React.ReactNode }) => (
-  <li className={`${s.krem} p-3.5`}>
+  <li className={`${s.sub} p-4`}>
     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
       <Link href={`/admin/transaksi/${b.id}`} className="flex min-w-0 items-center gap-3">
         <Avatar nama={b.nama} />
@@ -66,6 +68,7 @@ const Tindakan = ({ b, info, children }: { b: BarisTransaksi; info: string; chil
 
 export default async function Page() {
   const d = await ambilDashboard();
+  const mode = (await cookies()).get("pbp_adm_mode")?.value === "terang" ? "terang" : "gelap";
   const { menunggu, tahanan, h3, refund } = d.tindakan;
   const jumlah = menunggu.length + tahanan.length + h3.length + refund.length;
   const jam = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }).format(new Date()));
@@ -78,23 +81,28 @@ export default async function Page() {
     : angka.omzetBersih > 0 ? { teks: "Baru", arah: "naik" } : undefined;
   const stokTotal = d.stok.ready + d.stok.po + d.stok.dibooking + d.stok.diproses + d.stok.sold;
   const segmen = [
-    { label: "Ready", nilai: d.stok.ready, warna: "#F2CF98" }, { label: "PO", nilai: d.stok.po, warna: "#E9A25B" },
-    { label: "Dibooking", nilai: d.stok.dibooking, warna: "#C7AE98" }, { label: "Diproses", nilai: d.stok.diproses, warna: "#8E6D4E" }, { label: "Sold", nilai: d.stok.sold, warna: "#FBF3E4" },
+    { label: "Ready", nilai: d.stok.ready, warna: "var(--d-s1)" }, { label: "PO", nilai: d.stok.po, warna: "var(--d-s2)" },
+    { label: "Dibooking", nilai: d.stok.dibooking, warna: "var(--d-s3)" }, { label: "Diproses", nilai: d.stok.diproses, warna: "var(--d-s4)" }, { label: "Sold", nilai: d.stok.sold, warna: "var(--d-s5)" },
   ];
   const jalurTotal = d.jalur.order + d.jalur.booking + d.jalur.po;
 
   return (
     <div className={`${s.root} -mx-5 -mb-[120px] -mt-8 min-h-screen px-5 pb-[120px] pt-8 lg:-mx-10 lg:-mb-12 lg:px-10 lg:pb-12`}>
+      {/* Daun HP: di belakang kartu (kartu kaca tembus pandang), bukan di dalamnya. Ular tidak dipakai di HP. */}
+      <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[24%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.4]" />
+      <Hiasan jenis="daun" sisi="kiri" className="lg:!hidden !left-[-38px] !top-[52%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.4]" />
+      <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[80%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.4]" />
       <div className="mx-auto flex max-w-[1180px] flex-col gap-4 lg:gap-5">
-        <header className={`${s.banner} relative isolate overflow-hidden p-5 lg:p-8`}>
-          <Hiasan jenis="daun" sisi="kanan" className="!right-2 !top-[-10px] !h-[190px] !w-[132px] !text-krem !opacity-[.2] lg:!right-24 lg:!h-[300px] lg:!w-[208px]" />
-          <Hiasan jenis="ular" className="!bottom-3 !right-3 !h-[60px] !w-[128px] !text-krem !opacity-[.22] lg:!bottom-6 lg:!right-8 lg:!h-[110px] lg:!w-[236px]" />
+        <header className={`${s.banner} relative isolate overflow-hidden p-6 lg:p-8`}>
+          <Hiasan jenis="daun" sisi="kanan" className="!hidden lg:!block !right-24 !top-[-10px] !h-[300px] !w-[208px] !text-[var(--d-daun)] !opacity-[.22]" />
+          <Hiasan jenis="ular" className="!hidden lg:!block !bottom-6 !right-8 !h-[110px] !w-[236px] !text-[var(--d-daun)] !opacity-[.24]" />
+          <TombolMode awal={mode} className="absolute right-4 top-4 z-10 lg:right-6 lg:top-6" />
           <p className="text-[13px]" style={redup}>{hari}</p>
-          <h1 className="mt-1 font-display text-[40px] font-semibold leading-[1.02] lg:text-[56px]">{sapa}.</h1>
-          <p className="mt-2 max-w-[440px] text-[15px] lg:text-[16px]" style={{ color: "var(--d-redup)" }}>
-            {jumlah > 0 ? <>Ada <b className="text-krem">{jumlah} hal</b> yang perlu tindakan hari ini.</> : <>Semua beres. Tidak ada yang menunggu tindakan.</>} Berikut ringkasan toko Presiden Ball Phyton.
+          <h1 className="mt-2 font-display text-[40px] font-semibold leading-[1.02] lg:text-[56px]">{sapa}.</h1>
+          <p className="mt-3 max-w-[440px] text-[15px] lg:text-[16px]" style={{ color: "var(--d-redup)" }}>
+            {jumlah > 0 ? <>Ada <b style={{ color: "var(--d-teks)" }}>{jumlah} hal</b> yang perlu tindakan hari ini.</> : <>Semua beres. Tidak ada yang menunggu tindakan.</>} Berikut ringkasan toko Presiden Ball Phyton.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/admin/ular/baru" className={`${s.tombolEmas} tombol-tekan inline-flex h-10 items-center gap-2 rounded-pil px-4 text-[14px] lg:h-11 lg:px-5 lg:text-[15px] font-semibold`}><Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah ular</Link>
             <Link href="/admin/transaksi" className={`${s.tombolKaca} tombol-tekan inline-flex h-10 items-center gap-2 rounded-pil px-4 text-[14px] lg:h-11 lg:px-5 lg:text-[15px] font-medium`}><ReceiptText size={18} strokeWidth={1.6} aria-hidden /> Lihat transaksi</Link>
             <Link href="/" target="_blank" className={`${s.tombolKaca} tombol-tekan inline-flex h-10 items-center gap-2 rounded-pil px-4 text-[14px] lg:h-11 lg:px-5 lg:text-[15px] font-medium`}><Store size={18} strokeWidth={1.6} aria-hidden /> Lihat toko</Link>
@@ -109,7 +117,7 @@ export default async function Page() {
         </section>
 
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
-          <Kartu judul="Perlu tindakan" aksi={{ href: "/admin/transaksi", teks: "Semua transaksi" }} className="lg:col-start-3 lg:row-span-2 lg:row-start-1">
+          <Kartu judul="Perlu tindakan" aksi={{ href: "/admin/transaksi", teks: "Semua transaksi" }} className="lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:[contain:size]">
             {jumlah === 0 ? (
               <div className="flex flex-col items-center gap-2 px-2 py-10 text-center">
                 <CheckCircle2 size={34} strokeWidth={1.4} style={{ color: "var(--d-emas)" }} aria-hidden />
@@ -117,36 +125,36 @@ export default async function Page() {
                 <p className="text-[14px]" style={redup}>Tidak ada bukti yang menunggu, booking jatuh tempo, atau refund tertunda.</p>
               </div>
             ) : (
-              <div>
+              <div className="d-gulir -mr-2 min-h-0 flex-1 overflow-y-auto pr-2">
                 {menunggu.length > 0 && <>
                   <Sub ikon={Wallet} teks="Bukti menunggu konfirmasi" n={menunggu.length} />
-                  <ul className="flex flex-col gap-2.5">
+                  <ul className="flex flex-col gap-3">
                     {menunggu.map((b) => (
-                      <li key={b.id} className={`${s.krem} p-3.5`}>
+                      <li key={b.id} className={`${s.sub} p-4`}>
                         <Link href={`/admin/transaksi/${b.id}`} className="flex items-center justify-between gap-3">
                           <span className="flex min-w-0 items-center gap-3"><Avatar nama={b.nama} /><span className="min-w-0"><span className="block truncate text-[15px] font-semibold">{b.nama}</span><span className="block truncate text-[13px] text-mocha-700">{b.ular?.nama} · {JENIS[b.tipe]}</span></span></span>
                           <span className="tabular shrink-0 text-[14px] font-semibold">{formatRupiah(b.bukti?.nominal ?? b.nominal)}</span>
                         </Link>
-                        {b.bukti && <div className="mt-3 border-t border-sand pt-3"><AksiBukti paymentId={b.bukti.paymentId} jenis={b.bukti.jenis} nominal={b.bukti.nominal} path={b.bukti.path} rekening={b.bukti.rekening} ringkas /></div>}
+                        {b.bukti && <div className="mt-4 border-t border-sand pt-4"><AksiBukti paymentId={b.bukti.paymentId} jenis={b.bukti.jenis} nominal={b.bukti.nominal} path={b.bukti.path} rekening={b.bukti.rekening} ringkas /></div>}
                       </li>
                     ))}
                   </ul>
                 </>}
                 {tahanan.length > 0 && <>
                   <Sub ikon={Clock} teks="Tahanan hampir habis" n={tahanan.length} />
-                  <ul className="flex flex-col gap-2.5">{tahanan.map((b) => (
+                  <ul className="flex flex-col gap-3">{tahanan.map((b) => (
                     <Tindakan key={b.id} b={b} info={`sisa ${sisaWaktu(b.batasBayar)}`}><a target="_blank" rel="noreferrer" href={wa(b, "pengingat_bayar", b.dpNominal)} className={tombolKrem}>WA pengingat</a></Tindakan>
                   ))}</ul>
                 </>}
                 {h3.length > 0 && <>
                   <Sub ikon={CalendarClock} teks="Booking H-3" n={h3.length} />
-                  <ul className="flex flex-col gap-2.5">{h3.map((b) => (
+                  <ul className="flex flex-col gap-3">{h3.map((b) => (
                     <Tindakan key={b.id} b={b} info={`sisa ${b.sisaHari} hari`}><a target="_blank" rel="noreferrer" href={wa(b, "pengingat_h3")} className={tombolKrem}>WA pengingat</a></Tindakan>
                   ))}</ul>
                 </>}
                 {refund.length > 0 && <>
                   <Sub ikon={RotateCcw} teks="Refund belum ditandai" n={refund.length} />
-                  <ul className="flex flex-col gap-2.5">{refund.map((b) => (
+                  <ul className="flex flex-col gap-3">{refund.map((b) => (
                     <Tindakan key={b.id} b={b} info={formatRupiah(b.dibayar)}><Link href={`/admin/transaksi/${b.id}`} className={tombolKrem}>Buka detail</Link></Tindakan>
                   ))}</ul>
                 </>}
@@ -154,8 +162,7 @@ export default async function Page() {
             )}
           </Kartu>
 
-          <Kartu judul="Omzet bersih" aksi={{ href: "/admin/transaksi?tab=pembelian&status=semua", teks: "Lihat transaksi" }} className="lg:col-span-2 lg:col-start-1 lg:row-start-1">
-            <p className="-mt-2 mb-4 text-[13px]" style={redup}>6 bulan terakhir · kotor dikurangi ongkir aktual</p>
+          <Kartu judul="Omzet bersih" sub="6 bulan terakhir · kotor dikurangi ongkir aktual" aksi={{ href: "/admin/transaksi?tab=pembelian&status=semua", teks: "Lihat transaksi" }} className="lg:col-span-2 lg:col-start-1 lg:row-start-1">
             <GrafikOmzet data={d.tren} />
           </Kartu>
 
@@ -185,14 +192,14 @@ export default async function Page() {
           </Kartu>
           <Kartu judul="Jalur penjualan" aksi={{ href: "/admin/transaksi", teks: "Detail" }} className="lg:col-start-2 lg:row-start-3">
             <Donat total={jalurTotal} labelTotal="transaksi" bagian={[
-              { label: "Order langsung", nilai: d.jalur.order, warna: "#F2CF98" }, { label: "Booking", nilai: d.jalur.booking, warna: "#E9A25B" }, { label: "PO", nilai: d.jalur.po, warna: "#C7AE98" },
+              { label: "Order langsung", nilai: d.jalur.order, warna: "var(--d-s1)" }, { label: "Booking", nilai: d.jalur.booking, warna: "var(--d-s2)" }, { label: "PO", nilai: d.jalur.po, warna: "var(--d-s3)" },
             ]} />
-            <p className="mt-4 flex items-center gap-2 text-[13px]" style={redup}><PackageCheck size={15} aria-hidden /> {angka.terjual} ular terjual (Sold)</p>
+            <p className="mt-5 flex items-center gap-2 text-[13px]" style={redup}><PackageCheck size={15} aria-hidden /> {angka.terjual} ular terjual (Sold)</p>
           </Kartu>
           <Kartu judul="Transaksi per bulan" aksi={{ href: "/admin/transaksi?status=semua", teks: "Lihat semua" }} className="lg:col-span-2 lg:col-start-1 lg:row-start-4">
             <GrafikTransaksi data={d.transaksiBulanan} />
           </Kartu>
-          <Kartu judul="Kalender" className="lg:col-start-3 lg:row-span-2 lg:row-start-3">
+          <Kartu judul="Kalender" className="lg:col-start-3 lg:row-span-2 lg:row-start-3 lg:[contain:size]">
             <KalenderBooking peristiwa={d.kalender} sekarang={new Date().getTime()} />
           </Kartu>
         </div>

@@ -24,7 +24,7 @@ export function GrafikOmzet({ data }: { data: Titik[] }) {
         </div>
         <div className="relative min-w-0 flex-1">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-24px)]" aria-hidden>
-            {[0, 25, 50, 75, 100].map((f) => <i key={f} className="absolute inset-x-0 border-t border-dashed" style={{ top: `${f}%`, borderColor: "rgba(255,240,220,.09)" }} />)}
+            {[0, 25, 50, 75, 100].map((f) => <i key={f} className="absolute inset-x-0 border-t border-dashed" style={{ top: `${f}%`, borderColor: "var(--d-trek)" }} />)}
           </div>
           <ul className="relative flex h-[210px] items-stretch justify-between gap-1.5" role="list" aria-label="Omzet bersih per bulan">
             {data.map((d, i) => {
@@ -33,20 +33,22 @@ export function GrafikOmzet({ data }: { data: Titik[] }) {
                 <li key={d.label + i} className="flex flex-1 flex-col items-center" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
                   <div className="relative flex w-full flex-1 items-end justify-center">
                     {on && (
-                      <span className="absolute z-10 whitespace-nowrap rounded-[10px] bg-krem px-2 py-1 text-[11.5px] font-semibold text-mocha-900 shadow-lg" style={{ bottom: `calc(${tinggi}% + 10px)` }}>
-                        {formatRupiah(d.bersih)}
+                      <span className="d-tip absolute z-10 w-max rounded-[10px] px-2.5 py-1.5 text-[11.5px] leading-snug" style={{ bottom: `calc(${tinggi}% + 10px)`, ...(i === 0 ? { left: 0 } : i === data.length - 1 ? { right: 0 } : {}) }} role="status">
+                        <b className="block">{d.label}</b>
+                        <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: "#E08A40" }} aria-hidden />Bersih {formatRupiah(d.bersih)}</span>
+                        <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: "var(--d-batang)", outline: "1px solid currentColor" }} aria-hidden />Kotor {formatRupiah(d.kotor)}</span>
                       </span>
                     )}
-                    <span className="block w-[min(34px,70%)] rounded-full transition-[background] duration-200" style={{ height: `${tinggi || 2}%`, minHeight: 6, background: on ? "linear-gradient(180deg,#F8C690 0%,#E08A40 100%)" : "rgba(255,240,220,.16)", boxShadow: on ? "0 0 18px rgba(240,154,77,.55)" : undefined }} />
+                    <span className="block w-[min(34px,70%)] rounded-full transition-[background] duration-200" style={{ height: `${tinggi || 2}%`, minHeight: 6, background: on ? "linear-gradient(180deg,#F8C690 0%,#E08A40 100%)" : "var(--d-batang)", boxShadow: on ? "0 0 18px rgba(240,154,77,.55)" : undefined }} />
                   </div>
-                  <span className={`mt-2 h-[22px] px-2 text-[12px] leading-[22px] ${on ? "rounded-full bg-krem font-semibold text-mocha-900" : ""}`} style={on ? undefined : { color: "var(--d-redup)" }}>{d.label}</span>
+                  <span className={`mt-2 h-[22px] px-2 text-[12px] leading-[22px] ${on ? "d-tip rounded-full font-semibold" : ""}`} style={on ? undefined : { color: "var(--d-redup)" }}>{d.label}</span>
                 </li>
               );
             })}
           </ul>
         </div>
       </div>
-      {kosong ? <p className="mt-3 text-[13px]" style={{ color: "var(--d-redup)" }}>Belum ada penjualan lunas dalam 6 bulan terakhir.</p> : <p className="mt-3 text-[12.5px]" style={{ color: "var(--d-redup)" }}>Kotor {formatRupiah(data[aktif].kotor)} · {data[aktif].label}</p>}
+      {kosong ? <p className="mt-4 text-[13px]" style={{ color: "var(--d-redup)" }}>Belum ada penjualan lunas dalam 6 bulan terakhir.</p> : <p className="mt-4 text-[12.5px]" style={{ color: "var(--d-redup)" }}>Arahkan kursor ke batang untuk melihat nominal bersih dan kotor.</p>}
     </div>
   );
 }
