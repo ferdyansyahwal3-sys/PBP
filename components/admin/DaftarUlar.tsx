@@ -122,7 +122,7 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
                 <div className="flex items-center gap-2"><PilStatus status={u.status} solid /></div>
                 <label className="flex items-center gap-2 text-[13px] text-mocha-700">
                   <button type="button" role="switch" aria-checked={u.tampil} aria-label={`Tampilkan ${u.nama} di katalog`} onClick={() => ubahTampil(u)} className={`relative h-6 w-11 shrink-0 rounded-pil border transition-colors duration-150 ${u.tampil ? "border-mocha-900 bg-mocha-900" : "border-sand bg-linen"}`}>
-                    <span className={`absolute top-0.5 h-4 w-4 rounded-full transition-transform duration-150 ${u.tampil ? "translate-x-[22px] bg-krem" : "translate-x-0.5 bg-mocha-700"}`} />
+                    <span className={`absolute left-0 top-0.5 h-4 w-4 rounded-full transition-transform duration-150 ${u.tampil ? "translate-x-[22px] bg-krem" : "translate-x-0.5 bg-mocha-700"}`} />
                   </button>
                   {u.tampil ? "Tampil" : "Disembunyikan"}
                 </label>

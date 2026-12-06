@@ -10,3 +10,10 @@
 - Data pembelian pakai NAMA pembeli, bukan kode (Perlu tindakan, Transaksi terbaru). Halaman `/admin/transaksi` belum diubah (area D2).
 - HP: kartu omzet penuh di atas, 3 KPI ringkas sebaris, tombol sekunder banner hanya ikon.
 - Terbuka: login redirect ke `/admin`, restyle gelap untuk halaman admin lain, Lainnya/sidebar ikon saja.
+
+## Putaran 3 (acc Ferdy 2026-12-06)
+- Mode gelap/terang lewat cookie `pbp_adm_mode` + atribut `data-adm-mode` di layout panel; berlaku juga di Ular, Transaksi, Pengaturan lewat pemetaan token warna di `.adm-isi` (dashboard.css). Halaman login admin tetap terang.
+- Login admin kini diarahkan ke `/admin` (`app/admin/masuk/aksi.ts`, berkas kelompok H, perubahan satu baris).
+- Daftar `/admin/transaksi` menampilkan nama pembeli, bukan kode (kode tetap bisa dicari). Halaman detail tidak disentuh (D2).
+- Perbaikan kecil: knob toggle Tampil di DaftarUlar (`left-0`).
+- Saat gabung dengan B2+D2: ikut cek `FormPengaturan.tsx`/`pengaturan/page.tsx` (prop `tabLain`) dan `transaksi/page.tsx` (baris nama).

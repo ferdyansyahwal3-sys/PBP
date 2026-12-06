@@ -73,9 +73,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             <li key={b.id} className="rounded-[18px] border border-sand bg-putih-hangat p-4 lg:rounded-[22px]">
               <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
                 <div className="min-w-0">
-                  <Link href={`/admin/transaksi/${b.id}`} className="tabular text-[15px] font-semibold tracking-[.5px]">{b.kode}</Link>
+                  <Link href={`/admin/transaksi/${b.id}`} className="text-[15px] font-semibold">{b.nama}</Link>
                   <p className="font-display text-xl font-semibold leading-tight">{b.ular?.nama ?? "Ular dihapus"}</p>
-                  <p className="text-sm text-mocha-700">{b.nama} · {b.hp} · {b.tipe === "order" ? "Order" : b.tipe === "po" ? "PO" : "Booking"}</p>
+                  <p className="text-sm text-mocha-700">{b.hp} · {b.tipe === "order" ? "Order" : b.tipe === "po" ? "PO" : "Booking"}</p>
                 </div>
                 <div className="flex flex-col items-start gap-1.5 lg:items-end">
                   <PilOrder status={b.status} label={b.label} />

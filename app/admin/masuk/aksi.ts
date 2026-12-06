@@ -8,5 +8,5 @@ export async function masukAksi(_: { error?: string; email?: string } | undefine
   if (!email || !password) return { error: "Isi email dan password", email };
   const h = await masuk(email, password);
   if (!h.ok) return { error: h.error, email };
-  redirect("/admin/ular");
+  redirect("/admin");
 }

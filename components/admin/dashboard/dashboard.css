@@ -48,17 +48,17 @@
 [data-adm-mode="terang"] .d-sidebar { backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); }
 [data-adm-mode="gelap"] .d-logo img { filter: brightness(0) invert(1); }
 
-.d-root {
+.d-root, .adm-latar {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   color: var(--d-teks);
   background:
     radial-gradient(46% 38% at 100% 0%, rgba(240, 154, 77, .26) 0%, rgba(240, 154, 77, 0) 70%),
     radial-gradient(50% 40% at 0% 100%, rgba(150, 92, 38, .2) 0%, rgba(150, 92, 38, 0) 72%),
     linear-gradient(165deg, #1A130C 0%, #1E150D 50%, #130D08 100%);
 }
-[data-adm-mode="terang"] .d-root {
+[data-adm-mode="terang"] .d-root, [data-adm-mode="terang"] .adm-latar {
   background:
     radial-gradient(60% 46% at 12% 0%, #F8DDB0 0%, rgba(248, 221, 176, 0) 70%),
     radial-gradient(52% 44% at 100% 34%, #EBAE68 0%, rgba(235, 174, 104, 0) 70%),
@@ -66,11 +66,11 @@
     linear-gradient(160deg, #EDC48B 0%, #DBA667 52%, #BC803F 100%);
 }
 /* Dua bola cahaya yang bergerak pelan supaya latar terasa hidup. */
-.d-root::before, .d-root::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); pointer-events: none; }
-.d-root::before { width: 420px; height: 420px; left: -120px; top: 28%; background: rgba(240, 154, 77, .16); animation: d-hanyut 22s ease-in-out infinite alternate; }
-.d-root::after { width: 480px; height: 480px; right: -160px; top: 62%; background: rgba(150, 92, 38, .22); animation: d-hanyut 28s ease-in-out infinite alternate-reverse; }
-[data-adm-mode="terang"] .d-root::before { background: rgba(255, 244, 214, .6); }
-[data-adm-mode="terang"] .d-root::after { background: rgba(255, 190, 110, .45); }
+.d-root::before, .d-root::after, .adm-latar::before, .adm-latar::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+.d-root::before, .adm-latar::before { width: 420px; height: 420px; left: -120px; top: 28%; background: rgba(240, 154, 77, .16); animation: d-hanyut 22s ease-in-out infinite alternate; }
+.d-root::after, .adm-latar::after { width: 480px; height: 480px; right: -160px; top: 62%; background: rgba(150, 92, 38, .22); animation: d-hanyut 28s ease-in-out infinite alternate-reverse; }
+[data-adm-mode="terang"] .d-root::before, [data-adm-mode="terang"] .adm-latar::before { background: rgba(255, 244, 214, .6); }
+[data-adm-mode="terang"] .d-root::after, [data-adm-mode="terang"] .adm-latar::after { background: rgba(255, 190, 110, .45); }
 @keyframes d-hanyut { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(60px, -50px, 0) scale(1.15); } }
 
 .d-kaca {
@@ -136,4 +136,24 @@
 .d-baris:hover { background: var(--d-hover); }
 .d-tip { background: var(--d-tip-bg); color: var(--d-tip-teks); box-shadow: 0 10px 28px rgba(0, 0, 0, .28); }
 .d-gulir { scrollbar-width: thin; scrollbar-color: var(--d-batang) transparent; }
-@media (prefers-reduced-motion: reduce) { .d-kacaTautan { transition: none; } .d-root::before, .d-root::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .d-kacaTautan { transition: none; } .d-root::before, .d-root::after, .adm-latar::before, .adm-latar::after { animation: none; } }
+
+/* Halaman admin lain (Ular, Transaksi, Pengaturan) memakai token palet yang sama; di sini token itu dipetakan ke mode aktif. */
+.adm-isi :is(input, select, textarea) { color: var(--color-mocha-900); }
+[data-adm-mode="gelap"] .adm-isi {
+  color-scheme: dark;
+  color: #FBF3E4;
+  --color-mocha-900: #FBF3E4; --color-mocha-800: #EADDC7; --color-mocha-700: #CDBFA8; --color-mocha-500: #B59A7C;
+  --color-taupe: #9F8A70; --color-placeholder: #8F7A63; --color-teks-langkah: #D9CBB4; --color-teks-langkah-2: #EADDC7;
+  --color-sand: rgba(255, 240, 220, .16); --color-linen: rgba(255, 240, 220, .07);
+  --color-putih-hangat: #241A11; --color-krem: #2A1808;
+  --color-bata: #F29B86; --color-zaitun: #A9D69A; --color-karamel: #F0B36B; --color-sold: #B7A58C;
+  --g-tombol: linear-gradient(135deg, #F6BE82 0%, #E08A40 100%);
+}
+[data-adm-mode="terang"] .adm-isi {
+  color: #3A2410;
+  --color-mocha-900: #3A2410;
+  --color-sand: rgba(110, 62, 12, .2); --color-linen: rgba(255, 255, 255, .42);
+  --color-putih-hangat: rgba(255, 255, 255, .62); --color-krem: rgba(255, 248, 235, .85);
+}
+[data-adm-mode="terang"] .adm-isi [class*="bg-putih-hangat"], [data-adm-mode="terang"] .adm-isi [class*="bg-linen"] { backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); }
