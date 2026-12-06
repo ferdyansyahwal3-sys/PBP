@@ -9,20 +9,20 @@ export function KartuAngka({ label, nilai, ket, href, ikon: Ikon, delta, spark, 
   label: string; nilai: string; ket?: string; href: string; ikon: LucideIcon; delta?: Delta; spark?: number[]; batang?: number; lebar?: boolean;
 }) {
   return (
-    <Link href={href} className={`${s.kaca} ${s.kacaTautan} group flex min-h-[148px] flex-col justify-between p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emas lg:p-5 ${lebar ? "col-span-2 lg:col-span-1" : ""}`}>
+    <Link href={href} className={`${s.kaca} ${s.kacaTautan} group flex min-h-[112px] flex-col justify-between p-3 lg:min-h-[148px] lg:p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emas ${lebar ? "order-first col-span-3 min-h-[132px] p-4 lg:order-last lg:col-span-1" : ""}`}>
       <span className="flex items-start justify-between gap-2">
-        <span className={`${s.ikon} flex h-10 w-10 items-center justify-center rounded-[14px]`}><Ikon size={19} strokeWidth={1.6} aria-hidden /></span>
+        <span className={`${s.ikon} flex h-9 w-9 items-center justify-center rounded-[12px] lg:h-10 lg:w-10 lg:rounded-[14px]`}><Ikon size={19} strokeWidth={1.6} aria-hidden /></span>
         {spark && <Spark data={spark} />}
         <span className="flex items-center gap-1.5">
-          {delta && <span className={`${s.chip} ${s[delta.arah]}`}>{delta.teks}</span>}
-          <ArrowUpRight size={16} strokeWidth={1.6} className="opacity-60 transition-opacity group-hover:opacity-100" aria-hidden />
+          {delta && <span className={`${s.chip} ${s[delta.arah]} ${lebar ? "" : "hidden lg:inline-flex"}`}>{delta.teks}</span>}
+          <ArrowUpRight size={16} strokeWidth={1.6} className="hidden opacity-60 lg:block transition-opacity group-hover:opacity-100" aria-hidden />
         </span>
       </span>
       <span className="flex items-end justify-between gap-3">
         <span className="min-w-0">
-          <span className="block text-[13px]" style={{ color: "var(--d-redup)" }}>{label}</span>
-          <span className={`block font-semibold leading-tight ${lebar ? "text-[28px] lg:text-[26px] xl:text-[28px]" : "text-[32px]"}`}>{nilai}</span>
-          {ket && <span className="mt-0.5 block text-[12.5px]" style={{ color: "var(--d-redup)" }}>{ket}</span>}
+          <span className="block text-[12px] leading-tight lg:text-[13px]" style={{ color: "var(--d-redup)" }}>{label}</span>
+          <span className={`block font-semibold leading-tight ${lebar ? "text-[30px] lg:text-[26px] xl:text-[28px]" : "text-[26px] lg:text-[32px]"}`}>{nilai}</span>
+          {ket && <span className={`mt-0.5 text-[12.5px] ${lebar ? "block" : "hidden lg:block"}`} style={{ color: "var(--d-redup)" }}>{ket}</span>}
           {batang !== undefined && <span className="mt-2 block h-1.5 w-full overflow-hidden rounded-full bg-[rgba(251,243,228,.14)]" aria-hidden><span className="block h-full rounded-full" style={{ width: `${Math.round(batang * 100)}%`, background: "var(--d-emas)" }} /></span>}
         </span>
       </span>

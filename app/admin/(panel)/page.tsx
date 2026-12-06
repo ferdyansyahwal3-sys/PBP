@@ -5,6 +5,7 @@ import { Hiasan } from "@/components/Hiasan";
 import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
 import { Donat } from "@/components/admin/dashboard/Donat";
 import { GrafikOmzet } from "@/components/admin/dashboard/GrafikOmzet";
+import { GrafikTransaksi } from "@/components/admin/dashboard/GrafikTransaksi";
 import { KalenderBooking } from "@/components/admin/dashboard/KalenderBooking";
 import { KartuAngka, type Delta } from "@/components/admin/dashboard/KartuAngka";
 import { s } from "@/components/admin/dashboard/estetika";
@@ -39,12 +40,12 @@ function Avatar({ nama }: { nama: string }) {
 }
 function Kartu({ judul, aksi, children, className = "" }: { judul: string; aksi?: { href: string; teks: string }; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`${s.kaca} p-4 lg:p-5 ${className}`}>
+    <section className={`${s.kaca} flex flex-col p-4 lg:p-5 ${className}`}>
       <header className="mb-4 flex items-center justify-between gap-3">
         <h2 className="font-display text-[24px] font-semibold leading-tight">{judul}</h2>
         {aksi && <Link href={aksi.href} className="flex shrink-0 items-center gap-1 text-[13px] hover:underline" style={redup}>{aksi.teks} <ArrowRight size={14} aria-hidden /></Link>}
       </header>
-      {children}
+      <div className="flex-1">{children}</div>
     </section>
   );
 }
@@ -100,7 +101,7 @@ export default async function Page() {
           </div>
         </header>
 
-        <section aria-label="Angka utama" className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+        <section aria-label="Angka utama" className="grid grid-cols-3 gap-3 lg:grid-cols-4 lg:gap-5">
           <KartuAngka ikon={Worm} label="Ular ready" nilai={String(angka.ularReady)} ket={`dari ${angka.ularTotal} ular`} batang={angka.ularTotal ? angka.ularReady / angka.ularTotal : 0} href="/admin/ular" />
           <KartuAngka ikon={CalendarClock} label="Booking aktif" nilai={String(angka.bookingAktif)} ket={h3.length ? `${h3.length} hampir jatuh tempo` : "masa booking berjalan"} href="/admin/transaksi?tab=booking" />
           <KartuAngka ikon={Wallet} label="Menunggu konfirmasi" nilai={String(angka.menungguKonfirmasi)} ket="bukti bayar" delta={angka.menungguKonfirmasi > 0 ? { teks: "Perlu dicek", arah: "netral" } : undefined} href="/admin/transaksi?tab=menunggu" />
@@ -161,11 +162,11 @@ export default async function Page() {
           <Kartu judul="Transaksi terbaru" aksi={{ href: "/admin/transaksi?status=semua", teks: "Lihat semua" }} className="lg:col-span-2 lg:col-start-1 lg:row-start-2">
             {d.terbaru.length === 0 ? <p className="py-6 text-center text-[14px]" style={redup}>Belum ada transaksi.</p> : (
               <>
-                <div className="hidden grid-cols-[1.4fr_1.1fr_.7fr_1.3fr_1fr] gap-3 px-3 pb-2 text-[12px] lg:grid" style={redup}><span>Pembeli</span><span>Ular</span><span>Jenis</span><span>Status</span><span className="text-right">Total</span></div>
+                <div className="hidden grid-cols-[1.8fr_1.1fr_.6fr_1.2fr_1fr] gap-3 px-3 pb-2 text-[12px] lg:grid" style={redup}><span>Pembeli</span><span>Ular</span><span>Jenis</span><span>Status</span><span className="text-right">Total</span></div>
                 <ul className="flex flex-col">
                   {d.terbaru.slice(0, 5).map((b) => (
                     <li key={b.id} className={`${s.baris} rounded-[14px]`}>
-                      <Link href={`/admin/transaksi/${b.id}`} className="grid items-center gap-x-3 gap-y-1 px-3 py-3 lg:grid-cols-[1.4fr_1.1fr_.7fr_1.3fr_1fr]">
+                      <Link href={`/admin/transaksi/${b.id}`} className="grid items-center gap-x-3 gap-y-1 px-3 py-3 lg:grid-cols-[1.8fr_1.1fr_.6fr_1.2fr_1fr]">
                         <span className="flex min-w-0 items-center gap-3"><Avatar nama={b.nama} /><span className="min-w-0"><span className="block truncate text-[15px] font-semibold">{b.nama}</span><span className="block text-[12px] lg:hidden" style={redup}>{b.ular?.nama} · {JENIS[b.tipe]}</span><span className="hidden text-[12px] lg:block" style={redup}>{tgl(b.dibuat_pada)}</span></span></span>
                         <span className="hidden truncate text-[14px] lg:block">{b.ular?.nama ?? "Ular dihapus"}</span>
                         <span className="hidden text-[14px] lg:block">{JENIS[b.tipe]}</span>
@@ -188,7 +189,10 @@ export default async function Page() {
             ]} />
             <p className="mt-4 flex items-center gap-2 text-[13px]" style={redup}><PackageCheck size={15} aria-hidden /> {angka.terjual} ular terjual (Sold)</p>
           </Kartu>
-          <Kartu judul="Kalender" className="lg:col-start-3 lg:row-start-3">
+          <Kartu judul="Transaksi per bulan" aksi={{ href: "/admin/transaksi?status=semua", teks: "Lihat semua" }} className="lg:col-span-2 lg:col-start-1 lg:row-start-4">
+            <GrafikTransaksi data={d.transaksiBulanan} />
+          </Kartu>
+          <Kartu judul="Kalender" className="lg:col-start-3 lg:row-span-2 lg:row-start-3">
             <KalenderBooking peristiwa={d.kalender} sekarang={new Date().getTime()} />
           </Kartu>
         </div>

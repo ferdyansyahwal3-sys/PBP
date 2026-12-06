@@ -1,7 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { formatRupiah } from "@/lib/format";
-import { s } from "./estetika";
 
 type Titik = { label: string; kotor: number; bersih: number };
 
@@ -12,58 +11,42 @@ function skala(maks: number) {
 }
 const singkat = (n: number) => (n >= 1_000_000 ? `${+(n / 1_000_000).toFixed(1)} jt` : n >= 1_000 ? `${Math.round(n / 1_000)} rb` : String(n));
 
-/** Grafik area omzet bersih per bulan, dengan penunjuk (tooltip) yang mengikuti pointer. Bentuk di SVG, teks di HTML supaya tetap terbaca di HP. */
+/** Batang omzet bersih per bulan: batang bulat, bulan aktif berisi gradasi jingga karamel dan label nominal (gaya referensi dashboard gelap). */
 export function GrafikOmzet({ data }: { data: Titik[] }) {
   const [aktif, setAktif] = useState(data.length - 1);
-  const kotak = useRef<HTMLDivElement>(null);
   const atas = skala(Math.max(...data.map((d) => d.bersih), 0));
-  const W = 600, H = 200;
-  const x = (i: number) => (data.length === 1 ? W / 2 : (i / (data.length - 1)) * W);
-  const y = (v: number) => H - (Math.max(v, 0) / atas) * (H - 16) - 4;
-  const pts = data.map((d, i) => [x(i), y(d.bersih)] as const);
-  let garis = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 1; i < pts.length; i++) {
-    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2;
-    garis += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`;
-  }
-  const area = `${garis} L${W},${H} L0,${H} Z`;
-  const gerak = (e: React.PointerEvent) => {
-    const r = kotak.current!.getBoundingClientRect();
-    setAktif(Math.min(data.length - 1, Math.max(0, Math.round(((e.clientX - r.left) / r.width) * (data.length - 1)))));
-  };
-  const a = data[aktif], pa = (aktif / (data.length - 1)) * 100;
   const kosong = data.every((d) => d.bersih === 0);
-
   return (
     <div>
       <div className="flex gap-3">
-        <div className="flex h-[200px] flex-col justify-between pb-1 text-right text-[11.5px]" style={{ color: "var(--d-redup)" }} aria-hidden>
+        <div className="flex h-[210px] flex-col justify-between pb-6 text-right text-[11.5px]" style={{ color: "var(--d-redup)" }} aria-hidden>
           {[atas, atas * 0.75, atas * 0.5, atas * 0.25, 0].map((v) => <span key={v}>{singkat(v)}</span>)}
         </div>
-        <div className="min-w-0 flex-1">
-          <div ref={kotak} onPointerMove={gerak} onPointerLeave={() => setAktif(data.length - 1)} className="relative h-[200px] touch-pan-y" role="img" aria-label={`Omzet bersih ${data[0].label} sampai ${data[data.length - 1].label}`}>
-            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
-              <defs>
-                <linearGradient id="g-omzet" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#F2CF98" stopOpacity=".5" /><stop offset="1" stopColor="#F2CF98" stopOpacity="0" /></linearGradient>
-              </defs>
-              {[0, .25, .5, .75, 1].map((f) => <line key={f} x1="0" x2={W} y1={4 + f * (H - 8)} y2={4 + f * (H - 8)} stroke="rgba(251,243,228,.1)" strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />)}
-              <path d={area} fill="url(#g-omzet)" />
-              <path d={garis} fill="none" stroke="#F2CF98" strokeWidth="2.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-              <line x1={x(aktif)} x2={x(aktif)} y1="0" y2={H} stroke="rgba(251,243,228,.45)" vectorEffect="non-scaling-stroke" />
-            </svg>
-            <span className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#4F3318] bg-[#FBF3E4]" style={{ left: `${pa}%`, top: `${(pts[aktif][1] / H) * 100}%` }} />
-            <div className="pointer-events-none absolute z-10 min-w-[132px] rounded-[14px] border px-3 py-2 text-[12.5px] shadow-lg" style={{ left: `${pa}%`, top: `${(pts[aktif][1] / H) * 100}%`, transform: pa > 55 ? "translate(calc(-100% - 14px), -50%)" : "translate(-50%, calc(-100% - 12px))", background: "rgba(40,22,6,.92)", borderColor: "var(--d-garis)" }}>
-              <span className="block" style={{ color: "var(--d-redup)" }}>{a.label}</span>
-              <span className="block text-[15px] font-semibold">{formatRupiah(a.bersih)}</span>
-              <span className="block" style={{ color: "var(--d-redup)" }}>kotor {formatRupiah(a.kotor)}</span>
-            </div>
+        <div className="relative min-w-0 flex-1">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-24px)]" aria-hidden>
+            {[0, 25, 50, 75, 100].map((f) => <i key={f} className="absolute inset-x-0 border-t border-dashed" style={{ top: `${f}%`, borderColor: "rgba(255,240,220,.09)" }} />)}
           </div>
-          <div className="mt-2 flex justify-between text-[12px]" style={{ color: "var(--d-redup)" }}>
-            {data.map((d, i) => <span key={d.label + i} className={i === aktif ? `${s.tombolEmas} rounded-full px-2.5 py-0.5 font-semibold` : "px-2.5 py-0.5"}>{d.label}</span>)}
-          </div>
+          <ul className="relative flex h-[210px] items-stretch justify-between gap-1.5" role="list" aria-label="Omzet bersih per bulan">
+            {data.map((d, i) => {
+              const tinggi = Math.max((d.bersih / atas) * 100, d.bersih > 0 ? 4 : 0), on = i === aktif;
+              return (
+                <li key={d.label + i} className="flex flex-1 flex-col items-center" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
+                  <div className="relative flex w-full flex-1 items-end justify-center">
+                    {on && (
+                      <span className="absolute z-10 whitespace-nowrap rounded-[10px] bg-krem px-2 py-1 text-[11.5px] font-semibold text-mocha-900 shadow-lg" style={{ bottom: `calc(${tinggi}% + 10px)` }}>
+                        {formatRupiah(d.bersih)}
+                      </span>
+                    )}
+                    <span className="block w-[min(34px,70%)] rounded-full transition-[background] duration-200" style={{ height: `${tinggi || 2}%`, minHeight: 6, background: on ? "linear-gradient(180deg,#F8C690 0%,#E08A40 100%)" : "rgba(255,240,220,.16)", boxShadow: on ? "0 0 18px rgba(240,154,77,.55)" : undefined }} />
+                  </div>
+                  <span className={`mt-2 h-[22px] px-2 text-[12px] leading-[22px] ${on ? "rounded-full bg-krem font-semibold text-mocha-900" : ""}`} style={on ? undefined : { color: "var(--d-redup)" }}>{d.label}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
-      {kosong && <p className="mt-3 text-[13px]" style={{ color: "var(--d-redup)" }}>Belum ada penjualan lunas dalam 6 bulan terakhir.</p>}
+      {kosong ? <p className="mt-3 text-[13px]" style={{ color: "var(--d-redup)" }}>Belum ada penjualan lunas dalam 6 bulan terakhir.</p> : <p className="mt-3 text-[12.5px]" style={{ color: "var(--d-redup)" }}>Kotor {formatRupiah(data[aktif].kotor)} · {data[aktif].label}</p>}
     </div>
   );
 }

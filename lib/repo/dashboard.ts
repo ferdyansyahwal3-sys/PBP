@@ -1,5 +1,5 @@
 import "server-only";
-import { hitungOmzetBulan, type MasukanOmzet } from "../hitung/omzet";
+import { bulanWIB, hitungOmzetBulan, type MasukanOmzet } from "../hitung/omzet";
 import { penyimpan } from "./penyimpan";
 import { repoTransaksi } from "./transaksi";
 import type { BarisTransaksi } from "./transaksi-types";
@@ -11,6 +11,8 @@ export interface DataDashboard {
   angka: { ularReady: number; ularTotal: number; bookingAktif: number; menungguKonfirmasi: number; omzetBersih: number; omzetBulanLalu: number; terjual: number };
   /** 6 bulan terakhir, terlama dulu; elemen terakhir = bulan ini */
   tren: TitikOmzet[];
+  /** jumlah transaksi dibuat per bulan (6 bulan, terlama dulu) menurut jalur */
+  transaksiBulanan: { label: string; order: number; booking: number; po: number }[];
   stok: { ready: number; po: number; dibooking: number; diproses: number; sold: number };
   jalur: { order: number; booking: number; po: number };
   terbaru: BarisTransaksi[];
@@ -70,6 +72,7 @@ export async function ambilDashboard(): Promise<DataDashboard> {
   return {
     angka: { ularReady: kel("ready"), ularTotal: ular.length, bookingAktif: tab.booking, menungguKonfirmasi: tab.menunggu, omzetBersih: omzet.bersih, omzetBulanLalu: bulanLalu.bersih, terjual: kel("sold") },
     tren,
+    transaksiBulanan: tren.map((t) => { const di = orders.filter((o) => bulanWIB(o.dibuat_pada) === t.kunci); return { label: t.label, order: di.filter((o) => o.tipe === "order").length, booking: di.filter((o) => o.tipe === "booking").length, po: di.filter((o) => o.tipe === "po").length }; }),
     stok: { ready: kel("ready"), po: kel("po") + kel("po_dipesan"), dibooking: kel("dibooking"), diproses: kel("ditahan"), sold: kel("sold") },
     jalur: { order: hidup.filter((b) => b.tipe === "order").length, booking: hidup.filter((b) => b.tipe === "booking").length, po: hidup.filter((b) => b.tipe === "po").length },
     terbaru: semuaBaris.slice(0, 6),
