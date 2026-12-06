@@ -89,9 +89,9 @@ export default async function Page() {
   return (
     <div className={`${s.root} -mx-5 -mb-[120px] -mt-8 min-h-screen px-5 pb-[120px] pt-8 lg:-mx-10 lg:-mb-12 lg:px-10 lg:pb-12`}>
       {/* Daun HP: di belakang kartu (kartu kaca tembus pandang), bukan di dalamnya. Ular tidak dipakai di HP. */}
-      <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[24%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.4]" />
-      <Hiasan jenis="daun" sisi="kiri" className="lg:!hidden !left-[-38px] !top-[52%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.4]" />
-      <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[80%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.4]" />
+      <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[24%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
+      <Hiasan jenis="daun" sisi="kiri" className="lg:!hidden !left-[-38px] !top-[52%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
+      <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[80%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
       <div className="mx-auto flex max-w-[1180px] flex-col gap-4 lg:gap-5">
         <header className={`${s.banner} relative isolate overflow-hidden p-6 lg:p-8`}>
           <Hiasan jenis="daun" sisi="kanan" className="!hidden lg:!block !right-24 !top-[-10px] !h-[300px] !w-[208px] !text-[var(--d-daun)] !opacity-[.22]" />
