@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { TamanLogin } from "@/components/admin/TamanLogin";
 import { Logo } from "@/components/Logo";
 import { getAdmin } from "@/lib/auth";
+import { repo } from "@/lib/repo";
 import { FormMasuk } from "./FormMasuk";
 import "./masuk.css";
 
@@ -10,6 +11,15 @@ export const metadata: Metadata = { title: "Masuk" };
 
 export default async function Masuk() {
   if (await getAdmin()) redirect("/admin/ular");
+  // Hanya angka dari katalog publik (sudah terlihat semua pengunjung), bukan data pesanan.
+  const ular = await repo.listUlarPublik().catch(() => []);
+  const ready = ular.filter((u) => u.status.kode === "ready").length;
+  const po = ular.filter((u) => u.status.kode === "po" || u.status.kode === "po_dipesan").length;
+  const chip = [
+    { n: ready, t: "ular ready" },
+    { n: po, t: "ular PO" },
+    { n: ular.length, t: "tampil di katalog" },
+  ];
   return (
     <div className="ms">
       <div className="ms-latar" aria-hidden="true"><i /><i /><i /></div>
@@ -21,10 +31,7 @@ export default async function Masuk() {
         <div className="ms-skrim" />
         <div className="ms-mesh"><i /><i /><i /></div>
         <div className="ms-logo ms-logo-putih"><Logo tinggi={34} /></div>
-        <div className="ms-ruang">
-          <div className="ms-ob ms-chip"><span className="dot" />2 menunggu ACC</div>
-          <div className="ms-ob ms-chip2"><span className="dot" />Ular ditahan 24 jam</div>
-        </div>
+        <div className="ms-ruang" />
         <div className="ms-bawah">
           <span className="ms-pilbadge"><span className="dot" />Ruang kendali pengelola</span>
           <div className="ms-judul">
@@ -32,10 +39,10 @@ export default async function Masuk() {
             <span>Stok dan pesanan <em>terhitung sendiri.</em></span>
             <span>Kamu tinggal <em>ACC.</em></span>
           </div>
-          <div className="ms-langkah">
-            <div className="ms-lk"><b>1</b><span>Pembeli order dan bayar lewat satu link</span></div>
-            <div className="ms-lk"><b>2</b><span>Ular otomatis ditahan selama menunggu</span></div>
-            <div className="ms-lk"><b>3</b><span>Cek bukti bayar, lalu ACC</span></div>
+          <div className="ms-stat">
+            {chip.map((c) => (
+              <span key={c.t} className="ms-ob ms-chipstat"><span className="dot" /><b>{c.n}</b> {c.t}</span>
+            ))}
           </div>
         </div>
       </aside>
@@ -51,7 +58,6 @@ export default async function Masuk() {
           </div>
           <FormMasuk />
         </div>
-        <p className="ms-legal">Halaman ini hanya untuk admin Presiden Ball Phyton.</p>
       </main>
     </div>
   );
