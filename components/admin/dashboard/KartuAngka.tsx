@@ -9,7 +9,7 @@ export function KartuAngka({ label, nilai, ket, href, ikon: Ikon, delta, spark, 
   label: string; nilai: string; ket?: string; href: string; ikon: LucideIcon; delta?: Delta; spark?: number[]; batang?: number; lebar?: boolean;
 }) {
   return (
-    <Link href={href} className={`${s.kaca} ${s.kacaTautan} group flex min-h-[112px] flex-col justify-between p-3.5 lg:min-h-[148px] lg:p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emas ${lebar ? "order-first col-span-3 min-h-[132px] p-4 lg:order-last lg:col-span-1" : ""}`}>
+    <Link href={href} className={`${s.kaca} ${s.kacaTautan} group flex min-h-[136px] flex-col justify-between gap-4 p-3.5 lg:min-h-[148px] lg:gap-3 lg:p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emas ${lebar ? "order-first col-span-3 min-h-[140px] p-4 lg:order-last lg:col-span-1" : ""}`}>
       <span className="flex items-start justify-between gap-2">
         <span className={`${s.ikon} flex h-9 w-9 items-center justify-center rounded-[12px] lg:h-10 lg:w-10 lg:rounded-[14px]`}><Ikon size={19} strokeWidth={1.6} aria-hidden /></span>
         {spark && <Spark data={spark} />}
@@ -20,7 +20,7 @@ export function KartuAngka({ label, nilai, ket, href, ikon: Ikon, delta, spark, 
       </span>
       <span className="flex items-end justify-between gap-3">
         <span className="min-w-0">
-          <span className="block text-[12px] leading-tight lg:text-[13px]" style={{ color: "var(--d-redup)" }}>{label}</span>
+          <span className="mb-1 block text-[12px] leading-tight lg:text-[13px]" style={{ color: "var(--d-redup)" }}>{label}</span>
           <span className={`block font-semibold leading-tight ${lebar ? "text-[30px] lg:text-[26px] xl:text-[28px]" : "text-[26px] lg:text-[32px]"}`}>{nilai}</span>
           {ket && <span className={`mt-0.5 text-[12.5px] ${lebar ? "block" : "hidden lg:block"}`} style={{ color: "var(--d-redup)" }}>{ket}</span>}
           {batang !== undefined && <span className="mt-2 block h-1.5 w-full overflow-hidden rounded-full bg-[var(--d-trek)]" aria-hidden><span className="block h-full rounded-full" style={{ width: `${Math.round(batang * 100)}%`, background: "var(--d-emas)" }} /></span>}

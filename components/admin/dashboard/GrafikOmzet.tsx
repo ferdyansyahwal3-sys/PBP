@@ -14,6 +14,7 @@ const singkat = (n: number) => (n >= 1_000_000 ? `${+(n / 1_000_000).toFixed(1)}
 /** Batang omzet bersih per bulan: batang bulat, bulan aktif berisi gradasi jingga karamel dan label nominal (gaya referensi dashboard gelap). */
 export function GrafikOmzet({ data }: { data: Titik[] }) {
   const [aktif, setAktif] = useState(data.length - 1);
+  const [tip, setTip] = useState<number | null>(null);
   const atas = skala(Math.max(...data.map((d) => d.bersih), 0));
   const kosong = data.every((d) => d.bersih === 0);
   return (
@@ -26,13 +27,13 @@ export function GrafikOmzet({ data }: { data: Titik[] }) {
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[calc(100%-24px)]" aria-hidden>
             {[0, 25, 50, 75, 100].map((f) => <i key={f} className="absolute inset-x-0 border-t border-dashed" style={{ top: `${f}%`, borderColor: "var(--d-trek)" }} />)}
           </div>
-          <ul className="relative flex h-[210px] items-stretch justify-between gap-1.5" role="list" aria-label="Omzet bersih per bulan">
+          <ul className="relative flex h-[210px] items-stretch justify-between gap-1.5" role="list" aria-label="Omzet bersih per bulan" onPointerLeave={() => setTip(null)}>
             {data.map((d, i) => {
               const tinggi = Math.max((d.bersih / atas) * 100, d.bersih > 0 ? 4 : 0), on = i === aktif;
               return (
-                <li key={d.label + i} className="flex flex-1 flex-col items-center" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
+                <li key={d.label + i} className="flex flex-1 flex-col items-center" onPointerEnter={() => { setAktif(i); setTip(i); }} onClick={() => { setAktif(i); setTip(i); }}>
                   <div className="relative flex w-full flex-1 items-end justify-center">
-                    {on && (
+                    {tip === i && (
                       <span className="d-tip absolute z-10 w-max rounded-[10px] px-2.5 py-1.5 text-[11.5px] leading-snug" style={{ bottom: `calc(${tinggi}% + 10px)`, ...(i === 0 ? { left: 0 } : i === data.length - 1 ? { right: 0 } : {}) }} role="status">
                         <b className="block">{d.label}</b>
                         <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: "#E08A40" }} aria-hidden />Bersih {formatRupiah(d.bersih)}</span>

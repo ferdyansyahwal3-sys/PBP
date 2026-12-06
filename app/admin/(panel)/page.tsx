@@ -89,8 +89,10 @@ export default async function Page() {
   return (
     <div className={`${s.root} -mx-5 -mb-[120px] -mt-8 min-h-screen px-5 pb-[120px] pt-8 lg:-mx-10 lg:-mb-12 lg:px-10 lg:pb-12`}>
       {/* Daun HP: di belakang kartu (kartu kaca tembus pandang), bukan di dalamnya. Ular tidak dipakai di HP. */}
-      <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[24%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
-      <Hiasan jenis="daun" sisi="kiri" className="lg:!hidden !left-[-38px] !top-[52%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
+      <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-30px] !top-[1.5%] !h-[200px] !w-[140px] !text-[var(--d-daun)] !opacity-[.5]" />
+      <Hiasan jenis="daun" sisi="kiri" className="lg:!hidden !left-[-34px] !top-[9%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
+      <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[34%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
+      <Hiasan jenis="daun" sisi="kiri" className="lg:!hidden !left-[-38px] !top-[58%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
       <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[80%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />
       <div className="mx-auto flex max-w-[1180px] flex-col gap-4 lg:gap-5">
         <header className={`${s.banner} relative isolate overflow-hidden p-6 lg:p-8`}>
@@ -102,12 +104,14 @@ export default async function Page() {
           <p className="mt-3 max-w-[440px] text-[15px] lg:text-[16px]" style={{ color: "var(--d-redup)" }}>
             {jumlah > 0 ? <>Ada <b style={{ color: "var(--d-teks)" }}>{jumlah} hal</b> yang perlu tindakan hari ini.</> : <>Semua beres. Tidak ada yang menunggu tindakan.</>} Berikut ringkasan toko Presiden Ball Phyton.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/admin/ular/baru" className={`${s.tombolEmas} tombol-tekan inline-flex h-10 items-center gap-2 rounded-pil px-4 text-[14px] lg:h-11 lg:px-5 lg:text-[15px] font-semibold`}><Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah ular</Link>
-            <Link href="/admin/transaksi" className={`${s.tombolKaca} tombol-tekan inline-flex h-10 items-center gap-2 rounded-pil px-4 text-[14px] lg:h-11 lg:px-5 lg:text-[15px] font-medium`}><ReceiptText size={18} strokeWidth={1.6} aria-hidden /> Lihat transaksi</Link>
-            <Link href="/" target="_blank" className={`${s.tombolKaca} tombol-tekan inline-flex h-10 items-center gap-2 rounded-pil px-4 text-[14px] lg:h-11 lg:px-5 lg:text-[15px] font-medium`}><Store size={18} strokeWidth={1.6} aria-hidden /> Lihat toko</Link>
+          <div className="mt-6 grid grid-cols-2 gap-3 lg:flex lg:flex-wrap">
+            <Link href="/admin/ular/baru" className={`${s.tombolEmas} tombol-tekan col-span-2 inline-flex h-11 items-center justify-center gap-2 rounded-pil px-4 text-[14px] lg:col-span-1 lg:px-5 lg:text-[15px] font-semibold`}><Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah ular</Link>
+            <Link href="/admin/transaksi" className={`${s.tombolKaca} tombol-tekan inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-pil px-2 text-[13.5px] lg:gap-2 lg:px-5 lg:text-[15px] font-medium`}><ReceiptText size={18} strokeWidth={1.6} aria-hidden /> Lihat transaksi</Link>
+            <Link href="/" target="_blank" className={`${s.tombolKaca} tombol-tekan inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-pil px-2 text-[13.5px] lg:gap-2 lg:px-5 lg:text-[15px] font-medium`}><Store size={18} strokeWidth={1.6} aria-hidden /> Lihat toko</Link>
           </div>
         </header>
+        {/* HP: ular setengah badan mengintip dari balik kartu, di celah antara hero dan omzet. */}
+        <div className="relative -my-2 h-0 lg:hidden" aria-hidden><Hiasan jenis="ular" className="!right-[-26px] !top-[-34px] !h-[70px] !w-[150px] !text-[var(--d-daun)] !opacity-[.6]" /></div>
 
         <section aria-label="Angka utama" className="grid grid-cols-3 gap-3 lg:grid-cols-4 lg:gap-5">
           <KartuAngka ikon={Worm} label="Ular ready" nilai={String(angka.ularReady)} ket={`dari ${angka.ularTotal} ular`} batang={angka.ularTotal ? angka.ularReady / angka.ularTotal : 0} href="/admin/ular" />
