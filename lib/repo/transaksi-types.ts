@@ -58,7 +58,7 @@ export interface DetailAdmin {
   rincianTagihan: { harga: number; dp: number; sisaHarga: number; ongkir: number; biayaMakan: number; minggu: number; total: number; beratGram: number; tarif: number | null } | null;
 }
 
-export type TabTransaksi = "pembelian" | "menunggu" | "po" | "booking";
+export type TabTransaksi = "semua" | "pembelian" | "menunggu" | "po" | "booking";
 export type Hasil<T = object> = ({ ok: true } & T) | { ok: false; error: string; field?: string };
 
 export interface InputBuat {

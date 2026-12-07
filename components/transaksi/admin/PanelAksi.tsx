@@ -57,7 +57,7 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
             {a.selesai && <button type="button" disabled={proses} onClick={() => tindak(() => statusAksi(o.id, "selesai"), "Pesanan selesai")} className={`${tombolUtama} d-tombolEmas`}>Selesai</button>}
             {a.retur && <button type="button" onClick={() => setDlg("retur")} className={`${tombolOutline} d-tombolSub`}><Undo2 size={16} aria-hidden /> Retur / klaim garansi</button>}
             {a.kembaliKatalog && <button type="button" disabled={proses} onClick={() => tindak(() => statusAksi(o.id, "kembaliKatalog"), "Ular dikembalikan ke katalog")} className={`${tombolOutline} d-tombolSub`}>Kembalikan ke katalog</button>}
-            {a.batal && <button type="button" onClick={() => setDlg("batal")} className={tombolBahaya}>{d.status === "menunggu_pembayaran" || d.status === "menunggu_konfirmasi" ? "Batalkan tahanan" : "Batalkan transaksi"}</button>}
+            {a.batal && <button type="button" onClick={() => setDlg("batal")} className={tombolBahaya}>{d.status === "menunggu_pembayaran" || d.status === "menunggu_konfirmasi" ? "Batalkan pesanan" : "Batalkan transaksi"}</button>}
           </div>
           {o.no_resi && <p className="mt-4 text-[15px] text-mocha-700">{o.kurir} · resi <b className="text-mocha-900">{o.no_resi}</b>{o.ongkir_aktual != null && ` · ongkir aktual ${formatRupiah(o.ongkir_aktual)}`}</p>}
         </section>

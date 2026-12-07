@@ -10,13 +10,15 @@ import { templateWA } from "@/lib/hitung/wa";
 import { repoTransaksi } from "@/lib/repo/transaksi";
 import type { TabTransaksi } from "@/lib/repo/transaksi-types";
 
+import { KalenderFilter } from "@/components/transaksi/admin/KalenderFilter";
+
 import "@/components/transaksi/admin/d2.css";
 
 export const metadata: Metadata = { title: "Transaksi" };
 type SP = { tab?: string; status?: string; q?: string; dari?: string; sampai?: string };
 
 const TAB: { id: TabTransaksi; label: string }[] = [
-  { id: "pembelian", label: "Pembelian" }, { id: "menunggu", label: "Menunggu konfirmasi" }, { id: "po", label: "PO" }, { id: "booking", label: "Booking" },
+  { id: "semua", label: "Semua" }, { id: "pembelian", label: "Pembelian" }, { id: "menunggu", label: "Menunggu konfirmasi" }, { id: "po", label: "PO" }, { id: "booking", label: "Booking" },
 ];
 const STATUS = [["aktif", "Aktif"], ["selesai", "Selesai"], ["batal", "Batal"], ["kedaluwarsa", "Kedaluwarsa"], ["semua", "Semua"]] as const;
 const pil = "h-9 rounded-pil border border-sand bg-putih-hangat px-3 text-[13.5px]";
@@ -24,7 +26,7 @@ const pil = "h-9 rounded-pil border border-sand bg-putih-hangat px-3 text-[13.5p
 export default async function Page({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const tab = (TAB.find((t) => t.id === sp.tab)?.id ?? "menunggu") as TabTransaksi;
-  const status = (STATUS.find(([s]) => s === sp.status)?.[0] ?? (tab === "menunggu" ? "aktif" : "aktif")) as "aktif" | "selesai" | "batal" | "kedaluwarsa" | "semua";
+  const status = (STATUS.find(([s]) => s === sp.status)?.[0] ?? (tab === "semua" ? "semua" : "aktif")) as "aktif" | "selesai" | "batal" | "kedaluwarsa" | "semua";
   const [baris, badge] = await Promise.all([
     repoTransaksi.daftar(tab, { status, q: sp.q, dari: sp.dari, sampai: sp.sampai }),
     repoTransaksi.hitungTab(),
@@ -53,7 +55,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         ))}
       </nav>
 
-      <form className="mt-4 flex flex-col gap-2.5" action="/admin/transaksi">
+      <form key={`${tab}|${status}|${sp.q ?? ""}|${sp.dari ?? ""}|${sp.sampai ?? ""}`} className="mt-4 flex flex-col gap-2.5" action="/admin/transaksi">
         <input type="hidden" name="tab" value={tab} />
         <input type="hidden" name="status" value={status} />
         <div className="relative lg:max-w-[380px]">
@@ -64,7 +66,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
           {tab !== "menunggu" && STATUS.map(([v, l]) => (
             <Link key={v} href={ke(v)} aria-current={status === v ? "true" : undefined} className={`flex h-8 items-center rounded-pil px-3 text-[13px] ${status === v ? "d-tombolEmas font-semibold" : "d-tombolSub"}`}>{l}</Link>
           ))}
-          <details open={!!(sp.dari || sp.sampai)} className="open:w-full">
+          <span className="lg:hidden"><KalenderFilter dasar={ke(status, true).split("?")[1]} dari={sp.dari} sampai={sp.sampai} /></span>
+          <details open={!!(sp.dari || sp.sampai)} className="hidden open:w-full lg:block">
             <summary className="d-tombolSub flex h-8 w-fit cursor-pointer list-none items-center gap-1.5 rounded-pil px-3 text-[13px] [&::-webkit-details-marker]:hidden"><CalendarDays size={14} strokeWidth={1.8} aria-hidden /> Tanggal</summary>
             <div className="flex w-full flex-wrap items-center gap-2 pt-1">
               <input type="date" name="dari" defaultValue={sp.dari} aria-label="Dari tanggal" className={pil} />
@@ -102,7 +105,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   {b.ular?.foto
                     ? <Image src={b.ular.foto} alt={b.ular.nama} fill sizes="(min-width:1280px) 260px, (min-width:768px) 33vw, 50vw" className="object-cover" />
                     : <FotoKosong teks={false} />}
-                  <div className="absolute left-2 top-2 max-w-[calc(100%-16px)]"><PilOrder status={b.status} label={b.label} /></div>
+                  <div className="d2-pil absolute left-2 top-2 max-w-[calc(100%-16px)]"><PilOrder status={b.status} label={b.label} /></div>
                 </div>
                 <div className="px-1 pt-2.5">
                   <h2 className="truncate font-display text-xl font-semibold leading-tight">{b.ular?.nama ?? "Ular dihapus"}</h2>

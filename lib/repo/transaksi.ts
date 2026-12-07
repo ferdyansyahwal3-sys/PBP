@@ -244,13 +244,14 @@ export const repoTransaksi = {
     for (const o of orders) {
       const ps = payments.filter((p) => p.order_id === o.id);
       const st = statusOrder(o, ps, sekarang);
-      const masuk = tab === "pembelian" ? o.tipe === "order" : tab === "po" ? o.tipe === "po" : tab === "booking" ? o.tipe === "booking" : st === "menunggu_konfirmasi";
+      const masuk = tab === "semua" ? true : tab === "pembelian" ? o.tipe === "order" : tab === "po" ? o.tipe === "po" : tab === "booking" ? o.tipe === "booking" : st === "menunggu_konfirmasi";
       if (!masuk) continue;
       const kel = st === "selesai" ? "selesai" : st === "batal" || st === "retur" ? "batal" : st === "kedaluwarsa" ? "kedaluwarsa" : "aktif";
       if (f.status && f.status !== "semua" && f.status !== kel) continue;
       if (q && ![o.kode, o.nama, o.hp].some((x) => x.toLowerCase().includes(q))) continue;
-      if (f.dari && o.dibuat_pada.slice(0, 10) < f.dari) continue;
-      if (f.sampai && o.dibuat_pada.slice(0, 10) > f.sampai) continue;
+      const tglWIB = new Date(Date.parse(o.dibuat_pada) + 7 * 3_600_000).toISOString().slice(0, 10);
+      if (f.dari && tglWIB < f.dari) continue;
+      if (f.sampai && tglWIB > f.sampai) continue;
       const dp = dpDiterima(ps), lunas = sudahLunas(ps), booking = o.tipe === "booking" && dp && !lunas && o.booking_batas;
       baris.push({
         id: o.id, kode: o.kode, tipe: o.tipe, status: st, label: labelStatus(st, { tipe: o.tipe, lunas, dpDiterima: dp }),
@@ -269,7 +270,7 @@ export const repoTransaksi = {
   /** Jumlah per tab (badge). */
   async hitungTab(): Promise<Record<TabTransaksi, number>> {
     const [a, b, c, d] = await Promise.all((["pembelian", "menunggu", "po", "booking"] as const).map((t) => this.daftar(t, { status: "aktif" })));
-    return { pembelian: a.length, menunggu: b.length, po: c.length, booking: d.length };
+    return { semua: 0, pembelian: a.length, menunggu: b.length, po: c.length, booking: d.length };
   },
 
   /** Untuk dashboard (kelompok G): semua yang perlu tindakan. */
