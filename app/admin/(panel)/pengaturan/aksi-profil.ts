@@ -5,7 +5,11 @@ import { requireAdmin } from "@/lib/auth";
 import { repoPengaturan } from "@/lib/repo/pengaturan";
 
 const Profil = z.object({
-  nama: z.string().trim().min(2, "Isi nama profil").max(60, "Nama paling panjang 60 huruf"),
+  nama: z.string().trim().min(2, "Isi nama toko").max(60, "Nama paling panjang 60 huruf"),
+  pemilik: z.string().trim().max(60, "Nama pemilik paling panjang 60 huruf"),
+  email: z.union([z.literal(""), z.string().trim().email("Email tidak valid").max(120)]),
+  alamat: z.string().trim().max(300, "Alamat paling panjang 300 huruf"),
+  tentang: z.string().trim().max(300, "Tentang toko paling panjang 300 huruf"),
   // Foto sudah dipotong 256×256 di browser; batas ini hanya pagar.
   foto: z.string().max(200_000, "Foto terlalu besar").regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/, "Foto tidak valid").nullable(),
 });

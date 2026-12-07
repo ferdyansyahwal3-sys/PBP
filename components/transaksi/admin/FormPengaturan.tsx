@@ -66,7 +66,7 @@ export function FormPengaturan({ profil, p, tarif, tabLain = [], popup = false }
               <Avatar profil={profil} className="h-12 w-12 text-[17px]" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[17px]">{profil.nama}</span>
-                <span className="block truncate text-[14px] text-mocha-700">{tampilNomorWA(p.wa)} · Admin</span>
+                <span className="block truncate text-[14px] text-mocha-700">{profil.pemilik || tampilNomorWA(p.wa)} · Admin</span>
               </span>
               <ChevronRight size={18} className="shrink-0 text-mocha-700" aria-hidden />
             </button>

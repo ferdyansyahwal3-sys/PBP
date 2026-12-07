@@ -9,8 +9,8 @@ import { klienAdmin } from "./supabase";
 import { klienServis } from "./supabase-servis";
 
 /** Profil di Pengaturan admin. Dibaca terpisah supaya pengaturan lain tetap terbaca walau migrasi 0120 belum dijalankan. */
-export interface Profil { nama: string; foto: string | null }
-const PROFIL_AWAL: Profil = { nama: "Presiden Ball Phyton", foto: null };
+export interface Profil { nama: string; foto: string | null; pemilik: string; email: string; alamat: string; tentang: string }
+const PROFIL_AWAL: Profil = { nama: "Presiden Ball Phyton", foto: null, pemilik: "", email: "", alamat: "", tentang: "" };
 
 /** Pengaturan transaksi: rekening, WA, ongkir, DP, biaya makan, penahanan (PRD halaman 17, minimal Fase 2). */
 export interface RepoPengaturan {
@@ -50,7 +50,7 @@ const mock: RepoPengaturan = {
     await tulisJson("pengaturan", s);
     await salinKontakKeUlar(s.pengaturan);
   },
-  async profil() { return (await muat()).profil ?? PROFIL_AWAL; },
+  async profil() { return { ...PROFIL_AWAL, ...(await muat()).profil }; },
   async simpanProfil(profil) {
     const s = await muat();
     s.profil = profil;
@@ -76,11 +76,11 @@ const supa: RepoPengaturan = {
     if (error) throw new Error(error.message);
   },
   async profil() {
-    const { data } = await klienServis().from("settings").select("profil_nama,profil_foto").eq("id", 1).maybeSingle();
-    return { nama: data?.profil_nama || PROFIL_AWAL.nama, foto: data?.profil_foto ?? null };
+    const { data } = await klienServis().from("settings").select("profil").eq("id", 1).maybeSingle();
+    return { ...PROFIL_AWAL, ...(data?.profil as Partial<Profil> | null) };
   },
   async simpanProfil(p) {
-    const { error } = await (await klienAdmin()).from("settings").update({ profil_nama: p.nama, profil_foto: p.foto }).eq("id", 1);
+    const { error } = await (await klienAdmin()).from("settings").update({ profil: p }).eq("id", 1);
     if (error) throw new Error(error.message);
   },
   async regions() {
