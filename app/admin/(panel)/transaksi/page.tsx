@@ -106,9 +106,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   {b.ular?.foto
                     ? <Image src={b.ular.foto} alt={b.ular.nama} fill sizes="(min-width:1280px) 260px, (min-width:768px) 33vw, 50vw" className="object-cover" />
                     : <FotoKosong teks={false} />}
-                  <div className="d2-pil absolute left-2 top-2 flex max-w-[calc(100%-16px)] flex-col items-start gap-1.5">
-                    <PilOrder status={b.status} label={b.label} />
-                    {b.bukti?.tambahan && <PilOrder status="menunggu_pembayaran" label="Ongkir tambahan" />}
+                  <div className="d2-pil absolute left-2 top-2 max-w-[calc(100%-16px)]"><PilOrder status={b.status} label={b.label} /></div>
+                  <div className="d2-pil absolute bottom-2 left-2 flex max-w-[calc(100%-16px)] flex-wrap gap-1.5">
+                    {b.bukti?.tambahan && <PilOrder status="menunggu_pembayaran" label="Ongkir +" />}
+                    {b.sisaHari !== null && (b.status === "dibayar" || b.status === "menunggu_konfirmasi") && <PilOrder status={b.h3 ? "retur" : "dikemas"} label={`H-${b.sisaHari}`} />}
+                    {b.kedaluwarsa && b.tipe === "booking" && <PilOrder status="batal" label="DP hangus" />}
+                    {b.refundBelum && b.tipe !== "booking" && <PilOrder status="retur" label="Refund" />}
                   </div>
                 </div>
                 <div className="px-1 pt-2.5">
@@ -118,13 +121,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   <p className="text-xs text-mocha-700">{b.tipe === "order" ? "Order" : b.tipe === "po" ? "PO" : "Booking"} · {formatWaktu(b.dibuat_pada)}</p>
                 </div>
               </Link>
-              {(b.sisaHari !== null || (b.kedaluwarsa && b.tipe === "booking") || (b.refundBelum && b.tipe !== "booking")) && (
-                <p className="mt-1.5 px-1 text-xs text-mocha-700">
-                  {b.sisaHari !== null && <>Sisa masa booking {b.sisaHari} hari{b.h3 ? " · H-3" : ""}. </>}
-                  {b.kedaluwarsa && b.tipe === "booking" && <>Kedaluwarsa, DP hangus. </>}
-                  {b.refundBelum && b.tipe !== "booking" && <>Refund belum ditandai selesai. </>}
-                </p>
-              )}
             </li>
           ))}
         </ul>
