@@ -12,9 +12,9 @@ const bg = { background: "var(--g-tombol)" } as const;
 const kartu = "rounded-[22px] border border-sand bg-putih-hangat p-5 lg:p-6";
 
 /** Pengaturan minimal Fase 2: rekening, kontak, ongkir (tab lain dikerjakan kelompok G). */
-export function FormPengaturan({ p, tarif }: { p: PengaturanTransaksi; tarif: Tarif[] }) {
+export function FormPengaturan({ p, tarif, tabLain = [] }: { p: PengaturanTransaksi; tarif: Tarif[]; tabLain?: { id: string; label: string; isi: React.ReactNode }[] }) {
   const toast = useToast();
-  const [tab, setTab] = useState<(typeof TAB)[number][0]>("pembayaran");
+  const [tab, setTab] = useState<string>("pembayaran");
   const [proses, mulai] = useTransition();
   const simpan = (f: () => Promise<{ ok: boolean; error?: string }>) => mulai(async () => { const h = await f(); toast(h.ok ? "Tersimpan" : (h.error ?? "Gagal menyimpan"), !h.ok); });
 
@@ -24,10 +24,12 @@ export function FormPengaturan({ p, tarif }: { p: PengaturanTransaksi; tarif: Ta
     <div className="mx-auto max-w-[760px]">
       <h1 className="font-display text-[36px] font-semibold leading-none">Pengaturan</h1>
       <nav aria-label="Tab pengaturan" className="noscroll mt-6 flex gap-6 overflow-x-auto border-b border-sand">
-        {TAB.map(([id, l]) => (
+        {[...TAB, ...tabLain.map((t) => [t.id, t.label] as const)].map(([id, l]) => (
           <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id} className={`-mb-px shrink-0 border-b-2 pb-3 pt-2 text-[15px] ${tab === id ? "border-mocha-900 font-medium" : "border-transparent text-mocha-700"}`}>{l}</button>
         ))}
       </nav>
+
+      {tabLain.find((t) => t.id === tab)?.isi}
 
       {tab === "pembayaran" && <TabRekening awal={p.rekening_list} />}
 

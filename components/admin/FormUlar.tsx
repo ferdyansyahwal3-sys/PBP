@@ -1,4 +1,5 @@
 "use client";
+import { KepalaHalaman } from "./KepalaHalaman";
 import { AlertCircle, ArrowLeft, ArrowRight, ImagePlus, Play, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -30,7 +31,7 @@ function Field({ label, error, hint, children, lebar }: { label: string; error?:
 }
 function Bagian({ judul, children }: { judul: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-[22px] border border-sand bg-putih-hangat/50 p-5 lg:p-7">
+    <section className="d-kaca p-5 lg:p-7">
       <h2 className="mb-5 font-display text-2xl font-semibold">{judul}</h2>
       <div className="grid gap-5 lg:grid-cols-2">{children}</div>
     </section>
@@ -145,10 +146,10 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
   const slugEfektif = slugManual ? v.slug : slugify(v.nama);
   return (
     <form onSubmit={(e) => { e.preventDefault(); simpan(false); }} className="mx-auto flex max-w-[960px] flex-col gap-6" noValidate>
-      <div>
-        <Link href="/admin/ular" className="tautan mb-3 inline-flex items-center gap-1.5 text-sm text-mocha-700"><ArrowLeft size={15} aria-hidden /> Daftar ular</Link>
-        <h1 className="font-display text-[36px] font-semibold leading-none">{ular ? "Edit ular" : "Tambah ular"}</h1>
-      </div>
+      <KepalaHalaman>
+        <Link href="/admin/ular" className="tautan mb-3 inline-flex items-center gap-1.5 text-sm" style={{ color: "var(--d-redup)" }}><ArrowLeft size={15} aria-hidden /> Daftar ular</Link>
+        <h1 className="font-display text-[36px] font-semibold leading-none lg:text-[44px]">{ular ? "Edit ular" : "Tambah ular"}</h1>
+      </KepalaHalaman>
 
       <Bagian judul="Identitas">
         <Field label="Nama *" error={err.nama}><input name="nama" value={v.nama} onChange={(e) => set("nama", e.target.value)} className={input} /></Field>
@@ -222,7 +223,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
         </label>
       </Bagian>
 
-      <section className="rounded-[22px] border border-sand bg-putih-hangat/50 p-5 lg:p-7">
+      <section className="d-kaca p-5 lg:p-7">
         <h2 className="mb-1 font-display text-2xl font-semibold">Foto dan video</h2>
         <p className="mb-5 text-[13px] text-mocha-700">Media pertama jadi cover. Foto dikecilkan otomatis; video maksimal 20 MB, 2 per ular.</p>
         {err.media && <p role="alert" className="mb-3 flex items-center gap-1.5 text-[13px] text-bata"><AlertCircle size={14} aria-hidden /> {err.media}</p>}

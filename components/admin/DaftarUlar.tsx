@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
+import { KepalaHalaman } from "./KepalaHalaman";
 import { duplikatUlarAksi, hapusUlarAksi, setStatusDasarAksi, setTampilAksi } from "@/app/admin/(panel)/ular/aksi";
 import { formatRupiah } from "@/lib/format";
 import type { UlarAdmin } from "@/lib/types";
@@ -75,12 +76,13 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
   const pil = "rounded-pil border border-sand bg-putih-hangat px-4 py-2.5 text-[15px]";
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-[36px] font-semibold leading-none">Ular</h1>
-        <Link href="/admin/ular/baru" className="tombol-tekan flex items-center gap-2 rounded-pil px-6 py-3 text-[15px] font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
+      <KepalaHalaman>
+        <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Ular</h1>
+        <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>{awal.length} ular tercatat di toko.</p>
+        <Link href="/admin/ular/baru" className="d-tombolEmas tombol-tekan mt-5 inline-flex h-11 items-center gap-2 rounded-pil px-5 text-[15px] font-semibold">
           <Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah ular
         </Link>
-      </div>
+      </KepalaHalaman>
 
       <div className="mt-6 flex flex-wrap gap-2.5">
         <div className="relative min-w-[220px] flex-1 lg:max-w-[360px]">
@@ -110,7 +112,7 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
           {tampil.map((u) => {
             const cover = u.media.find((m) => m.tipe === "foto");
             return (
-              <li key={u.id} className={`flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[18px] border border-sand bg-putih-hangat p-3 lg:rounded-[22px] ${u.tampil ? "" : "opacity-75"}`}>
+              <li key={u.id} className={`flex flex-wrap items-center gap-x-4 gap-y-3 d-kaca p-3 ${u.tampil ? "" : "opacity-75"}`}>
                 <div className="relative h-16 w-[52px] shrink-0 overflow-hidden rounded-xl lg:h-[72px] lg:w-[58px]">
                   {cover ? <Image src={cover.url} alt="" fill sizes="64px" className="object-cover" /> : <FotoKosong teks={false} />}
                 </div>
@@ -122,7 +124,7 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
                 <div className="flex items-center gap-2"><PilStatus status={u.status} solid /></div>
                 <label className="flex items-center gap-2 text-[13px] text-mocha-700">
                   <button type="button" role="switch" aria-checked={u.tampil} aria-label={`Tampilkan ${u.nama} di katalog`} onClick={() => ubahTampil(u)} className={`relative h-6 w-11 shrink-0 rounded-pil border transition-colors duration-150 ${u.tampil ? "border-mocha-900 bg-mocha-900" : "border-sand bg-linen"}`}>
-                    <span className={`absolute top-0.5 h-4 w-4 rounded-full transition-transform duration-150 ${u.tampil ? "translate-x-[22px] bg-krem" : "translate-x-0.5 bg-mocha-700"}`} />
+                    <span className={`absolute left-0 top-0.5 h-4 w-4 rounded-full transition-transform duration-150 ${u.tampil ? "translate-x-[22px] bg-krem" : "translate-x-0.5 bg-mocha-700"}`} />
                   </button>
                   {u.tampil ? "Tampil" : "Disembunyikan"}
                 </label>
