@@ -205,7 +205,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
         {v.status_dasar === "po" && (
           <Field label="Estimasi tersedia *" error={err.po_estimasi_tanggal} hint="Perkiraan tanggal ular siap"><input name="po_estimasi_tanggal" type="date" value={v.po_estimasi_tanggal} onChange={(e) => set("po_estimasi_tanggal", e.target.value)} className={input} /></Field>
         )}
-        <Field label="Urutan unggulan" hint="Ular besar di beranda. Konsep 3 memakai nomor 1–3, Konsep 4 hanya nomor 1. Memilih nomor yang sudah dipakai memindahkannya.">
+        <Field label="Urutan unggulan" hint="Ular besar di beranda. Konsep 1 memakai nomor 1–3, Konsep 2 hanya nomor 1. Memilih nomor yang sudah dipakai memindahkannya.">
           <select name="unggulan_urutan" value={v.unggulan_urutan} onChange={(e) => set("unggulan_urutan", e.target.value)} className={input}>
             <option value="">Bukan unggulan</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
           </select>
