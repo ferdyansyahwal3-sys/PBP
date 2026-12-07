@@ -4,13 +4,13 @@ import { useRef, useState } from "react";
 import { cekBerkas, kompresFoto, unggah } from "@/lib/unggah";
 import { useToast } from "./Toast";
 
-export type NilaiInduk = { nama: string; morph: string; foto_url: string; mengunggah?: boolean };
-export const indukBaru = (): NilaiInduk => ({ nama: "", morph: "", foto_url: "" });
-export const indukTerisi = (i: NilaiInduk) => !!(i.nama.trim() || i.morph.trim() || i.foto_url);
+export type NilaiInduk = { nama: string; foto_url: string; mengunggah?: boolean };
+export const indukBaru = (): NilaiInduk => ({ nama: "", foto_url: "" });
+export const indukTerisi = (i: NilaiInduk) => !!(i.nama.trim() || i.foto_url);
 
 const input = "h-[50px] w-full rounded-pil border border-sand bg-putih-hangat px-5 text-[15px]";
 
-/** Satu indukan: nama, morph, foto opsional (Revisi 1, S1c). */
+/** Satu indukan: nama dan foto opsional. */
 export function InputInduk({ judul, nama, nilai, onUbah, onHapus }: {
   judul: string;
   /** awalan atribut name, untuk fokus saat galat */
@@ -41,7 +41,7 @@ export function InputInduk({ judul, nama, nilai, onUbah, onHapus }: {
   }
 
   return (
-    <fieldset className="flex flex-col gap-3 rounded-[18px] border border-sand p-4">
+    <fieldset className="flex min-w-0 flex-col gap-3 rounded-[18px] border border-sand p-4">
       <legend className="px-2 text-sm font-medium">{judul}</legend>
       <div className="flex items-center gap-3">
         <input ref={ref} id={`foto-${nama}`} type="file" accept="image/*" className="sr-only" onChange={(e) => pilih(e.target.files?.[0])} />
@@ -59,7 +59,6 @@ export function InputInduk({ judul, nama, nilai, onUbah, onHapus }: {
         </div>
       </div>
       <input name={nama} aria-label={`Nama ${judul}`} placeholder="Nama indukan" maxLength={80} value={nilai.nama} onChange={(e) => onUbah({ nama: e.target.value })} className={input} />
-      <input aria-label={`Morph ${judul}`} placeholder="Morph (opsional)" maxLength={120} value={nilai.morph} onChange={(e) => onUbah({ morph: e.target.value })} className={input} />
       {onHapus && (
         <button type="button" onClick={onHapus} className="inline-flex h-11 items-center gap-1.5 self-start text-[13px] text-bata"><Trash2 size={14} aria-hidden /> Hapus {judul.toLowerCase()}</button>
       )}

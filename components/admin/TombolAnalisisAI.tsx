@@ -98,7 +98,7 @@ export function TombolAnalisisAI({
       </div>
       <p className="text-[13px] leading-[1.5] text-mocha-700">
         {kosong
-          ? "Isi nama morph dulu. AI baru dipanggil saat tombol diklik."
+          ? "Isi nama ular dulu. AI baru dipanggil saat tombol diklik."
           : "Hasilnya penjelasan morph secara umum, bukan klaim untuk ular ini. Baca dan edit dulu sebelum disimpan."}
       </p>
       {galat && (
@@ -113,7 +113,7 @@ export function TombolAnalisisAI({
             Prompt
             <textarea readOnly rows={5} value={prompt} onFocus={(e) => e.currentTarget.select()} className="w-full rounded-[14px] border border-sand bg-putih-hangat px-4 py-3 text-[13px] leading-[1.55] text-mocha-900" />
           </label>
-          <button type="button" onClick={salin} className={`${tombol} self-start`}>
+          <button type="button" onClick={salin} className={`${tombol} max-w-full self-start !px-4 !text-[13px]`}>
             {tersalin ? <Check size={16} strokeWidth={1.8} aria-hidden /> : <Copy size={16} strokeWidth={1.6} aria-hidden />}
             <span aria-live="polite">{tersalin ? "Tersalin" : "Salin prompt"}</span>
           </button>
@@ -121,7 +121,7 @@ export function TombolAnalisisAI({
             Tempel penjelasan di sini
             <textarea rows={5} maxLength={3000} value={tempel} onChange={(e) => setTempel(e.target.value)} className="w-full rounded-[14px] border border-sand bg-putih-hangat px-4 py-3 text-[15px] text-mocha-900" />
           </label>
-          <button type="button" disabled={!tempel.trim()} onClick={() => pakai(tempel.trim(), "Penjelasan dimasukkan ke deskripsi")} className={`${tombol} self-start`}>
+          <button type="button" disabled={!tempel.trim()} onClick={() => pakai(tempel.trim(), "Penjelasan dimasukkan ke deskripsi")} className={`${tombol} max-w-full self-start !px-4 !text-[13px]`}>
             Masukkan ke deskripsi
           </button>
         </div>

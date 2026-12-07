@@ -73,7 +73,7 @@ export default async function DetailUlar({ params }: Props) {
             <Hiasan jenis="ular" className="right-0 -top-3 h-[58px] w-[124px] lg:right-0 lg:-top-5 lg:h-[80px] lg:w-[170px]" />
             <PilStatus status={u.status} solid />
             <h1 className="mt-4 font-display text-[40px] font-semibold leading-none lg:text-[56px]">{u.nama}</h1>
-            <p className="mt-2 text-base text-mocha-700">{u.morph}{u.het_info ? ` · ${u.het_info}` : ""}</p>
+            {(u.morph !== u.nama || u.het_info) && <p className="mt-2 text-base text-mocha-700">{[u.morph !== u.nama && u.morph, u.het_info].filter(Boolean).join(" · ")}</p>}
             <p className="mt-4 text-2xl font-semibold lg:text-[28px]">{formatRupiah(u.harga)}</p>
             {catatanStatus && <p className="mt-3 text-[15px] text-mocha-700">{catatanStatus}</p>}
 
