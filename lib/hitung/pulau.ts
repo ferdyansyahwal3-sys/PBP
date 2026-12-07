@@ -10,3 +10,10 @@ export const PULAU = [
 ] as const;
 export type PulauKunci = (typeof PULAU)[number]["kunci"];
 export const labelPulau = (k: string) => PULAU.find((p) => p.kunci === k)?.label ?? k;
+
+/** Pilihan kedua: 3 kelompok. Papua dipisah, tidak masuk Luar Pulau Jawa (arahan Ferdy). */
+export const KELOMPOK = [
+  { kunci: "jawa", label: "Dalam Pulau Jawa" },
+  { kunci: "luar_jawa", label: "Luar Pulau Jawa" },
+  { kunci: "papua", label: "Papua" },
+] as const;

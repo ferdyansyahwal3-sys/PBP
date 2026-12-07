@@ -9,8 +9,13 @@ export function hitungOngkir(beratGram: number, tarifPerKg: number): number {
   return kgDibulatkan(beratGram) * tarifPerKg;
 }
 
-/** null = tarif pulau belum diisi admin → "Tanyakan ongkir via WA", order tidak bisa dilanjutkan. */
-export function cariTarif(tarif: Tarif[], region: Pick<Region, "pulau">): number | null {
-  const t = tarif.find((x) => x.jenis === "pulau" && x.kunci === region.pulau);
+/** Kelompok pilihan kedua: Jawa dan Papua berdiri sendiri, sisanya Luar Pulau Jawa. */
+const kelompokDariPulau = (pulau: string) => (pulau === "jawa" || pulau === "papua" ? pulau : "luar_jawa");
+
+/** Cara hitung (per pulau atau 3 kelompok) dipilih admin. null = tarif wilayah belum diisi admin → "Tanyakan ongkir via WA", order tidak bisa dilanjutkan. */
+export function cariTarif(tarif: Tarif[], region: Pick<Region, "pulau">, mode: Tarif["jenis"] = "pulau"): number | null {
+  const jenis = mode === "kelompok" ? "kelompok" : "pulau";
+  const kunci = jenis === "kelompok" ? kelompokDariPulau(region.pulau) : region.pulau;
+  const t = tarif.find((x) => x.jenis === jenis && x.kunci === kunci);
   return t ? t.tarif_per_kg : null;
 }

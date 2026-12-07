@@ -2,10 +2,10 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { PULAU } from "@/lib/hitung/pulau";
+import { KELOMPOK, PULAU } from "@/lib/hitung/pulau";
 import { repoPengaturan } from "@/lib/repo/pengaturan";
 
-/** Aksi tab Pembayaran (rekening) dan Ongkir (per pulau). Revisi 1 D2 (S2, S5). */
+/** Aksi tab Pembayaran (rekening) dan Ongkir (per pulau atau 3 kelompok). Revisi 1 D2 (S2, S5). */
 type Hasil = { ok: true } | { ok: false; error: string };
 const segarkan = () => { revalidatePath("/admin", "layout"); revalidatePath("/", "layout"); };
 const galat = (p: z.ZodError): Hasil => ({ ok: false, error: p.issues[0]?.message ?? "Periksa isian" });
@@ -26,18 +26,21 @@ export async function simpanRekeningAksi(masuk: unknown): Promise<Hasil> {
   return { ok: true };
 }
 
+const tarifPerKg = z.number().int().min(0).max(5_000_000);
 const Ongkir = z.object({
-  tarif: z.array(z.object({
-    kunci: z.enum(PULAU.map((x) => x.kunci) as [string, ...string[]]),
-    tarif_per_kg: z.number().int().min(0).max(5_000_000),
-  })).max(PULAU.length),
+  mode: z.enum(["pulau", "kelompok"]),
+  tarif: z.array(z.discriminatedUnion("jenis", [
+    z.object({ jenis: z.literal("pulau"), kunci: z.enum(PULAU.map((x) => x.kunci) as [string, ...string[]]), tarif_per_kg: tarifPerKg }),
+    z.object({ jenis: z.literal("kelompok"), kunci: z.enum(KELOMPOK.map((x) => x.kunci) as [string, ...string[]]), tarif_per_kg: tarifPerKg }),
+  ])).max(PULAU.length + KELOMPOK.length),
 });
 export async function simpanOngkirAksi(masuk: unknown): Promise<Hasil> {
   await requireAdmin();
   const p = Ongkir.safeParse(masuk);
   if (!p.success) return galat(p.error);
-  await repoPengaturan.simpan({ ongkir_mode: "pulau" });
-  await repoPengaturan.simpanTarif(p.data.tarif.map((t) => ({ jenis: "pulau" as const, ...t })));
+  // Tarif kedua cara disimpan, jadi pindah pilihan tidak menghapus isian cara yang lain.
+  await repoPengaturan.simpanTarif(p.data.tarif);
+  await repoPengaturan.simpan({ ongkir_mode: p.data.mode });
   segarkan();
   return { ok: true };
 }

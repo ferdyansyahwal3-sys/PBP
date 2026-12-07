@@ -33,6 +33,14 @@ test("tarif: per pulau, kosong → null (tanyakan via WA)", () => {
   assert.equal(cariTarif(rates, { pulau: "bali_nusa_tenggara" }), null);
   assert.equal(cariTarif(rates, { pulau: "papua" }), null);
 });
+test("tarif: 3 kelompok, Papua terpisah dari Luar Pulau Jawa", () => {
+  const rates = [{ jenis: "kelompok", kunci: "jawa", tarif_per_kg: 1 }, { jenis: "kelompok", kunci: "luar_jawa", tarif_per_kg: 2 }, { jenis: "kelompok", kunci: "papua", tarif_per_kg: 3 }];
+  assert.equal(cariTarif(rates, { pulau: "jawa" }, "kelompok"), 1);
+  assert.equal(cariTarif(rates, { pulau: "sumatra" }, "kelompok"), 2);
+  assert.equal(cariTarif(rates, { pulau: "maluku" }, "kelompok"), 2);
+  assert.equal(cariTarif(rates, { pulau: "papua" }, "kelompok"), 3);
+  assert.equal(cariTarif(rates, { pulau: "jawa" }), null);
+});
 test("pulau: kode provinsi terpetakan ke 7 pulau", async () => {
   const { pulauDariKode } = await import("../../lib/hitung/regions.ts");
   const peta = { 11: "sumatra", 21: "sumatra", 31: "jawa", 36: "jawa", 51: "bali_nusa_tenggara", 53: "bali_nusa_tenggara", 61: "kalimantan", 65: "kalimantan", 71: "sulawesi", 76: "sulawesi", 81: "maluku", 82: "maluku", 91: "papua", 96: "papua" };

@@ -17,7 +17,7 @@ const LATAR_ADMIN: PropsHiasan[] = [
   { jenis: "daun", sisi: "kiri", className: `${TIPIS} -left-12 bottom-28 h-[130px] w-[90px] lg:bottom-6 lg:left-2 lg:h-[210px] lg:w-[146px]` },
 ];
 
-export default async function PanelLayout({ children }: { children: React.ReactNode }) {
+export default async function PanelLayout({ children, modal }: { children: React.ReactNode; modal: React.ReactNode }) {
   await requireAdmin();
   async function keluarAksi() {
     "use server";
@@ -34,6 +34,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <LatarHalaman susunan={LATAR_ADMIN}>{children}</LatarHalaman>
         </div>
       </main>
+      {modal}
     </div>
   );
 }

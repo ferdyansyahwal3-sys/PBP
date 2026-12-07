@@ -96,7 +96,7 @@ export function bolehTambahOngkir(o: Order, payments: Payment[]): boolean {
 
 export interface FormInfo {
   ular: { id: string; nama: string; slug: string; morph: string; foto: string | null; harga: number; berat_gram: number; status: string; po_estimasi: string | null };
-  pengaturan: Pick<PengaturanTransaksi, "dp_opsi" | "po_dp_persen" | "biaya_makan_mingguan" | "booking_maks_hari" | "tahan_jam" | "wa">;
+  pengaturan: Pick<PengaturanTransaksi, "dp_opsi" | "po_dp_persen" | "biaya_makan_mingguan" | "booking_maks_hari" | "tahan_jam" | "wa" | "ongkir_mode">;
   wilayah: { provinsi: string; pulau: PulauKunci; tarif: number | null }[];
 }
 
@@ -110,8 +110,8 @@ export const repoTransaksi = {
     const [set, regions, tarif] = await Promise.all([repoPengaturan.get(), repoPengaturan.regions(), repoPengaturan.tarif()]);
     return {
       ular: { id: u.id, nama: u.nama, slug: u.slug, morph: u.morph, foto: u.media.find((m) => m.tipe === "foto")?.url ?? null, harga: u.harga, berat_gram: u.berat_gram, status: u.status.kode, po_estimasi: u.po_estimasi },
-      pengaturan: { dp_opsi: set.dp_opsi, po_dp_persen: set.po_dp_persen, biaya_makan_mingguan: set.biaya_makan_mingguan, booking_maks_hari: set.booking_maks_hari, tahan_jam: set.tahan_jam, wa: set.wa },
-      wilayah: regions.map((r) => ({ provinsi: r.provinsi, pulau: r.pulau, tarif: cariTarif(tarif, r) })),
+      pengaturan: { dp_opsi: set.dp_opsi, po_dp_persen: set.po_dp_persen, biaya_makan_mingguan: set.biaya_makan_mingguan, booking_maks_hari: set.booking_maks_hari, tahan_jam: set.tahan_jam, wa: set.wa, ongkir_mode: set.ongkir_mode },
+      wilayah: regions.map((r) => ({ provinsi: r.provinsi, pulau: r.pulau, tarif: cariTarif(tarif, r, set.ongkir_mode) })),
     };
   },
 
@@ -143,7 +143,7 @@ export const repoTransaksi = {
         hasil = await penyimpan.buat({
           snake_id: u.id, tipe: input.tipe, nama: input.nama.trim(), hp, email: input.email?.trim() || null,
           alamat: input.alamat.trim(), kota: input.kota.trim(), kode_pos: input.kode_pos.trim(),
-          wilayah_mode: "pulau", wilayah_kunci: input.provinsi, harga: u.harga, berat_gram: u.berat_gram,
+          wilayah_mode: set.ongkir_mode, wilayah_kunci: input.provinsi, harga: u.harga, berat_gram: u.berat_gram,
           tarif: w.tarif, ongkir, dp_persen: dpPersen, dp_nominal: dpNominal, total: u.harga + ongkir,
           batas_bayar: tambahJam(new Date(), set.tahan_jam).toISOString(), kode, ip_hash: input.ipHash, maks_menunggu: MAKS_MENUNGGU,
         });
@@ -298,7 +298,7 @@ export const repoTransaksi = {
     let rincian: DetailAdmin["rincianTagihan"] = null;
     if (aksi.buatTagihan && ular) {
       const r = regionDari(regions, o.wilayah_kunci ?? "");
-      const t = r ? cariTarif(tarif, r) : null;
+      const t = r ? cariTarif(tarif, r, set.ongkir_mode) : null;
       const berat = ular.berat_gram;
       const ongkir = t !== null ? hitungOngkir(berat, t) : (o.ongkir ?? 0);
       const bil = o.tipe === "booking" && o.booking_mulai ? mingguBerjalan(o.booking_mulai, sekarang, set.booking_maks_hari) : 0;
@@ -402,7 +402,7 @@ export const repoTransaksi = {
     } else {
       const berat = ular.get(o.snake_id)?.berat_gram ?? o.berat_gram_snapshot ?? 0;
       const r = regionDari(regions, o.wilayah_kunci ?? "");
-      const t = r ? cariTarif(tarif, r) : null;
+      const t = r ? cariTarif(tarif, r, set.ongkir_mode) : null;
       if (t === null) return { ok: false, error: "Tarif ongkir wilayah ini belum diisi di Pengaturan" };
       const minggu = o.tipe === "booking" && o.booking_mulai ? mingguBerjalan(o.booking_mulai, c.sekarang, set.booking_maks_hari) : 0;
       const rincian = rincianTagihan({ tipe: o.tipe as "booking" | "po", harga: o.harga, dp: o.dp_nominal ?? 0, ongkir: hitungOngkir(berat, t), minggu, perMinggu: set.biaya_makan_mingguan });

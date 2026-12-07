@@ -15,3 +15,13 @@
 }
 .adm-latar:has(.d2)::after { display: none; }
 @media (min-width: 1024px) { .adm-latar:has(.d2)::before { left: 248px; } }
+
+/* Popup Pengaturan ala Claude: bidang polos, menu sedikit lebih gelap, isi tanpa kartu. */
+.d-set { background: #1F170F; color: var(--d-teks); border: 1px solid var(--d-garis); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.d-set-menu { background: rgba(0, 0, 0, .18); }
+[data-adm-mode="terang"] .d-set { background: #FDF7ED; border-color: rgba(110, 62, 12, .14); }
+[data-adm-mode="terang"] .d-set-menu { background: rgba(110, 62, 12, .05); }
+@media (min-width: 1024px) { .d-set-menu { border-right: 1px solid var(--d-garis); } [data-adm-mode="terang"] .d-set-menu { border-color: rgba(110, 62, 12, .12); } }
+.d-set .d-set-isi > section { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-adm-mode="terang"] .d-set-isi .d-sub { border-color: rgba(110, 62, 12, .18); }
+[data-adm-mode="terang"] .d-set-isi :is(input, textarea, select) { background: #fff; }
