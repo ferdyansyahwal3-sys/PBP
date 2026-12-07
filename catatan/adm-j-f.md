@@ -31,3 +31,7 @@ Cek: tsc bersih, eslint 0 error, 64/64 unit, transaksi-servis SEMUA LOLOS, next 
 - HP: tab yang dipilih di tengah, kecuali tab ujung (Semua, Booking) yang tetap di tepi (`TabGeser.tsx`); digeser tanpa memilih kembali ke tengah setelah 1,5 detik. Desktop tetap.
 
 - Revisi Ferdy: di detail booking (desktop) Riwayat sejajar di samping Foto makan; pilih foto jadi kotak dengan tombol "Pilih foto".
+
+## Acc Ferdy (2026-12-07)
+- J + D2 + F di-acc, digabung ke main lokal. Belum di-push ke GitHub.
+- Saat gabung G+K: berkas yang sama-sama disentuh `app/admin/(panel)/transaksi/aksi.ts` dan `lib/repo/transaksi.ts`.
