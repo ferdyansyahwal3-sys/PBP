@@ -4,7 +4,7 @@ import { formatRupiah } from "@/lib/format";
 import type { RingkasUlar as T } from "@/lib/repo/transaksi-types";
 
 /** Kartu ringkas ular (DESIGN §3.13): foto 72×90, nama, morph, harga. */
-export function RingkasUlar({ ular, tautan = true }: { ular: T | null; tautan?: boolean }) {
+export function RingkasUlar({ ular, tautan = true, bingkai = "rounded-[22px] border border-sand bg-putih-hangat" }: { ular: T | null; tautan?: boolean; bingkai?: string }) {
   if (!ular) return null;
   const isi = (
     <>
@@ -23,6 +23,6 @@ export function RingkasUlar({ ular, tautan = true }: { ular: T | null; tautan?: 
       </div>
     </>
   );
-  const kelas = "flex items-center gap-4 rounded-[22px] border border-sand bg-putih-hangat p-3";
+  const kelas = `flex items-center gap-4 p-3 ${bingkai}`;
   return tautan ? <Link href={`/ular/${ular.slug}`} className={kelas}>{isi}</Link> : <div className={kelas}>{isi}</div>;
 }

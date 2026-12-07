@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
 import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
 import { OngkirTambahan } from "@/components/transaksi/admin/OngkirTambahan";
 import { PanelAksi } from "@/components/transaksi/admin/PanelAksi";
@@ -15,7 +16,7 @@ import { repoTransaksi } from "@/lib/repo/transaksi";
 
 export const metadata: Metadata = { title: "Detail transaksi" };
 const NAMA = { penuh: "Pembayaran penuh", dp: "DP", pelunasan: "Pelunasan" } as const;
-const kartu = "rounded-[22px] border border-sand bg-putih-hangat p-5";
+const kartu = "d-kaca p-5";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const d = await repoTransaksi.detail((await params).id);
@@ -25,16 +26,14 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <div className="mx-auto max-w-[1100px]">
       <Link href="/admin/transaksi" className="mb-4 inline-flex items-center gap-1.5 text-sm text-mocha-700"><ArrowLeft size={15} aria-hidden /> Transaksi</Link>
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[3px] text-mocha-700">{o.tipe === "order" ? "Order" : o.tipe === "po" ? "PO" : "Booking"}</p>
-          <h1 className="tabular mt-1 text-[28px] font-semibold tracking-[1px]">{o.kode}</h1>
-          <div className="mt-3 flex flex-wrap items-center gap-2"><PilOrder status={d.status} label={d.label} />{d.h3 && <span className="rounded-pil border border-bata px-3 py-1 text-[13px] text-bata">H-3, sisa {d.sisaHari} hari</span>}</div>
-        </div>
-        <a href={linkWA(o.hp, `Halo kak ${o.nama}, dari Presiden Ball Phyton soal pesanan ${o.kode}.`)} target="_blank" rel="noreferrer" className="tombol-tekan inline-flex items-center gap-2 rounded-pil border border-mocha-900 px-6 py-3 text-[15px] font-medium"><MessageCircle size={16} aria-hidden /> WA pembeli</a>
-      </header>
+      <KepalaHalaman>
+        <p className="text-xs font-medium uppercase tracking-[3px]" style={{ color: "var(--d-redup)" }}>{o.tipe === "order" ? "Order" : o.tipe === "po" ? "PO" : "Booking"}</p>
+        <h1 className="tabular mt-1 text-[28px] font-semibold tracking-[1px] lg:text-[34px]">{o.kode}</h1>
+        <div className="mt-3 flex flex-wrap items-center gap-2"><PilOrder status={d.status} label={d.label} />{d.h3 && <span className="rounded-pil border border-bata px-3 py-1 text-[13px] text-bata">H-3, sisa {d.sisaHari} hari</span>}</div>
+        <a href={linkWA(o.hp, `Halo kak ${o.nama}, dari Presiden Ball Phyton soal pesanan ${o.kode}.`)} target="_blank" rel="noreferrer" className="d-tombolEmas tombol-tekan mt-5 inline-flex h-11 items-center gap-2 rounded-pil px-5 text-[15px] font-semibold"><MessageCircle size={16} aria-hidden /> WA pembeli</a>
+      </KepalaHalaman>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
         <div className="flex flex-col gap-6">
           <section className={kartu}>
             <h2 className="font-display text-2xl font-semibold">Pembeli</h2>
@@ -47,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <div className="mt-3"><Salin teks={alamat} label="Salin alamat" /></div>
           </section>
 
-          <RingkasUlar ular={d.ular} tautan={false} />
+          <RingkasUlar ular={d.ular} tautan={false} bingkai="d-kaca" />
           {d.ular && <Link href={`/admin/ular/${d.ular.id}`} className="-mt-3 w-fit text-sm font-medium">Buka di form ular →</Link>}
 
           <section className={kartu}>
@@ -72,7 +71,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               {[...d.payments].reverse().map((p) => (
                 <li key={p.id} className="border-t border-sand pt-4 first:border-0 first:pt-0">
                   {p.status === "menunggu" ? (
-                    <AksiBukti paymentId={p.id} jenis={p.jenis} nominal={p.nominal} path={p.bukti_path} rekening={p.rekening_tujuan} />
+                    <div className="d-sub p-4"><AksiBukti paymentId={p.id} jenis={p.jenis} nominal={p.nominal} path={p.bukti_path} rekening={p.rekening_tujuan} /></div>
                   ) : (
                     <div className="flex gap-4">
                       {p.bukti_path && (

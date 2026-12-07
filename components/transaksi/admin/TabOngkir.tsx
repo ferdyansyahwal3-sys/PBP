@@ -7,8 +7,7 @@ import { PULAU } from "@/lib/hitung/pulau";
 import type { Tarif } from "@/lib/hitung/types";
 import { inputAdmin, tombolUtama } from "./Dialog";
 
-const bg = { background: "var(--g-tombol)" } as const;
-const kartu = "rounded-[22px] border border-sand bg-putih-hangat p-5 lg:p-6";
+const kartu = "d-kaca p-5 lg:p-6";
 
 /** Tab Ongkir: tarif per kg untuk tiap pulau, diisi manual (Revisi 1 S2a/S2b). */
 export function TabOngkir({ tarif }: { tarif: Tarif[] }) {
@@ -35,7 +34,7 @@ export function TabOngkir({ tarif }: { tarif: Tarif[] }) {
           </label>
         ))}
       </div>
-      <div><button type="button" disabled={proses} onClick={simpan} className={tombolUtama} style={bg}>Simpan</button></div>
+      <div><button type="button" disabled={proses} onClick={simpan} className={`${tombolUtama} d-tombolEmas`}>Simpan</button></div>
     </section>
   );
 }

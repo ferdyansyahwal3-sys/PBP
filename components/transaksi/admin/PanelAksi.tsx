@@ -8,7 +8,6 @@ import { JUDUL_TEMPLATE, templateWA, type JenisTemplate } from "@/lib/hitung/wa"
 import type { DetailAdmin } from "@/lib/repo/transaksi-types";
 import { Dialog, inputAdmin, tombolBahaya, tombolOutline, tombolUtama } from "./Dialog";
 
-const bg = { background: "var(--g-tombol)" } as const;
 
 /** Progres pengiriman, link tagihan, refund, template WA, catatan (PRD halaman 16). */
 function templateAwal(status: string, tipe: string): JenisTemplate {
@@ -50,14 +49,14 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
   return (
     <div className="flex flex-col gap-6">
       {(a.dikemas || a.kirim || a.selesai || a.retur || a.kembaliKatalog || a.batal) && (
-        <section className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+        <section className="d-kaca p-5">
           <h2 className="font-display text-2xl font-semibold">Progres pengiriman</h2>
           <div className="mt-4 flex flex-wrap gap-2">
-            {a.dikemas && <button type="button" disabled={proses} onClick={() => tindak(() => statusAksi(o.id, "dikemas"), "Ditandai dikemas")} className={tombolOutline}><PackageCheck size={16} aria-hidden /> Dikemas</button>}
-            {a.kirim && <button type="button" onClick={() => setDlg("kirim")} className={tombolUtama} style={bg}><Truck size={16} aria-hidden /> Dikirim</button>}
-            {a.selesai && <button type="button" disabled={proses} onClick={() => tindak(() => statusAksi(o.id, "selesai"), "Pesanan selesai")} className={tombolUtama} style={bg}>Selesai</button>}
-            {a.retur && <button type="button" onClick={() => setDlg("retur")} className={tombolOutline}><Undo2 size={16} aria-hidden /> Retur / klaim garansi</button>}
-            {a.kembaliKatalog && <button type="button" disabled={proses} onClick={() => tindak(() => statusAksi(o.id, "kembaliKatalog"), "Ular dikembalikan ke katalog")} className={tombolOutline}>Kembalikan ke katalog</button>}
+            {a.dikemas && <button type="button" disabled={proses} onClick={() => tindak(() => statusAksi(o.id, "dikemas"), "Ditandai dikemas")} className={`${tombolOutline} d-tombolSub`}><PackageCheck size={16} aria-hidden /> Dikemas</button>}
+            {a.kirim && <button type="button" onClick={() => setDlg("kirim")} className={`${tombolUtama} d-tombolEmas`}><Truck size={16} aria-hidden /> Dikirim</button>}
+            {a.selesai && <button type="button" disabled={proses} onClick={() => tindak(() => statusAksi(o.id, "selesai"), "Pesanan selesai")} className={`${tombolUtama} d-tombolEmas`}>Selesai</button>}
+            {a.retur && <button type="button" onClick={() => setDlg("retur")} className={`${tombolOutline} d-tombolSub`}><Undo2 size={16} aria-hidden /> Retur / klaim garansi</button>}
+            {a.kembaliKatalog && <button type="button" disabled={proses} onClick={() => tindak(() => statusAksi(o.id, "kembaliKatalog"), "Ular dikembalikan ke katalog")} className={`${tombolOutline} d-tombolSub`}>Kembalikan ke katalog</button>}
             {a.batal && <button type="button" onClick={() => setDlg("batal")} className={tombolBahaya}>{d.status === "menunggu_pembayaran" || d.status === "menunggu_konfirmasi" ? "Batalkan tahanan" : "Batalkan transaksi"}</button>}
           </div>
           {o.no_resi && <p className="mt-4 text-[15px] text-mocha-700">{o.kurir} · resi <b className="text-mocha-900">{o.no_resi}</b>{o.ongkir_aktual != null && ` · ongkir aktual ${formatRupiah(o.ongkir_aktual)}`}</p>}
@@ -65,7 +64,7 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
       )}
 
       {(a.buatTagihan || d.linkTagihan) && (
-        <section className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+        <section className="d-kaca p-5">
           <h2 className="font-display text-2xl font-semibold">Link tagihan pelunasan</h2>
           {d.rincianTagihan && (
             <dl className="mt-3 divide-y divide-sand text-[15px]">
@@ -80,38 +79,38 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
             <div className="mt-4 flex flex-col gap-3">
               <input readOnly value={linkLengkap} aria-label="Link tagihan" className={`${inputAdmin} tabular text-sm`} onFocus={(e) => e.currentTarget.select()} />
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => salin(linkLengkap, "Link tagihan tersalin")} className={tombolOutline}><Copy size={16} aria-hidden /> Salin</button>
-                <a href={linkWA(hp, templateWA("tagihan", { nama: o.nama, kode: o.kode, ular: d.ular?.nama ?? "ular", tipe: o.tipe, total: o.total, sisa: d.rincianTagihan?.total ?? 0, dp: o.dp_nominal, linkTagihan: d.linkTagihan, rp: formatRupiah, origin }))} target="_blank" rel="noreferrer" className={tombolUtama} style={bg}><MessageCircle size={16} aria-hidden /> Kirim via WA</a>
-                <button type="button" onClick={() => setDlg("tagihanUlang")} className={tombolOutline}>Buat ulang</button>
+                <button type="button" onClick={() => salin(linkLengkap, "Link tagihan tersalin")} className={`${tombolOutline} d-tombolSub`}><Copy size={16} aria-hidden /> Salin</button>
+                <a href={linkWA(hp, templateWA("tagihan", { nama: o.nama, kode: o.kode, ular: d.ular?.nama ?? "ular", tipe: o.tipe, total: o.total, sisa: d.rincianTagihan?.total ?? 0, dp: o.dp_nominal, linkTagihan: d.linkTagihan, rp: formatRupiah, origin }))} target="_blank" rel="noreferrer" className={`${tombolUtama} d-tombolEmas`}><MessageCircle size={16} aria-hidden /> Kirim via WA</a>
+                <button type="button" onClick={() => setDlg("tagihanUlang")} className={`${tombolOutline} d-tombolSub`}>Buat ulang</button>
               </div>
             </div>
           ) : (
-            <button type="button" disabled={proses} onClick={() => tindak(() => tagihanAksi(o.id), "Link tagihan dibuat")} className={`${tombolUtama} mt-4`} style={bg}>Buat link tagihan</button>
+            <button type="button" disabled={proses} onClick={() => tindak(() => tagihanAksi(o.id), "Link tagihan dibuat")} className={`${tombolUtama} d-tombolEmas mt-4`}>Buat link tagihan</button>
           )}
         </section>
       )}
 
       {o.tipe === "booking" && d.status === "kedaluwarsa" && (
-        <section className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+        <section className="d-kaca p-5">
           <h2 className="font-display text-2xl font-semibold">DP hangus</h2>
           <p className="mt-2 text-[15px] text-mocha-700">Masa booking berakhir tanpa pelunasan. Sesuai aturan, DP {formatRupiah(d.biaya.dibayar)} tidak dikembalikan dan ular sudah kembali Ready.</p>
         </section>
       )}
       {(a.refund || o.refund_pada) && (
-        <section className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+        <section className="d-kaca p-5">
           <h2 className="font-display text-2xl font-semibold">Refund</h2>
           <p className="mt-2 text-[15px] text-mocha-700">{o.refund_pada ? "Refund sudah ditandai selesai." : o.tipe === "po" ? "PO tidak jadi: DP dikembalikan utuh." : "Nominal refund otomatis."} Transfer dilakukan manual, rekening pembeli ditanyakan lewat WA.</p>
           <p className="tabular mt-2 text-[28px] font-semibold">{formatRupiah(o.refund_nominal ?? d.refundDefault)}</p>
           {a.refund && (
             <div className="mt-4 flex flex-wrap gap-2">
-              <a href={linkWA(hp, templateWA(o.status === "retur" ? "retur" : "refund", { nama: o.nama, kode: o.kode, ular: d.ular?.nama ?? "ular", tipe: o.tipe, total: o.total, sisa: 0, dp: o.dp_nominal, refund: d.refundDefault, returAlasan: o.retur_alasan, rp: formatRupiah, origin }))} target="_blank" rel="noreferrer" className={tombolOutline}><MessageCircle size={16} aria-hidden /> WA ke pembeli</a>
-              <button type="button" disabled={proses} onClick={() => tindak(() => refundAksi(o.id), "Refund ditandai selesai", false)} className={tombolUtama} style={bg}>{o.tipe === "po" ? "Tandai DP sudah dikembalikan" : "Tandai refund sudah dikirim"}</button>
+              <a href={linkWA(hp, templateWA(o.status === "retur" ? "retur" : "refund", { nama: o.nama, kode: o.kode, ular: d.ular?.nama ?? "ular", tipe: o.tipe, total: o.total, sisa: 0, dp: o.dp_nominal, refund: d.refundDefault, returAlasan: o.retur_alasan, rp: formatRupiah, origin }))} target="_blank" rel="noreferrer" className={`${tombolOutline} d-tombolSub`}><MessageCircle size={16} aria-hidden /> WA ke pembeli</a>
+              <button type="button" disabled={proses} onClick={() => tindak(() => refundAksi(o.id), "Refund ditandai selesai", false)} className={`${tombolUtama} d-tombolEmas`}>{o.tipe === "po" ? "Tandai DP sudah dikembalikan" : "Tandai refund sudah dikirim"}</button>
             </div>
           )}
         </section>
       )}
 
-      <section className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+      <section className="d-kaca p-5">
         <h2 className="font-display text-2xl font-semibold">WA siap kirim</h2>
         <div className="mt-3 flex flex-col gap-3">
           <select aria-label="Jenis pesan" value={tpl} onChange={(e) => setTpl(e.target.value as JenisTemplate)} className={inputAdmin}>
@@ -119,16 +118,16 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
           </select>
           <p className="whitespace-pre-line rounded-[18px] bg-linen px-4 py-3 text-sm leading-[1.55]">{pesanWA}</p>
           <div className="flex flex-wrap gap-2">
-            <a href={linkWA(hp, pesanWA)} target="_blank" rel="noreferrer" className={tombolUtama} style={bg}><MessageCircle size={16} aria-hidden /> Buka WA</a>
-            <button type="button" onClick={() => salin(pesanWA, "Pesan tersalin")} className={tombolOutline}><Copy size={16} aria-hidden /> Salin</button>
+            <a href={linkWA(hp, pesanWA)} target="_blank" rel="noreferrer" className={`${tombolUtama} d-tombolEmas`}><MessageCircle size={16} aria-hidden /> Buka WA</a>
+            <button type="button" onClick={() => salin(pesanWA, "Pesan tersalin")} className={`${tombolOutline} d-tombolSub`}><Copy size={16} aria-hidden /> Salin</button>
           </div>
         </div>
       </section>
 
-      <section className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+      <section className="d-kaca p-5">
         <h2 className="font-display text-2xl font-semibold">Catatan admin</h2>
         <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={3} maxLength={1000} className="mt-3 w-full rounded-[18px] border border-sand bg-putih-hangat px-4 py-3 text-[15px]" aria-label="Catatan admin (internal)" />
-        <button type="button" disabled={proses} onClick={() => mulai(async () => { await catatanAksi(o.id, catatan); toast("Catatan tersimpan"); })} className={`${tombolOutline} mt-3`}>Simpan catatan</button>
+        <button type="button" disabled={proses} onClick={() => mulai(async () => { await catatanAksi(o.id, catatan); toast("Catatan tersimpan"); })} className={`${tombolOutline} d-tombolSub mt-3`}>Simpan catatan</button>
       </section>
 
       {dlg === "kirim" && (
@@ -140,7 +139,7 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
           </div>
           <div className="mt-5 flex justify-end gap-2">
             <button type="button" onClick={() => setDlg(null)} className="rounded-pil px-5 py-3 text-[15px]">Batal</button>
-            <button type="button" disabled={proses} onClick={() => tindak(() => kirimAksi(o.id, kurir, resi, ongkirAktual ? Number(ongkirAktual) : null), "Ditandai dikirim")} className={tombolUtama} style={bg}>Simpan</button>
+            <button type="button" disabled={proses} onClick={() => tindak(() => kirimAksi(o.id, kurir, resi, ongkirAktual ? Number(ongkirAktual) : null), "Ditandai dikirim")} className={`${tombolUtama} d-tombolEmas`}>Simpan</button>
           </div>
         </Dialog>
       )}
@@ -172,8 +171,8 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
           <p className="text-[15px] leading-[1.6] text-mocha-700">Link lama langsung tidak berlaku. Nominal pelunasan tetap sama dengan yang sudah dibekukan, kecuali kamu pilih hitung ulang dengan berat, tarif, dan biaya makan terbaru.</p>
           <div className="mt-5 flex flex-wrap justify-end gap-2">
             <button type="button" onClick={() => setDlg(null)} className="rounded-pil px-5 py-3 text-[15px]">Kembali</button>
-            <button type="button" disabled={proses} onClick={() => tindak(() => tagihanAksi(o.id, true), "Link dibuat ulang dan nominal dihitung ulang")} className={tombolOutline}>Hitung ulang nominal</button>
-            <button type="button" disabled={proses} onClick={() => tindak(() => tagihanAksi(o.id, false), "Link dibuat ulang")} className={tombolUtama} style={bg}>Buat ulang</button>
+            <button type="button" disabled={proses} onClick={() => tindak(() => tagihanAksi(o.id, true), "Link dibuat ulang dan nominal dihitung ulang")} className={`${tombolOutline} d-tombolSub`}>Hitung ulang nominal</button>
+            <button type="button" disabled={proses} onClick={() => tindak(() => tagihanAksi(o.id, false), "Link dibuat ulang")} className={`${tombolUtama} d-tombolEmas`}>Buat ulang</button>
           </div>
         </Dialog>
       )}

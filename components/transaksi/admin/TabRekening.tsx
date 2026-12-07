@@ -6,8 +6,7 @@ import { simpanRekeningAksi } from "@/app/admin/(panel)/pengaturan/aksi-pembayar
 import type { Rekening } from "@/lib/hitung/types";
 import { inputAdmin, tombolOutline, tombolUtama } from "./Dialog";
 
-const bg = { background: "var(--g-tombol)" } as const;
-const kartu = "rounded-[22px] border border-sand bg-putih-hangat p-5 lg:p-6";
+const kartu = "d-kaca p-5 lg:p-6";
 
 /** Tab Pembayaran: rekening toko tanpa batas jumlah, tambah, hapus, urutkan (Revisi 1 S5). */
 export function TabRekening({ awal }: { awal: Rekening[] }) {
@@ -25,7 +24,7 @@ export function TabRekening({ awal }: { awal: Rekening[] }) {
       <ul className="mt-4 flex flex-col gap-4">
         {rek.length === 0 && <li className="text-[15px] text-mocha-700">Belum ada rekening. Tambah satu supaya pembeli bisa transfer.</li>}
         {rek.map((r, i) => (
-          <li key={i} className="rounded-[18px] border border-sand p-4">
+          <li key={i} className="d-sub p-4">
             <div className="grid gap-3 sm:grid-cols-3">
               <label className="flex flex-col gap-1.5 text-sm font-medium">Bank<input className={inputAdmin} value={r.bank} onChange={(e) => ubah(i, "bank", e.target.value)} placeholder="BCA" /></label>
               <label className="flex flex-col gap-1.5 text-sm font-medium">No. rekening<input className={inputAdmin} value={r.no} inputMode="numeric" onChange={(e) => ubah(i, "no", e.target.value)} /></label>
@@ -40,8 +39,8 @@ export function TabRekening({ awal }: { awal: Rekening[] }) {
         ))}
       </ul>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => setRek((l) => [...l, { bank: "", no: "", atas_nama: "" }])} className={tombolOutline}><Plus size={16} aria-hidden /> Tambah rekening</button>
-        <button type="button" disabled={proses} onClick={simpan} className={tombolUtama} style={bg}>Simpan</button>
+        <button type="button" onClick={() => setRek((l) => [...l, { bank: "", no: "", atas_nama: "" }])} className={`${tombolOutline} d-tombolSub`}><Plus size={16} aria-hidden /> Tambah rekening</button>
+        <button type="button" disabled={proses} onClick={simpan} className={`${tombolUtama} d-tombolEmas`}>Simpan</button>
         <span className="text-[13px] text-mocha-700">{rek.length} rekening</span>
       </div>
     </section>

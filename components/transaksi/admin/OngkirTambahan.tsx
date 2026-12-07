@@ -8,7 +8,6 @@ import type { OngkirTambahan as Tambahan, StatusTambahan } from "@/lib/hitung/ty
 import { AksiBukti } from "./AksiBukti";
 import { Dialog, inputAdmin, tombolOutline, tombolUtama } from "./Dialog";
 
-const bg = { background: "var(--g-tombol)" } as const;
 const LABEL: Record<StatusTambahan, string> = { menunggu_bayar: "Menunggu pembayaran", menunggu_konfirmasi: "Menunggu konfirmasi", acc: "Lunas", dibatalkan: "Dibatalkan" };
 const CONTOH = ["Sehari sampai", "ONS (Over Night Service)", "Ongkir ke pulau lain"];
 
@@ -29,10 +28,10 @@ export function OngkirTambahan({ id, boleh, daftar, nama, kode, hp }: { id: stri
   const salin = async (t: string) => { try { await navigator.clipboard.writeText(t); toast("Link tersalin"); } catch { toast("Gagal menyalin", true); } };
 
   return (
-    <section className="rounded-[22px] border border-sand bg-putih-hangat p-5" aria-labelledby="judul-ongkir-tambahan">
+    <section className="d-kaca p-5" aria-labelledby="judul-ongkir-tambahan">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="judul-ongkir-tambahan" className="font-display text-2xl font-semibold">Ongkir tambahan</h2>
-        {boleh && <button type="button" onClick={() => setBuka(true)} className={tombolOutline}><Plus size={16} aria-hidden /> Tambah ongkir</button>}
+        {boleh && <button type="button" onClick={() => setBuka(true)} className={`${tombolOutline} d-tombolSub`}><Plus size={16} aria-hidden /> Tambah ongkir</button>}
       </div>
       {daftar.length === 0 && <p className="mt-2 text-[15px] text-mocha-700">Belum ada. Pakai tombol di atas bila pembeli minta layanan tambahan (sehari sampai, ONS) atau ongkir kurang.</p>}
       <ul className="mt-3 flex flex-col gap-5">
@@ -47,14 +46,14 @@ export function OngkirTambahan({ id, boleh, daftar, nama, kode, hp }: { id: stri
               <p className="mt-1 text-[15px]">{t.catatan}</p>
               <p className="text-[13px] text-mocha-700">Dibuat {formatWaktu(t.dibuat_pada)}{t.dikonfirmasi_pada ? ` · lunas ${formatWaktu(t.dikonfirmasi_pada)}` : ""}</p>
               {t.alasan_tolak && t.status === "menunggu_bayar" && <p className="mt-1 text-sm text-bata">Bukti ditolak: {t.alasan_tolak}</p>}
-              {t.status === "menunggu_konfirmasi" && <div className="mt-3"><AksiBukti tambahan paymentId={t.id} jenis="ongkir" nominal={t.nominal} path={t.bukti_path} rekening={t.rekening_tujuan} /></div>}
+              {t.status === "menunggu_konfirmasi" && <div className="d-sub mt-3 p-4"><AksiBukti tambahan paymentId={t.id} jenis="ongkir" nominal={t.nominal} path={t.bukti_path} rekening={t.rekening_tujuan} /></div>}
               {t.status === "menunggu_bayar" && (
                 <div className="mt-3 flex flex-col gap-3">
                   <input readOnly value={link} aria-label="Link ongkir tambahan" className={`${inputAdmin} tabular text-sm`} onFocus={(e) => e.currentTarget.select()} />
                   <div className="flex flex-wrap gap-2">
-                    <button type="button" onClick={() => salin(link)} className={tombolOutline}><Copy size={16} aria-hidden /> Salin</button>
-                    <a href={linkWA(hp, `Halo kak ${nama}, ada ongkir tambahan ${formatRupiah(t.nominal)} (${t.catatan}) untuk pesanan ${kode}. Bayar dan unggah buktinya lewat link ini: ${link}`)} target="_blank" rel="noreferrer" className={tombolUtama} style={bg}><MessageCircle size={16} aria-hidden /> Kirim via WA</a>
-                    <button type="button" disabled={proses} onClick={() => mulai(async () => { const h = await batalTambahanAksi(t.id); toast(h.ok ? "Ongkir tambahan dibatalkan" : h.error, !h.ok); })} className={tombolOutline}>Batalkan</button>
+                    <button type="button" onClick={() => salin(link)} className={`${tombolOutline} d-tombolSub`}><Copy size={16} aria-hidden /> Salin</button>
+                    <a href={linkWA(hp, `Halo kak ${nama}, ada ongkir tambahan ${formatRupiah(t.nominal)} (${t.catatan}) untuk pesanan ${kode}. Bayar dan unggah buktinya lewat link ini: ${link}`)} target="_blank" rel="noreferrer" className={`${tombolUtama} d-tombolEmas`}><MessageCircle size={16} aria-hidden /> Kirim via WA</a>
+                    <button type="button" disabled={proses} onClick={() => mulai(async () => { const h = await batalTambahanAksi(t.id); toast(h.ok ? "Ongkir tambahan dibatalkan" : h.error, !h.ok); })} className={`${tombolOutline} d-tombolSub`}>Batalkan</button>
                   </div>
                 </div>
               )}
@@ -80,7 +79,7 @@ export function OngkirTambahan({ id, boleh, daftar, nama, kode, hp }: { id: stri
           </div>
           <div className="mt-5 flex justify-end gap-2">
             <button type="button" onClick={() => setBuka(false)} className="rounded-pil px-5 py-3 text-[15px]">Batal</button>
-            <button type="button" disabled={proses || !nominal || catatan.trim().length < 3} onClick={simpan} className={tombolUtama} style={bg}>Buat link</button>
+            <button type="button" disabled={proses || !nominal || catatan.trim().length < 3} onClick={simpan} className={`${tombolUtama} d-tombolEmas`}>Buat link</button>
           </div>
         </Dialog>
       )}

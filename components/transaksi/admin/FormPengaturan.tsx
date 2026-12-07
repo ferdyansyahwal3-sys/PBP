@@ -1,5 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
+import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
 import { useToast } from "@/components/admin/Toast";
 import { simpanKontakAksi } from "@/app/admin/(panel)/pengaturan/aksi";
 import type { PengaturanTransaksi, Tarif } from "@/lib/hitung/types";
@@ -8,8 +9,7 @@ import { TabOngkir } from "./TabOngkir";
 import { TabRekening } from "./TabRekening";
 
 const TAB = [["pembayaran", "Pembayaran"], ["kontak", "Kontak"], ["ongkir", "Ongkir"]] as const;
-const bg = { background: "var(--g-tombol)" } as const;
-const kartu = "rounded-[22px] border border-sand bg-putih-hangat p-5 lg:p-6";
+const kartu = "d-kaca p-5 lg:p-6";
 
 /** Pengaturan minimal Fase 2: rekening, kontak, ongkir (tab lain dikerjakan kelompok G). */
 export function FormPengaturan({ p, tarif, tabLain = [] }: { p: PengaturanTransaksi; tarif: Tarif[]; tabLain?: { id: string; label: string; isi: React.ReactNode }[] }) {
@@ -22,10 +22,13 @@ export function FormPengaturan({ p, tarif, tabLain = [] }: { p: PengaturanTransa
 
   return (
     <div className="mx-auto max-w-[760px]">
-      <h1 className="font-display text-[36px] font-semibold leading-none">Pengaturan</h1>
-      <nav aria-label="Tab pengaturan" className="noscroll mt-6 flex gap-6 overflow-x-auto border-b border-sand">
+      <KepalaHalaman>
+        <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Pengaturan</h1>
+        <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>Rekening, kontak, ongkir, dan aturan toko.</p>
+      </KepalaHalaman>
+      <nav aria-label="Tab pengaturan" className="d-kaca noscroll mt-6 flex gap-1 overflow-x-auto p-1.5">
         {[...TAB, ...tabLain.map((t) => [t.id, t.label] as const)].map(([id, l]) => (
-          <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id} className={`-mb-px shrink-0 border-b-2 pb-3 pt-2 text-[15px] ${tab === id ? "border-mocha-900 font-medium" : "border-transparent text-mocha-700"}`}>{l}</button>
+          <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id} className={`h-10 shrink-0 grow rounded-pil px-4 text-[14px] ${tab === id ? "d-tombolEmas font-semibold" : "d-baris text-mocha-700"}`}>{l}</button>
         ))}
       </nav>
 
@@ -40,7 +43,7 @@ export function FormPengaturan({ p, tarif, tabLain = [] }: { p: PengaturanTransa
           <label className="flex flex-col gap-1.5 text-sm font-medium">Pesan pembuka WA<textarea rows={2} className="rounded-[18px] border border-sand bg-putih-hangat px-4 py-3 text-[15px]" value={k.pesan_wa_default} onChange={(e) => setK({ ...k, pesan_wa_default: e.target.value })} /></label>
           <label className="flex flex-col gap-1.5 text-sm font-medium">Link Instagram (opsional)<input className={inputAdmin} value={k.instagram} onChange={(e) => setK({ ...k, instagram: e.target.value })} placeholder="https://instagram.com/…" /></label>
           <label className="flex flex-col gap-1.5 text-sm font-medium">Link TikTok (opsional)<input className={inputAdmin} value={k.tiktok} onChange={(e) => setK({ ...k, tiktok: e.target.value })} /></label>
-          <div><button type="button" disabled={proses} onClick={() => simpan(() => simpanKontakAksi(k))} className={tombolUtama} style={bg}>Simpan</button></div>
+          <div><button type="button" disabled={proses} onClick={() => simpan(() => simpanKontakAksi(k))} className={`${tombolUtama} d-tombolEmas`}>Simpan</button></div>
         </section>
       )}
 
