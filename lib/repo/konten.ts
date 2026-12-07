@@ -8,7 +8,7 @@ import demo from "./konten-demo.json";
 /**
  * Konten pembeli (kelompok C): sisi BACA untuk tabel `content` (kunci "merawat"), `faqs`, `testimonials`.
  * Mock = satu berkas `.data/mock-konten.json`; Supabase dipilih lewat `adaSupabase`.
- * Penulisan (editor admin) = kelompok F: bentuk data di bawah ini adalah kontraknya.
+ * Penulisan (editor admin) ada di konten-admin.ts.
  */
 
 export type BabPerawatan = {
@@ -23,12 +23,13 @@ export type Perawatan = { bab: BabPerawatan[]; diperbarui: string | null };
 
 export type Faq = { id: string; pertanyaan: string; jawaban: string; kategori: string | null; tampil_beranda: boolean; urutan: number };
 
-export type Testimoni = { id: string; nama: string; isi: string | null; foto_url: string | null; kota: string | null; urutan: number; tampil: boolean };
+export type Testimoni = { id: string; nama: string; isi: string | null; foto_url: string | null; kota: string | null; urutan: number; tampil: boolean; jenis?: JenisTestimoni };
+export type JenisTestimoni = "teks" | "screenshot" | "foto";
 
 /** Maksimal FAQ ringkas di Beranda (PRD §4.2). */
 export const MAKS_FAQ_BERANDA = 4;
 
-type Simpanan = { perawatan: Perawatan; faqs: Faq[]; testimoni: Testimoni[] };
+export type Simpanan = { perawatan: Perawatan; faqs: Faq[]; testimoni: Testimoni[] };
 
 function awal(): Simpanan {
   return {
@@ -41,7 +42,7 @@ function awal(): Simpanan {
 const urut = <T extends { urutan: number }>(a: T[]) => [...a].sort((x, y) => x.urutan - y.urutan);
 
 /* ——— mock ——— */
-async function simpananMock(): Promise<Simpanan> {
+export async function simpananMock(): Promise<Simpanan> {
   const s = await bacaJson<Partial<Simpanan>>("konten", awal);
   const dasar = awal();
   // data mock lama masih menyimpan jawaban bawaan yang sudah berubah ("garansi hidup", DP PO tetap 50%); di Supabase: migrasi 0080 dan 0082
@@ -93,16 +94,21 @@ export async function getFaqBeranda(): Promise<Faq[]> {
 
 async function semuaTestimoni(): Promise<Testimoni[]> {
   if (!adaSupabase) return urut((await simpananMock()).testimoni).filter((t) => t.tampil);
-  const { data } = await publik().from("testimonials").select("id,nama,isi,foto_url,kota,urutan,tampil").eq("tampil", true).order("urutan");
+  const { data } = await publik().from("testimonials").select("id,nama,isi,foto_url,kota,urutan,tampil,jenis").eq("tampil", true).order("urutan");
   return (data as Testimoni[] | null) ?? [];
 }
 
 /** Kartu testimoni geser: baris yang punya teks. */
 export async function getTestimoni(): Promise<Testimoni[]> {
-  return (await semuaTestimoni()).filter((t) => t.isi && t.isi.trim() !== "");
+  return (await semuaTestimoni()).filter((t) => t.jenis !== "screenshot" && t.isi && t.isi.trim() !== "");
 }
 
 /** Galeri "sudah terkirim": baris yang punya foto (boleh tanpa teks). */
 export async function getGaleriTerkirim(): Promise<Testimoni[]> {
-  return (await semuaTestimoni()).filter((t) => !!t.foto_url);
+  return (await semuaTestimoni()).filter((t) => t.jenis !== "screenshot" && !!t.foto_url);
+}
+
+/** Screenshot chat WA: kartu geser terpisah di Beranda. */
+export async function getScreenshot(): Promise<Testimoni[]> {
+  return (await semuaTestimoni()).filter((t) => t.jenis === "screenshot" && !!t.foto_url);
 }
