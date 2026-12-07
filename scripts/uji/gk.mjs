@@ -52,7 +52,6 @@ for (const [nm, w, h] of [["desk", 1280, 860], ["hp", 375, 760]]) {
 
   await buka("/admin/konten?tab=testimoni");
   await p.getByRole("button", { name: "Tambah screenshot" }).click();
-  await p.getByRole("textbox", { name: /^Nama/ }).last().fill(tanda.slice(0, 60));
   await p.getByRole("button", { name: "Simpan" }).click();
   await p.getByText("perlu gambar").waitFor({ timeout: 5000 });
   cek(`${nm} screenshot tanpa gambar ditolak`, true);
@@ -60,7 +59,7 @@ for (const [nm, w, h] of [["desk", 1280, 860], ["hp", 375, 760]]) {
   await p.locator("li").filter({ has: p.locator("input[type=file]") }).last().getByText("Ganti screenshot").waitFor();
   await p.getByRole("button", { name: "Simpan" }).click(); await tersimpan();
   await buka("/");
-  await p.getByRole("button", { name: `Perbesar chat dari ${tanda.slice(0, 60)}` }).click();
+  await p.getByRole("button", { name: /^Perbesar screenshot chat/ }).first().click();
   cek(`${nm} screenshot terbuka layar penuh`, await p.locator("dialog[open]").isVisible());
   await foto("beranda-screenshot");
 

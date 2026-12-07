@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export type KartuTestimoni = { id: string; nama: string; kota: string | null; url: string };
+export type KartuTestimoni = { id: string; url: string };
 
 /** Kecepatan geser otomatis, piksel per detik (pelan dan mulus, tanpa patah-patah). */
 const KECEPATAN = 45;
@@ -83,12 +83,11 @@ export function TestimoniGeser({ items }: { items: KartuTestimoni[] }) {
               type="button"
               tabIndex={i >= items.length ? -1 : undefined}
               onClick={() => { setJalan(false); setAktif(t); dialog.current?.showModal(); }}
-              aria-label={`Perbesar chat dari ${t.nama}`}
+              aria-label={`Perbesar screenshot chat ${(i % items.length) + 1}`}
               className="tombol-tekan relative block aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-kartu-hp border border-sand bg-linen lg:rounded-kartu"
             >
-              <Image src={t.url} alt={`Chat dari ${t.nama}`} fill sizes="240px" className="object-cover object-top" />
+              <Image src={t.url} alt="Screenshot chat pembeli" fill sizes="240px" className="object-cover object-top" />
             </button>
-            <p className="mt-2 text-sm text-mocha-700">{[t.nama, t.kota].filter(Boolean).join(" · ")}</p>
           </li>
         ))}
       </ul>
@@ -101,7 +100,7 @@ export function TestimoniGeser({ items }: { items: KartuTestimoni[] }) {
       <dialog ref={dialog} onClose={() => setAktif(null)} onClick={() => dialog.current?.close()} className="m-auto h-[92dvh] w-[min(94vw,520px)] bg-transparent p-0 backdrop:bg-[rgba(30,20,10,.85)]">
         {aktif && (
           <span className="relative block h-full w-full">
-            <Image src={aktif.url} alt={`Chat dari ${aktif.nama}`} fill sizes="520px" className="object-contain" />
+            <Image src={aktif.url} alt="Screenshot chat pembeli" fill sizes="520px" className="object-contain" />
             <button type="button" aria-label="Tutup" className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-full bg-krem text-mocha-900"><X size={18} aria-hidden /></button>
           </span>
         )}
