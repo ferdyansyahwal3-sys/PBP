@@ -10,6 +10,7 @@ import { templateWA } from "@/lib/hitung/wa";
 import { repoTransaksi } from "@/lib/repo/transaksi";
 import type { TabTransaksi } from "@/lib/repo/transaksi-types";
 
+import { TabGeser } from "@/components/transaksi/admin/TabGeser";
 import { KalenderFilter } from "@/components/transaksi/admin/KalenderFilter";
 
 import "@/components/transaksi/admin/d2.css";
@@ -46,14 +47,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Transaksi</h1>
         <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>{badge.menunggu > 0 ? `${badge.menunggu} bukti menunggu konfirmasi.` : "Tidak ada bukti yang menunggu."}</p>
       </KepalaHalaman>
-      <nav aria-label="Sub-halaman transaksi" className="d-kaca noscroll mt-6 flex gap-1 overflow-x-auto p-1.5">
+      <TabGeser aktif={tab} className="d-kaca noscroll mt-6 flex gap-1 overflow-x-auto p-1.5">
         {TAB.map((t) => (
           <Link key={t.id} href={`/admin/transaksi?tab=${t.id}`} aria-current={tab === t.id ? "page" : undefined} className={`flex h-10 shrink-0 grow items-center justify-center gap-2 rounded-pil px-4 text-[14px] ${tab === t.id ? "d-tombolEmas font-semibold" : "d-baris text-mocha-700"}`}>
             {t.label}
             {badge[t.id] > 0 && <span className="d-chip d-jingga">{badge[t.id]}</span>}
           </Link>
         ))}
-      </nav>
+      </TabGeser>
 
       <form key={`${tab}|${status}|${sp.q ?? ""}|${sp.dari ?? ""}|${sp.sampai ?? ""}`} className="mt-4 flex flex-col gap-2.5" action="/admin/transaksi">
         <input type="hidden" name="tab" value={tab} />
@@ -106,6 +107,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                     ? <Image src={b.ular.foto} alt={b.ular.nama} fill sizes="(min-width:1280px) 260px, (min-width:768px) 33vw, 50vw" className="object-cover" />
                     : <FotoKosong teks={false} />}
                   <div className="d2-pil absolute left-2 top-2 max-w-[calc(100%-16px)]"><PilOrder status={b.status} label={b.label} /></div>
+                  <div className="d2-pil absolute bottom-2 left-2 flex max-w-[calc(100%-16px)] flex-wrap gap-1.5">
+                    {b.bukti?.tambahan && <PilOrder status="menunggu_pembayaran" label="Ongkir +" />}
+                    {b.sisaHari !== null && (b.status === "dibayar" || b.status === "menunggu_konfirmasi") && <PilOrder status={b.h3 ? "retur" : "dikemas"} label={`H-${b.sisaHari}`} />}
+                    {b.kedaluwarsa && b.tipe === "booking" && <PilOrder status="batal" label="DP hangus" />}
+                    {b.refundBelum && b.tipe !== "booking" && <PilOrder status="retur" label="Refund" />}
+                  </div>
                 </div>
                 <div className="px-1 pt-2.5">
                   <h2 className="truncate font-display text-xl font-semibold leading-tight">{b.ular?.nama ?? "Ular dihapus"}</h2>
@@ -114,13 +121,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   <p className="text-xs text-mocha-700">{b.tipe === "order" ? "Order" : b.tipe === "po" ? "PO" : "Booking"} · {formatWaktu(b.dibuat_pada)}</p>
                 </div>
               </Link>
-              {(b.sisaHari !== null || (b.kedaluwarsa && b.tipe === "booking") || (b.refundBelum && b.tipe !== "booking")) && (
-                <p className="mt-1.5 px-1 text-xs text-mocha-700">
-                  {b.sisaHari !== null && <>Sisa masa booking {b.sisaHari} hari{b.h3 ? " · H-3" : ""}. </>}
-                  {b.kedaluwarsa && b.tipe === "booking" && <>Kedaluwarsa, DP hangus. </>}
-                  {b.refundBelum && b.tipe !== "booking" && <>Refund belum ditandai selesai. </>}
-                </p>
-              )}
             </li>
           ))}
         </ul>

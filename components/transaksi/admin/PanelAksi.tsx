@@ -10,15 +10,17 @@ import { Dialog, inputAdmin, tombolBahaya, tombolOutline, tombolUtama } from "./
 
 
 /** Progres pengiriman, link tagihan, refund, template WA, catatan (PRD halaman 16). */
-function templateAwal(status: string, tipe: string): JenisTemplate {
+function templateAwal(d: DetailAdmin): JenisTemplate {
+  const { status, order: { tipe } } = d;
   switch (status) {
-    case "menunggu_pembayaran": return "pengingat_bayar";
+    case "menunggu_pembayaran": return d.payments.some((p) => p.status === "ditolak") ? "ditolak" : "pengingat_bayar";
+    case "menunggu_konfirmasi": return "diterima";
     case "dikemas": return "dikemas";
     case "dikirim": return "resi";
     case "retur": return "retur";
     case "kedaluwarsa": return "hangus";
     case "batal": return tipe === "booking" ? "hangus" : "refund";
-    default: return "dibayar";
+    default: return d.linkTagihan ? "tagihan" : d.h3 ? "pengingat_h3" : "dibayar";
   }
 }
 
@@ -28,7 +30,7 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
   const [dlg, setDlg] = useState<null | "kirim" | "retur" | "batal" | "tagihanUlang">(null);
   const [kurir, setKurir] = useState(""), [resi, setResi] = useState(""), [ongkirAktual, setOngkirAktual] = useState("");
   const [alasan, setAlasan] = useState(""), [nominal, setNominal] = useState(String(d.biaya.dibayar));
-  const [tpl, setTpl] = useState<JenisTemplate>(templateAwal(d.order.status, d.order.tipe));
+  const [tpl, setTpl] = useState<JenisTemplate>(templateAwal(d));
   const [catatan, setCatatan] = useState(d.order.catatan_admin ?? "");
   const o = d.order, a = d.aksi;
 
@@ -41,7 +43,7 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
   const hp = o.hp;
   const pesanWA = useMemo(() => templateWA(tpl, {
     nama: o.nama, kode: o.kode, ular: d.ular?.nama ?? "ular", tipe: o.tipe, total: o.total, sisa: d.rincianTagihan?.total ?? Math.max(0, o.total - (o.dp_nominal ?? 0)), dp: o.dp_nominal,
-    alasan: [...d.payments].reverse().find((p) => p.status === "ditolak")?.alasan_tolak, kurir: o.kurir, resi: o.no_resi, sisaHari: d.sisaHari,
+    dibatalkan: d.status === "batal", alasan: [...d.payments].reverse().find((p) => p.status === "ditolak")?.alasan_tolak, kurir: o.kurir, resi: o.no_resi, sisaHari: d.sisaHari,
     linkTagihan: d.linkTagihan, refund: d.refundDefault || o.refund_nominal, returAlasan: o.retur_alasan, rp: formatRupiah, origin,
   }), [tpl, d, o, origin]);
   const salin = async (t: string, ok: string) => { try { await navigator.clipboard.writeText(t); toast(ok); } catch { toast("Gagal menyalin", true); } };
@@ -90,10 +92,11 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
         </section>
       )}
 
-      {o.tipe === "booking" && d.status === "kedaluwarsa" && (
+      {o.tipe === "booking" && (d.status === "kedaluwarsa" || (d.status === "batal" && d.biaya.dibayar > 0)) && (
         <section className="d-kaca p-5">
           <h2 className="font-display text-2xl font-semibold">DP hangus</h2>
-          <p className="mt-2 text-[15px] text-mocha-700">Masa booking berakhir tanpa pelunasan. Sesuai aturan, DP {formatRupiah(d.biaya.dibayar)} tidak dikembalikan dan ular sudah kembali Ready.</p>
+          <p className="mt-2 text-[15px] text-mocha-700">{d.status === "batal" ? "Booking dibatalkan." : "Masa booking berakhir tanpa pelunasan."} Sesuai aturan, DP {formatRupiah(d.biaya.dibayar)} tidak dikembalikan dan ular sudah kembali Ready.</p>
+          <a href={linkWA(hp, templateWA("hangus", { nama: o.nama, kode: o.kode, ular: d.ular?.nama ?? "ular", tipe: o.tipe, total: o.total, sisa: 0, dp: o.dp_nominal, dibatalkan: d.status === "batal", rp: formatRupiah, origin }))} target="_blank" rel="noreferrer" className={`${tombolOutline} d-tombolSub mt-4`}><MessageCircle size={16} aria-hidden /> WA pemberitahuan</a>
         </section>
       )}
       {(a.refund || o.refund_pada) && (

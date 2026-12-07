@@ -1,6 +1,6 @@
 import "server-only";
 import {
-  bookingBatas, dpValid, hampirJatuhTempo, hitungDP, mingguBerjalan,   rincianTagihan, sisaHari, tambahJam,
+  bookingBatas, dpValid, hampirJatuhTempo, hitungDP, MAKS_FOTO_MAKAN, mingguDariFoto, rincianTagihan, sisaHari, tambahJam,
 } from "../hitung/biaya";
 import { buatKodeLacak, buatTokenTagihan, normalisasiHP, normalisasiKode, samarkanHP } from "../hitung/kode";
 import { labelStatus, penjelasanStatus } from "../hitung/label";
@@ -14,7 +14,7 @@ import { penyimpan } from "./penyimpan";
 import { repoPengaturan } from "./pengaturan";
 import { klienServis } from "./supabase-servis";
 import type {
-  Biaya, BarisTransaksi, DetailAdmin, Hasil, HasilTagihan, HasilTambahan, InputBuat, LacakView, RingkasUlar, TabTransaksi, TagihanView,
+  Biaya, BarisTransaksi, DetailAdmin, FotoMakanView, Hasil, HasilTagihan, HasilTambahan, InputBuat, LacakView, RingkasUlar, TabTransaksi, TagihanView,
 } from "./transaksi-types";
 
 /** Layanan transaksi (PRD §5): satu pintu untuk pembeli dan admin. Aturan hitung di lib/hitung, penyimpanan di adapter. */
@@ -92,6 +92,11 @@ export function refundDefault(o: Order, payments: Payment[]): number {
 /** Tambah ongkir (S3): hanya setelah pembayaran berhasil (lunas) dan transaksi belum batal/retur/kedaluwarsa. */
 export function bolehTambahOngkir(o: Order, payments: Payment[]): boolean {
   return sudahLunas(payments) && !["batal", "retur", "kedaluwarsa"].includes(statusOrder(o, payments));
+}
+
+/** Foto makan hanya selama booking berjalan: DP diterima, belum lunas, tidak ada bukti yang sedang dicek. */
+export function bolehFotoMakan(o: Order, payments: Payment[]): boolean {
+  return o.tipe === "booking" && dpDiterima(payments) && !sudahLunas(payments) && statusOrder(o, payments) === "dibayar";
 }
 
 export interface FormInfo {
@@ -180,10 +185,13 @@ export const repoTransaksi = {
     return { ok: true };
   },
 
-  async lacak(kodeMentah: string): Promise<LacakView | null> {
+  /** `akunId` = pembeli yang sedang masuk; foto makan hanya diberikan ke pemilik booking. */
+  async lacak(kodeMentah: string, akunId: string | null = null): Promise<LacakView | null> {
     const o0 = await penyimpan.orderByKode(normalisasiKode(kodeMentah));
     if (!o0) return null;
     const [payments, events, set, ular, tambahan] = await Promise.all([penyimpan.paymentsOf(o0.id), penyimpan.eventsOf(o0.id), repoPengaturan.get(), ambilUlar([o0.snake_id]), penyimpan.tambahanOf(o0.id)]);
+    const foto = o0.tipe === "booking" ? await penyimpan.fotoMakanOf(o0.id) : [];
+    const pemilik = !!akunId && o0.akun_id === akunId;
     const o = await sinkron(o0, payments);
     const st = statusOrder(o, payments);
     const lunas = sudahLunas(payments), dp = dpDiterima(payments);
@@ -203,7 +211,8 @@ export const repoTransaksi = {
       sisaHari: o.tipe === "booking" && dp && !lunas && o.booking_batas ? sisaHari(o.booking_batas, new Date()) : null,
       bolehUpload: jenis, nominalUpload: jenis === "penuh" ? o.total : jenis === "dp" ? o.dp_nominal : null,
       alasanTolak: adaPenolakan ? tolak!.alasan_tolak : null, tokenTagihan: token,
-      kurir: o.kurir, noResi: o.no_resi, rekening: set.rekening_list, wa: set.wa,
+      kurir: o.kurir, noResi: o.no_resi, adaFotoMakan: foto.length > 0,
+      fotoMakan: pemilik ? foto.map(({ id, keterangan, dibuat_pada }) => ({ id, keterangan, dibuat_pada })) : [], rekening: set.rekening_list, wa: set.wa,
       ongkirTambahan: tambahan.filter((t) => t.status !== "dibatalkan").map((t) => ({ nominal: t.nominal, catatan: t.catatan, status: t.status, token: t.status === "menunggu_bayar" ? t.token : null, alasanTolak: t.status === "menunggu_bayar" ? t.alasan_tolak : null })),
     };
   },
@@ -236,7 +245,7 @@ export const repoTransaksi = {
   // =============== ADMIN (pemanggil wajib lolos requireAdmin) ===============
   async daftar(tab: TabTransaksi, f: { status?: "aktif" | "selesai" | "batal" | "kedaluwarsa" | "semua"; q?: string; dari?: string; sampai?: string } = {}): Promise<BarisTransaksi[]> {
     await sapu();
-    const [orders, payments] = await Promise.all([penyimpan.semuaOrder(), penyimpan.semuaPayment()]);
+    const [orders, payments, tambahan] = await Promise.all([penyimpan.semuaOrder(), penyimpan.semuaPayment(), penyimpan.semuaTambahan()]);
     const ular = await ambilUlar([...new Set(orders.map((o) => o.snake_id))]);
     const sekarang = new Date();
     const q = f.q?.trim().toLowerCase();
@@ -244,10 +253,12 @@ export const repoTransaksi = {
     for (const o of orders) {
       const ps = payments.filter((p) => p.order_id === o.id);
       const st = statusOrder(o, ps, sekarang);
-      const masuk = tab === "semua" ? true : tab === "pembelian" ? o.tipe === "order" : tab === "po" ? o.tipe === "po" : tab === "booking" ? o.tipe === "booking" : st === "menunggu_konfirmasi";
+      const tunggu = tambahan.find((t) => t.order_id === o.id && t.status === "menunggu_konfirmasi");
+      const masuk = tab === "semua" ? true : tab === "pembelian" ? o.tipe === "order" : tab === "po" ? o.tipe === "po" : tab === "booking" ? o.tipe === "booking" : st === "menunggu_konfirmasi" || !!tunggu;
       if (!masuk) continue;
       const kel = st === "selesai" ? "selesai" : st === "batal" || st === "retur" ? "batal" : st === "kedaluwarsa" ? "kedaluwarsa" : "aktif";
-      if (f.status && f.status !== "semua" && f.status !== kel) continue;
+      // bukti ongkir tambahan bisa masuk saat pesanan sudah selesai: tetap perlu dicek
+      if (f.status && f.status !== "semua" && f.status !== kel && !(tab === "menunggu" && tunggu)) continue;
       if (q && ![o.kode, o.nama, o.hp].some((x) => x.toLowerCase().includes(q))) continue;
       const tglWIB = new Date(Date.parse(o.dibuat_pada) + 7 * 3_600_000).toISOString().slice(0, 10);
       if (f.dari && tglWIB < f.dari) continue;
@@ -260,8 +271,9 @@ export const repoTransaksi = {
         h3: !!booking && st !== "kedaluwarsa" && hampirJatuhTempo(o.booking_batas!, sekarang),
         kedaluwarsa: st === "kedaluwarsa",
         refundBelum: aksiAdmin(o, ps, sekarang).refund && !o.refund_pada,
-        menungguBukti: st === "menunggu_konfirmasi",
-        bukti: (() => { const x = [...ps].reverse().find((q) => q.status === "menunggu"); return x ? { paymentId: x.id, jenis: x.jenis, nominal: x.nominal, path: x.bukti_path, rekening: x.rekening_tujuan } : null; })(),
+        menungguBukti: st === "menunggu_konfirmasi" || !!tunggu,
+        bukti: (() => { const x = [...ps].reverse().find((q) => q.status === "menunggu"); if (x) return { paymentId: x.id, jenis: x.jenis, nominal: x.nominal, path: x.bukti_path, rekening: x.rekening_tujuan };
+          return tunggu ? { paymentId: tunggu.id, jenis: "ongkir", nominal: tunggu.nominal, path: tunggu.bukti_path, rekening: tunggu.rekening_tujuan, tambahan: true } : null; })(),
       });
     }
     return baris.sort((a, b) => b.dibuat_pada.localeCompare(a.dibuat_pada));
@@ -296,16 +308,18 @@ export const repoTransaksi = {
     const ular = (await ambilUlar([o.snake_id])).get(o.snake_id) ?? null;
     const aksi = aksiAdmin(o, payments, sekarang);
     const dp = dpDiterima(payments), lunas = sudahLunas(payments);
+    const fotoMakan = o.tipe === "booking" ? await penyimpan.fotoMakanOf(id) : [];
+    const mingguBeku = o.biaya_makan && set.biaya_makan_mingguan ? Math.round(o.biaya_makan / set.biaya_makan_mingguan) : 0;
     let rincian: DetailAdmin["rincianTagihan"] = null;
     if (aksi.buatTagihan && ular) {
       const r = regionDari(regions, o.wilayah_kunci ?? "");
       const t = r ? cariTarif(tarif, r, set.ongkir_mode) : null;
       const berat = ular.berat_gram;
       const ongkir = t !== null ? hitungOngkir(berat, t) : (o.ongkir ?? 0);
-      const bil = o.tipe === "booking" && o.booking_mulai ? mingguBerjalan(o.booking_mulai, sekarang, set.booking_maks_hari) : 0;
+      const bil = mingguDariFoto(fotoMakan.length);
       const beku = o.token_tagihan_dibuat !== null;
       const rt = beku
-        ? rincianTagihan({ tipe: o.tipe as "booking" | "po", harga: o.harga, dp: o.dp_nominal ?? 0, ongkir: o.ongkir ?? 0, minggu: o.biaya_makan && set.biaya_makan_mingguan ? Math.round(o.biaya_makan / set.biaya_makan_mingguan) : 0, perMinggu: set.biaya_makan_mingguan })
+        ? rincianTagihan({ tipe: o.tipe as "booking" | "po", harga: o.harga, dp: o.dp_nominal ?? 0, ongkir: o.ongkir ?? 0, minggu: mingguBeku, perMinggu: set.biaya_makan_mingguan })
         : rincianTagihan({ tipe: o.tipe as "booking" | "po", harga: o.harga, dp: o.dp_nominal ?? 0, ongkir, minggu: bil, perMinggu: set.biaya_makan_mingguan });
       rincian = { ...rt, beratGram: beku ? (o.berat_gram_snapshot ?? berat) : berat, tarif: beku ? o.tarif_snapshot : t };
     }
@@ -315,6 +329,7 @@ export const repoTransaksi = {
       h3: !!o.booking_batas && dp && !lunas && st !== "kedaluwarsa" && o.tipe === "booking" && hampirJatuhTempo(o.booking_batas, sekarang),
       linkTagihan: tokenTagihanBerlaku(o, payments) ? `/tagihan/${o.token_tagihan}` : null, rincianTagihan: rincian,
       tambahan, bolehTambahOngkir: bolehTambahOngkir(o, payments),
+      fotoMakan, bolehFotoMakan: bolehFotoMakan(o, payments), mingguDitagih: o.token_tagihan_dibuat ? mingguBeku : null,
     };
   },
 
@@ -405,7 +420,7 @@ export const repoTransaksi = {
       const r = regionDari(regions, o.wilayah_kunci ?? "");
       const t = r ? cariTarif(tarif, r, set.ongkir_mode) : null;
       if (t === null) return { ok: false, error: "Tarif ongkir wilayah ini belum diisi di Pengaturan" };
-      const minggu = o.tipe === "booking" && o.booking_mulai ? mingguBerjalan(o.booking_mulai, c.sekarang, set.booking_maks_hari) : 0;
+      const minggu = o.tipe === "booking" ? mingguDariFoto((await penyimpan.fotoMakanOf(o.id)).length) : 0;
       const rincian = rincianTagihan({ tipe: o.tipe as "booking" | "po", harga: o.harga, dp: o.dp_nominal ?? 0, ongkir: hitungOngkir(berat, t), minggu, perMinggu: set.biaya_makan_mingguan });
       h = T.buatTagihan({ token, beratGram: berat, tarif: t, rincian }, c);
     }
@@ -473,6 +488,47 @@ export const repoTransaksi = {
     await penyimpan.patchTambahan(t.id, { status: "menunggu_konfirmasi", bukti_path: p.buktiPath, rekening_tujuan: p.rekeningTujuan, alasan_tolak: null });
     await penyimpan.tambahEvent(t.order_id, "bukti_masuk", `Bukti ongkir tambahan Rp${t.nominal.toLocaleString("id-ID")} diterima, menunggu konfirmasi`);
     return { ok: true };
+  },
+
+  // ---------- foto makan booking (S4) ----------
+  async tambahFotoMakan(id: string, p: { path: string; keterangan: string }): Promise<Hasil> {
+    const o = await penyimpan.orderById(id);
+    if (!o) return { ok: false, error: "Pesanan tidak ditemukan" };
+    const ps = await penyimpan.paymentsOf(id);
+    if (!bolehFotoMakan(await sinkron(o, ps), ps)) return { ok: false, error: "Foto makan hanya untuk booking yang masih berjalan (DP diterima, belum lunas)" };
+    const masuk = await penyimpan.tambahFotoMakan({ order_id: id, path: p.path, keterangan: p.keterangan.trim().slice(0, 200) }, MAKS_FOTO_MAKAN);
+    return masuk ? { ok: true } : { ok: false, error: `Sudah ${MAKS_FOTO_MAKAN} foto (maksimal)` };
+  },
+
+  /** Mengembalikan path berkas supaya pemanggil bisa membuangnya. */
+  async hapusFotoMakan(fotoId: string): Promise<Hasil<{ path: string }>> {
+    const f = await penyimpan.fotoMakanById(fotoId);
+    const o = f ? await penyimpan.orderById(f.order_id) : null;
+    if (!f || !o) return { ok: false, error: "Foto tidak ditemukan" };
+    const ps = await penyimpan.paymentsOf(o.id);
+    if (!bolehFotoMakan(o, ps)) return { ok: false, error: "Booking sudah tidak berjalan, foto tidak bisa dihapus" };
+    await penyimpan.hapusFotoMakan(f.id);
+    return { ok: true, path: f.path };
+  },
+
+  /** Pembeli: path berkas foto, hanya bila booking itu milik akunnya. */
+  async pathFotoMakan(fotoId: string, akunId: string): Promise<string | null> {
+    const f = await penyimpan.fotoMakanById(fotoId);
+    const o = f ? await penyimpan.orderById(f.order_id) : null;
+    return f && o && o.akun_id === akunId ? f.path : null;
+  },
+
+  /** Beranda pemilik akun: foto makan dari booking yang masih berjalan, terbaru dulu. */
+  async fotoMakanAkun(akunId: string): Promise<{ kode: string; namaUlar: string; foto: FotoMakanView[] }[]> {
+    const milik = (await penyimpan.semuaOrder()).filter((o) => o.akun_id === akunId && o.tipe === "booking");
+    const aktif: Order[] = [];
+    for (const o of milik) if (["dibayar", "menunggu_konfirmasi"].includes(statusOrder(o, await penyimpan.paymentsOf(o.id)))) aktif.push(o);
+    const ular = await ambilUlar(aktif.map((o) => o.snake_id));
+    const hasil = await Promise.all(aktif.map(async (o) => ({
+      kode: o.kode, namaUlar: ular.get(o.snake_id)?.nama ?? "Ball python",
+      foto: (await penyimpan.fotoMakanOf(o.id)).reverse().map(({ id, keterangan, dibuat_pada }) => ({ id, keterangan, dibuat_pada })),
+    })));
+    return hasil.filter((x) => x.foto.length > 0);
   },
 
   async simpanCatatan(id: string, catatan: string): Promise<void> { await penyimpan.patchOrder(id, { catatan_admin: catatan.trim() || null }); },

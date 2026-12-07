@@ -88,6 +88,12 @@ const tid = (await T.detail(id1)).tambahan[0].id;
 assert.equal((await T.tolakTambahan(tid, "Nominal kurang")).ok, true);
 tmb = await T.tambahanView(tok); assert.equal(tmb.data.status, "menunggu_bayar"); assert.equal(tmb.data.alasanTolak, "Nominal kurang");
 await T.kirimBuktiTambahan({ token: tok, buktiPath: "t3.webp", rekeningTujuan: "BCA" });
+{
+  const b = (await T.daftar("menunggu", { status: "aktif" })).find((x) => x.id === id1);
+  assert.equal(b?.bukti?.tambahan, true); assert.equal(b.bukti.paymentId, tid); assert.equal(b.bukti.nominal, 50000);
+  assert.ok((await T.hitungTab()).menunggu >= 1);
+  assert.ok((await T.perluTindakan()).menungguKonfirmasi.some((x) => x.id === id1)); ok("bukti ongkir tambahan masuk tab Menunggu dan Dashboard");
+}
 assert.equal((await T.accTambahan(tid)).ok, true);
 assert.equal((await T.tambahanView(tok)).data.status, "acc");
 assert.equal((await T.batalkanTambahan(tid)).ok, false);
@@ -128,19 +134,39 @@ await T.acc(pdp.id);
 ob = await penyimpan.orderById(ob.id);
 assert.ok(ob.booking_batas); const st = await status(bk.slug); assert.equal(st.kode, "dibooking"); assert.equal(st.sisaHari, 35); ok("DP acc → Dibooking 35 hari");
 assert.equal((await T.kirimBukti({ kode: rb.kode, buktiPath: "z", rekeningTujuan: "BCA" })).ok, false); // pelunasan wajib lewat tagihan
+// foto makan (S4): tanpa foto tidak ditagih
+assert.equal((await T.detail(ob.id)).rincianTagihan.biayaMakan, 0);
+assert.ok((await T.tambahFotoMakan(ob.id, { path: "m1.webp", keterangan: "ASF" })).ok);
 const tg = await T.buatTagihan(ob.id); assert.ok(tg.ok);
 const token = tg.path.split("/").pop();
 let tv = await T.tagihan(token); assert.ok(tv.ok);
 const rinci = tv.data.rincian;
 assert.equal(rinci.sisaHarga, bk.harga - ob.dp_nominal); assert.equal(rinci.biayaMakan, 15000); assert.equal(rinci.total, rinci.sisaHarga + rinci.ongkir + 15000);
-ok("tagihan: sisa + ongkir + biaya makan minggu-1 = " + rinci.total);
+ok("tagihan: sisa + ongkir + biaya makan 1 foto = " + rinci.total);
 const tg2 = await T.buatTagihan(ob.id); // buat ulang: token lama mati, nominal tetap
 assert.equal((await T.tagihan(token)).ok, false);
-const token2 = tg2.path.split("/").pop(); tv = await T.tagihan(token2); assert.equal(tv.data.rincian.total, rinci.total); ok("token dibuat ulang: lama mati, nominal beku");
+let token2 = tg2.path.split("/").pop(); tv = await T.tagihan(token2); assert.equal(tv.data.rincian.total, rinci.total); ok("token dibuat ulang: lama mati, nominal beku");
 assert.equal((await T.tagihan("salah")).ok, false);
+for (let i = 2; i <= 5; i++) assert.ok((await T.tambahFotoMakan(ob.id, { path: `m${i}.webp`, keterangan: "" })).ok);
+assert.equal((await T.tambahFotoMakan(ob.id, { path: "m6.webp", keterangan: "" })).ok, false);
+let dm = await T.detail(ob.id);
+assert.equal(dm.fotoMakan.length, 5); assert.equal(dm.mingguDitagih, 1); assert.equal(dm.rincianTagihan.biayaMakan, 15000); // nominal beku
+const idFoto = dm.fotoMakan[4].id;
+assert.equal((await T.hapusFotoMakan(idFoto)).path, "m5.webp");
+await penyimpan.patchOrder(ob.id, { akun_id: "akun-1" });
+assert.equal((await T.lacak(rb.kode)).fotoMakan.length, 0); assert.equal((await T.lacak(rb.kode)).adaFotoMakan, true);
+assert.equal((await T.lacak(rb.kode, "akun-2")).fotoMakan.length, 0);
+assert.equal((await T.lacak(rb.kode, "akun-1")).fotoMakan.length, 4);
+assert.equal(await T.pathFotoMakan(dm.fotoMakan[0].id, "akun-2"), null);
+assert.equal(await T.pathFotoMakan(dm.fotoMakan[0].id, "akun-1"), "m1.webp");
+assert.equal((await T.fotoMakanAkun("akun-1"))[0].foto.length, 4); assert.equal((await T.fotoMakanAkun("akun-2")).length, 0);
+token2 = (await T.buatTagihan(ob.id, { hitungUlang: true })).path.split("/").pop();
+dm = await T.detail(ob.id); assert.equal(dm.mingguDitagih, 4); assert.equal(dm.rincianTagihan.biayaMakan, 60000);
+ok("foto makan: maks 5, hanya pemilik yang melihat, tagihan ikut jumlah foto setelah hitung ulang");
 assert.equal((await T.kirimBukti({ token: token2, buktiPath: "lunas.webp", rekeningTujuan: "BCA" })).ok, true);
-const pl = (await penyimpan.paymentsOf(ob.id)).at(-1); assert.equal(pl.jenis, "pelunasan"); assert.equal(pl.nominal, rinci.total);
+const pl = (await penyimpan.paymentsOf(ob.id)).at(-1); assert.equal(pl.jenis, "pelunasan"); assert.equal(pl.nominal, rinci.total + 3 * 15000); // 4 foto setelah hitung ulang
 await T.acc(pl.id);
+assert.equal((await T.tambahFotoMakan(ob.id, { path: "x.webp", keterangan: "" })).ok, false); // sudah lunas
 assert.equal((await status(bk.slug)).kode, "sold"); assert.equal((await T.tagihan(token2)).alasan, "lunas"); ok("pelunasan acc → Sold, link tidak berlaku lagi");
 
 // --- BOOKING kedaluwarsa + refund

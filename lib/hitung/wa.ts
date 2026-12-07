@@ -5,6 +5,8 @@ export interface KonteksWA {
   nama: string; kode: string; ular: string; tipe: TipeOrder; total: number; sisa: number; dp: number | null;
   alasan?: string | null; kurir?: string | null; resi?: string | null; sisaHari?: number | null;
   linkTagihan?: string | null; refund?: number | null; returAlasan?: string | null; rp: (n: number) => string; origin: string;
+  /** booking dibatalkan (bukan habis masa) */
+  dibatalkan?: boolean;
 }
 export type JenisTemplate =
   | "diterima" | "ditolak" | "dibayar" | "dikemas" | "resi" | "pengingat_bayar" | "pengingat_h3" | "tagihan" | "refund" | "retur" | "hangus";
@@ -28,6 +30,6 @@ export function templateWA(j: JenisTemplate, k: KonteksWA): string {
     case "tagihan": return `${sapa} Berikut link pelunasan ${k.ular} (${k.kode}): ${k.origin}${k.linkTagihan ?? ""}${k.sisa ? ` Total pelunasan ${k.rp(k.sisa)}.` : ""}`;
     case "refund": return `${sapa} Untuk ${k.ular} (${k.kode}), kami akan mengembalikan ${k.rp(k.refund ?? 0)}. Mohon kirim nama bank, nomor rekening, dan nama pemilik rekening ya.`;
     case "retur": return `${sapa} Klaim ${k.ular} (${k.kode}) sudah kami catat${k.returAlasan ? ` (${k.returAlasan})` : ""}. ${k.refund ? `Refund ${k.rp(k.refund)} akan kami proses, mohon kirim data rekening.` : "Kami akan menghubungi untuk langkah berikutnya."}`;
-    case "hangus": return `${sapa} Masa booking ${k.ular} (${k.kode}) sudah berakhir tanpa pelunasan, sehingga DP hangus sesuai aturan booking dan ular kami buka kembali. Terima kasih.`;
+    case "hangus": return `${sapa} ${k.dibatalkan ? `Booking ${k.ular} (${k.kode}) sudah dibatalkan` : `Masa booking ${k.ular} (${k.kode}) sudah berakhir tanpa pelunasan`}, sehingga DP hangus sesuai aturan booking dan ular kami buka kembali. Terima kasih.`;
   }
 }

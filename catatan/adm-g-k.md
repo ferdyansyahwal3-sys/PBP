@@ -38,3 +38,10 @@ tsc bersih; eslint 0 error; `node --test scripts/uji/*.test.mjs` 68/68 (termasuk
 ## Putusan Ferdy (2026-12-07)
 - Email: uji Gmail ditunda, **menunggu Resend** (perlu domain terverifikasi di Resend; setelah ada, isi `EMAIL_PENGIRIM` dengan alamat domain itu dan biarkan `GMAIL_APP_PASSWORD` kosong).
 - Testimoni **hanya foto screenshot WA**: admin cuma mengunggah screenshot, Beranda menampilkannya (geser otomatis, ketuk layar penuh). Testimoni teks/foto lama tidak tampil lagi, datanya tidak dihapus. PRD hal. 18 perlu disesuaikan.
+
+## Susulan setelah G+K
+- Testimoni: hanya screenshot chat WA, tanpa nama/kota/teks di halaman publik.
+- Sidebar laptop: sub-menu Ular, Transaksi, Konten.
+- main (J+F, d1ebd9d) sudah digabung ke branch ini. Tombol "Kirim ulang nota" SUDAH terpasang di detail transaksi (bagian "PASANG SAAT PENGGABUNGAN" tidak perlu lagi).
+- Tab Konten di HP pakai TabGeser seperti Transaksi: Perawatan, FAQ, Testimoni ke tengah; Beranda dan Data gen mentok di ujung.
+- Belum di main, belum di-push. Migrasi 0130, 0140, 0141 belum dijalankan di Supabase.

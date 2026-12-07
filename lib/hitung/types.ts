@@ -106,3 +106,6 @@ export interface OngkirTambahan {
   dikonfirmasi_pada: string | null;
   dibuat_pada: string;
 }
+
+/** Foto owner memberi makan ular yang dibooking (Revisi 1 S4). `path` ada di bucket privat bukti. */
+export interface FotoMakan { id: string; order_id: string; path: string; keterangan: string; dibuat_pada: string }

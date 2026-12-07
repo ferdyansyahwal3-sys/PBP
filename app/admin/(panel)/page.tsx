@@ -138,7 +138,7 @@ export default async function Page() {
                           <span className="flex min-w-0 items-center gap-3"><Avatar nama={b.nama} /><span className="min-w-0"><span className="block truncate text-[15px] font-semibold">{b.nama}</span><span className="block truncate text-[13px] text-mocha-700">{b.ular?.nama} · {JENIS[b.tipe]}</span></span></span>
                           <span className="tabular shrink-0 text-[14px] font-semibold">{formatRupiah(b.bukti?.nominal ?? b.nominal)}</span>
                         </Link>
-                        {b.bukti && <div className="mt-4 border-t border-sand pt-4"><AksiBukti paymentId={b.bukti.paymentId} jenis={b.bukti.jenis} nominal={b.bukti.nominal} path={b.bukti.path} rekening={b.bukti.rekening} ringkas /></div>}
+                        {b.bukti && <div className="mt-4 border-t border-sand pt-4"><AksiBukti paymentId={b.bukti.paymentId} jenis={b.bukti.jenis} nominal={b.bukti.nominal} path={b.bukti.path} rekening={b.bukti.rekening} tambahan={b.bukti.tambahan} ringkas /></div>}
                       </li>
                     ))}
                   </ul>
