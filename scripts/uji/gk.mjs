@@ -51,9 +51,8 @@ for (const [nm, w, h] of [["desk", 1280, 860], ["hp", 375, 760]]) {
   cek(`${nm} bab tampil di Perawatan`, (await p.getByText(tanda).count()) > 0);
 
   await buka("/admin/konten?tab=testimoni");
-  await p.getByRole("button", { name: "Tambah testimoni" }).click();
-  await p.getByRole("button", { name: "Screenshot WA" }).last().click();
-  await p.getByRole("textbox", { name: "Nama", exact: true }).last().fill(tanda.slice(0, 60));
+  await p.getByRole("button", { name: "Tambah screenshot" }).click();
+  await p.getByRole("textbox", { name: /^Nama/ }).last().fill(tanda.slice(0, 60));
   await p.getByRole("button", { name: "Simpan" }).click();
   await p.getByText("perlu gambar").waitFor({ timeout: 5000 });
   cek(`${nm} screenshot tanpa gambar ditolak`, true);
@@ -81,7 +80,7 @@ for (const [nm, w, h] of [["desk", 1280, 860], ["hp", 375, 760]]) {
   await p.getByLabel("Cari gen").fill(gen);
   cek(`${nm} gen terhapus`, (await p.getByRole("button", { name: `Edit ${gen}` }).count()) === 0);
 
-  if (nm === "desk") {
+  if (nm === "desk" && !process.env.TANPA_NOTA) {
     const awal = surat();
     await buka("/admin/transaksi?tab=menunggu");
     await p.getByRole("link", { name: /Andi Wijaya/ }).first().click(); await p.waitForURL(/transaksi\/.+/);

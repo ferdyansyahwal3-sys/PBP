@@ -1,21 +1,23 @@
 "use client";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export type KartuTestimoni = { id: string; nama: string; kota: string | null; isi: string; foto_url: string | null };
+export type KartuTestimoni = { id: string; nama: string; kota: string | null; url: string };
 
 /** Kecepatan geser otomatis, piksel per detik (pelan dan mulus, tanpa patah-patah). */
 const KECEPATAN = 45;
 
 /**
- * Kartu testimoni geser [turunan]. Bergerak ke samping terus-menerus dengan halus (seperti pita berjalan, tanpa putus,
+ * Testimoni = screenshot chat WA (permintaan Ferdy), ketuk untuk layar penuh. Kartu geser [turunan]. Bergerak ke samping terus-menerus dengan halus (seperti pita berjalan, tanpa putus,
  * kartu diulang supaya tidak ada ujung) dan berhenti SELAMANYA begitu pengunjung menyentuh/klik/scroll/fokus.
  * Setelah berhenti: scroll-snap + tombol panah di desktop. Tidak jalan kalau prefers-reduced-motion atau semua kartu muat.
  */
 export function TestimoniGeser({ items }: { items: KartuTestimoni[] }) {
   const baris = useRef<HTMLUListElement>(null);
   const [jalan, setJalan] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [aktif, setAktif] = useState<KartuTestimoni | null>(null);
 
   // Mulai otomatis hanya kalau kartu meluber dan pengunjung tidak meminta gerakan dikurangi.
   useEffect(() => {
@@ -76,23 +78,17 @@ export function TestimoniGeser({ items }: { items: KartuTestimoni[] }) {
         style={{ scrollbarWidth: "none" }}
       >
         {daftar.map((t, i) => (
-          <li
-            key={`${t.id}-${i}`}
-            aria-hidden={i >= items.length ? true : undefined}
-            className="flex w-[84%] shrink-0 snap-start flex-col justify-between gap-6 rounded-kartu-hp border border-sand bg-putih-hangat p-5 sm:w-[340px] lg:w-[380px] lg:rounded-kartu lg:p-7"
-          >
-            <blockquote className="text-base leading-[1.7]">{t.isi}</blockquote>
-            <figcaption className="flex items-center gap-3">
-              {t.foto_url && (
-                <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-linen">
-                  <Image src={t.foto_url} alt="" fill sizes="44px" className="object-cover" />
-                </span>
-              )}
-              <span>
-                <span className="block text-base font-medium">{t.nama}</span>
-                {t.kota && <span className="block text-sm text-mocha-700">{t.kota}</span>}
-              </span>
-            </figcaption>
+          <li key={`${t.id}-${i}`} aria-hidden={i >= items.length ? true : undefined} className="w-[56%] shrink-0 snap-start sm:w-[240px]">
+            <button
+              type="button"
+              tabIndex={i >= items.length ? -1 : undefined}
+              onClick={() => { setJalan(false); setAktif(t); dialog.current?.showModal(); }}
+              aria-label={`Perbesar chat dari ${t.nama}`}
+              className="tombol-tekan relative block aspect-[9/16] w-full cursor-pointer overflow-hidden rounded-kartu-hp border border-sand bg-linen lg:rounded-kartu"
+            >
+              <Image src={t.url} alt={`Chat dari ${t.nama}`} fill sizes="240px" className="object-cover object-top" />
+            </button>
+            <p className="mt-2 text-sm text-mocha-700">{[t.nama, t.kota].filter(Boolean).join(" · ")}</p>
           </li>
         ))}
       </ul>
@@ -102,6 +98,14 @@ export function TestimoniGeser({ items }: { items: KartuTestimoni[] }) {
           <button type="button" aria-label="Testimoni berikutnya" onClick={() => tekan(1)} className={tombol}><ChevronRight size={20} strokeWidth={1.6} aria-hidden /></button>
         </div>
       )}
+      <dialog ref={dialog} onClose={() => setAktif(null)} onClick={() => dialog.current?.close()} className="m-auto h-[92dvh] w-[min(94vw,520px)] bg-transparent p-0 backdrop:bg-[rgba(30,20,10,.85)]">
+        {aktif && (
+          <span className="relative block h-full w-full">
+            <Image src={aktif.url} alt={`Chat dari ${aktif.nama}`} fill sizes="520px" className="object-contain" />
+            <button type="button" aria-label="Tutup" className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-full bg-krem text-mocha-900"><X size={18} aria-hidden /></button>
+          </span>
+        )}
+      </dialog>
     </div>
   );
 }

@@ -98,17 +98,7 @@ async function semuaTestimoni(): Promise<Testimoni[]> {
   return (data as Testimoni[] | null) ?? [];
 }
 
-/** Kartu testimoni geser: baris yang punya teks. */
+/** Testimoni di Beranda = screenshot chat WA (permintaan Ferdy). Baris jenis lain disimpan tetapi tidak tampil. */
 export async function getTestimoni(): Promise<Testimoni[]> {
-  return (await semuaTestimoni()).filter((t) => t.jenis !== "screenshot" && t.isi && t.isi.trim() !== "");
-}
-
-/** Galeri "sudah terkirim": baris yang punya foto (boleh tanpa teks). */
-export async function getGaleriTerkirim(): Promise<Testimoni[]> {
-  return (await semuaTestimoni()).filter((t) => t.jenis !== "screenshot" && !!t.foto_url);
-}
-
-/** Screenshot chat WA: kartu geser terpisah di Beranda. */
-export async function getScreenshot(): Promise<Testimoni[]> {
   return (await semuaTestimoni()).filter((t) => t.jenis === "screenshot" && !!t.foto_url);
 }

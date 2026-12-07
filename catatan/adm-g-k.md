@@ -34,3 +34,7 @@ tsc bersih; eslint 0 error; `node --test scripts/uji/*.test.mjs` 68/68 (termasuk
 - Jalur Supabase untuk konten, gen, dan email_log belum diuji di project asli.
 - `scripts/gabung-migrasi.mjs` perlu dijalankan ulang bila memakai berkas migrasi gabungan.
 - `scripts/uji/seed-dashboard.mjs` (lama) gagal sejak ongkir per pulau (`jenis: "kelompok"`): belum diperbaiki.
+
+## Putusan Ferdy (2026-12-07)
+- Email: uji Gmail ditunda, **menunggu Resend** (perlu domain terverifikasi di Resend; setelah ada, isi `EMAIL_PENGIRIM` dengan alamat domain itu dan biarkan `GMAIL_APP_PASSWORD` kosong).
+- Testimoni **hanya foto screenshot WA**: admin cuma mengunggah screenshot, Beranda menampilkannya (geser otomatis, ketuk layar penuh). Testimoni teks/foto lama tidak tampil lagi, datanya tidak dihapus. PRD hal. 18 perlu disesuaikan.
