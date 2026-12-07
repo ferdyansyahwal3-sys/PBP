@@ -333,7 +333,7 @@ export const repoTransaksi = {
     };
   },
 
-  async acc(paymentId: string): Promise<Hasil> {
+  async acc(paymentId: string): Promise<Hasil<{ orderId?: string }>> {
     const p = await penyimpan.paymentById(paymentId);
     if (!p || p.status !== "menunggu") return { ok: false, error: "Pembayaran ini sudah diproses" };
     const o = await penyimpan.orderById(p.order_id);
@@ -342,7 +342,7 @@ export const repoTransaksi = {
     const c = konteks(set);
     await penyimpan.patchPayment(p.id, { status: "acc", dikonfirmasi_pada: c.sekarang.toISOString() });
     await terapkan(o, T.acc(o, p, c, bookingBatas));
-    return { ok: true };
+    return { ok: true, orderId: o.id };
   },
 
   async tolak(paymentId: string, alasan: string): Promise<Hasil> {
@@ -452,12 +452,12 @@ export const repoTransaksi = {
     return { ok: true };
   },
 
-  async accTambahan(tambahanId: string): Promise<Hasil> {
+  async accTambahan(tambahanId: string): Promise<Hasil<{ orderId?: string }>> {
     const t = await penyimpan.tambahanById(tambahanId);
     if (!t || t.status !== "menunggu_konfirmasi") return { ok: false, error: "Bukti ini sudah diproses" };
     await penyimpan.patchTambahan(t.id, { status: "acc", dikonfirmasi_pada: new Date().toISOString(), alasan_tolak: null });
     await penyimpan.tambahEvent(t.order_id, "acc", `Ongkir tambahan Rp${t.nominal.toLocaleString("id-ID")} dikonfirmasi`);
-    return { ok: true };
+    return { ok: true, orderId: t.order_id };
   },
 
   async tolakTambahan(tambahanId: string, alasan: string): Promise<Hasil> {

@@ -1,35 +1,9 @@
-import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
-import { persenUbah, PERIODE, labelTanggal, type Periode } from "@/lib/hitung/keuangan";
+import { persenUbah } from "@/lib/hitung/keuangan";
 
 /** Potongan tampilan bersama Keuangan dan Laporan (server). */
 export const redup = { color: "var(--d-redup)" } as const;
-export const isian = "h-10 rounded-pil border border-sand bg-putih-hangat px-3 text-[13.5px]";
 export const rp = (n: number) => (n < 0 ? "−" + formatRupiah(-n) : formatRupiah(n));
-
-export function FilterPeriode({ dasar, p, tab }: { dasar: string; p: Periode; tab?: string }) {
-  const ke = (kode: string) => `${dasar}?${new URLSearchParams({ ...(tab ? { tab } : {}), periode: kode, ...(kode === "tanggal" ? { dari: p.dari, sampai: p.sampai } : {}) })}`;
-  return (
-    <div className="k-tanpaCetak mt-4">
-      <div className="noscroll flex gap-1.5 overflow-x-auto" role="group" aria-label="Periode">
-        {PERIODE.map(([kode, label]) => (
-          <Link key={kode} href={ke(kode)} scroll={false} aria-current={p.kode === kode ? "true" : undefined} className={`flex h-9 shrink-0 items-center rounded-pil px-3.5 text-[13px] ${p.kode === kode ? "d-tombolEmas font-semibold" : "d-tombolSub"}`}>{label}</Link>
-        ))}
-      </div>
-      {p.kode === "tanggal" && (
-        <form key={p.dari + p.sampai} action={dasar} className="mt-2.5 flex flex-wrap items-center gap-2">
-          {tab && <input type="hidden" name="tab" value={tab} />}
-          <input type="hidden" name="periode" value="tanggal" />
-          <input type="date" name="dari" required defaultValue={p.dari} aria-label="Dari tanggal" className={isian} />
-          <span className="text-[13px]" style={redup}>sampai</span>
-          <input type="date" name="sampai" required defaultValue={p.sampai} aria-label="Sampai tanggal" className={isian} />
-          <button className="d-tombolEmas tombol-tekan h-10 rounded-pil px-4 text-[13.5px] font-semibold">Terapkan</button>
-        </form>
-      )}
-      <p className="mt-2 text-[12.5px]" style={redup}>{labelTanggal(p.dari)} – {labelTanggal(p.sampai)}</p>
-    </div>
-  );
-}
 
 export function Kartu({ judul, sub, children, className = "" }: { judul: string; sub?: string; children: React.ReactNode; className?: string }) {
   return (

@@ -56,6 +56,18 @@
       "port": 3106
     },
     {
+      "name": "pbp-gk",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3141"
+      ],
+      "port": 3141
+    },
+    {
       "name": "pbp-lm",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

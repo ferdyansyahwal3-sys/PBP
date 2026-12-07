@@ -5,7 +5,7 @@ import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
 import { periodeDari, tanggalWIB } from "@/lib/hitung/keuangan";
 import { requireAdmin } from "@/lib/auth";
 import { dataKeuangan } from "@/lib/repo/keuangan";
-import { FilterPeriode } from "@/components/admin/keuangan/Bagian";
+import { FilterPeriode } from "@/components/admin/keuangan/FilterPeriode";
 import { TabPengeluaran } from "@/components/admin/keuangan/TabPengeluaran";
 import { TabRingkasan } from "@/components/admin/keuangan/TabRingkasan";
 import { TabArusKas } from "@/components/admin/keuangan/TabArusKas";

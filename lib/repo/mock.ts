@@ -83,7 +83,7 @@ export const mockRepo: Repo = {
     return t === "konsep3" || t === "konsep4" ? { ...s, tema_tampilan: t } : s;
   },
   async getKontenBeranda() {
-    return beranda;
+    return bacaJson("beranda", () => beranda); // diubah dari /admin/konten
   },
   async listUlarPublik() {
     const [s, tx] = [await muat(), await ambilTransaksiAktif()];

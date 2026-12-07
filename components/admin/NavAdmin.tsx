@@ -1,7 +1,7 @@
 "use client";
-import { Ellipsis, ExternalLink, LogOut, X } from "lucide-react";
+import { ChevronDown, Ellipsis, ExternalLink, LogOut, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MENU_ADMIN } from "@/lib/admin-menu";
 import { Logo } from "../Logo";
@@ -9,6 +9,12 @@ import { Logo } from "../Logo";
 /** Sidebar desktop + bar bawah HP. Menu tanpa `utamaHP`, Lihat toko, dan Keluar masuk lembar "Lainnya". */
 export function NavAdmin({ keluar, badge = {} }: { keluar: () => Promise<void>; badge?: Record<string, number> }) {
   const path = usePathname();
+  const tab = useSearchParams().get("tab");
+  const subAktif = (s: { href: string; bawaan?: boolean }) => {
+    const [p, q] = s.href.split("?");
+    if (path !== p) return false;
+    return q && tab ? q === `tab=${tab}` : q ? !!s.bawaan : true;
+  };
   const [lainnya, setLainnya] = useState(false);
   useEffect(() => {
     if (!lainnya) return;
@@ -34,14 +40,26 @@ export function NavAdmin({ keluar, badge = {} }: { keluar: () => Promise<void>; 
   const Badge = ({ n }: { n?: number }) => (n ? <span className="ml-auto rounded-pil bg-emas px-2 text-[11px] font-semibold leading-5 text-mocha-900">{n}</span> : null);
   return (
     <>
-      <aside className="d-sidebar fixed inset-y-0 left-0 hidden w-[248px] flex-col p-5 lg:flex">
+      <aside className="d-sidebar fixed inset-y-0 left-0 hidden w-[248px] flex-col overflow-y-auto p-5 lg:flex">
         <Logo tinggi={30} className="d-logo mb-8 px-2" />
         <p className="mb-2 px-4 text-[11px] font-medium uppercase tracking-[1.2px] " style={{ color: "var(--d-redup)" }}>Menu</p>
         <nav aria-label="Menu admin" className="flex flex-col gap-1">
-          {MENU_ADMIN.map(({ href, label, ikon: Ikon }) => (
-            <Link key={href} href={href} aria-current={aktif(href) ? "page" : undefined} className={`${item} transition-colors ${aktif(href) ? "font-medium" : "opacity-80 hover:bg-[var(--d-hover)] hover:opacity-100"}`} style={aktif(href) ? { background: "linear-gradient(135deg,rgba(240,154,77,.22),rgba(240,154,77,.08))", boxShadow: "inset 0 0 0 1px rgba(240,154,77,.4)" } : undefined}>
-              <Ikon size={20} strokeWidth={1.6} aria-hidden /> {label} <Badge n={badge[href]} />
-            </Link>
+          {MENU_ADMIN.map(({ href, label, ikon: Ikon, sub }) => (
+            <div key={href}>
+              <Link href={href} aria-current={aktif(href) ? "page" : undefined} aria-expanded={sub ? aktif(href) : undefined} className={`${item} transition-colors ${aktif(href) ? "font-medium" : "opacity-80 hover:bg-[var(--d-hover)] hover:opacity-100"}`} style={aktif(href) ? { background: "linear-gradient(135deg,rgba(240,154,77,.22),rgba(240,154,77,.08))", boxShadow: "inset 0 0 0 1px rgba(240,154,77,.4)" } : undefined}>
+                <Ikon size={20} strokeWidth={1.6} aria-hidden /> {label} <Badge n={badge[href]} />
+                {sub && <ChevronDown size={16} strokeWidth={1.6} aria-hidden className={`${badge[href] ? "" : "ml-auto"} transition-transform ${aktif(href) ? "rotate-180" : ""}`} />}
+              </Link>
+              {sub && aktif(href) && (
+                <ul className="ml-[26px] mt-1 flex flex-col gap-0.5 border-l pl-3" style={{ borderColor: "var(--d-garis)" }}>
+                  {sub.map((s) => (
+                    <li key={s.href}>
+                      <Link href={s.href} aria-current={subAktif(s) ? "true" : undefined} className={`flex h-9 items-center rounded-pil px-3 text-[14px] ${subAktif(s) ? "bg-[var(--d-hover)] font-medium" : "opacity-70 hover:bg-[var(--d-hover)] hover:opacity-100"}`}>{s.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           ))}
         </nav>
         <div className="mt-auto flex flex-col gap-1">

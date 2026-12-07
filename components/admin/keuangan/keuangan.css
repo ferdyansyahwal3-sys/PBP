@@ -28,3 +28,11 @@
   .k-tabel th, .k-tabel td { padding: 5px 6px; white-space: normal; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Dropdown periode dan popup kalender (warna pekat, sama dengan dialog di Transaksi). */
+.k-filter select option { background: #2a1d12; color: #FBF3E4; }
+[data-adm-mode="terang"] .k-filter select option { background: #fdf4e6; color: #3A2410; }
+.adm-isi .k-filter select { color: var(--d-teks); }
+.k-filter [role="dialog"] { background: #2a1d12; border: 1px solid var(--d-garis); }
+[data-adm-mode="terang"] .k-filter [role="dialog"] { background: #fdf4e6; }
+@media (max-width: 1023px) { .k-filter .fixed:has(> [role="dialog"]) { padding-bottom: 96px; } }

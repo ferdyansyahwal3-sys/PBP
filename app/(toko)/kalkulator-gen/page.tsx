@@ -18,7 +18,8 @@ const LATAR: PropsHiasan[] = [
   { jenis: "daun", sisi: "kiri", className: "-left-10 bottom-24 h-[170px] w-[118px] lg:bottom-10 lg:left-2 lg:h-[250px] lg:w-[174px]" },
 ];
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ gen?: string | string[] }> }) {
+  const { gen } = await searchParams;
   const data = await genRepo.ambilDataGen();
   return (
     <LatarHalaman susunan={LATAR}>
@@ -31,7 +32,7 @@ export default async function Page() {
         Pilih gen induk jantan dan betina, lalu lihat kemungkinan morph anaknya. Gen yang datanya belum pasti ditandai, tidak ditebak.
       </p>
       <div className="mt-10 lg:mt-12">
-        <KalkulatorGen data={data} />
+        <KalkulatorGen data={data} genAwal={typeof gen === "string" ? gen : undefined} />
       </div>
     </section>
     </LatarHalaman>

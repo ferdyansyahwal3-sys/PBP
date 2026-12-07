@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
-import { Angka, BatangMendatar, DonatBagian, FilterPeriode, Kartu, Tabel, rp } from "@/components/admin/keuangan/Bagian";
+import { Angka, BatangMendatar, DonatBagian, Kartu, Tabel, rp } from "@/components/admin/keuangan/Bagian";
+import { FilterPeriode } from "@/components/admin/keuangan/FilterPeriode";
 import { Ekspor } from "@/components/admin/keuangan/Ekspor";
 import { GrafikBulanan } from "@/components/admin/keuangan/Grafik";
 import { requireAdmin } from "@/lib/auth";

@@ -8,8 +8,9 @@ import { HasilGen, type ModeHasil } from "./HasilGen";
 import { PanelInduk } from "./PanelInduk";
 
 /** Kalkulator gen: dua panel induk → daftar peluang anak. Hitungan jalan di peramban, data dari server. */
-export function KalkulatorGen({ data }: { data: DataGen }) {
-  const [jantan, setJantan] = useState<Pilihan[]>([]);
+export function KalkulatorGen({ data, genAwal }: { data: DataGen; genAwal?: string }) {
+  // genAwal: dari tombol "Uji di kalkulator" di admin
+  const [jantan, setJantan] = useState<Pilihan[]>(() => (data.genes.some((g) => g.nama === genAwal) ? [{ gen: genAwal!, bentuk: "visual" }] : []));
   const [betina, setBetina] = useState<Pilihan[]>([]);
   const [hasil, setHasil] = useState<HasilHitung | GalatHitung | null>(null);
   const [mode, setMode] = useState<ModeHasil>("tampilan");

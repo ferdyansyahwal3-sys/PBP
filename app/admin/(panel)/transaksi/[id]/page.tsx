@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { KirimUlangEmail } from "@/components/admin/email/KirimUlangEmail";
 import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
 import { FotoMakan } from "@/components/transaksi/admin/FotoMakan";
 import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
@@ -112,6 +113,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             </ul>
           </section>
 
+          <KirimUlangEmail orderId={o.id} email={o.email} adaBayar={d.payments.some((p) => p.status === "acc")} />
           <OngkirTambahan id={o.id} boleh={d.bolehTambahOngkir} daftar={d.tambahan} nama={o.nama} kode={o.kode} hp={o.hp} />
 
           {o.tipe !== "booking" && riwayat}
