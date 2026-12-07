@@ -7,16 +7,22 @@ import { useMemo, useState, useTransition } from "react";
 import { KepalaHalaman } from "./KepalaHalaman";
 import { duplikatUlarAksi, hapusUlarAksi, setStatusDasarAksi, setTampilAksi } from "@/app/admin/(panel)/ular/aksi";
 import { formatRupiah } from "@/lib/format";
-import type { UlarAdmin } from "@/lib/types";
+import { formatTanggal } from "@/lib/ular-info";
+import type { KodeStatus, UlarAdmin } from "@/lib/types";
 import { FotoKosong } from "../FotoKosong";
 import { PilStatus } from "../PilStatus";
 import { useToast } from "./Toast";
+
+const STATUS = [["semua", "Semua"], ["tersedia", "Tersedia"], ["po", "PO"], ["booking", "Booking"], ["sold", "Sold"]] as const;
+const KELOMPOK: Record<string, KodeStatus[]> = { tersedia: ["ready"], po: ["po", "po_dipesan"], booking: ["dibooking", "ditahan"], sold: ["sold"] };
 
 export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
   const router = useRouter();
   const toast = useToast();
   const [, mulai] = useTransition();
   const [daftar, setDaftar] = useState(awal);
+  const [dari, setDari] = useState(awal);
+  if (dari !== awal) { setDari(awal); setDaftar(awal); } // ikut data server setelah refresh
   const [q, setQ] = useState("");
   const [fTampil, setFTampil] = useState("semua");
   const [fStatus, setFStatus] = useState("semua");
@@ -29,7 +35,7 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
       (u) =>
         (!k || u.nama.toLowerCase().includes(k) || u.morph.toLowerCase().includes(k)) &&
         (fTampil === "semua" || (fTampil === "tampil") === u.tampil) &&
-        (fStatus === "semua" || u.status_dasar === fStatus),
+        (fStatus === "semua" || KELOMPOK[fStatus].includes(u.status.kode)),
     );
     const o = { terbaru: (a: UlarAdmin, b: UlarAdmin) => b.dibuat_pada.localeCompare(a.dibuat_pada), harga: (a: UlarAdmin, b: UlarAdmin) => a.harga - b.harga, nama: (a: UlarAdmin, b: UlarAdmin) => a.nama.localeCompare(b.nama) } as const;
     return [...r].sort(o[urut as keyof typeof o]);
@@ -74,30 +80,50 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
   };
 
   const pil = "rounded-pil border border-sand bg-putih-hangat px-4 py-2.5 text-[15px]";
+  const jumlah = (id: string) => (id === "semua" ? daftar.length : daftar.filter((u) => KELOMPOK[id].includes(u.status.kode)).length);
+  const aksi = "flex h-9 items-center justify-center rounded-pil border lg:h-10";
   return (
     <>
-      <KepalaHalaman>
-        <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Ular</h1>
-        <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>{awal.length} ular tercatat di toko.</p>
-        <Link href="/admin/ular/baru" className="d-tombolEmas tombol-tekan mt-5 inline-flex h-11 items-center gap-2 rounded-pil px-5 text-[15px] font-semibold">
-          <Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah ular
+      {/* HP: judul ringkas tanpa banner. Laptop: banner seperti Dashboard. */}
+      <div className="flex items-center justify-between gap-3 lg:hidden">
+        <div>
+          <h1 className="font-display text-[34px] font-semibold leading-none">Ular</h1>
+          <p className="mt-1 text-[13px] text-mocha-700">{daftar.length} ular di toko</p>
+        </div>
+        <Link href="/admin/ular/baru" className="d-tombolEmas tombol-tekan inline-flex h-11 shrink-0 items-center gap-1.5 rounded-pil px-4 text-[14px] font-semibold">
+          <Plus size={17} strokeWidth={1.8} aria-hidden /> Tambah
         </Link>
-      </KepalaHalaman>
+      </div>
+      <div className="hidden lg:block">
+        <KepalaHalaman>
+          <h2 className="font-display text-[48px] font-semibold leading-none">Ular</h2>
+          <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>{daftar.length} ular tercatat di toko.</p>
+          <Link href="/admin/ular/baru" className="d-tombolEmas tombol-tekan mt-5 inline-flex h-11 items-center gap-2 rounded-pil px-5 text-[15px] font-semibold">
+            <Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah ular
+          </Link>
+        </KepalaHalaman>
+      </div>
 
-      <div className="mt-6 flex flex-wrap gap-2.5">
-        <div className="relative min-w-[220px] flex-1 lg:max-w-[360px]">
+      <div className="mt-5 grid grid-cols-2 gap-2.5 lg:mt-6 lg:flex">
+        <div className="relative col-span-2 lg:w-[360px]">
           <Search size={18} strokeWidth={1.6} className="absolute left-4 top-1/2 -translate-y-1/2 text-mocha-700" aria-hidden />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari nama atau morph" aria-label="Cari ular" className={`${pil} h-[46px] w-full pl-11`} />
         </div>
-        <select aria-label="Tampil atau sembunyi" value={fTampil} onChange={(e) => setFTampil(e.target.value)} className={pil}>
+        <select aria-label="Tampil atau sembunyi" value={fTampil} onChange={(e) => setFTampil(e.target.value)} className={`${pil} min-w-0`}>
           <option value="semua">Semua visibilitas</option><option value="tampil">Tampil</option><option value="sembunyi">Disembunyikan</option>
         </select>
-        <select aria-label="Status dasar" value={fStatus} onChange={(e) => setFStatus(e.target.value)} className={pil}>
-          <option value="semua">Semua status</option><option value="tersedia">Tersedia</option><option value="po">PO</option>
-        </select>
-        <select aria-label="Urutkan" value={urut} onChange={(e) => setUrut(e.target.value)} className={pil}>
+        <select aria-label="Urutkan" value={urut} onChange={(e) => setUrut(e.target.value)} className={`${pil} min-w-0`}>
           <option value="terbaru">Terbaru</option><option value="harga">Harga</option><option value="nama">Nama</option>
         </select>
+      </div>
+
+      <div role="group" aria-label="Filter status" className="d-kaca mt-3 grid grid-cols-5 gap-1 !rounded-[18px] p-1 lg:inline-grid lg:w-auto lg:min-w-[560px]">
+        {STATUS.map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={fStatus === id} onClick={() => setFStatus(id)} className={`tombol-tekan flex min-w-0 flex-col items-center justify-center rounded-[14px] py-1.5 text-[12px] font-medium lg:flex-row lg:gap-1.5 lg:py-2.5 lg:text-[14px] ${fStatus === id ? "d-tombolEmas" : "text-mocha-700"}`}>
+            {label}
+            <span className="text-[11px] opacity-70 lg:text-[12px]">{jumlah(id)}</span>
+          </button>
+        ))}
       </div>
 
       {daftar.length === 0 ? (
@@ -108,33 +134,45 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
       ) : tampil.length === 0 ? (
         <p className="mt-12 text-center text-mocha-700">Tidak ada ular yang cocok dengan filter.</p>
       ) : (
-        <ul className="mt-6 flex flex-col gap-3">
+        <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4">
           {tampil.map((u) => {
             const cover = u.media.find((m) => m.tipe === "foto");
+            const sold = u.status.kode === "sold";
+            const estimasi = u.status.kode === "po" ? u.po_estimasi_tanggal : null;
             return (
-              <li key={u.id} className={`flex flex-wrap items-center gap-x-4 gap-y-3 d-kaca p-3 ${u.tampil ? "" : "opacity-75"}`}>
-                <div className="relative h-16 w-[52px] shrink-0 overflow-hidden rounded-xl lg:h-[72px] lg:w-[58px]">
-                  {cover ? <Image src={cover.url} alt="" fill sizes="64px" className="object-cover" /> : <FotoKosong teks={false} />}
-                </div>
-                <div className="min-w-0 flex-1 basis-[160px]">
-                  <Link href={`/admin/ular/${u.id}`} className="tautan block truncate font-display text-xl font-semibold leading-tight">{u.nama}</Link>
-                  <p className="truncate text-[13px] text-mocha-700">{u.morph} · {u.jenis_kelamin} · {u.berat_gram} g</p>
-                  <p className="mt-0.5 text-[15px] font-semibold">{formatRupiah(u.harga)}</p>
-                </div>
-                <div className="flex items-center gap-2"><PilStatus status={u.status} solid /></div>
-                <label className="flex items-center gap-2 text-[13px] text-mocha-700">
-                  <button type="button" role="switch" aria-checked={u.tampil} aria-label={`Tampilkan ${u.nama} di katalog`} onClick={() => ubahTampil(u)} className={`relative h-6 w-11 shrink-0 rounded-pil border transition-colors duration-150 ${u.tampil ? "border-mocha-900 bg-mocha-900" : "border-sand bg-linen"}`}>
-                    <span className={`absolute left-0 top-0.5 h-4 w-4 rounded-full transition-transform duration-150 ${u.tampil ? "translate-x-[22px] bg-krem" : "translate-x-0.5 bg-mocha-700"}`} />
-                  </button>
-                  {u.tampil ? "Tampil" : "Disembunyikan"}
-                </label>
-                <select aria-label={`Status dasar ${u.nama}`} value={u.status_dasar} onChange={(e) => ubahStatus(u, e.target.value as "tersedia" | "po")} className="rounded-pil border border-sand bg-putih-hangat px-3 py-2 text-[13px]">
-                  <option value="tersedia">Tersedia</option><option value="po">PO</option>
-                </select>
-                <div className="ml-auto flex gap-1.5">
-                  <Link href={`/admin/ular/${u.id}`} aria-label={`Edit ${u.nama}`} className="flex h-11 w-11 items-center justify-center rounded-full border border-sand text-mocha-900"><Pencil size={17} strokeWidth={1.6} aria-hidden /></Link>
-                  <button type="button" onClick={() => salin(u)} aria-label={`Duplikat ${u.nama}`} className="flex h-11 w-11 items-center justify-center rounded-full border border-sand text-mocha-900"><Copy size={17} strokeWidth={1.6} aria-hidden /></button>
-                  <button type="button" onClick={() => setHapus(u)} aria-label={`Hapus ${u.nama}`} className="flex h-11 w-11 items-center justify-center rounded-full border border-bata text-bata"><Trash2 size={17} strokeWidth={1.6} aria-hidden /></button>
+              <li key={u.id} className="d-kaca flex min-w-0 flex-col gap-2.5 !rounded-[20px] p-2 lg:p-2.5">
+                <Link href={`/admin/ular/${u.id}`} className={`flex flex-col gap-2 ${sold ? "opacity-55" : ""}`}>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
+                    {cover ? <Image src={cover.url} alt="" fill sizes="(min-width:1024px) 260px, 50vw" className={`object-cover ${sold ? "grayscale" : ""}`} /> : <FotoKosong />}
+                    <div className="absolute left-2 top-2 [&>span]:!text-[#3B2008]">
+                      <PilStatus status={estimasi ? { ...u.status, label: "PO" } : u.status} />
+                    </div>
+                    {!u.tampil && <span className="absolute bottom-2 left-2 rounded-pil bg-[rgba(30,18,6,.78)] px-2.5 py-1 text-[11px] font-medium text-[#FBF3E4]">Disembunyikan</span>}
+                  </div>
+                  <div className="min-w-0 px-1">
+                    <h2 className="truncate font-display text-xl font-semibold leading-[1.1] lg:text-[24px]">{u.nama}</h2>
+                    <p className="mt-1 truncate text-xs text-mocha-700 lg:text-[13px]">{u.jenis_kelamin} · {u.berat_gram} g</p>
+                    <p className="truncate text-xs text-mocha-700 lg:text-[13px]">{estimasi ? `Estimasi ${formatTanggal(estimasi)}` : u.morph}</p>
+                    <p className="mt-1 text-sm font-semibold lg:text-[17px]">{formatRupiah(u.harga)}</p>
+                  </div>
+                </Link>
+                <div className="mt-auto flex flex-col gap-2 border-t border-sand px-1 pt-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="flex items-center gap-1.5 text-xs text-mocha-700">
+                      <button type="button" role="switch" aria-checked={u.tampil} aria-label={`Tampilkan ${u.nama} di katalog`} onClick={() => ubahTampil(u)} className={`relative h-6 w-11 shrink-0 rounded-pil border transition-colors duration-150 ${u.tampil ? "border-mocha-900 bg-mocha-900" : "border-sand bg-linen"}`}>
+                        <span className={`absolute left-0 top-0.5 h-4 w-4 rounded-full transition-transform duration-150 ${u.tampil ? "translate-x-[22px] bg-krem" : "translate-x-0.5 bg-mocha-700"}`} />
+                      </button>
+                      <span className="hidden sm:inline">Tampil</span>
+                    </label>
+                    <select aria-label={`Status dasar ${u.nama}`} value={u.status_dasar} onChange={(e) => ubahStatus(u, e.target.value as "tersedia" | "po")} className="min-w-0 rounded-pil border border-sand bg-putih-hangat px-2 py-1.5 text-xs">
+                      <option value="tersedia">Tersedia</option><option value="po">PO</option>
+                    </select>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    <Link href={`/admin/ular/${u.id}`} aria-label={`Edit ${u.nama}`} className={`${aksi} border-sand text-mocha-900`}><Pencil size={16} strokeWidth={1.6} aria-hidden /></Link>
+                    <button type="button" onClick={() => salin(u)} aria-label={`Duplikat ${u.nama}`} className={`${aksi} border-sand text-mocha-900`}><Copy size={16} strokeWidth={1.6} aria-hidden /></button>
+                    <button type="button" onClick={() => setHapus(u)} aria-label={`Hapus ${u.nama}`} className={`${aksi} border-bata text-bata`}><Trash2 size={16} strokeWidth={1.6} aria-hidden /></button>
+                  </div>
                 </div>
               </li>
             );
