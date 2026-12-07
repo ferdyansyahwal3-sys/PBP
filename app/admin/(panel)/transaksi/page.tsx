@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Search } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { FotoKosong } from "@/components/FotoKosong";
 import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
 import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
 import { PilOrder } from "@/components/transaksi/PilOrder";
@@ -74,30 +76,32 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       {baris.length === 0 ? (
         <p className="d-kaca mt-6 p-8 text-center text-mocha-700">{tab === "menunggu" ? "Tidak ada bukti yang menunggu konfirmasi." : "Tidak ada transaksi yang cocok."}</p>
       ) : (
-        <ul className="mt-6 flex flex-col gap-3">
+        <ul className="mt-6 grid grid-cols-2 items-start gap-3 md:grid-cols-3 lg:gap-4 xl:grid-cols-4">
           {baris.map((b) => (
-            <li key={b.id} className="d-kaca p-4">
-              <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-                <div className="min-w-0">
-                  <Link href={`/admin/transaksi/${b.id}`} className="text-[15px] font-semibold">{b.nama}</Link>
-                  <p className="font-display text-xl font-semibold leading-tight">{b.ular?.nama ?? "Ular dihapus"}</p>
-                  <p className="text-sm text-mocha-700">{b.hp} · {b.tipe === "order" ? "Order" : b.tipe === "po" ? "PO" : "Booking"}</p>
+            <li key={b.id} className="d-kaca d2-kartu flex flex-col p-2 lg:p-2.5">
+              <Link href={`/admin/transaksi/${b.id}`} className="tombol-tekan block">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[16px]">
+                  {b.ular?.foto
+                    ? <Image src={b.ular.foto} alt={b.ular.nama} fill sizes="(min-width:1280px) 260px, (min-width:768px) 33vw, 50vw" className="object-cover" />
+                    : <FotoKosong teks={false} />}
+                  <div className="absolute left-2 top-2 max-w-[calc(100%-16px)]"><PilOrder status={b.status} label={b.label} /></div>
                 </div>
-                <div className="flex flex-col items-start gap-1.5 lg:items-end">
-                  <PilOrder status={b.status} label={b.label} />
-                  <p className="tabular text-[15px] font-semibold">{formatRupiah(b.nominal)}</p>
-                  <p className="text-[13px] text-mocha-700">{formatWaktu(b.dibuat_pada)}</p>
+                <div className="px-1 pt-2.5">
+                  <h2 className="truncate font-display text-xl font-semibold leading-tight">{b.ular?.nama ?? "Ular dihapus"}</h2>
+                  <p className="mt-0.5 truncate text-sm font-medium">{b.nama}</p>
+                  <p className="tabular mt-1.5 text-[15px] font-semibold">{formatRupiah(b.nominal)}</p>
+                  <p className="text-xs text-mocha-700">{b.tipe === "order" ? "Order" : b.tipe === "po" ? "PO" : "Booking"} · {formatWaktu(b.dibuat_pada)}</p>
                 </div>
-              </div>
-              {(b.sisaHari !== null || b.kedaluwarsa || b.refundBelum) && (
-                <p className="mt-2 text-sm text-mocha-700">
+              </Link>
+              {(b.sisaHari !== null || (b.kedaluwarsa && b.tipe === "booking") || (b.refundBelum && b.tipe !== "booking")) && (
+                <p className="mt-1.5 px-1 text-xs text-mocha-700">
                   {b.sisaHari !== null && <>Sisa masa booking {b.sisaHari} hari{b.h3 ? " · H-3" : ""}. </>}
                   {b.kedaluwarsa && b.tipe === "booking" && <>Kedaluwarsa, DP hangus. </>}
                   {b.refundBelum && b.tipe !== "booking" && <>Refund belum ditandai selesai. </>}
                 </p>
               )}
               {b.bukti && (
-                <div className="d-sub mt-4 p-4">
+                <div className="d-sub d2-bukti mt-2.5 p-2.5">
                   <AksiBukti paymentId={b.bukti.paymentId} jenis={b.bukti.jenis} nominal={b.bukti.nominal} path={b.bukti.path} rekening={b.bukti.rekening} ringkas />
                 </div>
               )}
