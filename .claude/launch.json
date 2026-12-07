@@ -54,6 +54,18 @@
         "3106"
       ],
       "port": 3106
+    },
+    {
+      "name": "pbp-lm",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3215"
+      ],
+      "port": 3215
     }
   ]
 }
