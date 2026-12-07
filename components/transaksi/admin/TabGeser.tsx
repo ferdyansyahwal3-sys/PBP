@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 const JEDA = 1500;
 
-/** HP: tab yang dipilih selalu di tengah. Digeser tanpa memilih apa pun, setelah jeda kembali ke tengah. Desktop tidak berubah. */
+/** HP: tab yang dipilih di tengah (tab ujung tetap menempel di tepi, dibatasi geseran bawaan). Digeser tanpa memilih apa pun, setelah jeda kembali ke tengah. Desktop tidak berubah. */
 export function TabGeser({ aktif, className, children }: { aktif: string; className: string; children: React.ReactNode }) {
   const nav = useRef<HTMLElement>(null);
   const pertama = useRef(true);
@@ -42,7 +42,5 @@ export function TabGeser({ aktif, className, children }: { aktif: string; classN
     };
   }, [aktif]);
 
-  // ruang kosong di dua ujung supaya tab pertama dan terakhir juga bisa ke tengah
-  const ruang = <span aria-hidden className="w-1/2 shrink-0 lg:hidden" />;
-  return <nav ref={nav} aria-label="Sub-halaman transaksi" className={className}>{ruang}{children}{ruang}</nav>;
+  return <nav ref={nav} aria-label="Sub-halaman transaksi" className={className}>{children}</nav>;
 }

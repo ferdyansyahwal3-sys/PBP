@@ -21,5 +21,5 @@ Draf (belum diuji) ada di branch `adm-f-wip`. Lanjutkan dengan `git cherry-pick 
 
 ## Revisi J dari Ferdy (2026-12-07)
 - Daftar transaksi: keterangan ongkir tambahan jadi pil "Ongkir tambahan" di foto, di bawah pil status.
-- HP: tab yang dipilih di tengah (`TabGeser.tsx`); digeser tanpa memilih kembali ke tengah setelah 1,5 detik. Desktop tetap.
+- HP: tab yang dipilih di tengah, kecuali tab ujung (Semua, Booking) yang tetap di tepi (`TabGeser.tsx`); digeser tanpa memilih kembali ke tengah setelah 1,5 detik. Desktop tetap.
 - Follow-up: booking dibatalkan masih menulis "Sisa masa booking N hari" di kartu daftar (bug lama).
