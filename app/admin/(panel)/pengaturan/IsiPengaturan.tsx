@@ -11,9 +11,9 @@ export async function IsiPengaturan({ popup = false }: { popup?: boolean }) {
   const { tema_tampilan } = await repo.getSettingsPublik();
   // Tab kelompok I (Booking & PO, Penahanan, Tampilan) ada di components/admin/pengaturan.
   const tabLain = [
-    { id: "booking", label: "Booking & PO", isi: <TabBookingPO awal={{ dp_opsi: p.dp_opsi, po_dp_persen: p.po_dp_persen, biaya_makan_mingguan: p.biaya_makan_mingguan, booking_maks_hari: p.booking_maks_hari }} /> },
-    { id: "penahanan", label: "Penahanan", isi: <TabPenahanan awal={p.tahan_jam} /> },
-    { id: "tampilan", label: "Tampilan", isi: <TabTampilan awal={tema_tampilan} /> },
+    { id: "booking", label: "Booking & PO", nilai: `${p.booking_maks_hari} hari`, isi: <TabBookingPO awal={{ dp_opsi: p.dp_opsi, po_dp_persen: p.po_dp_persen, biaya_makan_mingguan: p.biaya_makan_mingguan, booking_maks_hari: p.booking_maks_hari }} /> },
+    { id: "penahanan", label: "Penahanan", nilai: `${p.tahan_jam} jam`, isi: <TabPenahanan awal={p.tahan_jam} /> },
+    { id: "tampilan", label: "Tampilan", nilai: tema_tampilan === "konsep4" ? "Konsep 4" : "Konsep 3", isi: <TabTampilan awal={tema_tampilan} /> },
   ];
   return <FormPengaturan p={p} tarif={tarif} tabLain={tabLain} popup={popup} />;
 }

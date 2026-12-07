@@ -1,9 +1,10 @@
 "use client";
-import { ArrowLeft, CalendarClock, ChevronRight, CreditCard, Palette, Phone, Timer, Truck, X, type LucideIcon } from "lucide-react";
+import { CalendarClock, ChevronLeft, ChevronRight, CreditCard, ExternalLink, Palette, Phone, Timer, Truck, X, type LucideIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { createPortal } from "react-dom";
 import { useToast } from "@/components/admin/Toast";
+import { tampilNomorWA } from "@/lib/format";
 import { simpanKontakAksi } from "@/app/admin/(panel)/pengaturan/aksi";
 import type { PengaturanTransaksi, Tarif } from "@/lib/hitung/types";
 import { inputAdmin, tombolUtama } from "./Dialog";
@@ -16,7 +17,7 @@ const kartu = "d-kaca p-5 lg:p-6";
 const IKON: Record<string, LucideIcon> = { pembayaran: CreditCard, kontak: Phone, ongkir: Truck, booking: CalendarClock, penahanan: Timer, tampilan: Palette };
 
 /** Pengaturan sebagai popup ala Claude: laptop = jendela dengan menu di kiri; HP = layar penuh, daftar menu lalu isi. */
-export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: PengaturanTransaksi; tarif: Tarif[]; tabLain?: { id: string; label: string; isi: React.ReactNode }[]; popup?: boolean }) {
+export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: PengaturanTransaksi; tarif: Tarif[]; tabLain?: { id: string; label: string; nilai?: string; isi: React.ReactNode }[]; popup?: boolean }) {
   const toast = useToast();
   const router = useRouter();
   // null = belum memilih: di HP tampil daftar menu, di laptop tampil Pembayaran.
@@ -39,32 +40,77 @@ export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: P
   });
   if (!wadah) return null;
   const menu = [...TAB, ...tabLain.map((t) => [t.id, t.label] as const)];
-  const tombolBulat = "d-baris flex h-11 w-11 shrink-0 items-center justify-center rounded-full";
+  const tombolBulat = "d-set-bulat flex h-12 w-12 shrink-0 items-center justify-center rounded-full lg:h-11 lg:w-11";
+  const judul = menu.find(([id]) => id === tab)?.[1];
+  // HP: baris dikelompokkan dalam kartu, dengan nilai saat ini di kanan.
+  const nilai: Record<string, string | undefined> = {
+    pembayaran: `${p.rekening_list.length} rekening`,
+    ongkir: p.ongkir_mode === "kelompok" ? "3 kelompok" : "Per pulau",
+    ...Object.fromEntries(tabLain.map((t) => [t.id, t.nilai])),
+  };
+  const GRUP = [["Toko", ["pembayaran", "kontak", "ongkir"]], ["Aturan", ["booking", "penahanan"]], ["Aplikasi", ["tampilan"]]] as const;
 
   return createPortal(
-    <div className="adm-isi anim-latar fixed inset-0 z-[35] flex items-center justify-center bg-[rgba(10,6,3,.55)] lg:p-8" onMouseDown={(e) => e.target === e.currentTarget && tutup()}>
-      <div role="dialog" aria-modal="true" aria-label="Pengaturan" className="d-set anim-skala flex h-full w-full overflow-hidden lg:h-[min(720px,100%)] lg:max-w-[1000px] lg:rounded-[22px]">
+    <div className="adm-isi anim-latar fixed inset-0 z-[35] flex items-end justify-center bg-[rgba(10,6,3,.7)] pt-[max(env(safe-area-inset-top),14px)] lg:items-center lg:p-8" onMouseDown={(e) => e.target === e.currentTarget && tutup()}>
+      <div role="dialog" aria-modal="true" aria-label="Pengaturan" className="d-set anim-skala flex h-full w-full overflow-hidden rounded-t-[32px] lg:h-[min(720px,100%)] lg:max-w-[1000px] lg:rounded-[22px]">
         <div className={`${pilih === null ? "flex" : "hidden"} d-set-menu w-full flex-col overflow-y-auto p-4 lg:flex lg:w-[240px] lg:shrink-0 lg:p-3`}>
-          <div className="mb-3 flex items-center gap-2">
-            <button type="button" onClick={tutup} aria-label="Tutup pengaturan" className={tombolBulat}><X size={18} aria-hidden /></button>
-            <h1 className="font-display text-2xl font-semibold">Pengaturan</h1>
+          <div className="relative mb-5 flex items-center justify-center gap-2 lg:mb-3 lg:justify-start">
+            <button type="button" onClick={tutup} aria-label="Tutup pengaturan" className={`${tombolBulat} absolute left-0 lg:static`}><X size={22} strokeWidth={1.6} aria-hidden /></button>
+            <h1 className="text-[18px] font-semibold leading-[48px] lg:font-display lg:text-2xl lg:leading-none">Pengaturan</h1>
           </div>
-          <nav aria-label="Tab pengaturan" className="flex flex-col gap-1">
+
+          <div className="flex flex-col gap-4 lg:hidden">
+            <div className="d-set-kartu flex items-center gap-3 p-4">
+              <span className="d-tombolEmas flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[17px] font-semibold" aria-hidden>P</span>
+              <span className="min-w-0">
+                <span className="block text-[17px]">Presiden Ball Phyton</span>
+                <span className="block truncate text-[14px] text-mocha-700">{tampilNomorWA(p.wa)} · Admin</span>
+              </span>
+            </div>
+            <a href="/" target="_blank" className="d-set-kartu flex h-[60px] items-center gap-4 px-5 text-[17px]" style={{ color: "var(--d-emas)" }}>
+              <ExternalLink size={22} strokeWidth={1.6} aria-hidden /> Lihat toko
+            </a>
+          </div>
+          <nav aria-label="Menu pengaturan" className="lg:hidden">
+            {GRUP.map(([nama, ids]) => (
+              <div key={nama}>
+                <h2 className="mb-2 mt-6 px-5 text-[15px] text-mocha-700">{nama}</h2>
+                <ul className="d-set-kartu overflow-hidden">
+                  {menu.filter(([id]) => (ids as readonly string[]).includes(id)).map(([id, l]) => {
+                    const Ikon = IKON[id];
+                    return (
+                      <li key={id} className="d-set-baris">
+                        <button type="button" onClick={() => setPilih(id)} className="d-baris flex w-full items-center gap-4 pl-5 text-left text-[17px]">
+                          <Ikon size={22} strokeWidth={1.6} className="shrink-0 text-mocha-700" aria-hidden />
+                          <span className="d-set-garis flex min-h-[60px] min-w-0 flex-1 items-center gap-2 pr-4">
+                            <span className="whitespace-nowrap">{l}</span>
+                            <span className="ml-auto truncate text-[15px] text-mocha-700">{nilai[id]}</span>
+                            <ChevronRight size={18} className="shrink-0 text-mocha-700" aria-hidden />
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </nav>
+
+          <nav aria-label="Tab pengaturan" className="hidden flex-col gap-1 lg:flex">
             {menu.map(([id, l]) => {
               const Ikon = IKON[id];
               return (
-                <button key={id} type="button" onClick={() => setPilih(id)} aria-pressed={tab === id} className={`d-baris flex h-12 items-center gap-3 rounded-[12px] px-3 text-left text-[15px] lg:h-10 ${tab === id ? "lg:bg-[var(--d-hover)] lg:font-semibold" : ""}`}>
-                  {Ikon && <Ikon size={18} strokeWidth={1.6} aria-hidden />} {l}
-                  <ChevronRight size={18} className="ml-auto text-mocha-700 lg:hidden" aria-hidden />
+                <button key={id} type="button" onClick={() => setPilih(id)} aria-pressed={tab === id} className={`d-baris flex h-10 items-center gap-3 rounded-[12px] px-3 text-left text-[15px] ${tab === id ? "bg-[var(--d-hover)] font-semibold" : ""}`}>
+                  <Ikon size={18} strokeWidth={1.6} aria-hidden /> {l}
                 </button>
               );
             })}
           </nav>
         </div>
         <div className={`${pilih === null ? "hidden" : "flex"} min-w-0 flex-1 flex-col lg:flex`}>
-          <div className="flex items-center gap-2 p-4 pb-0 lg:hidden">
-            <button type="button" onClick={() => setPilih(null)} aria-label="Kembali ke menu pengaturan" className={tombolBulat}><ArrowLeft size={18} aria-hidden /></button>
-            <p className="text-[15px] font-medium">{menu.find(([id]) => id === tab)?.[1]}</p>
+          <div className="relative flex items-center justify-center p-4 pb-0 lg:hidden">
+            <button type="button" onClick={() => setPilih(null)} aria-label="Kembali ke menu pengaturan" className={`${tombolBulat} absolute left-4 top-4`}><ChevronLeft size={24} strokeWidth={1.6} aria-hidden /></button>
+            <p className="text-[18px] font-semibold leading-[48px]">{judul}</p>
           </div>
           <div key={tab} className="d-set-isi min-h-0 flex-1 overflow-y-auto px-5 pb-10 pt-4 lg:p-8">
             {tabLain.find((t) => t.id === tab)?.isi}
