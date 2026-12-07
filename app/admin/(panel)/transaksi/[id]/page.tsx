@@ -24,9 +24,18 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const d = await repoTransaksi.detail((await params).id);
   if (!d) notFound();
   const o = d.order, b = d.biaya;
+  // Alamat checkout disimpan satu baris: "jalan, RT x/RW y, Kel. a, Kec. b". Dipecah untuk label resi.
+  const pecah = o.alamat.match(/^(.*), RT (.*)\/RW (.*), Kel\. (.*), Kec\. (.*)$/);
+  const resi: [string, string][] = [
+    ["Penerima", o.nama], ["No. HP", o.hp],
+    ...((pecah
+      ? [["Alamat", pecah[1]], ["RT / RW", `${pecah[2]} / ${pecah[3]}`], ["Kelurahan", pecah[4]], ["Kecamatan", pecah[5]]]
+      : [["Alamat", o.alamat]]) as [string, string][]),
+    ["Kota / Kab.", o.kota], ["Provinsi", o.wilayah_kunci ?? "-"], ["Kode pos", o.kode_pos],
+  ];
   const alamat = `${o.nama}\n${o.hp}\n${o.alamat}\n${o.kota}, ${o.wilayah_kunci ?? ""} ${o.kode_pos}`;
   return (
-    <div className="d2 mx-auto max-w-[1100px]">
+    <div className="d2 d2-detail mx-auto max-w-[1100px]">
       <Link href="/admin/transaksi" className="mb-4 inline-flex items-center gap-1.5 text-sm text-mocha-700"><ArrowLeft size={15} aria-hidden /> Transaksi</Link>
       <KepalaHalaman>
         <p className="text-xs font-medium uppercase tracking-[3px]" style={{ color: "var(--d-redup)" }}>{o.tipe === "order" ? "Order" : o.tipe === "po" ? "PO" : "Booking"}</p>
@@ -38,12 +47,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
         <div className="flex flex-col gap-6">
           <section className={kartu}>
-            <h2 className="font-display text-2xl font-semibold">Pembeli</h2>
-            <dl className="mt-3 flex flex-col gap-1 text-[15px]">
-              <div>{o.nama}</div>
-              <a className="w-fit font-medium" href={linkWA(o.hp, "")} target="_blank" rel="noreferrer">{o.hp}</a>
-              {o.email && <div className="text-mocha-700">{o.email}</div>}
-              <p className="mt-2 whitespace-pre-line text-mocha-700">{o.alamat}{"\n"}{o.kota}, {o.wilayah_kunci} {o.kode_pos}</p>
+            <h2 className="font-display text-2xl font-semibold">Pembeli dan alamat kirim</h2>
+            <dl className="mt-3 divide-y divide-sand text-[15px]">
+              {resi.map(([l, v]) => (
+                <div key={l} className="flex gap-3 py-1.5"><dt className="w-24 shrink-0 text-mocha-700">{l}</dt><dd className="min-w-0 break-words font-medium">{v}</dd></div>
+              ))}
+              {o.email && <div className="flex gap-3 py-1.5"><dt className="w-24 shrink-0 text-mocha-700">Email</dt><dd className="min-w-0 break-all">{o.email}</dd></div>}
             </dl>
             <div className="mt-3"><Salin teks={alamat} label="Salin alamat" /></div>
           </section>

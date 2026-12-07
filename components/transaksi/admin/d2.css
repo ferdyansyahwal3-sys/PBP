@@ -46,15 +46,10 @@
 /* HP: hanya daftar menu Pengaturan yang diperkecil (arahan Ferdy); halaman isinya dan laptop ukuran biasa. */
 @media (max-width: 1023px) { .d-set-menu { zoom: .85; } }
 
-/* Kartu katalog transaksi. Tanpa backdrop-filter supaya dialog "Tolak bukti" (fixed) tidak terkurung di dalam kartu. */
-.d2 .d2-kartu.d-kaca { backdrop-filter: none; -webkit-backdrop-filter: none; }
-/* Bukti di kartu sempit: foto di atas, tombol Acc/Tolak bertumpuk selebar kartu. */
-.d2-bukti > div { flex-direction: column; align-items: stretch; gap: 8px; }
-.d2-bukti > div > a img { width: 100%; height: 96px; }
-.d2-bukti > div > .flex-1 > div { flex-direction: column; margin-top: 8px; }
-.d2-bukti > div > .flex-1 > div > button { padding: 9px 12px; font-size: 14px; }
 /* Dialog konfirmasi harus pekat: token putih-hangat di admin tembus pandang. */
 .d2 [role="dialog"] { background: #2a1d12; border: 1px solid var(--d-garis); }
 [data-adm-mode="terang"] .d2 [role="dialog"] { background: #fdf4e6; }
 /* HP: dialog dinaikkan supaya tombolnya tidak tertutup menu bawah. */
 @media (max-width: 1023px) { .d2 .fixed:has(> [role="dialog"]) { padding-bottom: 96px; } }
+/* Detail transaksi: tombol aksi lebih kecil. */
+.d2.d2-detail .tombol-tekan { height: auto; min-height: 36px; padding: 6px 14px; font-size: 13.5px; gap: 6px; }

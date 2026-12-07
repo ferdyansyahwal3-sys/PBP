@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Search } from "lucide-react";
+import { CalendarDays, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { FotoKosong } from "@/components/FotoKosong";
 import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
-import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
 import { PilOrder } from "@/components/transaksi/PilOrder";
 import { formatRupiah, formatWaktu, linkWA } from "@/lib/format";
 import { templateWA } from "@/lib/hitung/wa";
@@ -20,7 +19,7 @@ const TAB: { id: TabTransaksi; label: string }[] = [
   { id: "pembelian", label: "Pembelian" }, { id: "menunggu", label: "Menunggu konfirmasi" }, { id: "po", label: "PO" }, { id: "booking", label: "Booking" },
 ];
 const STATUS = [["aktif", "Aktif"], ["selesai", "Selesai"], ["batal", "Batal"], ["kedaluwarsa", "Kedaluwarsa"], ["semua", "Semua"]] as const;
-const pil = "rounded-pil border border-sand bg-putih-hangat px-4 py-2.5 text-[15px]";
+const pil = "h-9 rounded-pil border border-sand bg-putih-hangat px-3 text-[13.5px]";
 
 export default async function Page({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
@@ -31,6 +30,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     repoTransaksi.hitungTab(),
   ]);
   const h3 = tab === "booking" ? baris.filter((b) => b.h3) : [];
+  const ke = (s: string, tanpaTanggal = false) => {
+    const q = new URLSearchParams({ tab, status: s });
+    if (sp.q) q.set("q", sp.q);
+    if (!tanpaTanggal && sp.dari) q.set("dari", sp.dari);
+    if (!tanpaTanggal && sp.sampai) q.set("sampai", sp.sampai);
+    return `/admin/transaksi?${q}`;
+  };
 
   return (
     <div className="d2 mx-auto max-w-[1100px]">
@@ -47,16 +53,28 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         ))}
       </nav>
 
-      <form className="d-kaca mt-3 flex flex-wrap items-center gap-2.5 p-3" action="/admin/transaksi">
+      <form className="mt-4 flex flex-col gap-2.5" action="/admin/transaksi">
         <input type="hidden" name="tab" value={tab} />
-        <div className="relative min-w-[200px] flex-1 lg:max-w-[320px]">
-          <Search size={18} strokeWidth={1.6} className="absolute left-4 top-1/2 -translate-y-1/2 text-mocha-700" aria-hidden />
-          <input name="q" defaultValue={sp.q} placeholder="Cari kode, nama, HP" aria-label="Cari transaksi" className={`${pil} h-[46px] w-full pl-11`} />
+        <input type="hidden" name="status" value={status} />
+        <div className="relative lg:max-w-[380px]">
+          <input name="q" defaultValue={sp.q} placeholder="Cari kode, nama, HP" aria-label="Cari transaksi" className={`${pil} !h-11 w-full !pl-4 !pr-12`} />
+          <button aria-label="Cari" className="d-tombolEmas tombol-tekan absolute right-1 top-1 flex h-9 w-9 items-center justify-center rounded-full"><Search size={16} strokeWidth={1.8} aria-hidden /></button>
         </div>
-        <select name="status" defaultValue={status} aria-label="Filter status" className={pil}>{STATUS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-        <input type="date" name="dari" defaultValue={sp.dari} aria-label="Dari tanggal" className={pil} />
-        <input type="date" name="sampai" defaultValue={sp.sampai} aria-label="Sampai tanggal" className={pil} />
-        <button className="d-tombolEmas tombol-tekan rounded-pil px-6 py-2.5 text-[15px] font-semibold">Terapkan</button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {tab !== "menunggu" && STATUS.map(([v, l]) => (
+            <Link key={v} href={ke(v)} aria-current={status === v ? "true" : undefined} className={`flex h-8 items-center rounded-pil px-3 text-[13px] ${status === v ? "d-tombolEmas font-semibold" : "d-tombolSub"}`}>{l}</Link>
+          ))}
+          <details open={!!(sp.dari || sp.sampai)} className="open:w-full">
+            <summary className="d-tombolSub flex h-8 w-fit cursor-pointer list-none items-center gap-1.5 rounded-pil px-3 text-[13px] [&::-webkit-details-marker]:hidden"><CalendarDays size={14} strokeWidth={1.8} aria-hidden /> Tanggal</summary>
+            <div className="flex w-full flex-wrap items-center gap-2 pt-1">
+              <input type="date" name="dari" defaultValue={sp.dari} aria-label="Dari tanggal" className={pil} />
+              <span className="text-[13px] text-mocha-700">sampai</span>
+              <input type="date" name="sampai" defaultValue={sp.sampai} aria-label="Sampai tanggal" className={pil} />
+              <button className="d-tombolEmas tombol-tekan h-9 rounded-pil px-4 text-[13.5px] font-semibold">Terapkan</button>
+              {(sp.dari || sp.sampai) && <Link href={ke(status, true)} className="text-[13px] text-mocha-700 underline">Hapus tanggal</Link>}
+            </div>
+          </details>
+        </div>
       </form>
 
       {h3.length > 0 && (
@@ -78,7 +96,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       ) : (
         <ul className="mt-6 grid grid-cols-2 items-start gap-3 md:grid-cols-3 lg:gap-4 xl:grid-cols-4">
           {baris.map((b) => (
-            <li key={b.id} className="d-kaca d2-kartu flex flex-col p-2 lg:p-2.5">
+            <li key={b.id} className="d-kaca flex flex-col p-2 lg:p-2.5">
               <Link href={`/admin/transaksi/${b.id}`} className="tombol-tekan block">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[16px]">
                   {b.ular?.foto
@@ -99,11 +117,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   {b.kedaluwarsa && b.tipe === "booking" && <>Kedaluwarsa, DP hangus. </>}
                   {b.refundBelum && b.tipe !== "booking" && <>Refund belum ditandai selesai. </>}
                 </p>
-              )}
-              {b.bukti && (
-                <div className="d-sub d2-bukti mt-2.5 p-2.5">
-                  <AksiBukti paymentId={b.bukti.paymentId} jenis={b.bukti.jenis} nominal={b.bukti.nominal} path={b.bukti.path} rekening={b.bukti.rekening} ringkas />
-                </div>
               )}
             </li>
           ))}
