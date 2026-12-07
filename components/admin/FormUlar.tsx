@@ -274,7 +274,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
         <Field label="Modal (Rp)" hint="Opsional, untuk laba di Keuangan nanti"><input name="modal" inputMode="numeric" value={v.modal} onChange={(e) => set("modal", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
       </Bagian>
 
-      <div className="sticky bottom-24 z-[5] flex flex-wrap gap-2.5 rounded-[22px] border border-sand bg-krem/95 p-3 lg:bottom-4">
+      <div className="d-kaca flex flex-wrap justify-center gap-2.5 p-3 lg:justify-start">
         <button disabled={pending} className="tombol-tekan rounded-pil px-8 py-3.5 text-[15px] font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>{pending ? "Menyimpan…" : "Simpan"}</button>
         {!ular && <button type="button" disabled={pending} onClick={() => simpan(true)} className="rounded-pil border border-mocha-900 px-6 py-3.5 text-[15px] font-medium disabled:opacity-60">Simpan &amp; tambah lagi</button>}
         {ular?.tampil && <Link href={`/ular/${ular.slug}`} target="_blank" className="rounded-pil border border-sand px-6 py-3.5 text-[15px]">Lihat di toko</Link>}
