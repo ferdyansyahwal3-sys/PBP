@@ -75,8 +75,8 @@ export function FotoMakan({ id, boleh, daftar, mingguDitagih }: { id: string; bo
           <div>
             <p className="mb-1.5 text-sm font-medium">Foto</p>
             <input id="foto-makan-berkas" type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="peer sr-only" />
-            <label htmlFor="foto-makan-berkas" className="tombol-tekan flex min-h-[112px] cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[18px] border-2 border-dashed border-taupe bg-putih-hangat p-4 text-center peer-focus-visible:outline-2 peer-focus-visible:outline-mocha-900">
-              <ImagePlus size={26} className="text-mocha-700" aria-hidden />
+            <label htmlFor="foto-makan-berkas" className="flex min-h-[156px] cursor-pointer flex-col items-center justify-center gap-4 rounded-[18px] border-2 border-dashed border-taupe bg-putih-hangat p-6 text-center peer-focus-visible:outline-2 peer-focus-visible:outline-mocha-900">
+              <ImagePlus size={32} className="text-mocha-700" aria-hidden />
               <span className="max-w-full break-all text-[13px] text-mocha-700">{file ? file.name : "Ketuk untuk pilih foto"}</span>
             </label>
           </div>
