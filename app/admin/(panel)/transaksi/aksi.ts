@@ -1,6 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
+import { hapusBerkas } from "@/lib/repo/bukti";
 import { repoTransaksi } from "@/lib/repo/transaksi";
 import type { Hasil } from "@/lib/repo/transaksi-types";
 
@@ -24,6 +25,13 @@ export async function tambahOngkirAksi(id: string, nominal: number, catatan: str
 export async function batalTambahanAksi(tambahanId: string) { return jalan(() => repoTransaksi.batalkanTambahan(tambahanId)); }
 export async function accTambahanAksi(tambahanId: string) { return jalan(() => repoTransaksi.accTambahan(tambahanId)); }
 export async function tolakTambahanAksi(tambahanId: string, alasan: string) { return jalan(() => repoTransaksi.tolakTambahan(tambahanId, alasan)); }
+export async function hapusFotoMakanAksi(fotoId: string) {
+  return jalan(async () => {
+    const h = await repoTransaksi.hapusFotoMakan(fotoId);
+    if (h.ok) await hapusBerkas(h.path);
+    return h;
+  });
+}
 export async function catatanAksi(id: string, catatan: string) {
   await requireAdmin();
   await repoTransaksi.simpanCatatan(id, catatan.slice(0, 1000));

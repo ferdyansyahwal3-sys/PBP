@@ -24,26 +24,20 @@ export function bookingBatas(mulai: Date | string, maksHari: number): Date {
   return tambahHari(mulai, maksHari);
 }
 
-export function mingguMaks(maksHari: number): number {
-  return Math.ceil(maksHari / 7);
-}
+/** Revisi 1 S4: biaya makan dihitung dari foto makan yang dikirim owner. 1 foto = 1 minggu, tanpa foto tidak ditagih. */
+export const MAKS_FOTO_MAKAN = 5;
 
-/**
- * Minggu berjalan = ceil(hari_ke / 7), min 1, maks ceil(maksHari/7). Hari ke-1 s.d. 7 = 1 minggu, hari ke-10 = 2 minggu.
- * hari_ke = hari penuh yang sudah lewat sejak `mulai` + 1.
- */
-export function mingguBerjalan(mulai: Date | string, sekarang: Date | string, maksHari = 35): number {
-  const lewat = Math.max(0, Math.floor((ms(sekarang) - ms(mulai)) / HARI));
-  return Math.min(mingguMaks(maksHari), Math.max(1, Math.ceil((lewat + 1) / 7)));
+export function mingguDariFoto(jumlahFoto: number): number {
+  return Math.min(MAKS_FOTO_MAKAN, Math.max(0, jumlahFoto));
 }
 
 export function biayaMakan(minggu: number, perMinggu: number): number {
   return minggu * perMinggu;
 }
 
-/** Tabel simulasi di halaman booking: minggu 1..N beserta nominalnya. */
-export function simulasiBiayaMakan(perMinggu: number, maksHari = 35): { minggu: number; nominal: number }[] {
-  return Array.from({ length: mingguMaks(maksHari) }, (_, i) => ({ minggu: i + 1, nominal: (i + 1) * perMinggu }));
+/** Tabel simulasi di halaman booking: 1..5 kali makan beserta nominalnya. */
+export function simulasiBiayaMakan(perMinggu: number): { minggu: number; nominal: number }[] {
+  return Array.from({ length: MAKS_FOTO_MAKAN }, (_, i) => ({ minggu: i + 1, nominal: (i + 1) * perMinggu }));
 }
 
 /** Sisa hari sampai batas (dibulatkan ke atas), 0 bila sudah lewat. */
@@ -58,11 +52,6 @@ export function hampirJatuhTempo(batas: Date | string, sekarang: Date | string, 
 }
 
 /** Aturan (Ferdy 2026-11-30): DP booking HANGUS bila kedaluwarsa atau dibatalkan, tidak ada refund. PO gagal dari sisi toko: DP kembali utuh. */
-
-/** Biaya makan maksimum (5 minggu bila maks 35 hari): dipakai untuk contoh pelunasan di halaman booking. */
-export function biayaMakanSaatKedaluwarsa(perMinggu: number, maksHari = 35): number {
-  return biayaMakan(mingguMaks(maksHari), perMinggu);
-}
 
 export interface RincianTagihan {
   harga: number;

@@ -12,11 +12,18 @@ Sebagian besar hal. 16 sudah ada sejak A/D2. Yang ditambah:
 
 Cek: tsc bersih, eslint 0 error, 64/64 unit, transaksi-servis SEMUA LOLOS, next build, browser (HP dan 1280). Tombol acc/tolak tambahan tidak diklik di browser (aksinya lolos di tes layanan).
 
-## F — DITAHAN sampai Ferdy konfirmasi J
-Draf (belum diuji) ada di branch `adm-f-wip`. Lanjutkan dengan `git cherry-pick -n adm-f-wip`. Migrasi 0130.
+## F foto makan (S4) — selesai, menunggu acc
+- Detail transaksi booking: kartu "Foto makan" (unggah + keterangan, hapus, maks 5). Hanya saat DP diterima dan belum lunas.
+- Biaya makan = jumlah foto x tarif per minggu; tanpa foto Rp0. Nominal tetap beku di link tagihan; bila jumlah foto berubah, admin diberi peringatan untuk "Hitung ulang nominal".
+- Pembeli: foto di Lacak dan Beranda, hanya akun pemilik (`/api/akun/foto-makan/[id]`, selain pemilik 404). Berkas di bucket privat `bukti`.
+- Teks halaman booking dan FAQ (`konten-seed.json`) mengikuti aturan baru.
+- Migrasi `0130_j_f_foto_makan.sql` (tabel + RLS + FAQ), belum dijalankan di Supabase asli.
+- Untuk penggabungan dengan G+K: `app/(toko)/page.tsx` (+1 komponen) dan `konten-seed.json` (1 jawaban FAQ) ikut diubah.
+- Cek: tsc, eslint 0 error, 63/63 unit, transaksi-servis, uji-migrasi, next build, browser 375. Tombol hapus foto tidak diklik di browser.
 
 ## Follow-up (tidak dikerjakan)
 - `scripts/uji/seed-dashboard.mjs` masih memakai tarif "kelompok", gagal di mode pulau bawaan.
+- PRD §5.5 butir 3 masih menulis biaya makan otomatis per minggu (digantikan v0.12).
 - Pesanan dibatalkan masih menampilkan "Sisa" tagihan di kartu Biaya.
 
 ## Revisi J dari Ferdy (2026-12-07)

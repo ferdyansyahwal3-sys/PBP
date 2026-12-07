@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { adaSupabase } from "./index-mode";
 import { klienServis } from "./supabase-servis";
@@ -30,6 +30,12 @@ export async function simpanBukti(bytes: Buffer, mime: string): Promise<string> 
     await writeFile(path.join(dir, nama), bytes);
   }
   return nama;
+}
+
+export async function hapusBerkas(nama: string): Promise<void> {
+  if (!/^[A-Za-z0-9_-]+\.(jpg|png|webp|heic)$/.test(nama)) return;
+  if (adaSupabase) await klienServis().storage.from("bukti").remove([nama]);
+  else await rm(path.join(process.cwd(), ".data", "bukti", nama), { force: true });
 }
 
 /** Untuk admin: Supabase → signed URL 5 menit; mock → isi berkas. */

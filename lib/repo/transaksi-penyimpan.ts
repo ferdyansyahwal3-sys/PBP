@@ -1,5 +1,5 @@
 import "server-only";
-import type { EventOrder, JenisEvent, Order, OngkirTambahan, Payment } from "../hitung/types";
+import type { EventOrder, FotoMakan, JenisEvent, Order, OngkirTambahan, Payment } from "../hitung/types";
 
 /** Pintu penyimpanan mentah transaksi. Logika bisnis ada di transaksi.ts; adapter hanya baca/tulis. */
 export interface ParamBuat {
@@ -31,4 +31,9 @@ export interface Penyimpan {
   tambahanByToken(token: string): Promise<OngkirTambahan | null>;
   buatTambahan(p: Pick<OngkirTambahan, "order_id" | "nominal" | "catatan" | "token">): Promise<OngkirTambahan>;
   patchTambahan(id: string, patch: Partial<OngkirTambahan>): Promise<void>;
+  // foto makan booking (Revisi 1 S4), urut terlama dulu
+  fotoMakanOf(orderId: string): Promise<FotoMakan[]>;
+  fotoMakanById(id: string): Promise<FotoMakan | null>;
+  tambahFotoMakan(p: Pick<FotoMakan, "order_id" | "path" | "keterangan">, maks: number): Promise<boolean>;
+  hapusFotoMakan(id: string): Promise<void>;
 }

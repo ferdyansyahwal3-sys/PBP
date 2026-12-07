@@ -1,11 +1,11 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { ringkasAktif, statusOrder } from "../hitung/status";
-import type { EventOrder, Order, OngkirTambahan, Payment } from "../hitung/types";
+import type { EventOrder, FotoMakan, Order, OngkirTambahan, Payment } from "../hitung/types";
 import { bacaJson, tulisJson } from "./mock-store";
 import type { Penyimpan } from "./transaksi-penyimpan";
 
-interface Store { orders: Order[]; payments: Payment[]; events: EventOrder[]; tambahan?: OngkirTambahan[] }
+interface Store { orders: Order[]; payments: Payment[]; events: EventOrder[]; tambahan?: OngkirTambahan[]; fotoMakan?: FotoMakan[] }
 const muat = () => bacaJson<Store>("transaksi", () => ({ orders: [], payments: [], events: [], tambahan: [] }));
 
 /** Antrean tulis dalam proses: dua permintaan bersamaan tidak saling menimpa (setara row lock untuk mode mock). */
@@ -90,4 +90,14 @@ export const penyimpanMock: Penyimpan = {
     return baru;
   }),
   patchTambahan: (id, patch) => ubah((s) => { const t = (s.tambahan ?? []).find((x) => x.id === id); if (t) Object.assign(t, patch); }),
+
+  async fotoMakanOf(orderId) { return ((await muat()).fotoMakan ?? []).filter((x) => x.order_id === orderId).sort((a, b) => a.dibuat_pada.localeCompare(b.dibuat_pada)); },
+  async fotoMakanById(id) { return ((await muat()).fotoMakan ?? []).find((x) => x.id === id) ?? null; },
+  tambahFotoMakan: (p, maks) => ubah((s) => {
+    const daftar = (s.fotoMakan ??= []);
+    if (daftar.filter((x) => x.order_id === p.order_id).length >= maks) return false;
+    daftar.push({ ...p, id: randomUUID(), dibuat_pada: new Date().toISOString() });
+    return true;
+  }),
+  hapusFotoMakan: (id) => ubah((s) => { s.fotoMakan = (s.fotoMakan ?? []).filter((x) => x.id !== id); }),
 };

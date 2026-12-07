@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { buatPesanan } from "@/app/(toko)/order/aksi";
 import { formatRupiah } from "@/lib/format";
-import { biayaMakanSaatKedaluwarsa, hitungDP, simulasiBiayaMakan } from "@/lib/hitung/biaya";
+import { hitungDP, simulasiBiayaMakan } from "@/lib/hitung/biaya";
 import { hitungOngkir, kgDibulatkan } from "@/lib/hitung/ongkir";
 import { PULAU } from "@/lib/hitung/pulau";
 import type { TipeOrder } from "@/lib/hitung/types";
@@ -63,8 +63,8 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
   const persen = tipe === "order" ? null : dp;
   const dpNominal = persen ? hitungDP(ular.harga, persen) : null;
   const bayarSekarang = tipe === "order" ? ular.harga + (ongkir ?? 0) : (dpNominal ?? 0);
-  const sim = useMemo(() => simulasiBiayaMakan(set.biaya_makan_mingguan, set.booking_maks_hari), [set]);
-  const maksMakan = biayaMakanSaatKedaluwarsa(set.biaya_makan_mingguan, set.booking_maks_hari);
+  const sim = useMemo(() => simulasiBiayaMakan(set.biaya_makan_mingguan), [set]);
+  const maksMakan = sim[sim.length - 1].nominal;
   const sisaHarga = dpNominal !== null ? ular.harga - dpNominal : 0;
 
   async function kirim(e: React.FormEvent) {
@@ -96,7 +96,7 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
 
   const judulTombol = tipe === "booking" ? "Buat booking" : tipe === "po" ? "Buat pesanan PO" : "Buat pesanan";
   const aturan = tipe === "booking"
-    ? `Saya paham aturan booking: maksimal ${set.booking_maks_hari} hari sejak DP dikonfirmasi, biaya makan ${formatRupiah(set.biaya_makan_mingguan)} per minggu dibayar saat pelunasan. Bila lewat batas atau booking dibatalkan, DP hangus dan tidak dikembalikan. Batas bayar DP ${set.tahan_jam} jam, dan garansi mengikuti Peraturan Garansi di halaman FAQ.`
+    ? `Saya paham aturan booking: maksimal ${set.booking_maks_hari} hari sejak DP dikonfirmasi, biaya makan ${formatRupiah(set.biaya_makan_mingguan)} per minggu makan yang dikirim fotonya (maksimal ${sim.length}) dibayar saat pelunasan. Bila lewat batas atau booking dibatalkan, DP hangus dan tidak dikembalikan. Batas bayar DP ${set.tahan_jam} jam, dan garansi mengikuti Peraturan Garansi di halaman FAQ.`
     : tipe === "po"
       ? `Saya paham aturan PO: bayar DP ${dp ?? "–"}% sekarang, sisa dan ongkir dibayar saat ular siap lewat link tagihan. Batas bayar DP ${set.tahan_jam} jam.`
       : `Saya paham batas bayar ${set.tahan_jam} jam, dan garansi mengikuti Peraturan Garansi di halaman FAQ.`;
@@ -193,9 +193,9 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
             {tipe === "booking" && <div className="rounded-[22px] border border-sand bg-putih-hangat p-4">
               <p className="text-sm font-medium">Biaya makan selama booking</p>
               <table className="mt-2 w-full text-[15px]"><tbody>
-                {sim.map((s) => <tr key={s.minggu}><td className="py-1 text-mocha-700">Minggu {s.minggu}</td><td className="tabular py-1 text-right">{formatRupiah(s.nominal)}</td></tr>)}
+                {sim.map((s) => <tr key={s.minggu}><td className="py-1 text-mocha-700">{s.minggu} minggu makan</td><td className="tabular py-1 text-right">{formatRupiah(s.nominal)}</td></tr>)}
               </tbody></table>
-              <p className="mt-2 text-[13px] text-mocha-700">Dihitung sejak DP dikonfirmasi, dibayar saat pelunasan. Contoh pelunasan: sisa harga {formatRupiah(sisaHarga)} + ongkir + biaya makan {formatRupiah(set.biaya_makan_mingguan)}–{formatRupiah(maksMakan)}.</p>
+              <p className="mt-2 text-[13px] text-mocha-700">Setiap kali ular diberi makan, kami kirim fotonya ke akunmu dan dihitung 1 minggu. Tanpa foto tidak ditagih. Dibayar saat pelunasan: sisa harga {formatRupiah(sisaHarga)} + ongkir + biaya makan (Rp0 sampai {formatRupiah(maksMakan)}).</p>
             </div>}
           </fieldset>
         )}

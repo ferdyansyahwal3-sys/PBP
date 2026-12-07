@@ -1,5 +1,5 @@
 import "server-only";
-import type { EventOrder, Order, OngkirTambahan, Payment } from "../hitung/types";
+import type { EventOrder, FotoMakan, Order, OngkirTambahan, Payment } from "../hitung/types";
 import { klienServis } from "./supabase-servis";
 import type { HasilBuat, ParamBuat, Penyimpan } from "./transaksi-penyimpan";
 
@@ -38,4 +38,14 @@ export const penyimpanSupabase: Penyimpan = {
   async tambahanByToken(token) { const { data } = await klienServis().from("ongkir_tambahan").select("*").eq("token", token).maybeSingle(); return (data as OngkirTambahan) ?? null; },
   async buatTambahan(p) { const { data, error } = await klienServis().from("ongkir_tambahan").insert(p).select("*").single(); gagal(error); return data as OngkirTambahan; },
   async patchTambahan(id, patch) { const { error } = await klienServis().from("ongkir_tambahan").update(patch).eq("id", id); gagal(error); },
+
+  async fotoMakanOf(orderId) { const { data, error } = await klienServis().from("foto_makan").select("*").eq("order_id", orderId).order("dibuat_pada"); gagal(error); return (data ?? []) as FotoMakan[]; },
+  async fotoMakanById(id) { const { data } = await klienServis().from("foto_makan").select("*").eq("id", id).maybeSingle(); return (data as FotoMakan) ?? null; },
+  // satu admin, jadi cek jumlah lalu simpan sudah cukup
+  async tambahFotoMakan(p, maks) {
+    if ((await this.fotoMakanOf(p.order_id)).length >= maks) return false;
+    const { error } = await klienServis().from("foto_makan").insert(p); gagal(error);
+    return true;
+  },
+  async hapusFotoMakan(id) { const { error } = await klienServis().from("foto_makan").delete().eq("id", id); gagal(error); },
 };

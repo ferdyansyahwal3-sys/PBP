@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { MessageCircle } from "lucide-react";
 import { KepalaHalaman } from "@/components/konten/KepalaHalaman";
 import { SopSampai } from "@/components/konten/SopSampai";
+import { DaftarFotoMakan } from "@/components/transaksi/FotoMakanPembeli";
+import { sesiPembeli } from "@/lib/repo/akun";
 import { CariKode } from "@/components/transaksi/CariKode";
 import { Hitung } from "@/components/transaksi/Hitung";
 import { PanelBayar } from "@/components/transaksi/PanelBayar";
@@ -23,7 +25,7 @@ export default async function Lacak({ params, searchParams }: Props) {
   const [{ kode }, { baru }] = await Promise.all([params, searchParams]);
   const kodeBersih = decodeURIComponent(kode);
   const boleh = batasi(`lacak:${await ipKlien()}`, 40, 60);
-  const v = boleh ? await repoTransaksi.lacak(kodeBersih) : null;
+  const v = boleh ? await repoTransaksi.lacak(kodeBersih, (await sesiPembeli())?.id ?? null) : null;
   if (!v) {
     const wa = (await repoPengaturan.get()).wa;
     return (
@@ -75,6 +77,14 @@ export default async function Lacak({ params, searchParams }: Props) {
           {v.bookingBatas && <Hitung sampai={v.bookingBatas} judul={`Sisa masa booking${v.sisaHari !== null ? ` (${v.sisaHari} hari)` : ""}`} />}
           {v.tokenTagihan && (
             <Link href={`/tagihan/${v.tokenTagihan}`} className="tombol-tekan rounded-pil px-8 py-3 text-center text-[15px] font-medium text-krem lg:py-[17px] lg:text-base" style={{ background: "var(--g-tombol)" }}>Bayar pelunasan</Link>
+          )}
+          {v.adaFotoMakan && (
+            <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+              <h2 className="font-display text-2xl font-semibold">Foto makan</h2>
+              {v.fotoMakan.length > 0
+                ? <DaftarFotoMakan foto={v.fotoMakan} />
+                : <p className="mt-2 text-[15px] text-mocha-700">Foto makan ular ini hanya bisa dilihat dari akun pemilik booking. <Link href={`/masuk?lanjut=/pesanan/${v.kode}`} className="font-medium text-mocha-900 underline underline-offset-4">Masuk</Link></p>}
+            </div>
           )}
           {v.ongkirTambahan.length > 0 && (
             <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">

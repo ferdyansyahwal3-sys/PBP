@@ -9,6 +9,7 @@ import { pilihBaruMasuk } from "@/components/hero-k4/pilih";
 import { AjakanWA } from "@/components/konten/AjakanWA";
 import { FaqRingkas } from "@/components/konten/FaqRingkas";
 import { TestimoniBeranda } from "@/components/konten/TestimoniBeranda";
+import { FotoMakanBeranda } from "@/components/transaksi/FotoMakanPembeli";
 import { KartuUlar } from "@/components/KartuUlar";
 import { Kosong } from "@/components/Kosong";
 import { LatarHalaman } from "@/components/LatarHalaman";
@@ -46,6 +47,8 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
         ) : (
           <HeroKonsep3 konten={konten} unggulan={unggulan} />
         )}
+
+        <FotoMakanBeranda />
 
         {/* id="katalog" dipertahankan: link lama /#katalog tetap mendarat di daftar ular */}
         <section id="katalog" className="mx-auto max-w-[1280px] scroll-mt-4 px-5 pb-10 pt-12 lg:px-10 lg:pt-8" aria-labelledby="judul-terbaru">

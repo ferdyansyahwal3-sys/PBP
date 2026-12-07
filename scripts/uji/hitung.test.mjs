@@ -53,17 +53,12 @@ test("DP & opsi", () => {
   assert.ok(b.dpValid(30, [30, 40, 50]));
   assert.ok(!b.dpValid(35, [30, 40, 50]));
 });
-test("biaya makan §5.5: hari 1–7 = 1 minggu, hari ke-10 = 2 minggu, maks 5", () => {
-  const m = D("2026-12-01T00:00:00Z");
-  const hariKe = (n) => b.mingguBerjalan(m, new Date(m.getTime() + (n - 1) * 86_400_000 + 3_600_000));
-  assert.equal(hariKe(1), 1); assert.equal(hariKe(7), 1); assert.equal(hariKe(8), 2);
-  assert.equal(hariKe(10), 2); assert.equal(hariKe(35), 5); assert.equal(hariKe(60), 5);
+test("biaya makan S4: 1 foto = 1 minggu, tanpa foto tidak ditagih, maks 5", () => {
+  assert.deepEqual([0, 1, 3, 5, 7].map(b.mingguDariFoto), [0, 1, 3, 5, 5]);
   assert.equal(b.biayaMakan(5, 15000), 75000);
   assert.deepEqual(b.simulasiBiayaMakan(15000).map((x) => x.nominal), [15000, 30000, 45000, 60000, 75000]);
 });
-test("biaya makan maksimum 5 minggu = 75.000", () => {
-  assert.equal(b.biayaMakanSaatKedaluwarsa(15000), 75_000);
-});
+
 test("batas booking, sisa hari, H-3", () => {
   const mulai = D("2026-12-01T00:00:00Z");
   const batas = b.bookingBatas(mulai, 35);

@@ -3,6 +3,7 @@ import { ArrowLeft, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
+import { FotoMakan } from "@/components/transaksi/admin/FotoMakan";
 import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
 import { OngkirTambahan } from "@/components/transaksi/admin/OngkirTambahan";
 import { PanelAksi } from "@/components/transaksi/admin/PanelAksi";
@@ -104,6 +105,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               ))}
             </ul>
           </section>
+
+          {o.tipe === "booking" && <FotoMakan id={o.id} boleh={d.bolehFotoMakan} daftar={d.fotoMakan} mingguDitagih={d.mingguDitagih} />}
 
           <OngkirTambahan id={o.id} boleh={d.bolehTambahOngkir} daftar={d.tambahan} nama={o.nama} kode={o.kode} hp={o.hp} />
 

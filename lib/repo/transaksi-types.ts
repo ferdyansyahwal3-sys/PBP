@@ -1,5 +1,8 @@
-import type { Order, OngkirTambahan, Payment, EventOrder, StatusOrder, StatusTambahan, Rekening, TipeOrder, JenisPayment } from "../hitung/types";
+import type { FotoMakan, Order, OngkirTambahan, Payment, EventOrder, StatusOrder, StatusTambahan, Rekening, TipeOrder, JenisPayment } from "../hitung/types";
 import type { AksiAdmin } from "../hitung/status";
+
+/** Foto makan untuk tampilan. Berkasnya diambil lewat /api/akun/foto-makan/[id] (pemilik) atau /api/admin/bukti (admin). */
+export interface FotoMakanView { id: string; keterangan: string; dibuat_pada: string }
 
 /** Tipe-tipe tampilan transaksi. Hanya tipe, aman diimpor dari komponen klien. */
 export interface RingkasUlar { id: string; nama: string; slug: string; morph: string; foto: string | null; berat_gram: number; harga: number; po_estimasi?: string | null }
@@ -21,6 +24,8 @@ export interface LacakView {
   alasanTolak: string | null;
   tokenTagihan: string | null;
   kurir: string | null; noResi: string | null;
+  /** hanya terisi untuk akun pemilik booking; `adaFotoMakan` untuk ajakan masuk */
+  fotoMakan: FotoMakanView[]; adaFotoMakan: boolean;
   rekening: Rekening[]; wa: string;
   /** ongkir tambahan yang diminta admin (S3); `token` hanya ada bila masih perlu dibayar */
   ongkirTambahan: { nominal: number; catatan: string; status: StatusTambahan; token: string | null; alasanTolak: string | null }[];
@@ -56,6 +61,9 @@ export interface DetailAdmin {
   ular: RingkasUlar | null; aksi: AksiAdmin; biaya: Biaya;
   refundDefault: number; sisaHari: number | null; h3: boolean; linkTagihan: string | null;
   tambahan: OngkirTambahan[]; bolehTambahOngkir: boolean;
+  fotoMakan: FotoMakan[]; bolehFotoMakan: boolean;
+  /** minggu makan yang sudah dibekukan di link tagihan; null = belum ada link */
+  mingguDitagih: number | null;
   rincianTagihan: { harga: number; dp: number; sisaHarga: number; ongkir: number; biayaMakan: number; minggu: number; total: number; beratGram: number; tarif: number | null } | null;
 }
 
