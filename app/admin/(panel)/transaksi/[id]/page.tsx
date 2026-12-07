@@ -14,6 +14,8 @@ import { Timeline } from "@/components/transaksi/Timeline";
 import { formatRupiah, formatWaktu, linkWA } from "@/lib/format";
 import { repoTransaksi } from "@/lib/repo/transaksi";
 
+import "@/components/transaksi/admin/d2.css";
+
 export const metadata: Metadata = { title: "Detail transaksi" };
 const NAMA = { penuh: "Pembayaran penuh", dp: "DP", pelunasan: "Pelunasan" } as const;
 const kartu = "d-kaca p-5";
@@ -24,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const o = d.order, b = d.biaya;
   const alamat = `${o.nama}\n${o.hp}\n${o.alamat}\n${o.kota}, ${o.wilayah_kunci ?? ""} ${o.kode_pos}`;
   return (
-    <div className="mx-auto max-w-[1100px]">
+    <div className="d2 mx-auto max-w-[1100px]">
       <Link href="/admin/transaksi" className="mb-4 inline-flex items-center gap-1.5 text-sm text-mocha-700"><ArrowLeft size={15} aria-hidden /> Transaksi</Link>
       <KepalaHalaman>
         <p className="text-xs font-medium uppercase tracking-[3px]" style={{ color: "var(--d-redup)" }}>{o.tipe === "order" ? "Order" : o.tipe === "po" ? "PO" : "Booking"}</p>

@@ -3,7 +3,7 @@ import { Copy, MessageCircle, Plus } from "lucide-react";
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { useToast } from "@/components/admin/Toast";
 import { batalTambahanAksi, tambahOngkirAksi } from "@/app/admin/(panel)/transaksi/aksi";
-import { formatRupiah, formatWaktu, linkWA } from "@/lib/format";
+import { formatRupiah, formatWaktu, linkWA, titikRibuan } from "@/lib/format";
 import type { OngkirTambahan as Tambahan, StatusTambahan } from "@/lib/hitung/types";
 import { AksiBukti } from "./AksiBukti";
 import { Dialog, inputAdmin, tombolOutline, tombolUtama } from "./Dialog";
@@ -67,7 +67,7 @@ export function OngkirTambahan({ id, boleh, daftar, nama, kode, hp }: { id: stri
           <p className="mb-3 text-[15px] text-mocha-700">Pembeli mendapat link terpisah untuk membayar dan mengunggah buktinya. Tidak mengubah total pesanan.</p>
           <div className="flex flex-col gap-3">
             <label className="flex flex-col gap-1.5 text-sm font-medium">Nominal (Rp)
-              <input value={nominal} onChange={(e) => setNominal(e.target.value.replace(/\D/g, ""))} inputMode="numeric" className={inputAdmin} placeholder="mis. 50000" />
+              <input value={titikRibuan(nominal)} onChange={(e) => setNominal(e.target.value.replace(/\D/g, ""))} inputMode="numeric" className={inputAdmin} placeholder="mis. 50.000" />
               {nominal && <span className="tabular text-[13px] font-normal text-mocha-700">{formatRupiah(Number(nominal))}</span>}
             </label>
             <label className="flex flex-col gap-1.5 text-sm font-medium">Keterangan

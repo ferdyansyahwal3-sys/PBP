@@ -2,7 +2,7 @@
 import { useState, useTransition } from "react";
 import { useToast } from "@/components/admin/Toast";
 import { simpanOngkirAksi } from "@/app/admin/(panel)/pengaturan/aksi-pembayaran";
-import { formatRupiah } from "@/lib/format";
+import { formatRupiah, titikRibuan } from "@/lib/format";
 import { PULAU } from "@/lib/hitung/pulau";
 import type { Tarif } from "@/lib/hitung/types";
 import { inputAdmin, tombolUtama } from "./Dialog";
@@ -29,7 +29,7 @@ export function TabOngkir({ tarif }: { tarif: Tarif[] }) {
       <div className="grid gap-4 sm:grid-cols-2">
         {PULAU.map((p) => (
           <label key={p.kunci} className="flex flex-col gap-1.5 text-sm font-medium">{p.label} (Rp per kg)
-            <input className={inputAdmin} inputMode="numeric" value={isi[p.kunci] ?? ""} onChange={(e) => setIsi({ ...isi, [p.kunci]: angka(e.target.value) })} placeholder="mis. 30000" />
+            <input className={inputAdmin} inputMode="numeric" value={titikRibuan(isi[p.kunci] ?? "")} onChange={(e) => setIsi({ ...isi, [p.kunci]: angka(e.target.value) })} placeholder="mis. 30.000" />
             <span className="tabular text-[13px] font-normal text-mocha-700">{isi[p.kunci] ? `${formatRupiah(Number(isi[p.kunci]))}/kg` : "Belum diisi: pembeli diminta tanya via WA"}</span>
           </label>
         ))}

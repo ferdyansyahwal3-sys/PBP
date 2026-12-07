@@ -2,7 +2,7 @@
 import { useState, useTransition } from "react";
 import { useToast } from "@/components/admin/Toast";
 import { simpanBookingPOAksi } from "@/app/admin/(panel)/pengaturan/aksi-umum";
-import { formatRupiah } from "@/lib/format";
+import { formatRupiah, titikRibuan } from "@/lib/format";
 import { tombolUtama } from "@/components/transaksi/admin/Dialog";
 
 const PILIHAN = [30, 40, 50, 60, 70, 80, 90];
@@ -52,7 +52,7 @@ export function TabBookingPO({ awal }: { awal: { dp_opsi: number[]; po_dp_persen
       </label>
 
       <label className="flex flex-col gap-1.5 text-sm font-medium">Biaya makan booking per minggu (Rp)
-        <input className={inp} inputMode="numeric" value={makan} onChange={(e) => setMakan(angka(e.target.value))} />
+        <input className={inp} inputMode="numeric" value={titikRibuan(makan)} onChange={(e) => setMakan(angka(e.target.value))} />
         <span className="tabular text-[13px] font-normal text-mocha-700">{formatRupiah(Number(makan || 0))} per minggu makan, dibayar saat pelunasan.</span>
       </label>
 

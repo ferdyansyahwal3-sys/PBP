@@ -37,3 +37,8 @@ export function tampilNomorWA(nomor: string): string {
   const lokal = nomor.startsWith("62") ? "0" + nomor.slice(2) : nomor;
   return lokal.replace(/^(\d{4})(\d{4})(\d+)$/, "$1-$2-$3");
 }
+
+/** Isian Rupiah: "300000" → "300.000". State tetap angka polos; onChange membuang titiknya lagi. */
+export function titikRibuan(angka: string): string {
+  return angka.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}

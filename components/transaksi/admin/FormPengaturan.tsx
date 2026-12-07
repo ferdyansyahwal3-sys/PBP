@@ -7,6 +7,7 @@ import type { PengaturanTransaksi, Tarif } from "@/lib/hitung/types";
 import { inputAdmin, tombolUtama } from "./Dialog";
 import { TabOngkir } from "./TabOngkir";
 import { TabRekening } from "./TabRekening";
+import "./d2.css";
 
 const TAB = [["pembayaran", "Pembayaran"], ["kontak", "Kontak"], ["ongkir", "Ongkir"]] as const;
 const kartu = "d-kaca p-5 lg:p-6";
@@ -21,7 +22,7 @@ export function FormPengaturan({ p, tarif, tabLain = [] }: { p: PengaturanTransa
   const [k, setK] = useState({ wa: p.wa, pesan_wa_default: p.pesan_wa_default, instagram: p.instagram ?? "", tiktok: p.tiktok ?? "" });
 
   return (
-    <div className="mx-auto max-w-[760px]">
+    <div className="d2 mx-auto max-w-[760px]">
       <KepalaHalaman>
         <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Pengaturan</h1>
         <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>Rekening, kontak, ongkir, dan aturan toko.</p>

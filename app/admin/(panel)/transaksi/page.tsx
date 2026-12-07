@@ -9,6 +9,8 @@ import { templateWA } from "@/lib/hitung/wa";
 import { repoTransaksi } from "@/lib/repo/transaksi";
 import type { TabTransaksi } from "@/lib/repo/transaksi-types";
 
+import "@/components/transaksi/admin/d2.css";
+
 export const metadata: Metadata = { title: "Transaksi" };
 type SP = { tab?: string; status?: string; q?: string; dari?: string; sampai?: string };
 
@@ -29,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const h3 = tab === "booking" ? baris.filter((b) => b.h3) : [];
 
   return (
-    <div className="mx-auto max-w-[1100px]">
+    <div className="d2 mx-auto max-w-[1100px]">
       <KepalaHalaman>
         <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Transaksi</h1>
         <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>{badge.menunggu > 0 ? `${badge.menunggu} bukti menunggu konfirmasi.` : "Tidak ada bukti yang menunggu."}</p>

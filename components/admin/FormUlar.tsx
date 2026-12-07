@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { simpanUlarAksi } from "@/app/admin/(panel)/ular/aksi";
-import { slugify } from "@/lib/format";
+import { slugify, titikRibuan } from "@/lib/format";
 import { cekBerkas, kompresFoto, posterVideo, unggah } from "@/lib/unggah";
 import type { Induk, Pakan, UlarAdmin } from "@/lib/types";
 import { hariIni, MAKS_JANTAN, pakanKosong } from "@/lib/ular-info";
@@ -197,7 +197,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
       </Bagian>
 
       <Bagian judul="Penjualan">
-        <Field label="Harga (Rp) *" error={err.harga}><input name="harga" inputMode="numeric" value={v.harga} onChange={(e) => set("harga", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
+        <Field label="Harga (Rp) *" error={err.harga}><input name="harga" inputMode="numeric" value={titikRibuan(String(v.harga))} onChange={(e) => set("harga", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
         <Field label="Status dasar" error={err.status_dasar}>
           <select name="status_dasar" value={v.status_dasar} onChange={(e) => set("status_dasar", e.target.value as "tersedia" | "po")} className={input}>
             <option value="tersedia">Tersedia (Ready)</option><option value="po">PO</option>
@@ -271,7 +271,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
 
       <Bagian judul="Internal (tidak tampil di web)">
         <Field label="Catatan internal" hint="Asal, induk, riwayat makan, kesehatan" lebar><textarea name="catatan_internal" rows={4} value={v.catatan_internal} onChange={(e) => set("catatan_internal", e.target.value)} className={area} /></Field>
-        <Field label="Modal (Rp)" hint="Opsional, untuk laba di Keuangan nanti"><input name="modal" inputMode="numeric" value={v.modal} onChange={(e) => set("modal", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
+        <Field label="Modal (Rp)" hint="Opsional, untuk laba di Keuangan nanti"><input name="modal" inputMode="numeric" value={titikRibuan(String(v.modal))} onChange={(e) => set("modal", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
       </Bagian>
 
       <div className="sticky bottom-24 z-[5] flex flex-wrap gap-2.5 rounded-[22px] border border-sand bg-krem/95 p-3 lg:bottom-4">

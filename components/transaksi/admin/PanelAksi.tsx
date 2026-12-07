@@ -3,7 +3,7 @@ import { Copy, MessageCircle, PackageCheck, Truck, Undo2 } from "lucide-react";
 import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
 import { useToast } from "@/components/admin/Toast";
 import { catatanAksi, kirimAksi, refundAksi, returAksi, statusAksi, tagihanAksi } from "@/app/admin/(panel)/transaksi/aksi";
-import { formatRupiah, linkWA } from "@/lib/format";
+import { formatRupiah, linkWA, titikRibuan } from "@/lib/format";
 import { JUDUL_TEMPLATE, templateWA, type JenisTemplate } from "@/lib/hitung/wa";
 import type { DetailAdmin } from "@/lib/repo/transaksi-types";
 import { Dialog, inputAdmin, tombolBahaya, tombolOutline, tombolUtama } from "./Dialog";
@@ -135,7 +135,7 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
           <div className="flex flex-col gap-3">
             <label className="flex flex-col gap-1.5 text-sm font-medium">Kurir<input value={kurir} onChange={(e) => setKurir(e.target.value)} className={inputAdmin} placeholder="JNE, J&T, Cargo…" /></label>
             <label className="flex flex-col gap-1.5 text-sm font-medium">Nomor resi<input value={resi} onChange={(e) => setResi(e.target.value)} className={inputAdmin} /></label>
-            <label className="flex flex-col gap-1.5 text-sm font-medium">Ongkir aktual ke ekspedisi (opsional)<input value={ongkirAktual} onChange={(e) => setOngkirAktual(e.target.value.replace(/\D/g, ""))} inputMode="numeric" className={inputAdmin} placeholder={String(o.ongkir ?? 0)} /></label>
+            <label className="flex flex-col gap-1.5 text-sm font-medium">Ongkir aktual ke ekspedisi (opsional)<input value={titikRibuan(ongkirAktual)} onChange={(e) => setOngkirAktual(e.target.value.replace(/\D/g, ""))} inputMode="numeric" className={inputAdmin} placeholder={titikRibuan(String(o.ongkir ?? 0))} /></label>
           </div>
           <div className="mt-5 flex justify-end gap-2">
             <button type="button" onClick={() => setDlg(null)} className="rounded-pil px-5 py-3 text-[15px]">Batal</button>
@@ -148,7 +148,7 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
           <p className="mb-3 text-[15px] text-mocha-700">Ular tetap Sold. Transaksi ini tidak menghasilkan untung. Transfer refund dilakukan manual lewat WA.</p>
           <div className="flex flex-col gap-3">
             <label className="flex flex-col gap-1.5 text-sm font-medium">Alasan<textarea value={alasan} onChange={(e) => setAlasan(e.target.value)} rows={2} className="rounded-[18px] border border-sand bg-putih-hangat px-4 py-3 text-[15px]" /></label>
-            <label className="flex flex-col gap-1.5 text-sm font-medium">Nominal refund<input value={nominal} onChange={(e) => setNominal(e.target.value.replace(/\D/g, ""))} inputMode="numeric" className={inputAdmin} /><span className="text-[13px] font-normal text-mocha-700">Maksimal total yang sudah dibayar: {formatRupiah(d.biaya.dibayar)}</span></label>
+            <label className="flex flex-col gap-1.5 text-sm font-medium">Nominal refund<input value={titikRibuan(nominal)} onChange={(e) => setNominal(e.target.value.replace(/\D/g, ""))} inputMode="numeric" className={inputAdmin} /><span className="text-[13px] font-normal text-mocha-700">Maksimal total yang sudah dibayar: {formatRupiah(d.biaya.dibayar)}</span></label>
           </div>
           <div className="mt-5 flex justify-end gap-2">
             <button type="button" onClick={() => setDlg(null)} className="rounded-pil px-5 py-3 text-[15px]">Batal</button>
