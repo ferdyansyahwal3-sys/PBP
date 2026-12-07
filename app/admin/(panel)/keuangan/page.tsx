@@ -1,34 +1,56 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { TabGeser } from "@/components/transaksi/admin/TabGeser";
 import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
+import { periodeDari, tanggalWIB } from "@/lib/hitung/keuangan";
+import { requireAdmin } from "@/lib/auth";
+import { dataKeuangan } from "@/lib/repo/keuangan";
 import { FilterPeriode } from "@/components/admin/keuangan/Bagian";
 import { TabPengeluaran } from "@/components/admin/keuangan/TabPengeluaran";
-import { requireAdmin } from "@/lib/auth";
-import { periodeDari, tanggalWIB } from "@/lib/hitung/keuangan";
-import { repo } from "@/lib/repo";
-import { repoPengeluaran } from "@/lib/repo/pengeluaran";
+import { TabRingkasan } from "@/components/admin/keuangan/TabRingkasan";
+import { TabArusKas } from "@/components/admin/keuangan/TabArusKas";
+import { TabLabaRugi } from "@/components/admin/keuangan/TabLabaRugi";
+import { TabTitipan } from "@/components/admin/keuangan/TabTitipan";
 import "@/components/admin/keuangan/keuangan.css";
 
 export const metadata: Metadata = { title: "Keuangan" };
+const TAB = [["ringkasan", "Ringkasan"], ["arus", "Arus kas"], ["laba", "Laba rugi"], ["pengeluaran", "Pengeluaran"], ["titipan", "Titipan & piutang"]] as const;
+type SP = { tab?: string; periode?: string; dari?: string; sampai?: string };
 
-/** Kelompok L: baru pengeluaran. Tab lain (Ringkasan, Arus kas, Laba rugi, Titipan) menyusul di kelompok M. */
-export default async function Page({ searchParams }: { searchParams: Promise<{ periode?: string; dari?: string; sampai?: string }> }) {
+export default async function Page({ searchParams }: { searchParams: Promise<SP> }) {
   await requireAdmin();
-  const p = periodeDari(await searchParams);
-  const [semua, kategori, ular] = await Promise.all([repoPengeluaran.semua(), repoPengeluaran.kategori(), repo.listUlarAdmin()]);
+  const sp = await searchParams;
+  const tab = TAB.find(([t]) => t === sp.tab)?.[0] ?? "ringkasan";
+  const p = periodeDari(sp);
+  const d = await dataKeuangan();
+  const query = new URLSearchParams({ periode: p.kode, ...(p.kode === "tanggal" ? { dari: p.dari, sampai: p.sampai } : {}) }).toString();
 
   return (
     <div className="mx-auto max-w-[1100px]">
       <KepalaHalaman>
         <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Keuangan</h1>
-        <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>Pengeluaran operasional toko.</p>
+        <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>Uang masuk, keluar, dan laba toko.</p>
       </KepalaHalaman>
-      <FilterPeriode dasar="/admin/keuangan" p={p} />
+      <div className="k-tanpaCetak">
+      <TabGeser aktif={tab} label="Tab keuangan" className="d-kaca noscroll mt-6 flex gap-1 overflow-x-auto p-1.5">
+        {TAB.map(([id, label]) => (
+          <Link key={id} href={`/admin/keuangan?tab=${id}&${query}`} aria-current={tab === id ? "page" : undefined} className={`flex h-10 shrink-0 grow items-center justify-center rounded-pil px-4 text-[14px] ${tab === id ? "d-tombolEmas font-semibold" : "d-baris text-mocha-700"}`}>{label}</Link>
+        ))}
+      </TabGeser>
+      </div>
+      <FilterPeriode dasar="/admin/keuangan" p={p} tab={tab} />
       <div className="mt-4">
-        <TabPengeluaran
-          baris={semua.filter((x) => x.tanggal >= p.dari && x.tanggal <= p.sampai)}
-          kategori={kategori} ular={ular.map((u) => ({ id: u.id, nama: u.nama }))}
-          hariIni={tanggalWIB(new Date())} periode={`${p.dari}_${p.sampai}`}
-        />
+        {tab === "ringkasan" && <TabRingkasan d={d} p={p} />}
+        {tab === "arus" && <TabArusKas d={d} p={p} />}
+        {tab === "laba" && <TabLabaRugi d={d} p={p} />}
+        {tab === "pengeluaran" && (
+          <TabPengeluaran
+            baris={d.pengeluaran.filter((x) => x.tanggal >= p.dari && x.tanggal <= p.sampai)}
+            kategori={d.kategori} ular={[...d.ular.values()].map((u) => ({ id: u.id, nama: u.nama }))}
+            hariIni={tanggalWIB(new Date())} periode={`${p.dari}_${p.sampai}`}
+          />
+        )}
+        {tab === "titipan" && <TabTitipan d={d} />}
       </div>
     </div>
   );
