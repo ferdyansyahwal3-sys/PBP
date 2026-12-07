@@ -236,7 +236,7 @@ export const repoTransaksi = {
   // =============== ADMIN (pemanggil wajib lolos requireAdmin) ===============
   async daftar(tab: TabTransaksi, f: { status?: "aktif" | "selesai" | "batal" | "kedaluwarsa" | "semua"; q?: string; dari?: string; sampai?: string } = {}): Promise<BarisTransaksi[]> {
     await sapu();
-    const [orders, payments] = await Promise.all([penyimpan.semuaOrder(), penyimpan.semuaPayment()]);
+    const [orders, payments, tambahan] = await Promise.all([penyimpan.semuaOrder(), penyimpan.semuaPayment(), penyimpan.semuaTambahan()]);
     const ular = await ambilUlar([...new Set(orders.map((o) => o.snake_id))]);
     const sekarang = new Date();
     const q = f.q?.trim().toLowerCase();
@@ -244,10 +244,12 @@ export const repoTransaksi = {
     for (const o of orders) {
       const ps = payments.filter((p) => p.order_id === o.id);
       const st = statusOrder(o, ps, sekarang);
-      const masuk = tab === "semua" ? true : tab === "pembelian" ? o.tipe === "order" : tab === "po" ? o.tipe === "po" : tab === "booking" ? o.tipe === "booking" : st === "menunggu_konfirmasi";
+      const tunggu = tambahan.find((t) => t.order_id === o.id && t.status === "menunggu_konfirmasi");
+      const masuk = tab === "semua" ? true : tab === "pembelian" ? o.tipe === "order" : tab === "po" ? o.tipe === "po" : tab === "booking" ? o.tipe === "booking" : st === "menunggu_konfirmasi" || !!tunggu;
       if (!masuk) continue;
       const kel = st === "selesai" ? "selesai" : st === "batal" || st === "retur" ? "batal" : st === "kedaluwarsa" ? "kedaluwarsa" : "aktif";
-      if (f.status && f.status !== "semua" && f.status !== kel) continue;
+      // bukti ongkir tambahan bisa masuk saat pesanan sudah selesai: tetap perlu dicek
+      if (f.status && f.status !== "semua" && f.status !== kel && !(tab === "menunggu" && tunggu)) continue;
       if (q && ![o.kode, o.nama, o.hp].some((x) => x.toLowerCase().includes(q))) continue;
       const tglWIB = new Date(Date.parse(o.dibuat_pada) + 7 * 3_600_000).toISOString().slice(0, 10);
       if (f.dari && tglWIB < f.dari) continue;
@@ -260,8 +262,9 @@ export const repoTransaksi = {
         h3: !!booking && st !== "kedaluwarsa" && hampirJatuhTempo(o.booking_batas!, sekarang),
         kedaluwarsa: st === "kedaluwarsa",
         refundBelum: aksiAdmin(o, ps, sekarang).refund && !o.refund_pada,
-        menungguBukti: st === "menunggu_konfirmasi",
-        bukti: (() => { const x = [...ps].reverse().find((q) => q.status === "menunggu"); return x ? { paymentId: x.id, jenis: x.jenis, nominal: x.nominal, path: x.bukti_path, rekening: x.rekening_tujuan } : null; })(),
+        menungguBukti: st === "menunggu_konfirmasi" || !!tunggu,
+        bukti: (() => { const x = [...ps].reverse().find((q) => q.status === "menunggu"); if (x) return { paymentId: x.id, jenis: x.jenis, nominal: x.nominal, path: x.bukti_path, rekening: x.rekening_tujuan };
+          return tunggu ? { paymentId: tunggu.id, jenis: "ongkir", nominal: tunggu.nominal, path: tunggu.bukti_path, rekening: tunggu.rekening_tujuan, tambahan: true } : null; })(),
       });
     }
     return baris.sort((a, b) => b.dibuat_pada.localeCompare(a.dibuat_pada));

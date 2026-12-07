@@ -88,6 +88,12 @@ const tid = (await T.detail(id1)).tambahan[0].id;
 assert.equal((await T.tolakTambahan(tid, "Nominal kurang")).ok, true);
 tmb = await T.tambahanView(tok); assert.equal(tmb.data.status, "menunggu_bayar"); assert.equal(tmb.data.alasanTolak, "Nominal kurang");
 await T.kirimBuktiTambahan({ token: tok, buktiPath: "t3.webp", rekeningTujuan: "BCA" });
+{
+  const b = (await T.daftar("menunggu", { status: "aktif" })).find((x) => x.id === id1);
+  assert.equal(b?.bukti?.tambahan, true); assert.equal(b.bukti.paymentId, tid); assert.equal(b.bukti.nominal, 50000);
+  assert.ok((await T.hitungTab()).menunggu >= 1);
+  assert.ok((await T.perluTindakan()).menungguKonfirmasi.some((x) => x.id === id1)); ok("bukti ongkir tambahan masuk tab Menunggu dan Dashboard");
+}
 assert.equal((await T.accTambahan(tid)).ok, true);
 assert.equal((await T.tambahanView(tok)).data.status, "acc");
 assert.equal((await T.batalkanTambahan(tid)).ok, false);

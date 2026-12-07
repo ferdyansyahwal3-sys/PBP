@@ -114,6 +114,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   <p className="text-xs text-mocha-700">{b.tipe === "order" ? "Order" : b.tipe === "po" ? "PO" : "Booking"} · {formatWaktu(b.dibuat_pada)}</p>
                 </div>
               </Link>
+              {b.bukti?.tambahan && <p className="mt-1.5 px-1 text-xs font-medium">Bukti ongkir tambahan {formatRupiah(b.bukti.nominal)} menunggu acc.</p>}
               {(b.sisaHari !== null || (b.kedaluwarsa && b.tipe === "booking") || (b.refundBelum && b.tipe !== "booking")) && (
                 <p className="mt-1.5 px-1 text-xs text-mocha-700">
                   {b.sisaHari !== null && <>Sisa masa booking {b.sisaHari} hari{b.h3 ? " · H-3" : ""}. </>}

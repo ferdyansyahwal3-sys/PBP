@@ -34,6 +34,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     ["Kota / Kab.", o.kota], ["Provinsi", o.wilayah_kunci ?? "-"], ["Kode pos", o.kode_pos],
   ];
   const alamat = `${o.nama}\n${o.hp}\n${o.alamat}\n${o.kota}, ${o.wilayah_kunci ?? ""} ${o.kode_pos}`;
+  const sapaan = `Halo kak ${o.nama}, dari Presiden Ball Phyton soal pesanan ${o.kode}.`;
   return (
     <div className="d2 d2-detail mx-auto max-w-[1100px]">
       <Link href="/admin/transaksi" className="mb-4 inline-flex items-center gap-1.5 text-sm text-mocha-700"><ArrowLeft size={15} aria-hidden /> Transaksi</Link>
@@ -41,7 +42,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <p className="text-xs font-medium uppercase tracking-[3px]" style={{ color: "var(--d-redup)" }}>{o.tipe === "order" ? "Order" : o.tipe === "po" ? "PO" : "Booking"}</p>
         <h1 className="tabular mt-1 text-[28px] font-semibold tracking-[1px] lg:text-[34px]">{o.kode}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-2"><PilOrder status={d.status} label={d.label} />{d.h3 && <span className="rounded-pil border border-bata px-3 py-1 text-[13px] text-bata">H-3, sisa {d.sisaHari} hari</span>}</div>
-        <a href={linkWA(o.hp, `Halo kak ${o.nama}, dari Presiden Ball Phyton soal pesanan ${o.kode}.`)} target="_blank" rel="noreferrer" className="d-tombolEmas tombol-tekan mt-5 inline-flex h-11 items-center gap-2 rounded-pil px-5 text-[15px] font-semibold"><MessageCircle size={16} aria-hidden /> WA pembeli</a>
+        <a href={linkWA(o.hp, sapaan)} target="_blank" rel="noreferrer" className="d-tombolEmas tombol-tekan mt-5 inline-flex h-11 items-center gap-2 rounded-pil px-5 text-[15px] font-semibold"><MessageCircle size={16} aria-hidden /> WA pembeli</a>
       </KepalaHalaman>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)]">
@@ -50,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <h2 className="font-display text-2xl font-semibold">Pembeli dan alamat kirim</h2>
             <dl className="mt-3 divide-y divide-sand text-[15px]">
               {resi.map(([l, v]) => (
-                <div key={l} className="flex gap-3 py-1.5"><dt className="w-24 shrink-0 text-mocha-700">{l}</dt><dd className="min-w-0 break-words font-medium">{v}</dd></div>
+                <div key={l} className="flex gap-3 py-1.5"><dt className="w-24 shrink-0 text-mocha-700">{l}</dt><dd className="min-w-0 break-words font-medium">{l === "No. HP" ? <a href={linkWA(o.hp, sapaan)} target="_blank" rel="noreferrer" className="underline underline-offset-4">{v}</a> : v}</dd></div>
               ))}
               {o.email && <div className="flex gap-3 py-1.5"><dt className="w-24 shrink-0 text-mocha-700">Email</dt><dd className="min-w-0 break-all">{o.email}</dd></div>}
             </dl>

@@ -47,7 +47,8 @@ export interface BarisTransaksi {
   dibuat_pada: string; sisaHari: number | null; h3: boolean; kedaluwarsa: boolean; refundBelum: boolean;
   menungguBukti: boolean;
   /** bukti yang menunggu acc/tolak (pembayaran terbaru) */
-  bukti: { paymentId: string; jenis: string; nominal: number; path: string | null; rekening: string | null } | null;
+  /** `tambahan`: bukti ongkir tambahan, `paymentId` berisi id ongkir tambahannya */
+  bukti: { paymentId: string; jenis: string; nominal: number; path: string | null; rekening: string | null; tambahan?: boolean } | null;
 }
 
 export interface DetailAdmin {

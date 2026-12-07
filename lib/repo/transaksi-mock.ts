@@ -80,6 +80,7 @@ export const penyimpanMock: Penyimpan = {
     s.events.push({ id: randomUUID(), order_id: orderId, jenis, catatan, dibuat_pada: new Date().toISOString() });
   }),
 
+  async semuaTambahan() { return (await muat()).tambahan ?? []; },
   async tambahanOf(orderId) { return ((await muat()).tambahan ?? []).filter((t) => t.order_id === orderId).sort((a, b) => a.dibuat_pada.localeCompare(b.dibuat_pada)); },
   async tambahanById(id) { return ((await muat()).tambahan ?? []).find((t) => t.id === id) ?? null; },
   async tambahanByToken(token) { return ((await muat()).tambahan ?? []).find((t) => t.token === token) ?? null; },

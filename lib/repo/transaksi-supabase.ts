@@ -32,6 +32,7 @@ export const penyimpanSupabase: Penyimpan = {
     const { error } = await klienServis().from("order_events").insert({ order_id: orderId, jenis, catatan }); gagal(error);
   },
 
+  async semuaTambahan() { const { data, error } = await klienServis().from("ongkir_tambahan").select("*").order("dibuat_pada"); gagal(error); return (data ?? []) as OngkirTambahan[]; },
   async tambahanOf(orderId) { const { data } = await klienServis().from("ongkir_tambahan").select("*").eq("order_id", orderId).order("dibuat_pada"); return (data ?? []) as OngkirTambahan[]; },
   async tambahanById(id) { const { data } = await klienServis().from("ongkir_tambahan").select("*").eq("id", id).maybeSingle(); return (data as OngkirTambahan) ?? null; },
   async tambahanByToken(token) { const { data } = await klienServis().from("ongkir_tambahan").select("*").eq("token", token).maybeSingle(); return (data as OngkirTambahan) ?? null; },

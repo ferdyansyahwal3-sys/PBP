@@ -25,6 +25,7 @@ export interface Penyimpan {
   patchPayment(id: string, patch: Partial<Payment>): Promise<void>;
   tambahEvent(orderId: string, jenis: JenisEvent, catatan?: string | null): Promise<void>;
   // ongkir tambahan (Revisi 1 S3)
+  semuaTambahan(): Promise<OngkirTambahan[]>;
   tambahanOf(orderId: string): Promise<OngkirTambahan[]>;
   tambahanById(id: string): Promise<OngkirTambahan | null>;
   tambahanByToken(token: string): Promise<OngkirTambahan | null>;
