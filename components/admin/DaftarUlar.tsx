@@ -167,7 +167,7 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
                   <div className="min-w-0 px-1">
                     <h2 className="truncate font-display text-xl font-semibold leading-[1.1] lg:text-[24px]">{u.nama}</h2>
                     <p className="mt-1 truncate text-xs text-mocha-700 lg:text-[13px]">{u.jenis_kelamin} · {u.berat_gram} g</p>
-                    <p className="truncate text-xs text-mocha-700 lg:text-[13px]">{estimasi ? `Estimasi ${formatTanggal(estimasi)}` : u.morph}</p>
+                    {estimasi && <p className="truncate text-xs text-mocha-700 lg:text-[13px]">Estimasi {formatTanggal(estimasi)}</p>}
                     <p className="mt-1 text-sm font-semibold lg:text-[17px]">{formatRupiah(u.harga)}</p>
                   </div>
                 </Link>

@@ -34,7 +34,6 @@ export const ularSchema = z
     id: z.string().optional(),
     nama: z.string().trim().min(1, "Nama wajib diisi").max(80),
     slug: z.string().trim().max(80).optional().default(""),
-    morph: z.string().trim().min(1, "Morph wajib diisi").max(120),
     het_info: teks(120),
     jenis_kelamin: z.enum(["Jantan", "Betina", "Belum diketahui"], { message: "Pilih jenis kelamin" }),
     berat_gram: z.coerce.number({ message: "Berat wajib diisi" }).int().min(1, "Berat wajib diisi").max(20000),
@@ -71,6 +70,6 @@ export const ularSchema = z
       ctx.addIssue({ code: "custom", path: ["media"], message: "Maksimal 2 video per ular" });
   })
   // po_estimasi (teks, dipakai label status & form pesanan) selalu diturunkan dari tanggalnya
-  .transform((v) => ({ ...v, slug: slugify(v.slug || v.nama), po_estimasi: v.po_estimasi_tanggal ? formatTanggal(v.po_estimasi_tanggal) : null }));
+  .transform((v) => ({ ...v, morph: v.nama, slug: slugify(v.slug || v.nama), po_estimasi: v.po_estimasi_tanggal ? formatTanggal(v.po_estimasi_tanggal) : null }));
 
 export type UlarTervalidasi = z.output<typeof ularSchema>;
