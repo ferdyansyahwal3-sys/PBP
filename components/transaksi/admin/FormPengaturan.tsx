@@ -52,7 +52,7 @@ export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: P
 
   return createPortal(
     <div className="adm-isi anim-latar fixed inset-0 z-[35] flex items-end justify-center bg-[rgba(10,6,3,.7)] pt-[max(env(safe-area-inset-top),14px)] lg:items-center lg:p-8" onMouseDown={(e) => e.target === e.currentTarget && tutup()}>
-      <div role="dialog" aria-modal="true" aria-label="Pengaturan" className="d-set anim-skala flex h-full w-full overflow-hidden rounded-t-[32px] lg:h-[min(720px,100%)] lg:max-w-[1000px] lg:rounded-[22px]">
+      <div role="dialog" aria-modal="true" aria-label="Pengaturan" className="d-set anim-skala flex h-full w-full overflow-hidden rounded-t-[32px] lg:h-[min(620px,100%)] lg:max-w-[860px] lg:rounded-[22px]">
         <div className={`${pilih === null ? "flex" : "hidden"} d-set-menu w-full flex-col overflow-y-auto p-4 lg:flex lg:w-[240px] lg:shrink-0 lg:p-3`}>
           <div className="relative mb-5 flex items-center justify-center gap-2 lg:mb-3 lg:justify-start">
             <button type="button" onClick={tutup} aria-label="Tutup pengaturan" className={`${tombolBulat} absolute left-0 lg:static`}><X size={22} strokeWidth={1.6} aria-hidden /></button>

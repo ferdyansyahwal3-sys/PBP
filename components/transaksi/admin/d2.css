@@ -42,3 +42,6 @@
 }
 [data-adm-mode="terang"] .d-set-isi .d-sub { border-color: rgba(110, 62, 12, .18); }
 [data-adm-mode="terang"] .d-set-isi :is(input, textarea, select) { background: #fff; }
+
+/* Isi popup diperkecil serentak (arahan Ferdy: terlalu besar), termasuk tab yang isinya diatur di berkas lain. */
+.d-set > div { zoom: .85; }
