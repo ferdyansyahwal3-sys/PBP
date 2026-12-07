@@ -1,12 +1,15 @@
+import { Percent, PiggyBank, TrendingUp, Wallet } from "lucide-react";
 import { akhirBulan, bulanDalam, geserBulan, labaRugi, labelBulan, labelTanggal, type LabaRugi, type Periode } from "@/lib/hitung/keuangan";
 import type { DataKeuangan } from "@/lib/repo/keuangan";
-import { Kartu, rp, redup } from "./Bagian";
+import { Angka, Kartu, rp, redup } from "./Bagian";
+import { GrafikBulanan } from "./Grafik";
+import { GrafikTangga } from "./Interaktif";
 import { Ekspor } from "./Ekspor";
 
 type Baris = { label: string; nilai: (l: LabaRugi) => number | string | null; tebal?: boolean; menjorok?: boolean };
 
 /** Laporan laba rugi bertingkat per bulan. Kolom pertama = bulan sebelum periode, sebagai pembanding. */
-export function TabLabaRugi({ d, p }: { d: DataKeuangan; p: Periode }) {
+export function TabLabaRugi({ d, p, bilah }: { d: DataKeuangan; p: Periode; bilah: (ekspor: React.ReactNode) => React.ReactNode }) {
   const bulan = bulanDalam(p.dari, p.sampai);
   const sebelum = geserBulan(bulan[0], -1);
   const maks = (a: string, b: string) => (a > b ? a : b), min = (a: string, b: string) => (a < b ? a : b);
@@ -35,10 +38,35 @@ export function TabLabaRugi({ d, p }: { d: DataKeuangan; p: Periode }) {
     { label: "Margin", nilai: (l) => (l.margin === null ? "–" : `${(l.margin * 100).toFixed(1).replace(".", ",")}%`) },
   ];
 
+  const kini = hitung(p.dari, p.sampai), lalu = hitung(p.dariLalu, p.sampaiLalu);
+  const grafik = bulanDalam(p.dari, p.sampai, 6);
+  const tren = grafik.map((b) => hitung(`${b}-01`, akhirBulan(b)));
+  const margin = (m: number | null) => (m === null ? "–" : `${(m * 100).toFixed(1).replace(".", ",")}%`);
+
   return (
-    <div className="flex flex-col gap-3">
-      <Ekspor pdf nama={`laba-rugi-${p.dari}_${p.sampai}`} baris={[["Pos", ...kolom.map((k) => k.judul)], ...baris.map((b) => [b.label, ...kolom.map((k) => b.nilai(k.data))])]} />
+    <div className="flex flex-col gap-3 lg:gap-4">
+      {bilah(<Ekspor pdf nama={`laba-rugi-${p.dari}_${p.sampai}`} baris={[["Pos", ...kolom.map((k) => k.judul)], ...baris.map((b) => [b.label, ...kolom.map((k) => b.nilai(k.data))])]} />)}
       <h1 className="k-cetakSaja font-display text-2xl font-semibold">Presiden Ball Python · Laporan laba rugi</h1>
+      <div className="k-tanpaCetak flex flex-col gap-3 lg:gap-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Angka label="Omzet bersih" nilai={rp(kini.bersih)} kini={kini.bersih} lalu={lalu.bersih} ikon={<Wallet size={18} aria-hidden />} spark={tren.map((t) => t.bersih)} />
+          <Angka label="Laba kotor" nilai={rp(kini.labaKotor)} kini={kini.labaKotor} lalu={lalu.labaKotor} ikon={<TrendingUp size={18} aria-hidden />} spark={tren.map((t) => t.labaKotor)} />
+          <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} />
+          <Angka label="Margin" nilai={margin(kini.margin)} ket={`periode lalu ${margin(lalu.margin)}`} ikon={<Percent size={18} aria-hidden />} />
+        </div>
+        <Kartu judul="Dari omzet ke laba" sub="Periode ini">
+          <GrafikTangga data={[
+            { nama: "Omzet kotor", nilai: kini.kotor, total: true }, { nama: "Ongkir aktual", nilai: minus(kini.ongkirAktual) },
+            { nama: "Omzet bersih", nilai: kini.bersih, total: true }, { nama: "Modal ular", nilai: minus(kini.hpp) },
+            { nama: "Laba kotor", nilai: kini.labaKotor, total: true }, { nama: "Beban operasional", nilai: minus(kini.totalBeban) },
+            { nama: "Laba bersih", nilai: kini.labaBersih, total: true },
+          ]} />
+        </Kartu>
+        <Kartu judul="Laba vs beban" sub="Per bulan · ketuk legenda untuk menyembunyikan">
+          <GrafikBulanan jenis="batang" judul="Laba kotor, beban, dan laba bersih per bulan" label={grafik.map((b) => labelBulan(b))}
+            seri={[{ nama: "Laba kotor", warna: "var(--k-2)", nilai: tren.map((t) => t.labaKotor) }, { nama: "Beban", warna: "var(--k-1)", nilai: tren.map((t) => t.totalBeban) }, { nama: "Laba bersih", warna: "var(--k-3)", nilai: tren.map((t) => t.labaBersih) }]} />
+        </Kartu>
+      </div>
       <Kartu judul="Laba rugi" sub={`${labelTanggal(p.dari)} – ${labelTanggal(p.sampai)} · kolom pertama pembanding`}>
         <div className="k-gulir d-gulir overflow-x-auto">
           <table className="k-tabel">

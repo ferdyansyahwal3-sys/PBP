@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TabGeser } from "@/components/transaksi/admin/TabGeser";
 import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
-import { periodeDari, tanggalWIB } from "@/lib/hitung/keuangan";
+import { bulanDalam, labelBulan, periodeDari, tanggalWIB } from "@/lib/hitung/keuangan";
 import { requireAdmin } from "@/lib/auth";
 import { dataKeuangan } from "@/lib/repo/keuangan";
 import { FilterPeriode } from "@/components/admin/keuangan/FilterPeriode";
@@ -25,6 +25,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const d = await dataKeuangan();
   const query = new URLSearchParams({ periode: p.kode, ...(p.kode === "tanggal" ? { dari: p.dari, sampai: p.sampai } : {}) }).toString();
 
+  const bilah = (ekspor: React.ReactNode) => <FilterPeriode dasar="/admin/keuangan" p={p} tab={tab}>{ekspor}</FilterPeriode>;
+  const bulan = bulanDalam(p.dari, p.sampai, 6);
+
   return (
     <div className="mx-auto max-w-[1100px]">
       <KepalaHalaman>
@@ -38,19 +41,20 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         ))}
       </TabGeser>
       </div>
-      <FilterPeriode dasar="/admin/keuangan" p={p} tab={tab} />
-      <div className="mt-4">
-        {tab === "ringkasan" && <TabRingkasan d={d} p={p} />}
-        {tab === "arus" && <TabArusKas d={d} p={p} />}
-        {tab === "laba" && <TabLabaRugi d={d} p={p} />}
+      <div>
+        {tab === "ringkasan" && <TabRingkasan d={d} p={p} bilah={bilah} />}
+        {tab === "arus" && <TabArusKas d={d} p={p} bilah={bilah} />}
+        {tab === "laba" && <TabLabaRugi d={d} p={p} bilah={bilah} />}
         {tab === "pengeluaran" && (
           <TabPengeluaran
             baris={d.pengeluaran.filter((x) => x.tanggal >= p.dari && x.tanggal <= p.sampai)}
             kategori={d.kategori} ular={[...d.ular.values()].map((u) => ({ id: u.id, nama: u.nama }))}
-            hariIni={tanggalWIB(new Date())} periode={`${p.dari}_${p.sampai}`}
+            hariIni={tanggalWIB(new Date())} p={p}
+            totalLalu={d.pengeluaran.filter((x) => x.tanggal >= p.dariLalu && x.tanggal <= p.sampaiLalu).reduce((a, x) => a + x.nominal, 0)}
+            tren={{ label: bulan.map((b) => labelBulan(b)), nilai: bulan.map((b) => d.pengeluaran.filter((x) => x.tanggal.startsWith(b)).reduce((a, x) => a + x.nominal, 0)) }}
           />
         )}
-        {tab === "titipan" && <TabTitipan d={d} />}
+        {tab === "titipan" && <TabTitipan d={d} bilah={bilah} />}
       </div>
     </div>
   );

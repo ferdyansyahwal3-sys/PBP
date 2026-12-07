@@ -1,12 +1,16 @@
 "use client";
-import { ImagePlus, Paperclip, Pencil, Plus, Trash2 } from "lucide-react";
+import { ImagePlus, Paperclip, Pencil, Plus, ReceiptText, Tag, Trash2, Wallet } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { hapusKategoriAksi, hapusPengeluaranAksi, tambahKategoriAksi, ubahKategoriAksi } from "@/app/admin/(panel)/keuangan/aksi";
 import { formatRupiah, titikRibuan } from "@/lib/format";
-import { labelTanggal } from "@/lib/hitung/keuangan";
+import { labelTanggal, type Periode } from "@/lib/hitung/keuangan";
 import type { BarisPengeluaran, HasilKategori, Kategori } from "@/lib/repo/pengeluaran";
+import { Angka, Kartu, rp } from "./Bagian";
 import { Ekspor } from "./Ekspor";
+import { FilterPeriode } from "./FilterPeriode";
+import { GrafikBulanan } from "./Grafik";
+import { BatangMendatar } from "./Interaktif";
 
 type Ular = { id: string; nama: string };
 const isian = "h-11 w-full rounded-[14px] border border-sand bg-putih-hangat px-3 text-[14.5px]";
@@ -15,7 +19,7 @@ const emas = "d-tombolEmas tombol-tekan flex h-11 items-center justify-center ga
 const sub = "d-tombolSub tombol-tekan flex h-11 items-center justify-center gap-1.5 rounded-pil px-4 text-[14px]";
 const ikon = "d-tombolSub tombol-tekan flex h-10 w-10 shrink-0 items-center justify-center rounded-full";
 
-export function TabPengeluaran({ baris, kategori, ular, hariIni, periode }: { baris: BarisPengeluaran[]; kategori: Kategori[]; ular: Ular[]; hariIni: string; periode: string }) {
+export function TabPengeluaran({ baris, kategori, ular, hariIni, p, totalLalu, tren }: { baris: BarisPengeluaran[]; kategori: Kategori[]; ular: Ular[]; hariIni: string; p: Periode; totalLalu: number; tren: { label: string[]; nilai: number[] } }) {
   const [kat, setKat] = useState("");
   const [q, setQ] = useState("");
   const [form, setForm] = useState<BarisPengeluaran | "baru" | null>(null);
@@ -26,14 +30,31 @@ export function TabPengeluaran({ baris, kategori, ular, hariIni, periode }: { ba
   const cari = q.trim().toLowerCase();
   const tampil = baris.filter((b) => (!kat || b.kategori_id === kat) && (!cari || [b.catatan, nama(b.kategori_id), namaUlar(b.snake_id), String(b.nominal)].some((t) => t?.toLowerCase().includes(cari))));
   const total = tampil.reduce((a, b) => a + b.nominal, 0);
+  const semua = baris.reduce((a, b) => a + b.nominal, 0);
+  const perKategori = [...baris.reduce((m, b) => m.set(nama(b.kategori_id), (m.get(nama(b.kategori_id)) ?? 0) + b.nominal), new Map<string, number>())].map(([nama, nilai]) => ({ nama, nilai })).sort((a, b) => b.nilai - a.nilai);
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button type="button" className={emas} onClick={() => setForm("baru")}><Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah pengeluaran</button>
-        <Ekspor nama={`pengeluaran-${periode}`} baris={[["Tanggal", "Kategori", "Nominal", "Catatan", "Ular"], ...tampil.map((b) => [b.tanggal, nama(b.kategori_id), b.nominal, b.catatan, namaUlar(b.snake_id)])]} />
-      </div>
+      <FilterPeriode dasar="/admin/keuangan" p={p} tab="pengeluaran">
+        <Ekspor nama={`pengeluaran-${p.dari}_${p.sampai}`} baris={[["Tanggal", "Kategori", "Nominal", "Catatan", "Ular"], ...tampil.map((b) => [b.tanggal, nama(b.kategori_id), b.nominal, b.catatan, namaUlar(b.snake_id)])]} />
+      </FilterPeriode>
+      <button type="button" className={`${emas} sm:w-fit`} onClick={() => setForm("baru")}><Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah pengeluaran</button>
       {form && <FormPengeluaran key={form === "baru" ? "baru" : form.id} lama={form === "baru" ? null : form} kategori={kategori} ular={ular} hariIni={hariIni} tutup={() => setForm(null)} />}
+
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <div className="col-span-2 lg:col-span-1"><Angka label="Total pengeluaran" nilai={rp(semua)} kini={semua} lalu={totalLalu} ikon={<Wallet size={18} aria-hidden />} spark={tren.nilai} /></div>
+        <Angka label="Jumlah catatan" nilai={String(baris.length)} ket={baris.length ? `rata-rata ${rp(Math.round(semua / baris.length))}` : "periode ini"} ikon={<ReceiptText size={18} aria-hidden />} />
+        <Angka label="Kategori terbesar" nilai={perKategori[0]?.nama ?? "–"} ket={perKategori[0] ? rp(perKategori[0].nilai) : "belum ada"} ikon={<Tag size={18} aria-hidden />} />
+      </div>
+      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+        <Kartu judul="Pengeluaran per bulan" sub="Ketuk bulan untuk melihat angkanya">
+          <GrafikBulanan jenis="batang" judul="Pengeluaran per bulan" label={tren.label} seri={[{ nama: "Pengeluaran", warna: "var(--k-1)", nilai: tren.nilai }]} />
+        </Kartu>
+        <Kartu judul="Per kategori" sub="Ketuk kategori untuk menyaring daftar">
+          <BatangMendatar data={perKategori} format="rupiah" kosong="Belum ada pengeluaran di periode ini." pilih={kat ? nama(kat) : ""}
+            onPilih={(n) => { const id = kategori.find((k) => k.nama === n)?.id ?? ""; setKat((lama) => (lama === id ? "" : id)); }} />
+        </Kartu>
+      </div>
 
       <div className="grid gap-2 sm:grid-cols-[1fr_220px]">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari catatan, ular, nominal" aria-label="Cari pengeluaran" className={isian} />

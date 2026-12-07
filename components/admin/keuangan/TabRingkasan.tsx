@@ -1,13 +1,16 @@
+import { Coins, HandCoins, Percent, PiggyBank, RotateCcw, TrendingUp, Wallet, WalletCards } from "lucide-react";
 import Link from "next/link";
 import { akhirBulan, bulanDalam, labaRugi, labelBulan, type Periode } from "@/lib/hitung/keuangan";
 import type { DataKeuangan } from "@/lib/repo/keuangan";
-import { Angka, BatangMendatar, DonatBagian, Kartu, rp, redup } from "./Bagian";
+import { Angka, Kartu, rp, redup } from "./Bagian";
+import { BatangMendatar, DonatBagian } from "./Interaktif";
 import { Ekspor } from "./Ekspor";
 import { GrafikBulanan } from "./Grafik";
 
 const persen = (m: number | null) => (m === null ? "–" : `${(m * 100).toFixed(1).replace(".", ",")}%`);
 
-export function TabRingkasan({ d, p }: { d: DataKeuangan; p: Periode }) {
+export function TabRingkasan({ d, p, bilah }: { d: DataKeuangan; p: Periode; bilah: (ekspor: React.ReactNode) => React.ReactNode }) {
+  const ke = (tab: string) => `/admin/keuangan?tab=${tab}&periode=${p.kode}${p.kode === "tanggal" ? `&dari=${p.dari}&sampai=${p.sampai}` : ""}`;
   const kini = labaRugi(d.entri, d.pengeluaran, p.dari, p.sampai);
   const lalu = labaRugi(d.entri, d.pengeluaran, p.dariLalu, p.sampaiLalu);
   const bulan = bulanDalam(p.dari, p.sampai, 6);
@@ -20,13 +23,13 @@ export function TabRingkasan({ d, p }: { d: DataKeuangan; p: Periode }) {
 
   return (
     <div className="flex flex-col gap-3 lg:gap-4">
-      <Ekspor nama={`ringkasan-${p.dari}_${p.sampai}`} baris={[
+      {bilah(<Ekspor nama={`ringkasan-${p.dari}_${p.sampai}`} baris={[
         ["Ukuran", "Periode ini", "Periode lalu"],
         ["Omzet kotor", kini.kotor, lalu.kotor], ["Omzet bersih", kini.bersih, lalu.bersih],
         ["Laba kotor", kini.labaKotor, lalu.labaKotor], ["Laba bersih", kini.labaBersih, lalu.labaBersih],
         ["Margin", persen(kini.margin), persen(lalu.margin)],
         ["Uang titipan (saat ini)", titipan, null], ["Piutang (saat ini)", piutang, null], ["Refund belum selesai (saat ini)", refund, null],
-      ]} />
+      ]} />)}
       {tanpaModal.length > 0 && (
         <div role="status" className="d-kaca p-4 text-[14px]">
           <b className="font-semibold" style={{ color: "var(--d-merah)" }}>Modal belum diisi untuk {tanpaModal.length} ular terjual</b>
@@ -35,17 +38,17 @@ export function TabRingkasan({ d, p }: { d: DataKeuangan; p: Periode }) {
         </div>
       )}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">
-        <Angka label="Omzet kotor" nilai={rp(kini.kotor)} kini={kini.kotor} lalu={lalu.kotor} />
-        <Angka label="Omzet bersih" nilai={rp(kini.bersih)} kini={kini.bersih} lalu={lalu.bersih} />
-        <Angka label="Laba kotor" nilai={rp(kini.labaKotor)} kini={kini.labaKotor} lalu={lalu.labaKotor} />
-        <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} />
-        <Angka label="Margin laba bersih" nilai={persen(kini.margin)} ket={`periode lalu ${persen(lalu.margin)}`} />
+        <Angka label="Omzet kotor" nilai={rp(kini.kotor)} kini={kini.kotor} lalu={lalu.kotor} ikon={<Coins size={18} aria-hidden />} spark={tren.map((t) => t.kotor)} href={ke("laba")} />
+        <Angka label="Omzet bersih" nilai={rp(kini.bersih)} kini={kini.bersih} lalu={lalu.bersih} ikon={<Wallet size={18} aria-hidden />} spark={tren.map((t) => t.bersih)} href={ke("arus")} />
+        <Angka label="Laba kotor" nilai={rp(kini.labaKotor)} kini={kini.labaKotor} lalu={lalu.labaKotor} ikon={<TrendingUp size={18} aria-hidden />} spark={tren.map((t) => t.labaKotor)} href={ke("laba")} />
+        <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} href={ke("laba")} />
+        <Angka label="Margin laba bersih" nilai={persen(kini.margin)} ket={`periode lalu ${persen(lalu.margin)}`} ikon={<Percent size={18} aria-hidden />} href={ke("laba")} />
       </div>
       <h2 className="mt-1 text-[13px] font-medium" style={redup}>Posisi saat ini (tidak mengikuti periode)</h2>
       <div className="grid gap-3 sm:grid-cols-3">
-        <Angka label="Uang titipan" nilai={rp(titipan)} ket="DP booking/PO yang masih berjalan" />
-        <Angka label="Piutang" nilai={rp(piutang)} ket="sisa pelunasan booking/PO aktif" />
-        <Angka label="Refund belum selesai" nilai={rp(refund)} ket={`${d.refund.length} transaksi`} />
+        <Angka label="Uang titipan" nilai={rp(titipan)} ket="DP booking/PO yang masih berjalan" ikon={<HandCoins size={18} aria-hidden />} href={ke("titipan")} />
+        <Angka label="Piutang" nilai={rp(piutang)} ket="sisa pelunasan booking/PO aktif" ikon={<WalletCards size={18} aria-hidden />} href={ke("titipan")} />
+        <Angka label="Refund belum selesai" nilai={rp(refund)} ket={`${d.refund.length} transaksi`} ikon={<RotateCcw size={18} aria-hidden />} href={ke("titipan")} />
       </div>
       <Kartu judul="Omzet bersih vs laba bersih" sub="Per bulan">
         <GrafikBulanan jenis="garis" judul="Tren omzet bersih dan laba bersih per bulan" label={bulan.map((b) => labelBulan(b))}

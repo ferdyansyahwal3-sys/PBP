@@ -22,3 +22,9 @@ Berisi L + M, sudah digabung dengan main 30d4ca6 (termasuk G+K). M dimasukkan at
 
 ## Berkas bersama yang diubah
 `lib/admin-menu.ts`, `.claude/launch.json` (pbp-lm, port 3215), `lib/repo/dashboard.ts`, `app/admin/(panel)/page.tsx`, `components/transaksi/admin/KalenderFilter.tsx` (prop `jalur`), `lib/hitung/omzet.ts` dihapus (diganti `keuangan.ts`). `package.json` tidak diubah.
+
+## Revisi Ferdy (2026-12-07, ronde 2)
+- CSV (dan Cetak/PDF) pindah ke samping tombol Tanggal.
+- HP: Keuangan dapat ikon sendiri di menu bawah (`utamaHP` di `lib/admin-menu.ts`). Tafsiran dari "navigasi HP seperti Transaksi", perlu dikonfirmasi.
+- Tiap tab Keuangan diberi kartu ikon + sparkline dan diagram interaktif (`components/admin/keuangan/Interaktif.tsx`).
+- Cek: tsc, eslint 0 error, 74/74 unit, build, browser desktop dan 375px. Hasil cetak/PDF masih belum dilihat.

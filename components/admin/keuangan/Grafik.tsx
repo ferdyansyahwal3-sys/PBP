@@ -3,7 +3,7 @@ import { useState } from "react";
 import { formatRupiah } from "@/lib/format";
 
 export interface Seri { nama: string; warna: string; nilai: number[] }
-const singkat = (n: number) => {
+export const singkat = (n: number) => {
   const a = Math.abs(n), t = n < 0 ? "−" : "";
   return t + (a >= 1_000_000 ? `${+(a / 1_000_000).toFixed(1)} jt` : a >= 1_000 ? `${Math.round(a / 1_000)} rb` : String(a));
 };
@@ -14,8 +14,11 @@ function bulat(n: number) {
 }
 
 /** Garis atau batang berkelompok per bulan, satu sumbu. Sentuh/arahkan ke bulan untuk melihat angkanya; tabel angka tersedia di bawah. */
-export function GrafikBulanan({ jenis, label, seri, judul }: { jenis: "garis" | "batang"; label: string[]; seri: Seri[]; judul: string }) {
+export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis: "garis" | "batang"; label: string[]; seri: Seri[]; judul: string }) {
   const [aktif, setAktif] = useState<number | null>(null);
+  const [mati, setMati] = useState<string[]>([]);
+  const seri = semuaSeri.filter((s) => !mati.includes(s.nama));
+  const alih = (n: string) => setMati((m) => (m.includes(n) ? m.filter((x) => x !== n) : seri.length > 1 ? [...m, n] : m));
   const semua = seri.flatMap((s) => s.nilai);
   const atas = bulat(Math.max(...semua, 0)) || 1_000_000;
   const bawah = -bulat(-Math.min(...semua, 0)) || 0;
@@ -25,9 +28,15 @@ export function GrafikBulanan({ jenis, label, seri, judul }: { jenis: "garis" | 
   const lewati = Math.ceil(n / 7);
   return (
     <div>
-      {seri.length > 1 && (
-        <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]">
-          {seri.map((s) => <li key={s.nama} className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full" style={{ background: s.warna }} aria-hidden />{s.nama}</li>)}
+      {semuaSeri.length > 1 && (
+        <ul className="mb-3 flex flex-wrap gap-1.5 text-[12.5px]">
+          {semuaSeri.map((s) => (
+            <li key={s.nama}>
+              <button type="button" aria-pressed={!mati.includes(s.nama)} onClick={() => alih(s.nama)} className="d-tombolSub tombol-tekan flex h-8 items-center gap-1.5 rounded-pil px-3" style={mati.includes(s.nama) ? { opacity: 0.45 } : undefined}>
+                <i className="h-2.5 w-2.5 rounded-full" style={{ background: s.warna }} aria-hidden />{s.nama}
+              </button>
+            </li>
+          ))}
         </ul>
       )}
       <div className="flex gap-2">
@@ -45,7 +54,7 @@ export function GrafikBulanan({ jenis, label, seri, judul }: { jenis: "garis" | 
             </>
           ) : (
             seri.map((s, k) => s.nilai.map((v, i) => v === 0 ? null : (
-              <i key={s.nama + i} className="absolute rounded-t-[4px]" style={{ background: s.warna, top: `${y(Math.max(v, 0))}%`, height: `${Math.abs(y(v) - y(0))}%`, width: `min(14px, ${64 / n / seri.length}%)`, left: `calc(${x(i)}% + (${k} - ${seri.length / 2}) * (min(14px, ${64 / n / seri.length}%) + 2px))` }} aria-hidden />
+              <i key={s.nama + i} className="absolute rounded-t-[4px]" style={{ background: s.warna, opacity: aktif === null || aktif === i ? 1 : 0.45, top: `${y(Math.max(v, 0))}%`, height: `${Math.abs(y(v) - y(0))}%`, width: `min(14px, ${64 / n / seri.length}%)`, left: `calc(${x(i)}% + (${k} - ${seri.length / 2}) * (min(14px, ${64 / n / seri.length}%) + 2px))` }} aria-hidden />
             )))
           )}
           <div className="absolute inset-0 flex">

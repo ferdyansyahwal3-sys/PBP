@@ -1,0 +1,130 @@
+"use client";
+import { useState } from "react";
+import { formatRupiah } from "@/lib/format";
+import { redup, rp } from "./Bagian";
+import { singkat } from "./Grafik";
+
+type Data = { nama: string; nilai: number };
+type Format = "rupiah" | "jumlah";
+const tulis = (n: number, f: Format) => (f === "rupiah" ? rp(n) : String(n));
+const WARNA = ["var(--k-1)", "var(--k-2)", "var(--k-3)"];
+
+/** Batang mendatar; ketuk/arahkan untuk melihat porsinya. `onPilih` membuat baris jadi tombol saring. */
+export function BatangMendatar({ data, format, kosong, pilih, onPilih }: { data: Data[]; format: Format; kosong: string; pilih?: string; onPilih?: (nama: string) => void }) {
+  const [aktif, setAktif] = useState<string | null>(null);
+  if (!data.length) return <p className="text-[13.5px]" style={redup}>{kosong}</p>;
+  const maks = Math.max(...data.map((d) => d.nilai), 1);
+  const total = data.reduce((a, d) => a + d.nilai, 0);
+  const sorot = aktif ?? (pilih || null);
+  return (
+    <ul className="flex flex-col gap-1" onPointerLeave={() => setAktif(null)}>
+      {data.map((d) => (
+        <li key={d.nama}>
+          <button type="button" aria-pressed={onPilih ? pilih === d.nama : undefined} onPointerEnter={() => setAktif(d.nama)} onFocus={() => setAktif(d.nama)} onClick={() => (onPilih ? onPilih(d.nama) : setAktif(d.nama))}
+            className="d-baris block w-full rounded-[10px] px-2 py-1.5 text-left text-[13.5px] transition-opacity" style={{ opacity: sorot && sorot !== d.nama ? 0.55 : 1 }}>
+            <span className="flex justify-between gap-3">
+              <span className="min-w-0 truncate">{d.nama}</span>
+              <b className="tabular shrink-0 font-semibold">{sorot === d.nama && total > 0 && <span className="mr-2 font-normal" style={redup}>{Math.round((d.nilai / total) * 100)}%</span>}{tulis(d.nilai, format)}</b>
+            </span>
+            <span className="mt-1 block h-2 rounded-full" style={{ background: "var(--d-trek)" }} aria-hidden>
+              <span className="block h-2 rounded-full transition-[width] duration-300" style={{ width: `${Math.max((d.nilai / maks) * 100, 2)}%`, background: "var(--k-1)" }} />
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Donat komposisi (maks 3 bagian); arahkan ke irisan atau legenda untuk menyorot. */
+export function DonatBagian({ data, tengah, format }: { data: Data[]; tengah: { angka: string; label: string }; format: Format }) {
+  const [aktif, setAktif] = useState<number | null>(null);
+  const nilai = data.map((d) => Math.max(d.nilai, 0));
+  const total = nilai.reduce((a, n) => a + n, 0);
+  const R = 42, K = 2 * Math.PI * R;
+  const persen = (i: number) => (total ? Math.round((nilai[i] / total) * 100) : 0);
+  return (
+    <div className="flex flex-wrap items-center gap-4" onPointerLeave={() => setAktif(null)}>
+      <div className="relative h-[132px] w-[132px] shrink-0">
+        <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" role="img" aria-label={data.map((d) => `${d.nama} ${tulis(d.nilai, format)}`).join(", ")}>
+          <circle cx="60" cy="60" r={R} fill="none" stroke="var(--d-trek)" strokeWidth="12" />
+          {total > 0 && data.map((d, i) => nilai[i] > 0 && (
+            <circle key={d.nama} cx="60" cy="60" r={R} fill="none" stroke={WARNA[i]} strokeWidth={aktif === i ? 16 : 12} opacity={aktif !== null && aktif !== i ? 0.45 : 1}
+              strokeDasharray={`${Math.max((nilai[i] / total) * K - 2, 0.5)} ${K}`} strokeDashoffset={-(nilai.slice(0, i).reduce((a, n) => a + n, 0) / total) * K}
+              style={{ transition: "stroke-width .15s, opacity .15s" }} onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)} />
+          ))}
+        </svg>
+        <span className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span className="text-[18px] font-semibold leading-none">{aktif === null ? tengah.angka : format === "rupiah" ? singkat(data[aktif].nilai) : data[aktif].nilai}</span>
+          <span className="mt-1 max-w-[80px] text-[11px] leading-tight" style={redup}>{aktif === null ? tengah.label : `${data[aktif].nama} · ${persen(aktif)}%`}</span>
+        </span>
+      </div>
+      <ul className="min-w-[170px] flex-1 text-[13.5px]">
+        {data.map((d, i) => (
+          <li key={d.nama} className="d-baris flex items-center justify-between gap-3 rounded-[10px] px-2 py-1" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
+            <span className="flex min-w-0 items-center gap-2"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: WARNA[i] }} aria-hidden /><span className="truncate">{d.nama}</span></span>
+            <span className="tabular shrink-0 font-semibold">{tulis(d.nilai, format)} <span className="font-normal" style={redup}>{persen(i)}%</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export type Anak = { nama: string; nilai: number; total?: boolean };
+
+/** Tangga omzet ke laba: baris `total` = posisi, baris lain = penambah/pengurang dari posisi sebelumnya. */
+export function GrafikTangga({ data }: { data: Anak[] }) {
+  const [aktif, setAktif] = useState<number | null>(null);
+  const batang = data.reduce<(Anak & { a: number; b: number; akhir: number })[]>((xs, d) => {
+    const awal = d.total ? 0 : (xs.at(-1)?.akhir ?? 0);
+    const akhir = d.total ? d.nilai : awal + d.nilai;
+    return [...xs, { ...d, akhir, a: Math.min(awal, akhir), b: Math.max(awal, akhir) }];
+  }, []);
+  const min = Math.min(...batang.map((x) => x.a), 0), rentang = Math.max(...batang.map((x) => x.b), 0) - min || 1;
+  const dasar = data[0]?.nilai ?? 0;
+  const s = aktif === null ? null : batang[aktif];
+  return (
+    <div onPointerLeave={() => setAktif(null)}>
+      <ul className="flex flex-col gap-1">
+        {batang.map((x, i) => (
+          <li key={x.nama}>
+            <button type="button" onPointerEnter={() => setAktif(i)} onFocus={() => setAktif(i)} onClick={() => setAktif(i)} className="d-baris grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-[10px] px-2 py-1.5 text-left text-[13px] sm:grid-cols-[150px_1fr_120px]">
+              <span className={x.total ? "font-semibold" : ""}>{x.nama}</span>
+              <span className="tabular text-right font-semibold sm:order-3">{rp(x.nilai)}</span>
+              <span className="relative col-span-2 block h-3 rounded-full sm:order-2 sm:col-span-1" style={{ background: "var(--d-trek)" }} aria-hidden>
+                <span className="absolute inset-y-0 rounded-full" style={{ left: `${((x.a - min) / rentang) * 100}%`, width: `${x.nilai ? Math.max(((x.b - x.a) / rentang) * 100, 1.5) : 0}%`, background: x.total ? "var(--k-2)" : "var(--k-1)", opacity: aktif === null || aktif === i ? 1 : 0.45 }} />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 min-h-[18px] text-[12.5px]" style={redup} role="status">
+        {s && dasar > 0 ? `${s.nama}: ${formatRupiah(Math.abs(s.nilai))}, ${Math.round((Math.abs(s.nilai) / dasar) * 100)}% dari ${data[0].nama.toLowerCase()}.` : "Biru = posisi, jingga = potongan. Ketuk baris untuk melihat porsinya."}
+      </p>
+    </div>
+  );
+}
+
+/** Tabel arus kas dengan saringan Semua / Masuk / Keluar. */
+export function SaringArah({ kepala, baris }: { kepala: string[]; baris: { kunci: string; arah: "masuk" | "keluar"; sel: React.ReactNode[] }[] }) {
+  const [arah, setArah] = useState<"semua" | "masuk" | "keluar">("semua");
+  const tampil = baris.filter((b) => arah === "semua" || b.arah === arah);
+  return (
+    <>
+      <div className="k-tanpaCetak mb-3 flex gap-1.5">
+        {(["semua", "masuk", "keluar"] as const).map((a) => (
+          <button key={a} type="button" aria-pressed={arah === a} onClick={() => setArah(a)} className={`tombol-tekan h-8 rounded-pil px-3 text-[13px] capitalize ${arah === a ? "d-tombolEmas font-semibold" : "d-tombolSub"}`}>{a}</button>
+        ))}
+      </div>
+      {tampil.length === 0 ? <p className="text-[13.5px]" style={redup}>Tidak ada uang {arah === "semua" ? "masuk atau keluar" : arah} di periode ini.</p> : (
+        <div className="k-gulir d-gulir overflow-x-auto">
+          <table className="k-tabel">
+            <thead><tr>{kepala.map((k, i) => <th key={k} className={i === 3 ? "k-angka" : ""}>{k}</th>)}</tr></thead>
+            <tbody>{tampil.map((b) => <tr key={b.kunci}>{b.sel.map((s, i) => <td key={i} className={i === 3 ? "k-angka" : ""}>{s}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      )}
+    </>
+  );
+}

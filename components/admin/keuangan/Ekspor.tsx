@@ -2,7 +2,7 @@
 import { Download, Printer } from "lucide-react";
 import { csv } from "@/lib/hitung/keuangan";
 
-const tombol = "d-tombolSub tombol-tekan flex h-9 items-center gap-1.5 rounded-pil px-3.5 text-[13px] font-medium";
+const tombol = "d-tombolSub tombol-tekan flex h-8 items-center gap-1.5 rounded-pil px-3 text-[13px]";
 
 /** Ekspor CSV dari data yang sedang tampil; PDF lewat dialog cetak browser. */
 export function Ekspor({ nama, baris, pdf }: { nama: string; baris: (string | number | null)[][]; pdf?: boolean }) {
@@ -15,7 +15,7 @@ export function Ekspor({ nama, baris, pdf }: { nama: string; baris: (string | nu
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <div className="k-tanpaCetak flex flex-wrap justify-end gap-2">
+    <div className="k-tanpaCetak contents">
       <button type="button" onClick={unduh} className={tombol}><Download size={15} strokeWidth={1.8} aria-hidden /> CSV</button>
       {pdf && <button type="button" onClick={() => window.print()} className={tombol}><Printer size={15} strokeWidth={1.8} aria-hidden /> Cetak / PDF</button>}
     </div>

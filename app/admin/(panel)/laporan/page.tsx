@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
-import { Angka, BatangMendatar, DonatBagian, Kartu, Tabel, rp } from "@/components/admin/keuangan/Bagian";
+import { Angka, Kartu, Tabel, rp } from "@/components/admin/keuangan/Bagian";
 import { FilterPeriode } from "@/components/admin/keuangan/FilterPeriode";
 import { Ekspor } from "@/components/admin/keuangan/Ekspor";
+import { BatangMendatar, DonatBagian } from "@/components/admin/keuangan/Interaktif";
 import { GrafikBulanan } from "@/components/admin/keuangan/Grafik";
 import { requireAdmin } from "@/lib/auth";
 import { akhirBulan, bulanDalam, labaRugi, labelBulan, labelTanggal, periodeDari } from "@/lib/hitung/keuangan";
@@ -46,10 +47,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
         <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Laporan penjualan</h1>
         <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>Apa yang laku, ke mana, dan lewat jalur apa.</p>
       </KepalaHalaman>
-      <FilterPeriode dasar="/admin/laporan" p={p} />
-      <div className="mt-4 flex flex-col gap-3 lg:gap-4">
+      <FilterPeriode dasar="/admin/laporan" p={p}>
         <Ekspor pdf nama={`penjualan-${p.dari}_${p.sampai}`} baris={[["Tanggal lunas", "Kode", "Jalur", "Ular", "Morph", "Pembeli", "Provinsi", "Harga ular", "Total"],
           ...kini.terjual.map((t) => [t.tgl, t.kode, TIPE[t.tipe], t.ular, t.morph, t.nama, t.provinsi, t.harga, t.total])]} />
+      </FilterPeriode>
+      <div className="mt-4 flex flex-col gap-3 lg:gap-4">
         <h1 className="k-cetakSaja font-display text-2xl font-semibold">Presiden Ball Python · Laporan penjualan {labelTanggal(p.dari)} – {labelTanggal(p.sampai)}</h1>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           <Angka label="Omzet kotor" nilai={rp(kini.omzet.kotor)} kini={kini.omzet.kotor} lalu={lalu.omzet.kotor} />
