@@ -159,7 +159,7 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
                 <Link href={`/admin/ular/${u.id}`} className={`flex flex-col gap-2 ${sold ? "opacity-55" : ""}`}>
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
                     {cover ? <Image src={cover.url} alt="" fill sizes="(min-width:1024px) 260px, 50vw" className={`object-cover ${sold ? "grayscale" : ""}`} /> : <FotoKosong />}
-                    <div className="absolute left-2 top-2 [&>span]:!text-[#3B2008] [&>span>span]:hidden">
+                    <div className="absolute left-2 top-2 [&>span]:!text-[#3B2008] max-lg:[&>span>span]:hidden">
                       <PilStatus status={estimasi ? { ...u.status, label: "PO" } : u.status} />
                     </div>
                     {!u.tampil && <span className="absolute bottom-2 left-2 rounded-pil bg-[rgba(30,18,6,.78)] px-2.5 py-1 text-[11px] font-medium text-[#FBF3E4]">Disembunyikan</span>}
