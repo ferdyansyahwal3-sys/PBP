@@ -267,10 +267,10 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
         <Field label="Modal (Rp)" hint="Opsional, untuk laba di Keuangan nanti"><input name="modal" inputMode="numeric" value={v.modal} onChange={(e) => set("modal", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
       </Bagian>
 
-      <div className="d-kaca flex flex-wrap justify-center gap-2.5 p-3 lg:justify-start">
+      <div className="d-kaca grid grid-cols-2 gap-2.5 p-3 lg:flex lg:flex-wrap">
         <button disabled={pending} className="tombol-tekan rounded-pil px-8 py-3.5 text-[15px] font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>{pending ? "Menyimpan…" : "Simpan"}</button>
-        {!ular && <button type="button" disabled={pending} onClick={() => simpan(true)} className="rounded-pil border border-mocha-900 px-6 py-3.5 text-[15px] font-medium disabled:opacity-60">Simpan &amp; tambah lagi</button>}
-        <Link href="/admin/ular" className="rounded-pil px-6 py-3.5 text-[15px] text-mocha-700">Batal</Link>
+        {!ular && <button type="button" disabled={pending} onClick={() => simpan(true)} className="order-last col-span-2 rounded-pil border border-mocha-900 px-6 py-3.5 text-[15px] font-medium disabled:opacity-60 lg:order-none">Simpan &amp; tambah lagi</button>}
+        <Link href="/admin/ular" className="rounded-pil border border-sand px-6 py-3.5 text-center text-[15px] text-mocha-700 lg:border-transparent">Batal</Link>
       </div>
     </form>
   );
