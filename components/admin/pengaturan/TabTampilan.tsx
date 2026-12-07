@@ -7,8 +7,8 @@ import { simpanTemaAksi } from "@/app/admin/(panel)/pengaturan/aksi-umum";
 import { tombolUtama } from "@/components/transaksi/admin/Dialog";
 
 const TEMA = [
-  { id: "konsep3", nama: "Konsep 3", ket: "Terang dan lapang. Hero berisi tiga kapsul ular unggulan.", gambar: "/tema/konsep3.jpg" },
-  { id: "konsep4", nama: "Konsep 4", ket: "Blok gradasi mocha–emas dengan kartu kaca ular unggulan.", gambar: "/tema/konsep4.jpg" },
+  { id: "konsep3", nama: "Konsep 1", ket: "Terang dan lapang. Hero berisi tiga kapsul ular unggulan.", gambar: "/tema/konsep3.jpg" },
+  { id: "konsep4", nama: "Konsep 2", ket: "Blok gradasi mocha–emas dengan kartu kaca ular unggulan.", gambar: "/tema/konsep4.jpg" },
 ] as const;
 
 /** Tab Tampilan: pilih tema web utama. Berlaku langsung untuk semua pengunjung, tanpa deploy ulang. */
