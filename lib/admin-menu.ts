@@ -11,13 +11,17 @@ export interface ItemMenuAdmin {
   ikon: LucideIcon;
   /** true = tampil di bar bawah HP; sisanya masuk "Lainnya" (dibuat oleh kelompok Dashboard) */
   utamaHP?: boolean;
+  /** sub-menu sidebar laptop, terbuka saat menunya aktif; item pertama atau `bawaan` = tampilan tanpa ?tab */
+  sub?: { href: string; label: string; bawaan?: boolean }[];
 }
+
+const tab = (dasar: string, daftar: [string, string][], bawaan: string) => daftar.map(([id, label]) => ({ href: `${dasar}?tab=${id}`, label, bawaan: id === bawaan }));
 
 export const MENU_ADMIN: ItemMenuAdmin[] = [
   { href: "/admin", label: "Dashboard", ikon: LayoutDashboard, utamaHP: true },
-  { href: "/admin/ular", label: "Ular", ikon: Worm, utamaHP: true },
-  { href: "/admin/transaksi", label: "Transaksi", ikon: ReceiptText, utamaHP: true },
-  { href: "/admin/konten", label: "Konten", ikon: FileText },
+  { href: "/admin/ular", label: "Ular", ikon: Worm, utamaHP: true, sub: [{ href: "/admin/ular", label: "Semua ular", bawaan: true }, { href: "/admin/ular/baru", label: "Tambah ular" }] },
+  { href: "/admin/transaksi", label: "Transaksi", ikon: ReceiptText, utamaHP: true, sub: tab("/admin/transaksi", [["semua", "Semua"], ["pembelian", "Pembelian"], ["menunggu", "Menunggu konfirmasi"], ["po", "PO"], ["booking", "Booking"]], "menunggu") },
+  { href: "/admin/konten", label: "Konten", ikon: FileText, sub: tab("/admin/konten", [["beranda", "Beranda"], ["perawatan", "Perawatan"], ["faq", "FAQ"], ["testimoni", "Testimoni"], ["gen", "Data gen"]], "beranda") },
   { href: "/admin/pengaturan", label: "Pengaturan", ikon: Settings },
 ];
 
