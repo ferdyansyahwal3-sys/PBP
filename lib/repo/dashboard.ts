@@ -1,5 +1,6 @@
 import "server-only";
-import { bulanWIB, hitungOmzetBulan, type MasukanOmzet } from "../hitung/omzet";
+import { bulanWIB, hitungOmzetBulan } from "../hitung/keuangan";
+import { muatMasukan } from "./keuangan";
 import { penyimpan } from "./penyimpan";
 import { repoTransaksi } from "./transaksi";
 import type { BarisTransaksi } from "./transaksi-types";
@@ -28,19 +29,12 @@ export interface DataDashboard {
 
 export async function ambilDashboard(): Promise<DataDashboard> {
   const { repo } = await import("./index");
-  const [ular, tab, p, orders, payments, po, pembelian, booking] = await Promise.all([
+  const [ular, tab, p, orders, { masukan }, po, pembelian, booking] = await Promise.all([
     repo.listUlarAdmin(), repoTransaksi.hitungTab(), repoTransaksi.perluTindakan(),
-    penyimpan.semuaOrder(), penyimpan.semuaPayment(),
+    penyimpan.semuaOrder(), muatMasukan(),
     repoTransaksi.daftar("po", { status: "semua" }), repoTransaksi.daftar("pembelian", { status: "semua" }), repoTransaksi.daftar("booking", { status: "semua" }),
   ]);
 
-  const masukan: MasukanOmzet[] = [];
-  for (const o of orders) {
-    const ps = payments.filter((x) => x.order_id === o.id);
-    let batalPada: string | null = null;
-    if (o.tipe === "booking" && o.status === "batal") batalPada = (await penyimpan.eventsOf(o.id)).find((e) => e.jenis === "batal")?.dibuat_pada ?? null;
-    masukan.push({ order: o, payments: ps, batalPada });
-  }
   const sekarang = new Date();
   const NAMA = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
   const tren: TitikOmzet[] = [];

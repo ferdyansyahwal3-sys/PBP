@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 const JEDA = 1500;
 
 /** HP: tab yang dipilih di tengah (tab ujung tetap menempel di tepi, dibatasi geseran bawaan). Digeser tanpa memilih apa pun, setelah jeda kembali ke tengah. Desktop tidak berubah. */
-export function TabGeser({ aktif, className, children }: { aktif: string; className: string; children: React.ReactNode }) {
+export function TabGeser({ aktif, className, children, label = "Sub-halaman transaksi" }: { aktif: string; className: string; children: React.ReactNode; label?: string }) {
   const nav = useRef<HTMLElement>(null);
   const pertama = useRef(true);
 
@@ -42,5 +42,5 @@ export function TabGeser({ aktif, className, children }: { aktif: string; classN
     };
   }, [aktif]);
 
-  return <nav ref={nav} aria-label="Sub-halaman transaksi" className={className}>{children}</nav>;
+  return <nav ref={nav} aria-label={label} className={className}>{children}</nav>;
 }

@@ -1,4 +1,4 @@
-import { ExternalLink, LayoutDashboard, ReceiptText, Settings, Wallet, Worm, type LucideIcon } from "lucide-react";
+import { ChartColumn, ExternalLink, LayoutDashboard, ReceiptText, Settings, Wallet, Worm, type LucideIcon } from "lucide-react";
 
 /**
  * DAFTAR MENU ADMIN. Setiap kelompok kerja cukup MENAMBAH satu baris di sini untuk halaman barunya
@@ -18,6 +18,7 @@ export const MENU_ADMIN: ItemMenuAdmin[] = [
   { href: "/admin/ular", label: "Ular", ikon: Worm, utamaHP: true },
   { href: "/admin/transaksi", label: "Transaksi", ikon: ReceiptText, utamaHP: true },
   { href: "/admin/keuangan", label: "Keuangan", ikon: Wallet },
+  { href: "/admin/laporan", label: "Laporan", ikon: ChartColumn },
   { href: "/admin/pengaturan", label: "Pengaturan", ikon: Settings },
 ];
 

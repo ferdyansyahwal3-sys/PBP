@@ -1,0 +1,76 @@
+"use client";
+import { useState } from "react";
+import { formatRupiah } from "@/lib/format";
+
+export interface Seri { nama: string; warna: string; nilai: number[] }
+const singkat = (n: number) => {
+  const a = Math.abs(n), t = n < 0 ? "−" : "";
+  return t + (a >= 1_000_000 ? `${+(a / 1_000_000).toFixed(1)} jt` : a >= 1_000 ? `${Math.round(a / 1_000)} rb` : String(a));
+};
+function bulat(n: number) {
+  if (n <= 0) return 0;
+  const p = 10 ** Math.floor(Math.log10(n));
+  return [1, 2, 2.5, 4, 5, 10].map((k) => k * p).find((v) => v >= n)!;
+}
+
+/** Garis atau batang berkelompok per bulan, satu sumbu. Sentuh/arahkan ke bulan untuk melihat angkanya; tabel angka tersedia di bawah. */
+export function GrafikBulanan({ jenis, label, seri, judul }: { jenis: "garis" | "batang"; label: string[]; seri: Seri[]; judul: string }) {
+  const [aktif, setAktif] = useState<number | null>(null);
+  const semua = seri.flatMap((s) => s.nilai);
+  const atas = bulat(Math.max(...semua, 0)) || 1_000_000;
+  const bawah = -bulat(-Math.min(...semua, 0)) || 0;
+  const n = label.length;
+  const y = (v: number) => ((atas - v) / (atas - bawah)) * 100;
+  const x = (i: number) => ((i + 0.5) / n) * 100;
+  const lewati = Math.ceil(n / 7);
+  return (
+    <div>
+      {seri.length > 1 && (
+        <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]">
+          {seri.map((s) => <li key={s.nama} className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full" style={{ background: s.warna }} aria-hidden />{s.nama}</li>)}
+        </ul>
+      )}
+      <div className="flex gap-2">
+        <div className="relative h-[180px] w-12 shrink-0 text-right text-[11px]" style={{ color: "var(--d-redup)" }} aria-hidden>
+          {[atas, 0, ...(bawah < 0 ? [bawah] : [])].map((v) => <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: `${y(v)}%` }}>{singkat(v)}</span>)}
+        </div>
+        <div className="relative h-[180px] min-w-0 flex-1" role="img" aria-label={judul} onPointerLeave={() => setAktif(null)}>
+          {[atas, atas / 2, 0, ...(bawah < 0 ? [bawah] : [])].map((v) => <i key={v} className="absolute inset-x-0 border-t" style={{ top: `${y(v)}%`, borderColor: "var(--d-trek)" }} aria-hidden />)}
+          {jenis === "garis" ? (
+            <>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+                {seri.map((s) => <polyline key={s.nama} points={s.nilai.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke={s.warna} strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />)}
+              </svg>
+              {seri.map((s) => s.nilai.map((v, i) => <i key={s.nama + i} className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ left: `${x(i)}%`, top: `${y(v)}%`, background: s.warna }} aria-hidden />))}
+            </>
+          ) : (
+            seri.map((s, k) => s.nilai.map((v, i) => v === 0 ? null : (
+              <i key={s.nama + i} className="absolute rounded-t-[4px]" style={{ background: s.warna, top: `${y(Math.max(v, 0))}%`, height: `${Math.abs(y(v) - y(0))}%`, width: `min(14px, ${64 / n / seri.length}%)`, left: `calc(${x(i)}% + (${k} - ${seri.length / 2}) * (min(14px, ${64 / n / seri.length}%) + 2px))` }} aria-hidden />
+            )))
+          )}
+          <div className="absolute inset-0 flex">
+            {label.map((l, i) => <button key={l + i} type="button" className="h-full flex-1 rounded-[6px]" style={aktif === i ? { background: "var(--d-hover)" } : undefined} aria-label={`${l}: ${seri.map((s) => `${s.nama} ${formatRupiah(s.nilai[i])}`).join(", ")}`} onPointerEnter={() => setAktif(i)} onFocus={() => setAktif(i)} onClick={() => setAktif(i)} />)}
+          </div>
+          {aktif !== null && (
+            <span className="d-tip pointer-events-none absolute top-0 z-10 w-max rounded-[10px] px-2.5 py-1.5 text-[11.5px] leading-snug" style={aktif < n / 2 ? { left: `${x(aktif)}%` } : { right: `${100 - x(aktif)}%` }}>
+              <b className="block">{label[aktif]}</b>
+              {seri.map((s) => <span key={s.nama} className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: s.warna }} aria-hidden />{s.nama} {formatRupiah(s.nilai[aktif])}</span>)}
+            </span>
+          )}
+        </div>
+      </div>
+      <div className="ml-14 mt-1.5 flex text-[11px]" style={{ color: "var(--d-redup)" }} aria-hidden>
+        {label.map((l, i) => <span key={l + i} className="flex-1 whitespace-nowrap text-center">{(n - 1 - i) % lewati === 0 ? l : ""}</span>)}
+      </div>
+      <details className="k-tanpaCetak mt-2 text-[13px]">
+        <summary className="cursor-pointer" style={{ color: "var(--d-redup)" }}>Lihat angka</summary>
+        <div className="k-gulir d-gulir overflow-x-auto">
+          <table className="k-tabel">
+            <thead><tr><th>Bulan</th>{seri.map((s) => <th key={s.nama} className="k-angka">{s.nama}</th>)}</tr></thead>
+            <tbody>{label.map((l, i) => <tr key={l + i}><td>{l}</td>{seri.map((s) => <td key={s.nama} className="k-angka">{formatRupiah(s.nilai[i])}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  );
+}
