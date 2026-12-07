@@ -270,7 +270,6 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
       <div className="d-kaca flex flex-wrap justify-center gap-2.5 p-3 lg:justify-start">
         <button disabled={pending} className="tombol-tekan rounded-pil px-8 py-3.5 text-[15px] font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>{pending ? "Menyimpan…" : "Simpan"}</button>
         {!ular && <button type="button" disabled={pending} onClick={() => simpan(true)} className="rounded-pil border border-mocha-900 px-6 py-3.5 text-[15px] font-medium disabled:opacity-60">Simpan &amp; tambah lagi</button>}
-        {ular?.tampil && <Link href={`/ular/${ular.slug}`} target="_blank" className="rounded-pil border border-sand px-6 py-3.5 text-[15px]">Lihat di toko</Link>}
         <Link href="/admin/ular" className="rounded-pil px-6 py-3.5 text-[15px] text-mocha-700">Batal</Link>
       </div>
     </form>
