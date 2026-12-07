@@ -91,7 +91,7 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
   const pil = "rounded-pil border border-sand bg-putih-hangat px-4 py-2.5 text-[15px]";
   const jumlah = (id: string) => (id === "semua" ? daftar.length : daftar.filter((u) => KELOMPOK[id].includes(u.status.kode)).length);
   const pilih = `${pil} absolute inset-0 h-full w-full opacity-0 lg:static lg:h-[46px] lg:w-auto lg:opacity-100`;
-  const aksi = "tombol-tekan flex h-8 w-8 items-center justify-center rounded-full border lg:h-10 lg:w-10";
+  const aksi = "tombol-tekan flex h-8 w-8 items-center justify-center rounded-full border lg:h-10 lg:w-full lg:rounded-pil";
   return (
     <>
       {/* HP: judul ringkas tanpa banner. Laptop: banner seperti Dashboard. */}
@@ -154,12 +154,12 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
             return (
               <li key={u.id} className="d-kaca relative flex min-w-0 flex-col gap-2.5 !rounded-[20px] p-2 lg:p-2.5">
                 <button type="button" role="switch" aria-checked={u.tampil} aria-label={`Tampilkan ${u.nama} di katalog`} onClick={() => ubahTampil(u)} className="tombol-tekan absolute right-4 top-4 z-10 flex h-[30px] w-[30px] lg:h-9 lg:w-9 items-center justify-center rounded-full bg-[rgba(255,253,249,.9)] text-[#3B2008]">
-                  {u.tampil ? <Eye size={15} strokeWidth={1.8} aria-hidden /> : <EyeOff size={15} strokeWidth={1.8} aria-hidden />}
+                  {u.tampil ? <Eye size={15} strokeWidth={1.8} className="lg:h-[17px] lg:w-[17px]" aria-hidden /> : <EyeOff size={15} strokeWidth={1.8} className="lg:h-[17px] lg:w-[17px]" aria-hidden />}
                 </button>
                 <Link href={`/admin/ular/${u.id}`} className={`flex flex-col gap-2 ${sold ? "opacity-55" : ""}`}>
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
                     {cover ? <Image src={cover.url} alt="" fill sizes="(min-width:1024px) 260px, 50vw" className={`object-cover ${sold ? "grayscale" : ""}`} /> : <FotoKosong />}
-                    <div className="absolute left-2 top-2 [&>span]:!text-[#3B2008]">
+                    <div className="absolute left-2 top-2 [&>span]:!text-[#3B2008] [&>span>span]:hidden">
                       <PilStatus status={estimasi ? { ...u.status, label: "PO" } : u.status} />
                     </div>
                     {!u.tampil && <span className="absolute bottom-2 left-2 rounded-pil bg-[rgba(30,18,6,.78)] px-2.5 py-1 text-[11px] font-medium text-[#FBF3E4]">Disembunyikan</span>}
@@ -175,10 +175,10 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
                   <select aria-label={`Status dasar ${u.nama}`} value={u.status_dasar} onChange={(e) => ubahStatus(u, e.target.value as "tersedia" | "po")} className="h-9 w-full min-w-0 rounded-pil border border-sand bg-putih-hangat pl-3.5 text-[13px]">
                     <option value="tersedia">Tersedia</option><option value="po">PO</option>
                   </select>
-                  <div className="flex justify-center gap-3 pb-0.5 pt-0.5 lg:gap-4">
-                    <Link href={`/admin/ular/${u.id}`} aria-label={`Edit ${u.nama}`} className={`${aksi} border-sand text-mocha-900`}><Pencil size={14} strokeWidth={1.6} aria-hidden /></Link>
-                    <button type="button" onClick={() => salin(u)} aria-label={`Duplikat ${u.nama}`} className={`${aksi} border-sand text-mocha-900`}><Copy size={14} strokeWidth={1.6} aria-hidden /></button>
-                    <button type="button" onClick={() => setHapus(u)} aria-label={`Hapus ${u.nama}`} className={`${aksi} border-bata text-bata`}><Trash2 size={14} strokeWidth={1.6} aria-hidden /></button>
+                  <div className="flex justify-center gap-3 py-0.5 lg:grid lg:grid-cols-3 lg:gap-1.5 lg:py-0">
+                    <Link href={`/admin/ular/${u.id}`} aria-label={`Edit ${u.nama}`} className={`${aksi} border-sand text-mocha-900`}><Pencil size={14} strokeWidth={1.6} className="lg:h-4 lg:w-4" aria-hidden /></Link>
+                    <button type="button" onClick={() => salin(u)} aria-label={`Duplikat ${u.nama}`} className={`${aksi} border-sand text-mocha-900`}><Copy size={14} strokeWidth={1.6} className="lg:h-4 lg:w-4" aria-hidden /></button>
+                    <button type="button" onClick={() => setHapus(u)} aria-label={`Hapus ${u.nama}`} className={`${aksi} border-bata text-bata`}><Trash2 size={14} strokeWidth={1.6} className="lg:h-4 lg:w-4" aria-hidden /></button>
                   </div>
                 </div>
               </li>
