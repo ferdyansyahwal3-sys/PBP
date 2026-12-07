@@ -8,6 +8,10 @@ import { adaSupabase } from "./index-mode";
 import { klienAdmin } from "./supabase";
 import { klienServis } from "./supabase-servis";
 
+/** Profil di Pengaturan admin. Dibaca terpisah supaya pengaturan lain tetap terbaca walau migrasi 0120 belum dijalankan. */
+export interface Profil { nama: string; foto: string | null }
+const PROFIL_AWAL: Profil = { nama: "Presiden Ball Phyton", foto: null };
+
 /** Pengaturan transaksi: rekening, WA, ongkir, DP, biaya makan, penahanan (PRD halaman 17, minimal Fase 2). */
 export interface RepoPengaturan {
   get(): Promise<PengaturanTransaksi>;
@@ -15,6 +19,8 @@ export interface RepoPengaturan {
   regions(): Promise<Region[]>;
   tarif(): Promise<Tarif[]>;
   simpanTarif(list: Tarif[]): Promise<void>;
+  profil(): Promise<Profil>;
+  simpanProfil(p: Profil): Promise<void>;
 }
 
 export const PENGATURAN_AWAL: PengaturanTransaksi = {
@@ -23,7 +29,7 @@ export const PENGATURAN_AWAL: PengaturanTransaksi = {
   biaya_makan_mingguan: 15000, booking_maks_hari: 35, tahan_jam: 24,
 };
 
-interface StoreMock { pengaturan: PengaturanTransaksi; tarif: Tarif[] }
+interface StoreMock { pengaturan: PengaturanTransaksi; tarif: Tarif[]; profil?: Profil }
 const muat = () => bacaJson<StoreMock>("pengaturan", () => ({ pengaturan: { ...PENGATURAN_AWAL }, tarif: [] }));
 
 /** Mock: kontak (wa/IG/TikTok) juga disalin ke penyimpan ular supaya Beranda/Footer ikut berubah. Di Supabase satu tabel, tak perlu. */
@@ -44,6 +50,12 @@ const mock: RepoPengaturan = {
     await tulisJson("pengaturan", s);
     await salinKontakKeUlar(s.pengaturan);
   },
+  async profil() { return (await muat()).profil ?? PROFIL_AWAL; },
+  async simpanProfil(profil) {
+    const s = await muat();
+    s.profil = profil;
+    await tulisJson("pengaturan", s);
+  },
   async regions() { return REGIONS; },
   async tarif() { return (await muat()).tarif; },
   async simpanTarif(list) {
@@ -61,6 +73,14 @@ const supa: RepoPengaturan = {
   },
   async simpan(patch) {
     const { error } = await (await klienAdmin()).from("settings").update(patch).eq("id", 1);
+    if (error) throw new Error(error.message);
+  },
+  async profil() {
+    const { data } = await klienServis().from("settings").select("profil_nama,profil_foto").eq("id", 1).maybeSingle();
+    return { nama: data?.profil_nama || PROFIL_AWAL.nama, foto: data?.profil_foto ?? null };
+  },
+  async simpanProfil(p) {
+    const { error } = await (await klienAdmin()).from("settings").update({ profil_nama: p.nama, profil_foto: p.foto }).eq("id", 1);
     if (error) throw new Error(error.message);
   },
   async regions() {

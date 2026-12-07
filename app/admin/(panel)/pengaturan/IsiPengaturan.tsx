@@ -7,7 +7,7 @@ import { repoPengaturan } from "@/lib/repo/pengaturan";
 
 /** Dipakai halaman ini dan versi popup di @modal. */
 export async function IsiPengaturan({ popup = false }: { popup?: boolean }) {
-  const [p, tarif] = await Promise.all([repoPengaturan.get(), repoPengaturan.tarif()]);
+  const [p, tarif, profil] = await Promise.all([repoPengaturan.get(), repoPengaturan.tarif(), repoPengaturan.profil()]);
   const { tema_tampilan } = await repo.getSettingsPublik();
   // Tab kelompok I (Booking & PO, Penahanan, Tampilan) ada di components/admin/pengaturan.
   const tabLain = [
@@ -15,5 +15,5 @@ export async function IsiPengaturan({ popup = false }: { popup?: boolean }) {
     { id: "penahanan", label: "Penahanan", nilai: `${p.tahan_jam} jam`, isi: <TabPenahanan awal={p.tahan_jam} /> },
     { id: "tampilan", label: "Tampilan", nilai: tema_tampilan === "konsep4" ? "Konsep 4" : "Konsep 3", isi: <TabTampilan awal={tema_tampilan} /> },
   ];
-  return <FormPengaturan p={p} tarif={tarif} tabLain={tabLain} popup={popup} />;
+  return <FormPengaturan profil={profil} p={p} tarif={tarif} tabLain={tabLain} popup={popup} />;
 }

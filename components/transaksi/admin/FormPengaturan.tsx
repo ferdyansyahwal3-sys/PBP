@@ -10,6 +10,8 @@ import type { PengaturanTransaksi, Tarif } from "@/lib/hitung/types";
 import { inputAdmin, tombolUtama } from "./Dialog";
 import { TabOngkir } from "./TabOngkir";
 import { TabRekening } from "./TabRekening";
+import { Avatar, TabProfil } from "./TabProfil";
+import type { Profil } from "@/lib/repo/pengaturan";
 import "./d2.css";
 
 const TAB = [["pembayaran", "Pembayaran"], ["kontak", "Kontak"], ["ongkir", "Ongkir"]] as const;
@@ -17,7 +19,7 @@ const kartu = "d-kaca p-5 lg:p-6";
 const IKON: Record<string, LucideIcon> = { pembayaran: CreditCard, kontak: Phone, ongkir: Truck, booking: CalendarClock, penahanan: Timer, tampilan: Palette };
 
 /** Pengaturan sebagai popup ala Claude: laptop = jendela dengan menu di kiri; HP = layar penuh, daftar menu lalu isi. */
-export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: PengaturanTransaksi; tarif: Tarif[]; tabLain?: { id: string; label: string; nilai?: string; isi: React.ReactNode }[]; popup?: boolean }) {
+export function FormPengaturan({ profil, p, tarif, tabLain = [], popup = false }: { profil: Profil; p: PengaturanTransaksi; tarif: Tarif[]; tabLain?: { id: string; label: string; nilai?: string; isi: React.ReactNode }[]; popup?: boolean }) {
   const toast = useToast();
   const router = useRouter();
   // null = belum memilih: di HP tampil daftar menu, di laptop tampil Pembayaran.
@@ -41,7 +43,7 @@ export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: P
   if (!wadah) return null;
   const menu = [...TAB, ...tabLain.map((t) => [t.id, t.label] as const)];
   const tombolBulat = "d-set-bulat flex h-12 w-12 shrink-0 items-center justify-center rounded-full lg:h-11 lg:w-11";
-  const judul = menu.find(([id]) => id === tab)?.[1];
+  const judul = tab === "profil" ? "Profil" : menu.find(([id]) => id === tab)?.[1];
   // HP: baris dikelompokkan dalam kartu, dengan nilai saat ini di kanan.
   const nilai: Record<string, string | undefined> = {
     pembayaran: `${p.rekening_list.length} rekening`,
@@ -52,7 +54,7 @@ export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: P
 
   return createPortal(
     <div className="adm-isi anim-latar fixed inset-0 z-[35] flex items-end justify-center bg-[rgba(10,6,3,.7)] pt-[max(env(safe-area-inset-top),14px)] lg:items-center lg:p-8" onMouseDown={(e) => e.target === e.currentTarget && tutup()}>
-      <div role="dialog" aria-modal="true" aria-label="Pengaturan" className="d-set anim-skala flex h-full w-full overflow-hidden rounded-t-[32px] lg:h-[min(620px,100%)] lg:max-w-[860px] lg:rounded-[22px]">
+      <div role="dialog" aria-modal="true" aria-label="Pengaturan" className="d-set anim-skala flex h-full w-full overflow-hidden rounded-t-[32px] lg:h-[min(720px,100%)] lg:max-w-[1000px] lg:rounded-[22px]">
         <div className={`${pilih === null ? "flex" : "hidden"} d-set-menu w-full flex-col overflow-y-auto p-4 lg:flex lg:w-[240px] lg:shrink-0 lg:p-3`}>
           <div className="relative mb-5 flex items-center justify-center gap-2 lg:mb-3 lg:justify-start">
             <button type="button" onClick={tutup} aria-label="Tutup pengaturan" className={`${tombolBulat} absolute left-0 lg:static`}><X size={22} strokeWidth={1.6} aria-hidden /></button>
@@ -60,13 +62,14 @@ export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: P
           </div>
 
           <div className="flex flex-col gap-4 lg:hidden">
-            <div className="d-set-kartu flex items-center gap-3 p-4">
-              <span className="d-tombolEmas flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[17px] font-semibold" aria-hidden>P</span>
-              <span className="min-w-0">
-                <span className="block text-[17px]">Presiden Ball Phyton</span>
+            <button type="button" onClick={() => setPilih("profil")} className="d-set-kartu flex items-center gap-3 p-4 text-left">
+              <Avatar profil={profil} className="h-12 w-12 text-[17px]" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[17px]">{profil.nama}</span>
                 <span className="block truncate text-[14px] text-mocha-700">{tampilNomorWA(p.wa)} · Admin</span>
               </span>
-            </div>
+              <ChevronRight size={18} className="shrink-0 text-mocha-700" aria-hidden />
+            </button>
             <a href="/" target="_blank" className="d-set-kartu flex h-[60px] items-center gap-4 px-5 text-[17px]" style={{ color: "var(--d-emas)" }}>
               <ExternalLink size={22} strokeWidth={1.6} aria-hidden /> Lihat toko
             </a>
@@ -96,6 +99,13 @@ export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: P
             ))}
           </nav>
 
+          <button type="button" onClick={() => setPilih("profil")} aria-pressed={tab === "profil"} className={`d-baris mb-2 hidden items-center gap-3 rounded-[12px] p-2 text-left lg:flex ${tab === "profil" ? "bg-[var(--d-hover)]" : ""}`}>
+            <Avatar profil={profil} className="h-10 w-10 text-[15px]" />
+            <span className="min-w-0">
+              <span className="block truncate text-[14px] font-semibold">{profil.nama}</span>
+              <span className="block text-[12px] text-mocha-700">Atur profil</span>
+            </span>
+          </button>
           <nav aria-label="Tab pengaturan" className="hidden flex-col gap-1 lg:flex">
             {menu.map(([id, l]) => {
               const Ikon = IKON[id];
@@ -114,6 +124,8 @@ export function FormPengaturan({ p, tarif, tabLain = [], popup = false }: { p: P
           </div>
           <div key={tab} className="d-set-isi min-h-0 flex-1 overflow-y-auto px-5 pb-10 pt-4 lg:p-8">
             {tabLain.find((t) => t.id === tab)?.isi}
+
+            {tab === "profil" && <TabProfil awal={profil} />}
 
             {tab === "pembayaran" && <TabRekening awal={p.rekening_list} />}
 
