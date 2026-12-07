@@ -1,5 +1,5 @@
 "use client";
-import { ImagePlus, Loader2, Trash2 } from "lucide-react";
+import { ImagePlus, Loader2, Send, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { hapusFotoMakanAksi } from "@/app/admin/(panel)/transaksi/aksi";
@@ -72,14 +72,19 @@ export function FotoMakan({ id, boleh, daftar, mingguDitagih }: { id: string; bo
       )}
       {boleh && !penuh && (
         <form onSubmit={unggah} className="mt-4 flex flex-col gap-3">
-          <label className="flex flex-col gap-1.5 text-sm font-medium">Foto
-            <input type="file" accept="image/*" required onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="text-sm font-normal" />
-          </label>
+          <div>
+            <p className="mb-1.5 text-sm font-medium">Foto</p>
+            <input id="foto-makan-berkas" type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="peer sr-only" />
+            <label htmlFor="foto-makan-berkas" className="tombol-tekan flex min-h-[112px] cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[18px] border-2 border-dashed border-taupe bg-putih-hangat p-4 text-center peer-focus-visible:outline-2 peer-focus-visible:outline-mocha-900">
+              <span className="d-tombolEmas inline-flex h-11 items-center gap-2 rounded-pil px-5 text-[15px] font-semibold"><ImagePlus size={17} aria-hidden /> {file ? "Ganti foto" : "Pilih foto"}</span>
+              <span className="max-w-full break-all text-[13px] text-mocha-700">{file ? file.name : "Belum ada foto dipilih"}</span>
+            </label>
+          </div>
           <label className="flex flex-col gap-1.5 text-sm font-medium">Keterangan (opsional)
             <input value={keterangan} onChange={(e) => setKeterangan(e.target.value)} maxLength={200} className={inputAdmin} placeholder="mis. 1 ASF jumper, lahap" />
           </label>
           <button type="submit" disabled={kirim || !file} className={`${tombolUtama} d-tombolEmas w-fit disabled:opacity-60`}>
-            {kirim ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <ImagePlus size={16} aria-hidden />} {kirim ? "Mengunggah…" : "Kirim foto makan"}
+            {kirim ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <Send size={16} aria-hidden />} {kirim ? "Mengunggah…" : "Kirim foto makan"}
           </button>
         </form>
       )}

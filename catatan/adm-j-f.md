@@ -29,3 +29,5 @@ Cek: tsc bersih, eslint 0 error, 64/64 unit, transaksi-servis SEMUA LOLOS, next 
 ## Revisi J dari Ferdy (2026-12-07)
 - Daftar transaksi: keterangan tambahan jadi pil di bagian bawah foto: "Ongkir +", "H-n" (sisa booking, hanya yang masih berjalan), "DP hangus", "Refund". Teks di bawah kartu dihapus.
 - HP: tab yang dipilih di tengah, kecuali tab ujung (Semua, Booking) yang tetap di tepi (`TabGeser.tsx`); digeser tanpa memilih kembali ke tengah setelah 1,5 detik. Desktop tetap.
+
+- Revisi Ferdy: di detail booking (desktop) Riwayat sejajar di samping Foto makan; pilih foto jadi kotak dengan tombol "Pilih foto".

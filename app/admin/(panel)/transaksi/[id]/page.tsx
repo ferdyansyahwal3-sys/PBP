@@ -36,6 +36,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   ];
   const alamat = `${o.nama}\n${o.hp}\n${o.alamat}\n${o.kota}, ${o.wilayah_kunci ?? ""} ${o.kode_pos}`;
   const sapaan = `Halo kak ${o.nama}, dari Presiden Ball Phyton soal pesanan ${o.kode}.`;
+  const riwayat = (
+    <section className={kartu}>
+      <h2 className="font-display text-2xl font-semibold">Riwayat</h2>
+      <div className="mt-4"><Timeline events={d.events} /></div>
+    </section>
+  );
   return (
     <div className="d2 d2-detail mx-auto max-w-[1100px]">
       <Link href="/admin/transaksi" className="mb-4 inline-flex items-center gap-1.5 text-sm text-mocha-700"><ArrowLeft size={15} aria-hidden /> Transaksi</Link>
@@ -106,16 +112,18 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             </ul>
           </section>
 
-          {o.tipe === "booking" && <FotoMakan id={o.id} boleh={d.bolehFotoMakan} daftar={d.fotoMakan} mingguDitagih={d.mingguDitagih} />}
-
           <OngkirTambahan id={o.id} boleh={d.bolehTambahOngkir} daftar={d.tambahan} nama={o.nama} kode={o.kode} hp={o.hp} />
 
-          <section className={kartu}>
-            <h2 className="font-display text-2xl font-semibold">Riwayat</h2>
-            <div className="mt-4"><Timeline events={d.events} /></div>
-          </section>
+          {o.tipe !== "booking" && riwayat}
         </div>
-        <PanelAksi d={d} />
+        {/* HP: panel aksi paling bawah. Desktop booking: baris kedua = Foto makan di kiri, Riwayat di sampingnya. */}
+        <div className="order-last lg:order-none"><PanelAksi d={d} /></div>
+        {o.tipe === "booking" && (
+          <>
+            <div><FotoMakan id={o.id} boleh={d.bolehFotoMakan} daftar={d.fotoMakan} mingguDitagih={d.mingguDitagih} /></div>
+            <div>{riwayat}</div>
+          </>
+        )}
       </div>
     </div>
   );
