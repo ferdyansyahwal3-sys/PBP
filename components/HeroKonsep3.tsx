@@ -11,9 +11,9 @@ const GRADASI = ["var(--g-kapsul-a)", "var(--g-kapsul-b)", "var(--g-kapsul-c)"];
 export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggulan: (UlarPublik | undefined)[] }) {
   return (
     <section className="relative mx-auto flex max-w-[1280px] flex-col px-5 pb-0 pt-10 lg:flex-row lg:items-center lg:gap-[72px] lg:px-10 lg:pb-[72px] lg:pt-[88px]">
-      <div className="flex flex-col gap-5 lg:flex-[1.1_1_460px] lg:gap-7">
+      <div className="flex flex-col gap-5 max-lg:items-center max-lg:text-center lg:flex-[1.1_1_460px] lg:gap-7">
         <p className="text-[11px] font-medium uppercase tracking-[3px] text-mocha-700 lg:text-xs">{konten.eyebrow}</p>
-        <h1 className="font-display text-[52px] font-medium leading-[.95] tracking-[-0.8px] lg:text-[92px] lg:tracking-[-1.5px]">
+        <h1 className="font-display text-[40px] font-semibold leading-none tracking-[-0.5px] lg:text-[68px] lg:leading-[.95] lg:tracking-[-1px]">
           {konten.judul_awal} <em className="text-mocha-500">{konten.judul_miring}</em>
           {konten.judul_akhir}
         </h1>
