@@ -71,7 +71,13 @@
 - Branch `claude/fase-publik-gabung-e8a96b`: main + C + D + A digabung, Beranda memasang konten (testimoni, galeri, FAQ ringkas, penutup) dan hero per tema. DP booking = HANGUS (jawaban Ferdy). Rincian + daftar perubahan PRD: `catatan/publik-gabung.md`. Digabung ke main 2026-12-05 (Revisi 1, kelompok 0); belum di-push.
 - Testimoni/galeri Beranda sementara DEMO palsu (`lib/repo/konten-demo.json`, mode mock saja): hapus sebelum tayang. Nav bawah HP + Perawatan.
 
-## Revisi 1 (2026-12-05, sesi w-web baru) — MULAI DARI SINI
+## Status 2026-12-07 — MULAI DARI SINI
+- `main` lokal berisi Revisi 1 publik + admin B2, D2, I (981011a); belum di-push. Status lengkap: `PRD.md` §14 (v0.16).
+- Ditahan menunggu perintah Ferdy: J, K, L, M, F, G, H, N.
+- Menunggu Ferdy: jalankan migrasi di Supabase asli (buat ulang berkas gabungan, 0110 dan 0120 belum termasuk di yang lama; jangan ulang 0110 setelah tarif diisi), cek URL Supabase di env tanpa `/rest/v1/`, domain.
+- Disk Mac hampir penuh. `node_modules` worktree lama dihapus; `npm install` dulu bila dipakai lagi.
+
+## Revisi 1 (2026-12-05, sesi w-web baru) — riwayat
 - **Rencana:** `REVISI-1.md` (kelompok 0 + A–H), di-acc Ferdy dengan 9 jawaban (ada di dokumen). Keputusan perilaku ditulis di PRD v0.12.
 - **Kelompok 0 SELESAI:** branch `claude/fase-publik-gabung-e8a96b` digabung ke `main` (belum di-push); komponen `components/LatarHalaman.tsx` (susunan baku daun + ular, bisa diganti per halaman). Tampilan halaman belum berubah.
 - Cek: tsc bersih, eslint 0 error, hitung 14/14, uji-migrasi, transaksi-servis, next build lolos; 9 halaman 200 di versi build. `publik-gabung.mjs` (Playwright) tidak dijalankan ulang.
@@ -85,3 +91,20 @@
 |---|---|---|
 | Kelompokkan Revisi 1 | tidak diestimasi di awal | baca proyek + dokumen; kuota awal 5 jam 7% / mingguan 5% terpakai |
 | Kelompok 0 | ±60rb token | selesai; lihat catatan cek di atas |
+
+## 2026-12-07 — dua sesi paralel dibuka (perintah Ferdy)
+- J+F: sesi "PBP J+F", branch adm-j-f, migrasi 0130–0139, catatan `catatan/adm-j-f.md`.
+- G+K: sesi "PBP G+K", branch adm-g-k, migrasi 0140–0149, catatan `catatan/adm-g-k.md`. Tombol kirim ulang email dipasang di detail transaksi saat penggabungan.
+- Estimasi (tebakan) per sesi 1–2 jam · ±300rb token.
+
+## 2026-12-07 — sesi L+M dibuka (perintah Ferdy)
+- J+F + sisa D2 sudah di main (d1ebd9d). G+K di branch claude/adm-g-k-7561f9, belum digabung.
+- L+M: sesi "PBP L+M", branch adm-l-m, migrasi 0150–0159, catatan `catatan/adm-l-m.md`. Estimasi (tebakan) 1,5–2,5 jam · ±350rb token.
+
+## 2026-12-07 — acc Ferdy: G+K
+- Penggabungan G+K ke main di-acc (30d4ca6).
+- Email nota MENYUSUL: menunggu akun/kunci Resend dari Ferdy. Belum aktif dan belum diuji kirim sungguhan.
+
+## 2026-12-08 — sesi nav HP dibuka (perintah Ferdy)
+- Sesi "PBP: nav HP publik titik tiga & cek login", branch nav-hp, catatan `catatan/nav-hp.md`. Referensi `aset/revisi-2/nav-titik-tiga.jpg`.
+- Isi: 3 ikon + titik tiga (menu pil vertikal), cek apakah login tersimpan di perangkat. Estimasi (tebakan) 30–45 mnt · ±120rb token.
