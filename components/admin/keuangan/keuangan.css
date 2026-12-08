@@ -7,7 +7,10 @@
 .k-tabel .k-angka { text-align: right; font-variant-numeric: tabular-nums; }
 [data-adm-mode="terang"] .k-tabel th, [data-adm-mode="terang"] .k-tabel td { border-bottom-color: rgba(58, 36, 16, .14); }
 .k-lekat { position: sticky; left: 0; background: var(--k-solid); }
-.k-batas th { position: sticky; top: 0; z-index: 1; background: var(--k-solid); }
+.k-batas th { position: sticky; top: 0; z-index: 1; }
+/* Latar kepala tabel hanya saat daftarnya memang digulir; selain itu menyatu dengan kartunya. */
+.k-batas[style*="max-height"] th { background: var(--k-solid); }
+@media screen and (min-width: 1024px) { .adm-isi .k-lekat { background: transparent; backdrop-filter: blur(14px); } }
 .k-cetakSaja { display: none; }
 /* Sorot diagram seperti Dashboard: yang aktif berwarna dan berpendar, tanpa latar putih. */
 .k-nyala { box-shadow: 0 0 18px rgba(240, 154, 77, .55); }

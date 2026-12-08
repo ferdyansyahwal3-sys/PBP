@@ -14,7 +14,8 @@ function bulat(n: number) {
 }
 
 /** Garis atau batang berkelompok per bulan, satu sumbu. Sentuh/arahkan ke bulan untuk melihat angkanya; tabel angka tersedia di bawah. */
-export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis: "garis" | "batang"; label: string[]; seri: Seri[]; judul: string }) {
+export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul, format = "rupiah" }: { format?: "rupiah" | "jumlah"; jenis: "garis" | "batang"; label: string[]; seri: Seri[]; judul: string }) {
+  const tulis = (v: number) => (format === "rupiah" ? formatRupiah(v) : String(v));
   const [tip, setTip] = useState<number | null>(null);
   const [mati, setMati] = useState<string[]>([]);
   const seri = semuaSeri.filter((s) => !mati.includes(s.nama));
@@ -59,12 +60,12 @@ export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis:
             )))
           )}
           <div className="absolute inset-0">
-            {label.map((l, i) => <button key={l + i} type="button" className="absolute inset-y-0 -translate-x-1/2" style={kolom(i)} aria-label={`${l}: ${seri.map((s) => `${s.nama} ${formatRupiah(s.nilai[i])}`).join(", ")}`} onPointerEnter={() => setTip(i)} onFocus={() => setTip(i)} onClick={() => setTip(i)} />)}
+            {label.map((l, i) => <button key={l + i} type="button" className="absolute inset-y-0 -translate-x-1/2" style={kolom(i)} aria-label={`${l}: ${seri.map((s) => `${s.nama} ${tulis(s.nilai[i])}`).join(", ")}`} onPointerEnter={() => setTip(i)} onFocus={() => setTip(i)} onClick={() => setTip(i)} />)}
           </div>
           {tip !== null && (
             <span className="d-tip pointer-events-none absolute top-0 z-10 w-max rounded-[10px] px-2.5 py-1.5 text-[11.5px] leading-snug" style={tip < n / 2 ? { left: `${x(tip)}%` } : { right: `${100 - x(tip)}%` }}>
               <b className="block">{label[tip]}</b>
-              {seri.map((s) => <span key={s.nama} className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: s.warna }} aria-hidden />{s.nama} {formatRupiah(s.nilai[tip])}</span>)}
+              {seri.map((s) => <span key={s.nama} className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full" style={{ background: s.warna }} aria-hidden />{s.nama} {tulis(s.nilai[tip])}</span>)}
             </span>
           )}
         </div>
@@ -80,7 +81,7 @@ export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis:
         <div className="k-gulir d-gulir overflow-x-auto">
           <table className="k-tabel">
             <thead><tr><th>Bulan</th>{seri.map((s) => <th key={s.nama} className="k-angka">{s.nama}</th>)}</tr></thead>
-            <tbody>{label.map((l, i) => <tr key={l + i}><td>{l}</td>{seri.map((s) => <td key={s.nama} className="k-angka">{formatRupiah(s.nilai[i])}</td>)}</tr>)}</tbody>
+            <tbody>{label.map((l, i) => <tr key={l + i}><td>{l}</td>{seri.map((s) => <td key={s.nama} className="k-angka">{tulis(s.nilai[i])}</td>)}</tr>)}</tbody>
           </table>
         </div>
       </details>

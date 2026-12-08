@@ -75,18 +75,21 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
             <BatangMendatar data={ringkas(hitungPer((t) => t.provinsi))} format="jumlah" kosong="Belum ada penjualan di periode ini." />
           </Kartu>
         </div>
-        <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-5 xl:grid-cols-3">
           <Kartu judul="Order vs booking vs PO" sub="Transaksi lunas">
             <DonatBagian format="jumlah" tengah={{ angka: String(kini.terjual.length), label: "terjual" }}
               data={(["order", "booking", "po"] as const).map((t) => ({ nama: TIPE[t], nilai: kini.terjual.filter((x) => x.tipe === t).length }))} />
           </Kartu>
-          {/* Hanya laptop: pendamping donat jalur supaya barisnya tidak terlalu lebar. */}
+          {/* Dua kartu di bawah hanya di laptop, supaya baris donat jalur tidak terlalu lebar. */}
+          <Kartu judul="Terjual per bulan" sub="Jumlah ular" className="max-lg:hidden lg:order-last lg:col-span-2 xl:order-none xl:col-span-1">
+            <GrafikBulanan jenis="batang" format="jumlah" judul="Jumlah ular terjual per bulan" label={bulan.map((b) => labelBulan(b))} seri={[{ nama: "Terjual", warna: "var(--k-1)", nilai: tren.map((t) => t.terjual.length) }]} />
+          </Kartu>
           <Kartu judul="Rentang harga" sub="Harga ular yang laku" className="max-lg:hidden">
             <DonatBagian format="jumlah" tengah={{ angka: String(kini.terjual.length), label: "terjual" }}
               data={[
-                { nama: "Di bawah Rp1 juta", nilai: kini.terjual.filter((t) => t.harga < 1_000_000).length },
-                { nama: "Rp1 – 2 juta", nilai: kini.terjual.filter((t) => t.harga >= 1_000_000 && t.harga <= 2_000_000).length },
-                { nama: "Di atas Rp2 juta", nilai: kini.terjual.filter((t) => t.harga > 2_000_000).length },
+                { nama: "< 1 juta", nilai: kini.terjual.filter((t) => t.harga < 1_000_000).length },
+                { nama: "1–2 juta", nilai: kini.terjual.filter((t) => t.harga >= 1_000_000 && t.harga <= 2_000_000).length },
+                { nama: "> 2 juta", nilai: kini.terjual.filter((t) => t.harga > 2_000_000).length },
               ]} />
           </Kartu>
         </div>
