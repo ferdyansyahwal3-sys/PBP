@@ -83,8 +83,8 @@ export function BagiOmzet({ omzet, potongan, laba }: { omzet: number; potongan: 
     <div onPointerLeave={() => setAktif(null)}>
       <p className="text-[12.5px]" style={redup}>Omzet kotor</p>
       <p className="tabular text-[24px] font-semibold leading-tight">{rp(omzet)}</p>
-      <div className="mt-3 flex h-5 gap-[2px] overflow-hidden rounded-full" style={{ background: "var(--d-trek)" }} aria-hidden>
-        {baris.map((x) => x.nilai > 0 && <i key={x.nama} onPointerEnter={() => setAktif(x.nama)} className="h-full transition-opacity" style={{ width: `${(x.nilai / total) * 100}%`, background: x.warna, opacity: redupkan(x.nama) }} />)}
+      <div className="mt-3 flex h-5 gap-[2px] rounded-full" style={{ background: "var(--d-trek)" }} aria-hidden>
+        {baris.map((x) => x.nilai > 0 && <i key={x.nama} onPointerEnter={() => setAktif(x.nama)} className={`h-full transition-opacity first:rounded-l-full last:rounded-r-full ${aktif === x.nama ? "k-nyala relative rounded-[4px]" : ""}`} style={{ width: `${(x.nilai / total) * 100}%`, background: x.warna, opacity: redupkan(x.nama) }} />)}
       </div>
       <ul className="mt-4 text-[13.5px]">
         {baris.map((x, i) => (

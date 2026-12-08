@@ -58,7 +58,7 @@ export function TabLabaRugi({ d, p, bilah }: { d: DataKeuangan; p: Periode; bila
           <BagiOmzet omzet={kini.kotor} laba={kini.labaBersih} potongan={[
             { nama: "Modal ular", nilai: kini.hpp, warna: "var(--k-3)" },
             { nama: "Biaya operasional", nilai: kini.totalBeban, warna: "var(--k-2)" },
-            { nama: "Ongkir ke kurir", nilai: kini.ongkirAktual, warna: "var(--d-batang)" },
+            { nama: "Ongkir ke kurir", nilai: kini.ongkirAktual, warna: "var(--d-redup)" },
           ]} />
         </Kartu>
         <Kartu judul="Laba vs beban" sub="Per bulan · ketuk legenda untuk menyembunyikan">

@@ -23,7 +23,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const tab = TAB.find(([t]) => t === sp.tab)?.[0] ?? "ringkasan";
   const p = periodeDari(sp);
   const d = await dataKeuangan();
-  const query = new URLSearchParams({ periode: p.kode, ...(p.kode === "tanggal" ? { dari: p.dari, sampai: p.sampai } : {}) }).toString();
 
   const bilah = (ekspor: React.ReactNode) => <FilterPeriode dasar="/admin/keuangan" p={p} tab={tab}>{ekspor}</FilterPeriode>;
   const bulan = bulanDalam(p.dari, p.sampai, 6);
@@ -37,7 +36,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <div className="k-tanpaCetak lg:hidden">
       <TabGeser aktif={tab} label="Tab keuangan" className="d-kaca noscroll mt-6 flex gap-1 overflow-x-auto p-1.5">
         {TAB.map(([id, label]) => (
-          <Link key={id} href={`/admin/keuangan?tab=${id}&${query}`} aria-current={tab === id ? "page" : undefined} className={`flex h-10 shrink-0 grow items-center justify-center rounded-pil px-4 text-[14px] ${tab === id ? "d-tombolEmas font-semibold" : "d-baris text-mocha-700"}`}>{label}</Link>
+          <Link key={id} href={`/admin/keuangan?tab=${id}`} aria-current={tab === id ? "page" : undefined} className={`flex h-10 shrink-0 grow items-center justify-center rounded-pil px-4 text-[14px] ${tab === id ? "d-tombolEmas font-semibold" : "d-baris text-mocha-700"}`}>{label}</Link>
         ))}
       </TabGeser>
       </div>
