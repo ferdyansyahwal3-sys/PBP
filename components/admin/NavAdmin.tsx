@@ -9,7 +9,8 @@ import { Logo } from "../Logo";
 /** Sidebar desktop + bar bawah HP. Menu tanpa `utamaHP`, Lihat toko, dan Keluar masuk lembar "Lainnya". */
 export function NavAdmin({ keluar, badge = {} }: { keluar: () => Promise<void>; badge?: Record<string, number> }) {
   const path = usePathname();
-  const tab = useSearchParams().get("tab");
+  const params = useSearchParams();
+  const tab = params.get("tab");
   const subAktif = (s: { href: string; bawaan?: boolean }) => {
     const [p, q] = s.href.split("?");
     if (path !== p) return false;

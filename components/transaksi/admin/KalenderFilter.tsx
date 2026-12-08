@@ -10,8 +10,8 @@ const iso = (t: number, b: number, h: number) => `${t}-${dua(b + 1)}-${dua(h)}`;
 const pendek = (s: string) => new Date(`${s}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
 const rentang = (a: string, b: string) => (!a || !b ? pendek(a || b) : a === b ? pendek(a) : `${pendek(a)} – ${pendek(b)}`);
 
-/** Filter tanggal untuk HP: ketuk satu tanggal, atau dua tanggal untuk rentang. */
-export function KalenderFilter({ dasar, dari = "", sampai = "" }: { /** query tanpa tanggal */ dasar: string; dari?: string; sampai?: string }) {
+/** Filter tanggal (Transaksi HP; Keuangan dan Laporan semua ukuran): ketuk satu tanggal, atau dua tanggal untuk rentang. */
+export function KalenderFilter({ dasar, dari = "", sampai = "", jalur = "/admin/transaksi" }: { /** query tanpa tanggal */ dasar: string; dari?: string; sampai?: string; jalur?: string }) {
   const router = useRouter();
   const [buka, setBuka] = useState(false);
   const [a, setA] = useState(dari);
@@ -29,7 +29,7 @@ export function KalenderFilter({ dasar, dari = "", sampai = "" }: { /** query ta
     else if (s < a) { setB(a); setA(s); }
     else setB(s);
   };
-  const ke = (q: string) => { setBuka(false); router.push(`/admin/transaksi?${q}`); };
+  const ke = (q: string) => { setBuka(false); router.push(`${jalur}?${q}`); };
 
   const kosong = (new Date(bulan.t, bulan.b, 1).getDay() + 6) % 7;
   const jumlah = new Date(bulan.t, bulan.b + 1, 0).getDate();

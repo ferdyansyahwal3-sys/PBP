@@ -116,7 +116,7 @@ export default async function Page() {
           <KartuAngka ikon={Worm} label="Ular ready" nilai={String(angka.ularReady)} ket={`dari ${angka.ularTotal} ular`} href="/admin/ular" />
           <KartuAngka ikon={CalendarClock} label="Booking aktif" nilai={String(angka.bookingAktif)} ket={h3.length ? `${h3.length} hampir jatuh tempo` : "masa booking berjalan"} href="/admin/transaksi?tab=booking" />
           <KartuAngka ikon={Wallet} label="Menunggu konfirmasi" nilai={String(angka.menungguKonfirmasi)} ket="bukti bayar" delta={angka.menungguKonfirmasi > 0 ? { teks: "Perlu dicek", arah: "netral" } : undefined} href="/admin/transaksi?tab=menunggu" />
-          <KartuAngka ikon={TrendingUp} lebar label="Omzet bersih" nilai={formatRupiah(angka.omzetBersih)} delta={deltaOmzet} spark={d.tren.map((t) => Math.max(t.bersih, 0))} ket={`${bulan} · vs bulan lalu`} href="/admin/transaksi?tab=pembelian&status=semua" />
+          <KartuAngka ikon={TrendingUp} lebar label="Omzet bersih" nilai={formatRupiah(angka.omzetBersih)} delta={deltaOmzet} spark={d.tren.map((t) => Math.max(t.bersih, 0))} ket={`${bulan} · vs bulan lalu`} href="/admin/keuangan" />
         </section>
 
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-5">
@@ -165,7 +165,7 @@ export default async function Page() {
             )}
           </Kartu>
 
-          <Kartu judul="Omzet bersih" sub="6 bulan terakhir · kotor dikurangi ongkir aktual" aksi={{ href: "/admin/transaksi?tab=pembelian&status=semua", teks: "Lihat transaksi" }} className="lg:col-span-2 lg:col-start-1 lg:row-start-1">
+          <Kartu judul="Omzet bersih" sub="6 bulan terakhir · kotor dikurangi ongkir aktual" aksi={{ href: "/admin/keuangan?periode=6", teks: "Lihat keuangan" }} className="lg:col-span-2 lg:col-start-1 lg:row-start-1">
             <GrafikOmzet data={d.tren} />
           </Kartu>
 

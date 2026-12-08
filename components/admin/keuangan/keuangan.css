@@ -1,0 +1,44 @@
+/* Halaman Keuangan & Laporan. Warna seri = warna diagram Dashboard (arahan Ferdy); pembeda tambahan: legenda, tooltip, tabel angka. */
+[data-adm-mode] { --k-1: var(--d-g2); --k-2: var(--d-g1); --k-3: var(--d-g3); --k-solid: #241A11; }
+[data-adm-mode="terang"] { --k-solid: #F6E6CB; }
+.k-tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
+.k-tabel th, .k-tabel td { padding: 12px; text-align: left; border-bottom: 1px solid var(--d-garis); white-space: nowrap; }
+.k-tabel th { font-size: 12px; font-weight: 600; color: var(--d-redup); }
+.k-tabel .k-angka { text-align: right; font-variant-numeric: tabular-nums; }
+[data-adm-mode="terang"] .k-tabel th, [data-adm-mode="terang"] .k-tabel td { border-bottom-color: rgba(58, 36, 16, .14); }
+.k-lekat { position: sticky; left: 0; background: var(--k-solid); }
+.k-batas th { position: sticky; top: 0; z-index: 1; }
+/* Latar kepala tabel hanya saat daftarnya memang digulir; selain itu menyatu dengan kartunya. */
+.k-batas[style*="max-height"] th { background: var(--k-solid); }
+@media screen and (min-width: 1024px) { .adm-isi .k-lekat { background: transparent; backdrop-filter: blur(14px); } }
+.k-cetakSaja { display: none; }
+/* Sorot diagram seperti Dashboard: yang aktif berwarna dan berpendar, tanpa latar putih. */
+.k-nyala { box-shadow: 0 0 18px rgba(240, 154, 77, .55); }
+
+/* PDF = cetak dari browser: latar putih, teks gelap, tanpa menu dan tombol. */
+@media print {
+  @page { margin: 14mm; }
+  [data-adm-mode], [data-adm-mode="gelap"], [data-adm-mode="terang"] {
+    --d-teks: #1d1408; --d-redup: #5c4a33; --d-garis: #d9cdbb; --d-trek: #e6dccd; --k-solid: #fff; --k-1: #D9741F; --k-2: #F0B36B; --k-3: #7A5230;
+  }
+  body { background: #fff !important; }
+  .d-sidebar, .nav-pbp, .k-tanpaCetak, .adm-isi header, .adm-isi svg[class*="opacity"] { display: none !important; }
+  main { margin: 0 !important; }
+  .adm-latar, [data-adm-mode="terang"] .adm-latar { background: #fff !important; padding: 0 !important; min-height: 0 !important; }
+  .adm-latar::before, .adm-latar::after { display: none !important; }
+  [data-adm-mode] .adm-isi { color: #1d1408 !important; }
+  .adm-isi .d-kaca { background: #fff !important; box-shadow: none !important; border: 1px solid #d9cdbb !important; backdrop-filter: none !important; break-inside: avoid; }
+  .k-cetakSaja { display: block; }
+  .k-gulir { overflow: visible !important; max-height: none !important; }
+  .k-tabel { font-size: 11px; }
+  .k-tabel th, .k-tabel td { padding: 5px 6px; white-space: normal; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Dropdown periode dan popup kalender (warna pekat, sama dengan dialog di Transaksi). */
+.k-filter select option { background: #2a1d12; color: #FBF3E4; }
+[data-adm-mode="terang"] .k-filter select option { background: #fdf4e6; color: #3A2410; }
+.adm-isi .k-filter select { color: var(--d-teks); }
+.k-filter [role="dialog"] { background: #2a1d12; border: 1px solid var(--d-garis); }
+[data-adm-mode="terang"] .k-filter [role="dialog"] { background: #fdf4e6; }
+@media (max-width: 1023px) { .k-filter .fixed:has(> [role="dialog"]) { padding-bottom: 96px; } }
