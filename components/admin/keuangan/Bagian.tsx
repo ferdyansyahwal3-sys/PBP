@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
 import { persenUbah } from "@/lib/hitung/keuangan";
+import { Gulir } from "./gulir";
 
 /** Potongan tampilan bersama Keuangan dan Laporan (server). */
 export const redup = { color: "var(--d-redup)" } as const;
@@ -58,14 +59,14 @@ export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href, ringka
     : <div className={`${kelas} ${susun}`}>{isi}</div>;
 }
 
-export function Tabel({ kepala, baris, kosong, angka = [] }: { kepala: string[]; baris: { kunci: string; sel: React.ReactNode[] }[]; kosong: string; angka?: number[] }) {
+export function Tabel({ kepala, baris, kosong, angka = [], batas }: { batas?: boolean; kepala: string[]; baris: { kunci: string; sel: React.ReactNode[] }[]; kosong: string; angka?: number[] }) {
   if (!baris.length) return <p className="text-[13.5px]" style={redup}>{kosong}</p>;
   return (
-    <div className="k-gulir d-gulir overflow-x-auto">
+    <Gulir tag="div" hp={batas ? 3 : 0} laptop={batas ? 4 : 0} className={`k-gulir d-gulir overflow-x-auto ${batas ? "k-batas" : ""}`}>
       <table className="k-tabel">
         <thead><tr>{kepala.map((k, i) => <th key={k} className={angka.includes(i) ? "k-angka" : ""}>{k}</th>)}</tr></thead>
         <tbody>{baris.map((b) => <tr key={b.kunci}>{b.sel.map((s, i) => <td key={i} className={angka.includes(i) ? "k-angka" : ""}>{s}</td>)}</tr>)}</tbody>
       </table>
-    </div>
+    </Gulir>
   );
 }

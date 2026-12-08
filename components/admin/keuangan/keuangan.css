@@ -7,6 +7,7 @@
 .k-tabel .k-angka { text-align: right; font-variant-numeric: tabular-nums; }
 [data-adm-mode="terang"] .k-tabel th, [data-adm-mode="terang"] .k-tabel td { border-bottom-color: rgba(58, 36, 16, .14); }
 .k-lekat { position: sticky; left: 0; background: var(--k-solid); }
+.k-batas th { position: sticky; top: 0; z-index: 1; background: var(--k-solid); }
 .k-cetakSaja { display: none; }
 /* Sorot diagram seperti Dashboard: yang aktif berwarna dan berpendar, tanpa latar putih. */
 .k-nyala { box-shadow: 0 0 18px rgba(240, 154, 77, .55); }
@@ -25,7 +26,7 @@
   [data-adm-mode] .adm-isi { color: #1d1408 !important; }
   .adm-isi .d-kaca { background: #fff !important; box-shadow: none !important; border: 1px solid #d9cdbb !important; backdrop-filter: none !important; break-inside: avoid; }
   .k-cetakSaja { display: block; }
-  .k-gulir { overflow: visible !important; }
+  .k-gulir { overflow: visible !important; max-height: none !important; }
   .k-tabel { font-size: 11px; }
   .k-tabel th, .k-tabel td { padding: 5px 6px; white-space: normal; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
