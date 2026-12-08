@@ -31,3 +31,11 @@ Berisi L + M, sudah digabung dengan main 30d4ca6 (termasuk G+K). M dimasukkan at
 
 ## Revisi 3 (2026-12-08)
 Gaya Keuangan/Laporan disamakan dengan Dashboard (warna diagram, ukuran kartu/font, jarak), sorot diagram tanpa latar putih, tab atas disembunyikan di laptop, sidebar menjaga periode (berkas bersama: components/admin/NavAdmin.tsx). Berikutnya: bedah per halaman mulai Ringkasan. Belum digabung ke main.
+
+## Revisi 4 dan merge (2026-12-08)
+- Keuangan dan Laporan dirapikan per halaman; daftar panjang dibatasi dan digulir; sub-halaman Keuangan selalu mulai "Bulan ini" (sidebar tidak lagi menjaga periode).
+- Titipan: filter periode menyaring menurut tanggal transaksi dibuat.
+- Admin: pita latar dari bayangan kartu hilang (`dashboard.css`).
+- Ular: angka di filter status dihapus; di Semua, ready terbaru di atas dan sold di bawah.
+- Ferdy acc gabung ke main (lokal, belum push). Migrasi 0150 belum dijalankan di Supabase asli.
+- Belum dicek: hasil cetak/PDF, mode gelap.
