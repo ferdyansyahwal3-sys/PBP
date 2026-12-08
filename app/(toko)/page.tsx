@@ -6,6 +6,7 @@ import type { PropsHiasan } from "@/components/Hiasan";
 import { HeroKonsep3 } from "@/components/HeroKonsep3";
 import { HeroKonsep4 } from "@/components/hero-k4/HeroKonsep4";
 import { pilihBaruMasuk } from "@/components/hero-k4/pilih";
+import { HeroKonsep5 } from "@/components/hero-k5/HeroKonsep5";
 import { AjakanWA } from "@/components/konten/AjakanWA";
 import { FaqRingkas } from "@/components/konten/FaqRingkas";
 import { TestimoniBeranda } from "@/components/konten/TestimoniBeranda";
@@ -37,12 +38,15 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const terbaru = terapkanFilter(semua, parseFilter({})).slice(0, JUMLAH_BERANDA);
   const wa = linkWA(settings.wa, settings.pesan_wa_default);
   const k4 = settings.tema_tampilan === "konsep4";
+  const k5 = settings.tema_tampilan === "konsep5";
   const unggulan = pilihUnggulan(semua);
   return (
     <>
       {/* hiasan daun/ular: garis tipis, opasitas rendah, hanya di tepi (permintaan Ferdy) */}
       <LatarHalaman susunan={LATAR}>
-        {k4 ? (
+        {k5 ? (
+          <HeroKonsep5 konten={konten} unggulan={unggulan[0]} wa={settings.wa} pesan={settings.pesan_wa_default} />
+        ) : k4 ? (
           <HeroKonsep4 konten={konten} unggulan={unggulan[0]} baru={pilihBaruMasuk(semua, unggulan[0])} />
         ) : (
           <HeroKonsep3 konten={konten} unggulan={unggulan} />

@@ -33,6 +33,8 @@ for (let putaran = 1; putaran <= 2; putaran++) {
   if (fotoAnon !== fotoTampil) throw new Error(`anon membaca ${fotoAnon} foto, seharusnya ${fotoTampil}`);
   // semua jenis riwayat yang ditulis kode harus ada di enum
   await db.query("select 'tagihan'::jenis_event");
+  // semua pilihan tema di Pengaturan harus lolos batasan skema (0170)
+  for (const t of ["konsep4", "konsep5", "konsep3"]) await db.exec(`update settings set tema_tampilan='${t}'`);
   let unik = "ok";
   try { await db.exec("update snakes set unggulan_urutan=1 where slug='lavender-albino'"); unik = "GAGAL"; } catch {}
   // akun pembeli (0100): pengguna login yang BUKAN admin tidak boleh membaca atau mengubah apa pun

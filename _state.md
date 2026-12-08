@@ -135,3 +135,10 @@
 - Sempat tertinggal "(UJI)" di deskripsi beranda karena 409 itu; sudah dikembalikan ke teks asli.
 - Sisa uji yang ikut data uji: 2 file screenshot uji di bucket media (sudah dilepas dari testimoni), 1 cache AI morph Pastel. Testimoni seed "(contoh)" berjenis teks, tidak tampil di toko (testimoni sekarang screenshot saja).
 - Belum diuji: daftar/masuk akun pembeli (password diisi Ferdy), email (menunggu Resend).
+
+## 2026-12-09 — tampilan ke-3 (branch claude/brave-bell-22c1c4)
+- Permintaan Ferdy: tambah 1 tampilan, cakupan beda sama seperti tampilan 1 vs 2. Id `konsep5`, di admin "Konsep 3". Rincian: PRD §8.1.
+- Cek lokal (mode mock): migrasi dari nol lolos, tsc bersih, eslint 0 error (4 warning lama), build lolos; ganti tema lewat admin 3→2→1, beranda 375 dan 1280 tanpa geser samping dan tanpa error console. Belum diuji di HP asli dan di Supabase asli.
+- Belum: jalankan `supabase/migrations/0170_tema_konsep5.sql` di Supabase asli, merge ke main, push (semua menunggu acc Ferdy). Tanpa 0170, menyimpan "Konsep 3" gagal.
+- Menunggu Ferdy: apakah font (Instrument Serif + Plus Jakarta Sans), warna, kartu katalog, filter, nav bawah, dan 3 kartu keunggulan di acuan juga mau dipakai.
+- `aset/tampilan-baru/` masih belum di-commit di folder utama.

@@ -9,10 +9,11 @@ import { tombolUtama } from "@/components/transaksi/admin/Dialog";
 const TEMA = [
   { id: "konsep3", nama: "Konsep 1", ket: "Terang dan lapang. Hero berisi tiga kapsul ular unggulan.", gambar: "/tema/konsep3.jpg" },
   { id: "konsep4", nama: "Konsep 2", ket: "Blok gradasi mocha–emas dengan kartu kaca ular unggulan.", gambar: "/tema/konsep4.jpg" },
+  { id: "konsep5", nama: "Konsep 3", ket: "Latar putih dengan hero cokelat tua dan kartu kaca ular unggulan.", gambar: "/tema/konsep5.jpg" },
 ] as const;
 
 /** Tab Tampilan: pilih tema web utama. Berlaku langsung untuk semua pengunjung, tanpa deploy ulang. */
-export function TabTampilan({ awal }: { awal: "konsep3" | "konsep4" }) {
+export function TabTampilan({ awal }: { awal: (typeof TEMA)[number]["id"] }) {
   const toast = useToast();
   const [proses, mulai] = useTransition();
   const [pilih, setPilih] = useState(awal);
@@ -23,7 +24,7 @@ export function TabTampilan({ awal }: { awal: "konsep3" | "konsep4" }) {
         <h2 className="font-display text-2xl font-semibold">Tampilan web utama</h2>
         <p className="mt-1 text-[15px] text-mocha-700">Pilih tema yang dilihat pembeli. Berlaku langsung untuk semua pengunjung tanpa deploy ulang. Panel admin ini tidak ikut berubah.</p>
       </div>
-      <div role="radiogroup" aria-label="Tema web utama" className="grid gap-4 sm:grid-cols-2">
+      <div role="radiogroup" aria-label="Tema web utama" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {TEMA.map((t) => (
           <button key={t.id} type="button" role="radio" aria-checked={pilih === t.id} onClick={() => setPilih(t.id)}
             className={`flex flex-col overflow-hidden rounded-[22px] border-2 bg-putih-hangat text-left ${pilih === t.id ? "border-mocha-900" : "border-sand"}`}>
