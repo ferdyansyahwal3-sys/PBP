@@ -64,7 +64,7 @@ export function DonatBagian({ data, tengah, format }: { data: Data[]; tengah: { 
       <ul className="min-w-0 flex-1 text-[13px] lg:text-[14px]">
         {data.map((d, i) => format === "jumlah" ? (
           // Jumlah (angka pendek): sebaris dengan namanya, di bawahnya hanya persentase.
-          <li key={d.nama} className="cursor-default px-1 py-1" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
+          <li key={d.nama} className="cursor-default py-1 pl-1 pr-7 lg:pr-4" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
             <span className="flex items-center gap-2"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: WARNA[i] }} aria-hidden /><span className="min-w-0 flex-1 truncate">{d.nama}</span><b className="tabular shrink-0 font-semibold">{d.nilai}</b></span>
             <span className="tabular block pl-[18px] text-[12px]" style={redup}>{persen(i)}%</span>
           </li>
