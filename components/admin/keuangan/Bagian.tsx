@@ -36,13 +36,11 @@ export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href, ringka
           {href && <ArrowUpRight size={16} strokeWidth={1.6} className="hidden opacity-60 lg:block" aria-hidden />}
         </span>
       )}
-      <span className="block min-w-0">
-        <span className="mb-1 block text-[11.5px] leading-tight lg:text-[13px]" style={redup}>{label}</span>
+      <span className="flex min-w-0 flex-col items-start gap-1.5 lg:gap-2">
+        <span className="block text-[11.5px] leading-tight lg:text-[13px]" style={redup}>{label}</span>
         <span className="block text-[clamp(14px,4.4vw,19px)] font-semibold leading-tight [overflow-wrap:anywhere] lg:text-[26px] xl:text-[28px]">{nilai}</span>
-        <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-snug lg:mt-1.5 lg:text-[12.5px]" style={redup}>
-          {banding && ubah !== null && <span className={`d-chip max-lg:!px-1.5 max-lg:!py-0 max-lg:!text-[9.5px] max-lg:!leading-4 ${ubah > 0 ? "d-naik" : ubah < 0 ? "d-turun" : "d-netral"}`}>{ubah > 0 ? "+" : ""}{ubah}%</span>}
-          {ket ?? (banding ? (ubah === null ? "periode lalu: nihil" : "vs periode lalu") : null)}
-        </span>
+        {banding && ubah !== null && <span className={`d-chip max-lg:!px-1.5 max-lg:!py-0 max-lg:!text-[9.5px] max-lg:!leading-4 ${ubah > 0 ? "d-naik" : ubah < 0 ? "d-turun" : "d-netral"}`}>{ubah > 0 ? "+" : ""}{ubah}%</span>}
+        {(ket || banding) && <span className="block text-[11px] leading-snug lg:text-[12.5px]" style={redup}>{ket ?? (ubah === null ? "periode lalu: nihil" : "vs periode lalu")}</span>}
       </span>
     </>
   );
