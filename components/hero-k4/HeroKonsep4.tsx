@@ -45,7 +45,7 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
 
         <div className="relative flex flex-col gap-4 px-5 pt-9 max-lg:items-center max-lg:text-center lg:flex-[1.05_1_440px] lg:gap-[26px] lg:p-0">
           <p className="text-[11px] font-medium uppercase tracking-[3px] text-sand lg:text-xs">{konten.eyebrow}</p>
-          <h1 className="font-display text-[52px] font-semibold leading-[.95] tracking-[-0.8px] text-krem lg:text-[88px] lg:tracking-[-1.5px]">
+          <h1 className="font-display text-[40px] font-semibold leading-none tracking-[-0.5px] text-krem lg:text-[68px] lg:leading-[.95] lg:tracking-[-1px]">
             {konten.judul_awal} <em className="text-emas">{konten.judul_miring}</em>
             {konten.judul_akhir}
           </h1>
