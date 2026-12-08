@@ -26,7 +26,13 @@ for (let putaran = 1; putaran <= 2; putaran++) {
   try { await db.query("select * from orders"); anonOrders = "BOCOR"; } catch {}
   try { await db.query("select * from snakes"); anonSnakes = "BOCOR"; } catch {}
   const viaView = await db.query("select count(*)::int n from snakes_public where slug like 'butter-champagne-d%'");
+  // pengunjung harus bisa membaca foto ular yang tampil (dan hanya itu)
+  const fotoAnon = (await db.query("select count(*)::int n from snake_media")).rows[0].n;
   await db.exec("reset role");
+  const fotoTampil = (await db.query("select count(*)::int n from snake_media m join snakes s on s.id=m.snake_id where s.tampil")).rows[0].n;
+  if (fotoAnon !== fotoTampil) throw new Error(`anon membaca ${fotoAnon} foto, seharusnya ${fotoTampil}`);
+  // semua jenis riwayat yang ditulis kode harus ada di enum
+  await db.query("select 'tagihan'::jenis_event");
   let unik = "ok";
   try { await db.exec("update snakes set unggulan_urutan=1 where slug='lavender-albino'"); unik = "GAGAL"; } catch {}
   // akun pembeli (0100): pengguna login yang BUKAN admin tidak boleh membaca atau mengubah apa pun

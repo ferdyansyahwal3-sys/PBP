@@ -108,3 +108,23 @@
 ## 2026-12-08 — sesi nav HP dibuka (perintah Ferdy)
 - Sesi "PBP: nav HP publik titik tiga & cek login", branch nav-hp, catatan `catatan/nav-hp.md`. Referensi `aset/revisi-2/nav-titik-tiga.jpg`.
 - Isi: 3 ikon + titik tiga (menu pil vertikal), cek apakah login tersimpan di perangkat. Estimasi (tebakan) 30–45 mnt · ±120rb token.
+
+## 2026-12-08 — sesi backend sampai tayang (w-web)
+- Project Supabase yang dipakai: `qvwidpawspmarnltrcgl` (ref di `catatan/h-supabase.md` sudah usang).
+- Ferdy: login di browser bawaan, SQL ditempel dan dijalankan oleh Claude.
+- `.env.local`: `/rest/v1/` sudah dihapus dari NEXT_PUBLIC_SUPABASE_URL. `.data/semua-migrasi.sql` dibuat ulang (20 berkas, 0001–0150).
+- 2026-12-08 SQL 0001–0150 dijalankan di SQL Editor (sebelumnya 0 tabel/akun/bucket): sukses. Dicek lewat API: 78 gen, 29 aturan, 11 FAQ, 38 wilayah, bucket bukti & nota privat, anon ditolak di snakes/orders/admin_pengguna.
+- https://pbp-mocha.vercel.app sekarang 200 (halaman utama, FAQ, admin/masuk).
+- Site URL Auth sudah berisi https://pbp-pyton1.vercel.app (terkunci SSO Vercel): belum diubah, menunggu Ferdy pilih alamat resmi.
+- Menunggu Ferdy: ADMIN_PASSWORD >= 12 karakter di .env.local, lalu seed-admin; pilihan alamat resmi.
+- 2026-12-08 akun admin dibuat (seed-admin). Ferdy: pakai data fake dulu untuk dijelaskan ke klien, dihapus nanti; cek semua fitur ke backend.
+- Data demo masuk Supabase: 14 ular (`seed_demo.sql`), 3 testimoni "(contoh)". Hapus: ular `id like '00000000-0000-4000-8000-%'`, testimoni `nama like '%(contoh)'`.
+- Halaman publik di mocha 200; ular tersembunyi 404; API upload tanpa login 401. Order tertahan "ongkir belum diatur" (tarif diisi admin). Uji admin menunggu Ferdy login sendiri di browser bawaan.
+
+## 2026-12-09 — uji di Supabase asli (pbp-mocha, admin login oleh Ferdy)
+- Lolos: pengaturan rekening & ongkir, tambah ular + foto, order → bukti → acc → dikemas → dikirim, booking → DP → acc → foto makan → link tagihan → pelunasan → acc, status ular (Dibooking/Sold), keuangan + tambah pengeluaran, halaman admin & publik 200.
+- Bug diperbaiki (migrasi dijalankan di Supabase, sudah dicek): 0160 pengunjung tidak bisa melihat foto ular; 0161 link tagihan server error (enum jenis_event tanpa 'tagihan').
+- Belum diuji: daftar/masuk pembeli (butuh password diketik Ferdy), PO, ongkir tambahan, tolak bukti, retur/refund, editor konten, ganti tema, analisis AI, email (belum diatur: log "gagal" sesuai harapan).
+- Temuan kecil belum diperbaiki: bila halaman basi setelah redeploy, tombol "Buat pesanan" berputar terus (server action 409).
+- Data uji dibiarkan untuk presentasi klien (hapus nanti atas perintah Ferdy): ular demo & "Uji Backend (contoh)", testimoni "(contoh)", pesanan PBP-H6J6Y8AU & PBP-S3YQGQK5, 1 pengeluaran uji, rekening "BANK CONTOH", ongkir contoh (Sumatra 40rb, Jawa 20rb, Kalimantan 50rb, Sulawesi 50rb, Bali-NT 35rb, Maluku 70rb, Papua 90rb; WAJIB diganti tarif asli sebelum tayang).
+- Masih menunggu Ferdy: alamat resmi (Site URL Auth masih pbp-pyton1), push.
