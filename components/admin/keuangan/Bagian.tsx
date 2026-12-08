@@ -27,19 +27,23 @@ function Spark({ data }: { data: number[] }) {
 export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href, ringkas }: { ringkas?: boolean; label: string; nilai: string; kini?: number; lalu?: number; ket?: string; ikon?: React.ReactNode; spark?: number[]; href?: string }) {
   const ubah = kini !== undefined && lalu !== undefined ? persenUbah(kini, lalu) : null;
   const banding = lalu !== undefined;
+  const chip = banding && ubah !== null ? <span className={`d-chip max-lg:!px-1.5 max-lg:!py-0 max-lg:!text-[9.5px] max-lg:!leading-4 ${ubah > 0 ? "d-naik" : ubah < 0 ? "d-turun" : "d-netral"}`}>{ubah > 0 ? "+" : ""}{ubah}%</span> : null;
   const isi = (
     <>
       {(ikon || spark) && (
         <span className={`flex items-start justify-between gap-2 ${ringkas ? "max-lg:contents" : ""}`}>
           {ikon && <span className="d-ikon flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] [&>svg]:h-4 [&>svg]:w-4 lg:[&>svg]:h-[18px] lg:[&>svg]:w-[18px] lg:h-10 lg:w-10 lg:rounded-[14px]">{ikon}</span>}
-          {spark && <span className={ringkas ? "flex max-lg:order-last max-lg:ml-auto" : "flex"}><Spark data={spark} /></span>}
+          {spark && <span className={ringkas ? "flex max-lg:order-last max-lg:ml-auto max-lg:mr-3" : "flex"}><Spark data={spark} /></span>}
           {href && <ArrowUpRight size={16} strokeWidth={1.6} className="hidden opacity-60 lg:block" aria-hidden />}
         </span>
       )}
       <span className="flex min-w-0 flex-col items-start gap-1.5 lg:gap-2">
-        <span className="block text-[11.5px] leading-tight lg:text-[13px]" style={redup}>{label}</span>
+        <span className="flex items-center gap-1.5 whitespace-nowrap">
+          <span className="text-[11.5px] leading-tight lg:text-[13px]" style={redup}>{label}</span>
+          {ringkas && chip && <span className="flex lg:hidden">{chip}</span>}
+        </span>
         <span className="block text-[clamp(14px,4.4vw,19px)] font-semibold leading-tight [overflow-wrap:anywhere] lg:text-[26px] xl:text-[28px]">{nilai}</span>
-        {banding && ubah !== null && <span className={`d-chip max-lg:!px-1.5 max-lg:!py-0 max-lg:!text-[9.5px] max-lg:!leading-4 ${ubah > 0 ? "d-naik" : ubah < 0 ? "d-turun" : "d-netral"}`}>{ubah > 0 ? "+" : ""}{ubah}%</span>}
+        {chip && <span className={ringkas ? "flex max-lg:hidden" : "flex"}>{chip}</span>}
         {(ket || banding) && <span className="block text-[11px] leading-snug lg:text-[12.5px]" style={redup}>{ket ?? (ubah === null ? "periode lalu: nihil" : "vs periode lalu")}</span>}
       </span>
     </>
