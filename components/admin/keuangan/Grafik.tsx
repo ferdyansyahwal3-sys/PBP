@@ -25,7 +25,10 @@ export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis:
   const n = label.length;
   const aktif = tip ?? n - 1; // seperti Dashboard: bulan terakhir menonjol sampai kursor pindah
   const y = (v: number) => ((atas - v) / (atas - bawah)) * 100;
-  const x = (i: number) => ((i + 0.5) / n) * 100;
+  // Garis: titik pertama sejajar titik legenda di kiri (tepi diberi jarak 17px); batang: di tengah kolomnya.
+  const garis = jenis === "garis" && n > 1;
+  const x = (i: number) => (garis ? i / (n - 1) : (i + 0.5) / n) * 100;
+  const kolom = (i: number) => ({ left: `${x(i)}%`, width: `${100 / (garis ? n - 1 : n)}%` });
   const lewati = Math.ceil(n / 7);
   return (
     <div>
@@ -41,10 +44,7 @@ export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis:
         </ul>
       )}
       <div className="flex gap-2">
-        <div className="relative h-[210px] w-12 shrink-0 text-right text-[11px]" style={{ color: "var(--d-redup)" }} aria-hidden>
-          {[atas, 0, ...(bawah < 0 ? [bawah] : [])].map((v) => <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: `${y(v)}%` }}>{singkat(v)}</span>)}
-        </div>
-        <div className="relative h-[210px] min-w-0 flex-1" role="img" aria-label={judul} onPointerLeave={() => setTip(null)}>
+        <div className={`relative h-[210px] min-w-0 flex-1 ${garis ? "ml-[17px] mr-2" : ""}`} role="img" aria-label={judul} onPointerLeave={() => setTip(null)}>
           {[atas, atas / 2, 0, ...(bawah < 0 ? [bawah] : [])].map((v) => <i key={v} className="absolute inset-x-0 border-t border-dashed" style={{ top: `${y(v)}%`, borderColor: "var(--d-trek)" }} aria-hidden />)}
           {jenis === "garis" ? (
             <>
@@ -58,8 +58,8 @@ export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis:
               <i key={s.nama + i} className={`absolute rounded-full transition-[background] duration-200 ${aktif === i ? "k-nyala" : ""}`} style={{ background: aktif === i ? s.warna : "var(--d-batang)", top: `${y(Math.max(v, 0))}%`, height: `${Math.abs(y(v) - y(0))}%`, width: `min(18px, ${64 / n / seri.length}%)`, left: `calc(${x(i)}% + (${k} - ${seri.length / 2}) * (min(18px, ${64 / n / seri.length}%) + 2px))` }} aria-hidden />
             )))
           )}
-          <div className="absolute inset-0 flex">
-            {label.map((l, i) => <button key={l + i} type="button" className="h-full flex-1" aria-label={`${l}: ${seri.map((s) => `${s.nama} ${formatRupiah(s.nilai[i])}`).join(", ")}`} onPointerEnter={() => setTip(i)} onFocus={() => setTip(i)} onClick={() => setTip(i)} />)}
+          <div className="absolute inset-0">
+            {label.map((l, i) => <button key={l + i} type="button" className="absolute inset-y-0 -translate-x-1/2" style={kolom(i)} aria-label={`${l}: ${seri.map((s) => `${s.nama} ${formatRupiah(s.nilai[i])}`).join(", ")}`} onPointerEnter={() => setTip(i)} onFocus={() => setTip(i)} onClick={() => setTip(i)} />)}
           </div>
           {tip !== null && (
             <span className="d-tip pointer-events-none absolute top-0 z-10 w-max rounded-[10px] px-2.5 py-1.5 text-[11.5px] leading-snug" style={tip < n / 2 ? { left: `${x(tip)}%` } : { right: `${100 - x(tip)}%` }}>
@@ -68,9 +68,12 @@ export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis:
             </span>
           )}
         </div>
+        <div className="relative h-[210px] w-9 shrink-0 text-right text-[11px]" style={{ color: "var(--d-redup)" }} aria-hidden>
+          {[atas, 0, ...(bawah < 0 ? [bawah] : [])].map((v) => <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: `${y(v)}%` }}>{singkat(v)}</span>)}
+        </div>
       </div>
-      <div className="ml-14 mt-1.5 flex text-[12px]" style={{ color: "var(--d-redup)" }} aria-hidden>
-        {label.map((l, i) => <span key={l + i} className="flex-1 whitespace-nowrap text-center" style={aktif === i ? { color: "var(--d-teks)", fontWeight: 600 } : undefined}>{(n - 1 - i) % lewati === 0 ? l : ""}</span>)}
+      <div className={`relative mt-1.5 h-[18px] text-[12px] ${garis ? "ml-[17px] mr-[52px]" : "mr-11"}`} style={{ color: "var(--d-redup)" }} aria-hidden>
+        {label.map((l, i) => <span key={l + i} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${x(i)}%`, ...(aktif === i ? { color: "var(--d-teks)", fontWeight: 600 } : {}) }}>{(n - 1 - i) % lewati === 0 ? l : ""}</span>)}
       </div>
       <details className="k-tanpaCetak mt-2 text-[13px]">
         <summary className="cursor-pointer" style={{ color: "var(--d-redup)" }}>Lihat angka</summary>

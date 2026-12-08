@@ -20,7 +20,7 @@ export function Kartu({ judul, sub, children, className = "" }: { judul: string;
 function Spark({ data }: { data: number[] }) {
   const maks = Math.max(...data, 0), min = Math.min(...data, 0), r = maks - min || 1;
   const titik = data.map((v, i) => `${(i / Math.max(data.length - 1, 1)) * 60 + 2},${24 - ((v - min) / r) * 20}`).join(" ");
-  return <svg width="64" height="28" viewBox="0 0 64 28" fill="none" aria-hidden className="shrink-0"><polyline points={titik} stroke="var(--d-emas)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  return <svg viewBox="0 0 64 28" fill="none" aria-hidden className="h-[22px] w-[50px] shrink-0 lg:h-7 lg:w-16"><polyline points={titik} stroke="var(--d-emas)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
 /** Kartu angka; `lalu` diisi = tampilkan perbandingan dengan periode sebelumnya. `href` = kartu bisa diketuk. */
@@ -31,22 +31,22 @@ export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href }: { la
     <>
       {(ikon || spark) && (
         <span className="flex items-start justify-between gap-2">
-          {ikon && <span className="d-ikon flex h-9 w-9 items-center justify-center rounded-[12px] lg:h-10 lg:w-10 lg:rounded-[14px]">{ikon}</span>}
+          {ikon && <span className="d-ikon flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] [&>svg]:h-4 [&>svg]:w-4 lg:[&>svg]:h-[18px] lg:[&>svg]:w-[18px] lg:h-10 lg:w-10 lg:rounded-[14px]">{ikon}</span>}
           {spark && <Spark data={spark} />}
           {href && <ArrowUpRight size={16} strokeWidth={1.6} className="hidden opacity-60 lg:block" aria-hidden />}
         </span>
       )}
       <span className="block min-w-0">
-        <span className="mb-1 block text-[12px] leading-tight lg:text-[13px]" style={redup}>{label}</span>
-        <span className="block text-[20px] font-semibold leading-tight [overflow-wrap:anywhere] lg:text-[26px] xl:text-[28px]">{nilai}</span>
-        <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[12.5px]" style={redup}>
+        <span className="mb-1 block text-[11.5px] leading-tight lg:text-[13px]" style={redup}>{label}</span>
+        <span className="block text-[clamp(14px,4.4vw,19px)] font-semibold leading-tight [overflow-wrap:anywhere] lg:text-[26px] xl:text-[28px]">{nilai}</span>
+        <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-snug lg:mt-1.5 lg:text-[12.5px]" style={redup}>
           {banding && ubah !== null && <span className={`d-chip ${ubah > 0 ? "d-naik" : ubah < 0 ? "d-turun" : "d-netral"}`}>{ubah > 0 ? "+" : ""}{ubah}%</span>}
           {ket ?? (banding ? (ubah === null ? "periode lalu: nihil" : "vs periode lalu") : null)}
         </span>
       </span>
     </>
   );
-  const kelas = "d-kaca flex min-h-[136px] min-w-0 flex-col justify-between gap-3 p-3.5 lg:min-h-[148px] lg:p-5";
+  const kelas = "d-kaca flex min-w-0 flex-col justify-start gap-2.5 p-3 lg:justify-between lg:min-h-[148px] lg:gap-3 lg:p-5";
   return href
     ? <Link href={href} className={`${kelas} d-kacaTautan`}>{isi}</Link>
     : <div className={kelas}>{isi}</div>;

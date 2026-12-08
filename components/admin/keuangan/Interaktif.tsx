@@ -44,8 +44,8 @@ export function DonatBagian({ data, tengah, format }: { data: Data[]; tengah: { 
   const R = 42, K = 2 * Math.PI * R;
   const persen = (i: number) => (total ? Math.round((nilai[i] / total) * 100) : 0);
   return (
-    <div className="flex flex-wrap items-center gap-4" onPointerLeave={() => setAktif(null)}>
-      <div className="relative h-[124px] w-[124px] shrink-0">
+    <div className="flex items-center gap-3 lg:gap-5" onPointerLeave={() => setAktif(null)}>
+      <div className="relative h-[108px] w-[108px] shrink-0 lg:h-[124px] lg:w-[124px]">
         <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" role="img" aria-label={data.map((d) => `${d.nama} ${tulis(d.nilai, format)}`).join(", ")}>
           <circle cx="60" cy="60" r={R} fill="none" stroke="var(--d-trek)" strokeWidth="12" />
           {total > 0 && data.map((d, i) => nilai[i] > 0 && (
@@ -59,11 +59,11 @@ export function DonatBagian({ data, tengah, format }: { data: Data[]; tengah: { 
           <span className="mt-1 max-w-[80px] text-[11px] leading-tight" style={redup}>{aktif === null ? tengah.label : `${data[aktif].nama} · ${persen(aktif)}%`}</span>
         </span>
       </div>
-      <ul className="min-w-[170px] flex-1 text-[14px]">
+      <ul className="min-w-0 flex-1 text-[13px] lg:text-[14px]">
         {data.map((d, i) => (
-          <li key={d.nama} className="flex cursor-default items-center justify-between gap-3 px-2 py-1" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
+          <li key={d.nama} className="flex cursor-default flex-col px-1 py-1 xl:flex-row xl:items-center xl:justify-between xl:gap-3" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
             <span className="flex min-w-0 items-center gap-2"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: WARNA[i] }} aria-hidden /><span className="truncate">{d.nama}</span></span>
-            <span className="tabular shrink-0 font-semibold">{tulis(d.nilai, format)} <span className="font-normal" style={redup}>{persen(i)}%</span></span>
+            <span className="tabular shrink-0 pl-[18px] font-semibold xl:pl-0">{tulis(d.nilai, format)} <span className="font-normal" style={redup}>{persen(i)}%</span></span>
           </li>
         ))}
       </ul>

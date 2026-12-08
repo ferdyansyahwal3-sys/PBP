@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { KalenderFilter } from "@/components/transaksi/admin/KalenderFilter";
-import { labelTanggal, PERIODE, type Periode } from "@/lib/hitung/keuangan";
+import { PERIODE, type Periode } from "@/lib/hitung/keuangan";
 
 /** Periode: dropdown rentang siap pakai + tombol tanggal berkalender seperti halaman Transaksi. `children` = tombol ekspor di sampingnya. */
 export function FilterPeriode({ dasar, p, tab, children }: { dasar: string; p: Periode; tab?: string; children?: React.ReactNode }) {
@@ -18,7 +18,6 @@ export function FilterPeriode({ dasar, p, tab, children }: { dasar: string; p: P
         <KalenderFilter jalur={dasar} dasar={query("tanggal")} dari={khusus ? p.dari : ""} sampai={khusus ? p.sampai : ""} />
         {children}
       </div>
-      <p className="mt-2 text-[12.5px]" style={{ color: "var(--d-redup)" }}>{labelTanggal(p.dari)} – {labelTanggal(p.sampai)}</p>
     </div>
   );
 }
