@@ -30,9 +30,9 @@ export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href, ringka
   const isi = (
     <>
       {(ikon || spark) && (
-        <span className="flex items-start justify-between gap-2">
+        <span className={`flex items-start justify-between gap-2 ${ringkas ? "max-lg:contents" : ""}`}>
           {ikon && <span className="d-ikon flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] [&>svg]:h-4 [&>svg]:w-4 lg:[&>svg]:h-[18px] lg:[&>svg]:w-[18px] lg:h-10 lg:w-10 lg:rounded-[14px]">{ikon}</span>}
-          {spark && <Spark data={spark} />}
+          {spark && <span className={ringkas ? "flex max-lg:order-last max-lg:ml-auto" : "flex"}><Spark data={spark} /></span>}
           {href && <ArrowUpRight size={16} strokeWidth={1.6} className="hidden opacity-60 lg:block" aria-hidden />}
         </span>
       )}

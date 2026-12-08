@@ -25,7 +25,7 @@ export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis:
   const n = label.length;
   const aktif = tip ?? n - 1; // seperti Dashboard: bulan terakhir menonjol sampai kursor pindah
   const y = (v: number) => ((atas - v) / (atas - bawah)) * 100;
-  // Garis: titik pertama sejajar titik legenda di kiri (tepi diberi jarak 17px); batang: di tengah kolomnya.
+  // Bidang grafik diberi jarak kiri 17px (sejajar titik legenda). Garis: titik pertama di tepi; batang: di tengah kolomnya.
   const garis = jenis === "garis" && n > 1;
   const x = (i: number) => (garis ? i / (n - 1) : (i + 0.5) / n) * 100;
   const kolom = (i: number) => ({ left: `${x(i)}%`, width: `${100 / (garis ? n - 1 : n)}%` });
@@ -44,7 +44,7 @@ export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis:
         </ul>
       )}
       <div className="flex gap-2">
-        <div className={`relative h-[210px] min-w-0 flex-1 ${garis ? "ml-[17px] mr-2" : ""}`} role="img" aria-label={judul} onPointerLeave={() => setTip(null)}>
+        <div className={`relative h-[210px] min-w-0 flex-1 ml-[17px] ${garis ? "mr-2" : ""}`} role="img" aria-label={judul} onPointerLeave={() => setTip(null)}>
           {[atas, atas / 2, 0, ...(bawah < 0 ? [bawah] : [])].map((v) => <i key={v} className="absolute inset-x-0 border-t border-dashed" style={{ top: `${y(v)}%`, borderColor: "var(--d-trek)" }} aria-hidden />)}
           {jenis === "garis" ? (
             <>
@@ -72,7 +72,7 @@ export function GrafikBulanan({ jenis, label, seri: semuaSeri, judul }: { jenis:
           {[atas, 0, ...(bawah < 0 ? [bawah] : [])].map((v) => <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: `${y(v)}%` }}>{singkat(v)}</span>)}
         </div>
       </div>
-      <div className={`relative mt-1.5 h-[18px] text-[12px] ${garis ? "ml-[17px] mr-[52px]" : "mr-11"}`} style={{ color: "var(--d-redup)" }} aria-hidden>
+      <div className={`relative mt-1.5 h-[18px] text-[12px] ml-[17px] ${garis ? "mr-[52px]" : "mr-11"}`} style={{ color: "var(--d-redup)" }} aria-hidden>
         {label.map((l, i) => <span key={l + i} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${x(i)}%`, ...(aktif === i ? { color: "var(--d-teks)", fontWeight: 600 } : {}) }}>{(n - 1 - i) % lewati === 0 ? l : ""}</span>)}
       </div>
       <details className="k-tanpaCetak mt-2 text-[13px]">

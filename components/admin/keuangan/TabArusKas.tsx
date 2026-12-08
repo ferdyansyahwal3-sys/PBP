@@ -30,10 +30,10 @@ export function TabArusKas({ d, p, bilah }: { d: DataKeuangan; p: Periode; bilah
     <div className="flex flex-col gap-4 lg:gap-5">
       {bilah(<Ekspor nama={`arus-kas-${p.dari}_${p.sampai}`} baris={[["Tanggal", "Jenis", "Kode transaksi", "Keterangan / kategori", "Masuk", "Keluar", "Rekening"],
         ...kas.map((k) => [k.tgl, JENIS[k.jenis], k.kode, k.keterangan, k.nilai > 0 ? k.nilai : 0, k.nilai < 0 ? -k.nilai : 0, k.rekening])]} />)}
-      <div className="grid gap-3 sm:grid-cols-3 lg:gap-5">
-        <Angka label="Total masuk" nilai={rp(masuk)} ikon={<ArrowDownToLine size={18} aria-hidden />} spark={trenMasuk} />
-        <Angka label="Total keluar" nilai={rp(keluar)} ikon={<ArrowUpFromLine size={18} aria-hidden />} spark={trenKeluar} />
-        <Angka label="Selisih" nilai={rp(masuk - keluar)} ikon={<Scale size={18} aria-hidden />} spark={selisih} />
+      <div className="grid gap-3 lg:grid-cols-3 lg:gap-5">
+        <Angka ringkas label="Total masuk" nilai={rp(masuk)} ikon={<ArrowDownToLine size={18} aria-hidden />} spark={trenMasuk} />
+        <Angka ringkas label="Total keluar" nilai={rp(keluar)} ikon={<ArrowUpFromLine size={18} aria-hidden />} spark={trenKeluar} />
+        <Angka ringkas label="Selisih" nilai={rp(masuk - keluar)} ikon={<Scale size={18} aria-hidden />} spark={selisih} />
       </div>
       <Kartu judul="Masuk vs keluar" sub="Per bulan · ketuk legenda untuk menyembunyikan">
         <GrafikBulanan jenis="batang" judul="Uang masuk dan keluar per bulan" label={bulan.map((b) => labelBulan(b))}
