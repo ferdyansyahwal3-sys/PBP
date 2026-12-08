@@ -3,7 +3,7 @@ import { akhirBulan, bulanDalam, geserBulan, labaRugi, labelBulan, labelTanggal,
 import type { DataKeuangan } from "@/lib/repo/keuangan";
 import { Angka, Kartu, rp, redup } from "./Bagian";
 import { GrafikBulanan } from "./Grafik";
-import { GrafikTangga, LabaRingkas } from "./Interaktif";
+import { BagiOmzet } from "./Interaktif";
 import { Ekspor } from "./Ekspor";
 
 type Baris = { label: string; nilai: (l: LabaRugi) => number | string | null; tebal?: boolean; menjorok?: boolean };
@@ -54,12 +54,11 @@ export function TabLabaRugi({ d, p, bilah }: { d: DataKeuangan; p: Periode; bila
           <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} />
           <Angka label="Margin" nilai={margin(kini.margin)} ket={`periode lalu ${margin(lalu.margin)}`} ikon={<Percent size={18} aria-hidden />} />
         </div>
-        <Kartu judul="Dari omzet ke laba" sub="Uang penjualan dikurangi biaya satu per satu, sampai jadi untung bersih">
-          <GrafikTangga data={[
-            { nama: "Omzet kotor", nilai: kini.kotor, total: true }, { nama: "− Ongkir ke kurir", nilai: minus(kini.ongkirAktual) },
-            { nama: "= Omzet bersih", nilai: kini.bersih, total: true }, { nama: "− Modal ular", nilai: minus(kini.hpp) },
-            { nama: "= Laba kotor", nilai: kini.labaKotor, total: true }, { nama: "− Biaya operasional", nilai: minus(kini.totalBeban) },
-            { nama: "= Laba bersih", nilai: kini.labaBersih, total: true },
+        <Kartu judul="Dari omzet ke laba" sub="Uang penjualan terpakai untuk apa, dan sisanya">
+          <BagiOmzet omzet={kini.kotor} laba={kini.labaBersih} potongan={[
+            { nama: "Modal ular", nilai: kini.hpp, warna: "var(--k-3)" },
+            { nama: "Biaya operasional", nilai: kini.totalBeban, warna: "var(--k-2)" },
+            { nama: "Ongkir ke kurir", nilai: kini.ongkirAktual, warna: "var(--d-batang)" },
           ]} />
         </Kartu>
         <Kartu judul="Laba vs beban" sub="Per bulan · ketuk legenda untuk menyembunyikan">
@@ -67,8 +66,16 @@ export function TabLabaRugi({ d, p, bilah }: { d: DataKeuangan; p: Periode; bila
             seri={[{ nama: "Laba kotor", warna: "var(--k-2)", nilai: tren.map((t) => t.labaKotor) }, { nama: "Beban", warna: "var(--k-1)", nilai: tren.map((t) => t.totalBeban) }, { nama: "Laba bersih", warna: "var(--k-3)", nilai: tren.map((t) => t.labaBersih) }]} />
         </Kartu>
       </div>
-      <Kartu judul="Laba rugi" sub="Rincian per bulan · bulan pertama sebagai pembanding">
-        <LabaRingkas kolom={kolom.map((k) => k.judul)} baris={baris.map((b) => ({ label: b.label, tebal: b.tebal, menjorok: b.menjorok, sel: kolom.map((k) => { const v = b.nilai(k.data); return typeof v === "number" ? rp(v) : v ?? "–"; }) }))} />
+      <Kartu judul="Laba rugi" sub="Rincian per pos">
+        {/* HP: hanya total periode terpilih (mengikuti filter di atas), supaya angkanya tidak terpotong. */}
+        <dl className="text-[13px] lg:hidden print:hidden">
+          {baris.map((b) => { const v = b.nilai(kolom[kolom.length - 1].data); return (
+            <div key={b.label} className={`flex items-baseline justify-between gap-3 border-b py-2.5 ${b.tebal ? "font-semibold" : ""}`} style={{ borderColor: "var(--d-batang)" }}>
+              <dt className={`min-w-0 ${b.menjorok ? "pl-3" : ""}`}>{b.label}</dt>
+              <dd className="tabular shrink-0 text-right">{typeof v === "number" ? rp(v) : v}</dd>
+            </div>
+          ); })}
+        </dl>
         <div className="k-gulir d-gulir hidden overflow-x-auto lg:block print:block">
           <table className="k-tabel">
             <thead><tr><th className="k-lekat">Pos</th>{kolom.map((k) => <th key={k.judul} className="k-angka">{k.judul}</th>)}</tr></thead>

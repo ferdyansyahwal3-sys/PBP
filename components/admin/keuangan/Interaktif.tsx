@@ -73,56 +73,31 @@ export function DonatBagian({ data, tengah, format }: { data: Data[]; tengah: { 
 
 export type Anak = { nama: string; nilai: number; total?: boolean };
 
-/** Tangga omzet ke laba: baris `total` = posisi, baris lain = penambah/pengurang dari posisi sebelumnya. */
-export function GrafikTangga({ data }: { data: Anak[] }) {
-  const [aktif, setAktif] = useState<number | null>(null);
-  const batang = data.reduce<(Anak & { a: number; b: number; akhir: number })[]>((xs, d) => {
-    const awal = d.total ? 0 : (xs.at(-1)?.akhir ?? 0);
-    const akhir = d.total ? d.nilai : awal + d.nilai;
-    return [...xs, { ...d, akhir, a: Math.min(awal, akhir), b: Math.max(awal, akhir) }];
-  }, []);
-  const min = Math.min(...batang.map((x) => x.a), 0), rentang = Math.max(...batang.map((x) => x.b), 0) - min || 1;
-  const dasar = data[0]?.nilai ?? 0;
-  const s = aktif === null ? null : batang[aktif];
+/** Omzet kotor terbagi ke mana: satu batang bersegmen (biaya + sisa untung) dengan rinciannya di bawah. */
+export function BagiOmzet({ omzet, potongan, laba }: { omzet: number; potongan: { nama: string; nilai: number; warna: string }[]; laba: number }) {
+  const [aktif, setAktif] = useState<string | null>(null);
+  const baris = [...potongan, { nama: laba < 0 ? "Rugi bersih" : "Laba bersih", nilai: laba, warna: "var(--k-1)" }];
+  const total = baris.reduce((a, x) => a + Math.max(x.nilai, 0), 0);
+  const redupkan = (n: string) => (aktif && aktif !== n ? 0.3 : 1);
   return (
     <div onPointerLeave={() => setAktif(null)}>
-      <ul className="flex flex-col gap-1">
-        {batang.map((x, i) => (
+      <p className="text-[12.5px]" style={redup}>Omzet kotor</p>
+      <p className="tabular text-[24px] font-semibold leading-tight">{rp(omzet)}</p>
+      <div className="mt-3 flex h-5 gap-[2px] overflow-hidden rounded-full" style={{ background: "var(--d-trek)" }} aria-hidden>
+        {baris.map((x) => x.nilai > 0 && <i key={x.nama} onPointerEnter={() => setAktif(x.nama)} className="h-full transition-opacity" style={{ width: `${(x.nilai / total) * 100}%`, background: x.warna, opacity: redupkan(x.nama) }} />)}
+      </div>
+      <ul className="mt-4 text-[13.5px]">
+        {baris.map((x, i) => (
           <li key={x.nama}>
-            <button type="button" onPointerEnter={() => setAktif(i)} onFocus={() => setAktif(i)} onClick={() => setAktif(i)} className="grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-1 py-1.5 text-left text-[14px] sm:grid-cols-[150px_1fr_120px]">
-              <span className={x.total ? "font-semibold" : ""}>{x.nama}</span>
-              <span className="tabular text-right font-semibold sm:order-3">{rp(x.nilai)}</span>
-              <span className="relative col-span-2 block h-3 rounded-full sm:order-2 sm:col-span-1" style={{ background: "var(--d-trek)" }} aria-hidden>
-                <span className={`absolute inset-y-0 rounded-full ${aktif === i ? "k-nyala" : ""}`} style={{ left: `${((x.a - min) / rentang) * 100}%`, width: `${x.nilai ? Math.max(((x.b - x.a) / rentang) * 100, 1.5) : 0}%`, background: aktif !== null && aktif !== i ? "var(--d-batang)" : x.total ? "var(--k-1)" : "var(--k-3)" }} />
-              </span>
+            <button type="button" onPointerEnter={() => setAktif(x.nama)} onFocus={() => setAktif(x.nama)} onClick={() => setAktif(x.nama)} className={`flex w-full items-center gap-2.5 py-2.5 text-left transition-opacity ${i === potongan.length ? "border-t font-semibold" : ""}`} style={{ borderColor: "var(--d-batang)", opacity: redupkan(x.nama) }}>
+              <i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: x.warna }} aria-hidden />
+              <span className="min-w-0 flex-1">{x.nama}</span>
+              <span className="text-[12px] tabular" style={redup}>{omzet > 0 ? `${Math.round((x.nilai / omzet) * 100)}%` : ""}</span>
+              <span className="tabular w-[92px] shrink-0 text-right">{rp(x.nilai)}</span>
             </button>
           </li>
         ))}
       </ul>
-      <p className="mt-2 min-h-[18px] text-[12.5px]" style={redup} role="status">
-        {s && dasar > 0 ? `${s.nama.replace(/^[−=] /, "")}: ${formatRupiah(Math.abs(s.nilai))}, ${Math.round((Math.abs(s.nilai) / dasar) * 100)}% dari ${data[0].nama.toLowerCase()}.` : "Jingga = hasil, cokelat = yang dikurangkan. Ketuk baris untuk melihat porsinya."}
-      </p>
-    </div>
-  );
-}
-
-/** Laba rugi di HP: satu bulan sekaligus (pos di kiri, angka di kanan) supaya angkanya tidak terpotong. */
-export function LabaRingkas({ kolom, baris }: { kolom: string[]; baris: { label: string; tebal?: boolean; menjorok?: boolean; sel: string[] }[] }) {
-  const [pilih, setPilih] = useState<string | null>(null);
-  const i = pilih && kolom.includes(pilih) ? kolom.indexOf(pilih) : kolom.length - 1;
-  return (
-    <div className="lg:hidden print:hidden">
-      <div className="mb-2 flex flex-wrap gap-1.5">
-        {kolom.map((k, n) => <button key={k} type="button" aria-pressed={i === n} onClick={() => setPilih(k)} className={`tombol-tekan h-8 rounded-pil px-3 text-[12.5px] ${i === n ? "d-tombolEmas font-semibold" : "d-tombolSub"}`}>{k}</button>)}
-      </div>
-      <dl className="text-[13px]">
-        {baris.map((b) => (
-          <div key={b.label} className={`flex items-baseline justify-between gap-3 border-b py-2.5 ${b.tebal ? "font-semibold" : ""}`} style={{ borderColor: "var(--d-batang)" }}>
-            <dt className={`min-w-0 ${b.menjorok ? "pl-3" : ""}`}>{b.label}</dt>
-            <dd className="tabular shrink-0 text-right">{b.sel[i]}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   );
 }
