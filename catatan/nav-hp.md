@@ -1,6 +1,6 @@
 # Nav HP titik tiga + cek login (2026-12-08, branch claude/nav-hp-71ed2d, dari main 30d4ca6)
 
-Status: nav selesai & dites, MENUNGGU ACC Ferdy. Belum digabung/push.
+Status: 3 ikon di-acc Ferdy (2026-12-08). Belum digabung/push.
 
 ## Nav
 - `components/NavBawah.tsx`: 3 ikon (Beranda, Katalog, Chat WA = USULAN) + titik tiga.
