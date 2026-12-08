@@ -90,6 +90,9 @@
 }
 @media (min-width: 1024px) { .adm-latar::before, [data-adm-mode="terang"] .adm-latar::before { left: 248px; } }
 .adm-latar::after { display: none; }
+/* Yang memotong cukup tepi layar (.adm-latar). Kalau pembungkus hiasan ikut memotong di tepi kolom,
+   bayangan kartu dan daun latar terputus lurus dan kolomnya tampak punya latar sendiri. */
+.adm-latar > .overflow-x-clip { overflow: visible; }
 
 .d-kaca {
   position: relative;
