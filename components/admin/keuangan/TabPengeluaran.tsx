@@ -11,6 +11,7 @@ import { Ekspor } from "./Ekspor";
 import { FilterPeriode } from "./FilterPeriode";
 import { GrafikBulanan } from "./Grafik";
 import { BatangMendatar } from "./Interaktif";
+import { useBatasBaris } from "./gulir";
 
 type Ular = { id: string; nama: string };
 const isian = "h-11 w-full rounded-[14px] border border-sand bg-putih-hangat px-3 text-[14.5px]";
@@ -25,6 +26,7 @@ export function TabPengeluaran({ baris, kategori, ular, hariIni, p, totalLalu, t
   const [form, setForm] = useState<BarisPengeluaran | "baru" | null>(null);
   const [yakin, setYakin] = useState<string | null>(null);
   const [proses, mulai] = useTransition();
+  const daftar = useBatasBaris(6);
   const nama = (id: string | null) => kategori.find((k) => k.id === id)?.nama ?? "Tanpa kategori";
   const namaUlar = (id: string | null) => ular.find((u) => u.id === id)?.nama ?? null;
   const tampil = baris.filter((b) => !kat || b.kategori_id === kat);
@@ -50,7 +52,7 @@ export function TabPengeluaran({ baris, kategori, ular, hariIni, p, totalLalu, t
           <GrafikBulanan jenis="batang" judul="Pengeluaran per bulan" label={tren.label} seri={[{ nama: "Pengeluaran", warna: "var(--k-1)", nilai: tren.nilai }]} />
         </Kartu>
         <Kartu judul="Per kategori" sub="Ketuk kategori untuk menyaring daftar">
-          <BatangMendatar data={perKategori} format="rupiah" kosong="Belum ada pengeluaran di periode ini." pilih={kat ? nama(kat) : ""}
+          <BatangMendatar data={perKategori} format="rupiah" kosong="Belum ada pengeluaran di periode ini." pilih={kat ? nama(kat) : ""} batas={{ hp: 3, laptop: 4 }}
             onPilih={(n) => { const id = kategori.find((k) => k.nama === n)?.id ?? ""; setKat((lama) => (lama === id ? "" : id)); }} />
         </Kartu>
       </div>
@@ -66,9 +68,9 @@ export function TabPengeluaran({ baris, kategori, ular, hariIni, p, totalLalu, t
         {tampil.length === 0 ? (
           <p className="py-6 text-center text-[14px]" style={redup}>{baris.length ? "Tidak ada yang cocok dengan filter." : "Belum ada pengeluaran di periode ini."}</p>
         ) : (
-          <ul className="mt-3 flex flex-col gap-2">
+          <ul ref={daftar} className="d-gulir mt-3 flex flex-col gap-2">
             {tampil.map((b) => (
-              <li key={b.id} className="d-sub grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 sm:grid-cols-[1fr_auto_auto]">
+              <li key={b.id} className="d-sub grid shrink-0 grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 sm:grid-cols-[1fr_auto_auto]">
                 <div className="row-span-2 min-w-0 sm:row-span-1">
                   <p className="text-[14px] font-medium">{nama(b.kategori_id)}</p>
                   <p className="text-[12px] [overflow-wrap:anywhere]" style={redup}>{labelTanggal(b.tanggal)}{namaUlar(b.snake_id) && ` · ${namaUlar(b.snake_id)}`}{b.catatan && ` · ${b.catatan}`}</p>
@@ -167,7 +169,7 @@ function KelolaKategori({ kategori }: { kategori: Kategori[] }) {
     if (h.ok) sesudah?.();
   });
   return (
-    <details className="d-kaca w-fit max-w-full px-4 py-2.5 open:w-full open:py-4 lg:max-w-[460px]">
+    <details className="d-kaca w-full px-4 py-2.5 open:py-4 lg:w-fit lg:open:w-full lg:max-w-[460px]">
       <summary className="cursor-pointer text-[13.5px] font-medium">Kelola kategori</summary>
       <ul className="mt-3 flex flex-col gap-2">
         {kategori.map((k) => (

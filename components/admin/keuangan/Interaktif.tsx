@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { formatRupiah } from "@/lib/format";
 import { redup, rp } from "./Bagian";
+import { useBatasBaris } from "./gulir";
 import { singkat } from "./Grafik";
 
 type Data = { nama: string; nilai: number };
@@ -10,14 +11,15 @@ const tulis = (n: number, f: Format) => (f === "rupiah" ? rp(n) : String(n));
 const WARNA = ["var(--k-1)", "var(--k-2)", "var(--k-3)"];
 
 /** Batang mendatar; ketuk/arahkan untuk melihat porsinya. `onPilih` membuat baris jadi tombol saring. */
-export function BatangMendatar({ data, format, kosong, pilih, onPilih }: { data: Data[]; format: Format; kosong: string; pilih?: string; onPilih?: (nama: string) => void }) {
+export function BatangMendatar({ data, format, kosong, pilih, onPilih, batas }: { data: Data[]; format: Format; kosong: string; pilih?: string; onPilih?: (nama: string) => void; batas?: { hp: number; laptop: number } }) {
   const [aktif, setAktif] = useState<string | null>(null);
+  const daftar = useBatasBaris(batas?.hp ?? 0, batas?.laptop ?? 0);
   if (!data.length) return <p className="text-[13.5px]" style={redup}>{kosong}</p>;
   const maks = Math.max(...data.map((d) => d.nilai), 1);
   const total = data.reduce((a, d) => a + d.nilai, 0);
   const sorot = aktif ?? (pilih || data[0].nama);
   return (
-    <ul className="flex flex-col gap-1" onPointerLeave={() => setAktif(null)}>
+    <ul ref={daftar} className="d-gulir flex flex-col gap-1" onPointerLeave={() => setAktif(null)}>
       {data.map((d) => (
         <li key={d.nama}>
           <button type="button" aria-pressed={onPilih ? pilih === d.nama : undefined} onPointerEnter={() => setAktif(d.nama)} onFocus={() => setAktif(d.nama)} onClick={() => (onPilih ? onPilih(d.nama) : setAktif(d.nama))}

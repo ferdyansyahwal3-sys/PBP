@@ -52,7 +52,7 @@ export function TabLabaRugi({ d, p, bilah }: { d: DataKeuangan; p: Periode; bila
           <Angka label="Omzet bersih" nilai={rp(kini.bersih)} kini={kini.bersih} lalu={lalu.bersih} ikon={<Wallet size={18} aria-hidden />} spark={tren.map((t) => t.bersih)} />
           <Angka label="Laba kotor" nilai={rp(kini.labaKotor)} kini={kini.labaKotor} lalu={lalu.labaKotor} ikon={<TrendingUp size={18} aria-hidden />} spark={tren.map((t) => t.labaKotor)} />
           <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} />
-          <Angka label="Margin" nilai={margin(kini.margin)} ket={`periode lalu ${margin(lalu.margin)}`} ikon={<Percent size={18} aria-hidden />} />
+          <Angka label="Margin" nilai={margin(kini.margin)} poin={kini.margin === null || lalu.margin === null ? null : Math.round((kini.margin - lalu.margin) * 1000) / 10} spark={tren.map((t) => t.margin ?? 0)} ket={`periode lalu ${margin(lalu.margin)}`} ikon={<Percent size={18} aria-hidden />} />
         </div>
         <Kartu judul="Dari omzet ke laba" sub="Uang penjualan terpakai untuk apa, dan sisanya">
           <BagiOmzet omzet={kini.kotor} laba={kini.labaBersih} potongan={[
