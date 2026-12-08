@@ -47,7 +47,9 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
         (fStatus === "semua" || KELOMPOK[fStatus].includes(u.status.kode)),
     );
     const o = { terbaru: (a: UlarAdmin, b: UlarAdmin) => b.dibuat_pada.localeCompare(a.dibuat_pada), harga: (a: UlarAdmin, b: UlarAdmin) => a.harga - b.harga, nama: (a: UlarAdmin, b: UlarAdmin) => a.nama.localeCompare(b.nama) } as const;
-    return [...r].sort(o[urut as keyof typeof o]);
+    // Di "Semua": yang sold selalu paling bawah. Pada urutan "Terbaru", yang masih ready naik ke atas.
+    const peringkat = (u: UlarAdmin) => (fStatus !== "semua" ? 0 : u.status.kode === "sold" ? 2 : urut === "terbaru" && u.status.kode !== "ready" ? 1 : 0);
+    return [...r].sort((a, b) => peringkat(a) - peringkat(b) || o[urut as keyof typeof o](a, b));
   }, [daftar, q, fTampil, fStatus, urut]);
 
   const ubahTampil = (u: UlarAdmin) => {
@@ -89,7 +91,6 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
   };
 
   const pil = "rounded-pil border border-sand bg-putih-hangat px-4 py-2.5 text-[15px]";
-  const jumlah = (id: string) => (id === "semua" ? daftar.length : daftar.filter((u) => KELOMPOK[id].includes(u.status.kode)).length);
   const pilih = `${pil} absolute inset-0 h-full w-full opacity-0 lg:static lg:h-[46px] lg:w-auto lg:opacity-100`;
   const aksi = "tombol-tekan flex h-8 w-8 items-center justify-center rounded-full border lg:h-10 lg:w-full lg:rounded-pil";
   return (
@@ -131,9 +132,8 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
 
       <div role="group" aria-label="Filter status" className="d-kaca mt-3 grid grid-cols-5 gap-1 !rounded-[18px] p-1 lg:inline-grid lg:w-auto lg:min-w-[560px]">
         {STATUS.map(([id, label]) => (
-          <button key={id} type="button" aria-pressed={fStatus === id} onClick={() => setFStatus(id)} className={`tombol-tekan flex min-w-0 flex-col items-center justify-center rounded-[14px] py-1.5 text-[12px] font-medium lg:flex-row lg:gap-1.5 lg:py-2.5 lg:text-[14px] ${fStatus === id ? "d-tombolEmas" : "text-mocha-700"}`}>
+          <button key={id} type="button" aria-pressed={fStatus === id} onClick={() => setFStatus(id)} className={`tombol-tekan flex min-w-0 items-center justify-center rounded-[14px] py-2.5 text-[13px] font-medium lg:text-[14px] ${fStatus === id ? "d-tombolEmas" : "text-mocha-700"}`}>
             {label}
-            <span className="text-[11px] opacity-70 lg:text-[12px]">{jumlah(id)}</span>
           </button>
         ))}
       </div>
