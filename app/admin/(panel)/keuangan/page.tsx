@@ -29,12 +29,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const bulan = bulanDalam(p.dari, p.sampai, 6);
 
   return (
-    <div className="mx-auto max-w-[1100px]">
+    <div className="mx-auto max-w-[1180px]">
       <KepalaHalaman>
-        <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Keuangan</h1>
-        <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>Uang masuk, keluar, dan laba toko.</p>
+        <h1 className="font-display text-[40px] font-semibold leading-[1.02] lg:text-[56px]">Keuangan</h1>
+        <p className="mt-3 text-[15px] lg:text-[16px]" style={{ color: "var(--d-redup)" }}>Uang masuk, keluar, dan laba toko.</p>
       </KepalaHalaman>
-      <div className="k-tanpaCetak">
+      <div className="k-tanpaCetak lg:hidden">
       <TabGeser aktif={tab} label="Tab keuangan" className="d-kaca noscroll mt-6 flex gap-1 overflow-x-auto p-1.5">
         {TAB.map(([id, label]) => (
           <Link key={id} href={`/admin/keuangan?tab=${id}&${query}`} aria-current={tab === id ? "page" : undefined} className={`flex h-10 shrink-0 grow items-center justify-center rounded-pil px-4 text-[14px] ${tab === id ? "d-tombolEmas font-semibold" : "d-baris text-mocha-700"}`}>{label}</Link>

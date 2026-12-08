@@ -1,4 +1,4 @@
-import { Coins, HandCoins, Percent, PiggyBank, RotateCcw, TrendingUp, Wallet, WalletCards } from "lucide-react";
+import { Coins, HandCoins, PiggyBank, RotateCcw, TrendingUp, Wallet, WalletCards } from "lucide-react";
 import Link from "next/link";
 import { akhirBulan, bulanDalam, labaRugi, labelBulan, type Periode } from "@/lib/hitung/keuangan";
 import type { DataKeuangan } from "@/lib/repo/keuangan";
@@ -22,7 +22,7 @@ export function TabRingkasan({ d, p, bilah }: { d: DataKeuangan; p: Periode; bil
   const beban = Object.entries(kini.beban).map(([id, nilai]) => ({ nama: d.namaKategori.get(id) ?? "Tanpa kategori", nilai })).sort((a, b) => b.nilai - a.nilai);
 
   return (
-    <div className="flex flex-col gap-3 lg:gap-4">
+    <div className="flex flex-col gap-4 lg:gap-5">
       {bilah(<Ekspor nama={`ringkasan-${p.dari}_${p.sampai}`} baris={[
         ["Ukuran", "Periode ini", "Periode lalu"],
         ["Omzet kotor", kini.kotor, lalu.kotor], ["Omzet bersih", kini.bersih, lalu.bersih],
@@ -37,15 +37,14 @@ export function TabRingkasan({ d, p, bilah }: { d: DataKeuangan; p: Periode; bil
           <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">{tanpaModal.map((u) => <Link key={u.id} href={`/admin/ular/${u.id}`} className="underline">{u.nama}</Link>)}</p>
         </div>
       )}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 lg:gap-5 lg:grid-cols-4">
         <Angka label="Omzet kotor" nilai={rp(kini.kotor)} kini={kini.kotor} lalu={lalu.kotor} ikon={<Coins size={18} aria-hidden />} spark={tren.map((t) => t.kotor)} href={ke("laba")} />
         <Angka label="Omzet bersih" nilai={rp(kini.bersih)} kini={kini.bersih} lalu={lalu.bersih} ikon={<Wallet size={18} aria-hidden />} spark={tren.map((t) => t.bersih)} href={ke("arus")} />
         <Angka label="Laba kotor" nilai={rp(kini.labaKotor)} kini={kini.labaKotor} lalu={lalu.labaKotor} ikon={<TrendingUp size={18} aria-hidden />} spark={tren.map((t) => t.labaKotor)} href={ke("laba")} />
-        <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} href={ke("laba")} />
-        <Angka label="Margin laba bersih" nilai={persen(kini.margin)} ket={`periode lalu ${persen(lalu.margin)}`} ikon={<Percent size={18} aria-hidden />} href={ke("laba")} />
+        <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ket={`margin ${persen(kini.margin)} · lalu ${persen(lalu.margin)}`} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} href={ke("laba")} />
       </div>
       <h2 className="mt-1 text-[13px] font-medium" style={redup}>Posisi saat ini (tidak mengikuti periode)</h2>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3 lg:gap-5">
         <Angka label="Uang titipan" nilai={rp(titipan)} ket="DP booking/PO yang masih berjalan" ikon={<HandCoins size={18} aria-hidden />} href={ke("titipan")} />
         <Angka label="Piutang" nilai={rp(piutang)} ket="sisa pelunasan booking/PO aktif" ikon={<WalletCards size={18} aria-hidden />} href={ke("titipan")} />
         <Angka label="Refund belum selesai" nilai={rp(refund)} ket={`${d.refund.length} transaksi`} ikon={<RotateCcw size={18} aria-hidden />} href={ke("titipan")} />
@@ -54,7 +53,7 @@ export function TabRingkasan({ d, p, bilah }: { d: DataKeuangan; p: Periode; bil
         <GrafikBulanan jenis="garis" judul="Tren omzet bersih dan laba bersih per bulan" label={bulan.map((b) => labelBulan(b))}
           seri={[{ nama: "Omzet bersih", warna: "var(--k-1)", nilai: tren.map((t) => t.bersih) }, { nama: "Laba bersih", warna: "var(--k-2)", nilai: tren.map((t) => t.labaBersih) }]} />
       </Kartu>
-      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
         <Kartu judul="Komposisi omzet" sub={kini.dpHangus ? `Di luar DP booking hangus ${rp(kini.dpHangus)}` : "Periode ini"}>
           <DonatBagian format="rupiah" tengah={{ angka: String(d.terjual.filter((t) => t.tgl >= p.dari && t.tgl <= p.sampai).length), label: "terjual" }}
             data={[{ nama: "Harga ular", nilai: kini.penjualan }, { nama: "Ongkir", nilai: kini.ongkir }, { nama: "Biaya makan", nilai: kini.makan }]} />

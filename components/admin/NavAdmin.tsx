@@ -9,7 +9,10 @@ import { Logo } from "../Logo";
 /** Sidebar desktop + bar bawah HP. Menu tanpa `utamaHP`, Lihat toko, dan Keluar masuk lembar "Lainnya". */
 export function NavAdmin({ keluar, badge = {} }: { keluar: () => Promise<void>; badge?: Record<string, number> }) {
   const path = usePathname();
-  const tab = useSearchParams().get("tab");
+  const params = useSearchParams();
+  const tab = params.get("tab");
+  // Keuangan: pindah tab lewat sidebar tidak mereset periode yang sedang dipilih.
+  const periode = path === "/admin/keuangan" ? ["periode", "dari", "sampai"].flatMap((k) => (params.get(k) ? [`&${k}=${encodeURIComponent(params.get(k)!)}`] : [])).join("") : "";
   const subAktif = (s: { href: string; bawaan?: boolean }) => {
     const [p, q] = s.href.split("?");
     if (path !== p) return false;
@@ -54,7 +57,7 @@ export function NavAdmin({ keluar, badge = {} }: { keluar: () => Promise<void>; 
                 <ul className="ml-[26px] mt-1 flex flex-col gap-0.5 border-l pl-3" style={{ borderColor: "var(--d-garis)" }}>
                   {sub.map((s) => (
                     <li key={s.href}>
-                      <Link href={s.href} aria-current={subAktif(s) ? "true" : undefined} className={`flex h-9 items-center rounded-pil px-3 text-[14px] ${subAktif(s) ? "bg-[var(--d-hover)] font-medium" : "opacity-70 hover:bg-[var(--d-hover)] hover:opacity-100"}`}>{s.label}</Link>
+                      <Link href={s.href.startsWith("/admin/keuangan?") ? s.href + periode : s.href} aria-current={subAktif(s) ? "true" : undefined} className={`flex h-9 items-center rounded-pil px-3 text-[14px] ${subAktif(s) ? "bg-[var(--d-hover)] font-medium" : "opacity-70 hover:bg-[var(--d-hover)] hover:opacity-100"}`}>{s.label}</Link>
                     </li>
                   ))}
                 </ul>

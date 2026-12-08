@@ -42,18 +42,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   const ringkas = (xs: { nama: string; nilai: number }[]) => (xs.length <= 9 ? xs : [...xs.slice(0, 8), { nama: "Lainnya", nilai: xs.slice(8).reduce((a, x) => a + x.nilai, 0) }]);
 
   return (
-    <div className="mx-auto max-w-[1100px]">
+    <div className="mx-auto max-w-[1180px]">
       <KepalaHalaman>
-        <h1 className="font-display text-[40px] font-semibold leading-none lg:text-[48px]">Laporan penjualan</h1>
-        <p className="mt-3 text-[15px]" style={{ color: "var(--d-redup)" }}>Apa yang laku, ke mana, dan lewat jalur apa.</p>
+        <h1 className="font-display text-[40px] font-semibold leading-[1.02] lg:text-[56px]">Laporan penjualan</h1>
+        <p className="mt-3 text-[15px] lg:text-[16px]" style={{ color: "var(--d-redup)" }}>Apa yang laku, ke mana, dan lewat jalur apa.</p>
       </KepalaHalaman>
       <FilterPeriode dasar="/admin/laporan" p={p}>
         <Ekspor pdf nama={`penjualan-${p.dari}_${p.sampai}`} baris={[["Tanggal lunas", "Kode", "Jalur", "Ular", "Morph", "Pembeli", "Provinsi", "Harga ular", "Total"],
           ...kini.terjual.map((t) => [t.tgl, t.kode, TIPE[t.tipe], t.ular, t.morph, t.nama, t.provinsi, t.harga, t.total])]} />
       </FilterPeriode>
-      <div className="mt-4 flex flex-col gap-3 lg:gap-4">
+      <div className="mt-4 flex flex-col gap-4 lg:gap-5">
         <h1 className="k-cetakSaja font-display text-2xl font-semibold">Presiden Ball Python · Laporan penjualan {labelTanggal(p.dari)} – {labelTanggal(p.sampai)}</h1>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 lg:gap-5 lg:grid-cols-3">
           <Angka label="Omzet kotor" nilai={rp(kini.omzet.kotor)} kini={kini.omzet.kotor} lalu={lalu.omzet.kotor} />
           <Angka label="Omzet bersih" nilai={rp(kini.omzet.bersih)} kini={kini.omzet.bersih} lalu={lalu.omzet.bersih} />
           <Angka label="Jumlah terjual" nilai={String(kini.terjual.length)} kini={kini.terjual.length} lalu={lalu.terjual.length} />
@@ -65,7 +65,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
           <GrafikBulanan jenis="garis" judul="Tren omzet bulanan" label={bulan.map((b) => labelBulan(b))}
             seri={(() => { const t = bulan.map((b) => labaRugi(d.entri, [], `${b}-01`, akhirBulan(b))); return [{ nama: "Omzet kotor", warna: "var(--k-1)", nilai: t.map((x) => x.kotor) }, { nama: "Omzet bersih", warna: "var(--k-2)", nilai: t.map((x) => x.bersih) }]; })()} />
         </Kartu>
-        <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
           <Kartu judul="Penjualan per morph" sub="Jumlah ular">
             <BatangMendatar data={ringkas(hitungPer((t) => t.morph))} format="jumlah" kosong="Belum ada penjualan di periode ini." />
           </Kartu>

@@ -28,3 +28,6 @@ Berisi L + M, sudah digabung dengan main 30d4ca6 (termasuk G+K). M dimasukkan at
 - HP: Keuangan dapat ikon sendiri di menu bawah (`utamaHP` di `lib/admin-menu.ts`). Tafsiran dari "navigasi HP seperti Transaksi", perlu dikonfirmasi.
 - Tiap tab Keuangan diberi kartu ikon + sparkline dan diagram interaktif (`components/admin/keuangan/Interaktif.tsx`).
 - Cek: tsc, eslint 0 error, 74/74 unit, build, browser desktop dan 375px. Hasil cetak/PDF masih belum dilihat.
+
+## Revisi 3 (2026-12-08)
+Gaya Keuangan/Laporan disamakan dengan Dashboard (warna diagram, ukuran kartu/font, jarak), sorot diagram tanpa latar putih, tab atas disembunyikan di laptop, sidebar menjaga periode (berkas bersama: components/admin/NavAdmin.tsx). Berikutnya: bedah per halaman mulai Ringkasan. Belum digabung ke main.

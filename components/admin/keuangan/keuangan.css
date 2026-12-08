@@ -1,19 +1,21 @@
-/* Halaman Keuangan & Laporan. Warna seri sudah lolos validator palet (CVD, kontras) untuk kedua mode. */
-[data-adm-mode] { --k-1: #D9741F; --k-2: #4A82D9; --k-3: #B8508A; --k-solid: #241A11; }
-[data-adm-mode="terang"] { --k-1: #C25E00; --k-2: #2A5DB0; --k-3: #9C2F6E; --k-solid: #F6E6CB; }
-.k-tabel { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.k-tabel th, .k-tabel td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--d-garis); white-space: nowrap; }
+/* Halaman Keuangan & Laporan. Warna seri = warna diagram Dashboard (arahan Ferdy); pembeda tambahan: legenda, tooltip, tabel angka. */
+[data-adm-mode] { --k-1: var(--d-g2); --k-2: var(--d-g1); --k-3: var(--d-g3); --k-solid: #241A11; }
+[data-adm-mode="terang"] { --k-solid: #F6E6CB; }
+.k-tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
+.k-tabel th, .k-tabel td { padding: 12px; text-align: left; border-bottom: 1px solid var(--d-garis); white-space: nowrap; }
 .k-tabel th { font-size: 12px; font-weight: 600; color: var(--d-redup); }
 .k-tabel .k-angka { text-align: right; font-variant-numeric: tabular-nums; }
 [data-adm-mode="terang"] .k-tabel th, [data-adm-mode="terang"] .k-tabel td { border-bottom-color: rgba(58, 36, 16, .14); }
 .k-lekat { position: sticky; left: 0; background: var(--k-solid); }
 .k-cetakSaja { display: none; }
+/* Sorot diagram seperti Dashboard: yang aktif berwarna dan berpendar, tanpa latar putih. */
+.k-nyala { box-shadow: 0 0 18px rgba(240, 154, 77, .55); }
 
 /* PDF = cetak dari browser: latar putih, teks gelap, tanpa menu dan tombol. */
 @media print {
   @page { margin: 14mm; }
   [data-adm-mode], [data-adm-mode="gelap"], [data-adm-mode="terang"] {
-    --d-teks: #1d1408; --d-redup: #5c4a33; --d-garis: #d9cdbb; --d-trek: #e6dccd; --k-solid: #fff; --k-1: #C25E00; --k-2: #2A5DB0; --k-3: #9C2F6E;
+    --d-teks: #1d1408; --d-redup: #5c4a33; --d-garis: #d9cdbb; --d-trek: #e6dccd; --k-solid: #fff; --k-1: #D9741F; --k-2: #F0B36B; --k-3: #7A5230;
   }
   body { background: #fff !important; }
   .d-sidebar, .nav-pbp, .k-tanpaCetak, .adm-isi header, .adm-isi svg[class*="opacity"] { display: none !important; }

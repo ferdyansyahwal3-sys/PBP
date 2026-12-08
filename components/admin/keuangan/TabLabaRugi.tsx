@@ -44,11 +44,11 @@ export function TabLabaRugi({ d, p, bilah }: { d: DataKeuangan; p: Periode; bila
   const margin = (m: number | null) => (m === null ? "–" : `${(m * 100).toFixed(1).replace(".", ",")}%`);
 
   return (
-    <div className="flex flex-col gap-3 lg:gap-4">
+    <div className="flex flex-col gap-4 lg:gap-5">
       {bilah(<Ekspor pdf nama={`laba-rugi-${p.dari}_${p.sampai}`} baris={[["Pos", ...kolom.map((k) => k.judul)], ...baris.map((b) => [b.label, ...kolom.map((k) => b.nilai(k.data))])]} />)}
       <h1 className="k-cetakSaja font-display text-2xl font-semibold">Presiden Ball Python · Laporan laba rugi</h1>
-      <div className="k-tanpaCetak flex flex-col gap-3 lg:gap-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="k-tanpaCetak flex flex-col gap-4 lg:gap-5">
+        <div className="grid grid-cols-2 gap-3 lg:gap-5 lg:grid-cols-4">
           <Angka label="Omzet bersih" nilai={rp(kini.bersih)} kini={kini.bersih} lalu={lalu.bersih} ikon={<Wallet size={18} aria-hidden />} spark={tren.map((t) => t.bersih)} />
           <Angka label="Laba kotor" nilai={rp(kini.labaKotor)} kini={kini.labaKotor} lalu={lalu.labaKotor} ikon={<TrendingUp size={18} aria-hidden />} spark={tren.map((t) => t.labaKotor)} />
           <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} />

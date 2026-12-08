@@ -14,18 +14,18 @@ export function TabTitipan({ d, bilah }: { d: DataKeuangan; bilah: (ekspor: Reac
   const tempo = d.titipan.flatMap((t) => (t.batas ? [{ ...t, hari: Math.round((Date.parse(tanggalWIB(t.batas)) - hariIni) / 86_400_000) }] : [])).sort((a, b) => a.hari - b.hari);
 
   return (
-    <div className="flex flex-col gap-3 lg:gap-4">
+    <div className="flex flex-col gap-4 lg:gap-5">
       {bilah(<Ekspor nama="titipan-piutang" baris={[["Bagian", "Kode", "Ular", "Pembeli", "DP diterima", "Sisa harga", "Ongkir", "Biaya makan", "Piutang", "Batas booking", "Refund"],
         ...d.titipan.map((t) => [t.tipe === "po" ? "PO aktif" : "Booking aktif", t.kode, t.ular, t.nama, t.dp, t.sisaHarga, t.ongkir, t.biayaMakan, t.sisa, t.batas ? tanggalWIB(t.batas) : null, null]),
         ...d.refund.map((t) => [`Refund belum selesai (${t.alasan})`, t.kode, t.ular, t.nama, null, null, null, null, null, null, t.nominal])]} />)}
       <p className="text-[12.5px]" style={redup}>Angka di tab ini adalah posisi saat ini, tidak mengikuti periode.</p>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3 lg:gap-5">
         <Angka label="Uang titipan" nilai={rp(titipan)} ket={`${d.titipan.length} booking/PO aktif`} ikon={<HandCoins size={18} aria-hidden />} />
         <Angka label="Piutang" nilai={rp(piutang)} ket="masih harus dibayar pembeli" ikon={<WalletCards size={18} aria-hidden />} />
         <Angka label="Refund belum selesai" nilai={rp(refund)} ket={`${d.refund.length} transaksi`} ikon={<RotateCcw size={18} aria-hidden />} />
       </div>
       {d.titipan.length > 0 && (
-        <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
           <Kartu judul="Sudah dan belum dibayar" sub="Nilai booking dan PO aktif">
             <DonatBagian format="rupiah" tengah={{ angka: `${titipan + piutang ? Math.round((titipan / (titipan + piutang)) * 100) : 0}%`, label: "sudah masuk" }} data={[{ nama: "DP diterima", nilai: titipan }, { nama: "Piutang", nilai: piutang }]} />
           </Kartu>

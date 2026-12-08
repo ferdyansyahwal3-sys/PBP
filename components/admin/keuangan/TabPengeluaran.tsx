@@ -34,19 +34,19 @@ export function TabPengeluaran({ baris, kategori, ular, hariIni, p, totalLalu, t
   const perKategori = [...baris.reduce((m, b) => m.set(nama(b.kategori_id), (m.get(nama(b.kategori_id)) ?? 0) + b.nominal), new Map<string, number>())].map(([nama, nilai]) => ({ nama, nilai })).sort((a, b) => b.nilai - a.nilai);
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4 lg:gap-5">
       <FilterPeriode dasar="/admin/keuangan" p={p} tab="pengeluaran">
         <Ekspor nama={`pengeluaran-${p.dari}_${p.sampai}`} baris={[["Tanggal", "Kategori", "Nominal", "Catatan", "Ular"], ...tampil.map((b) => [b.tanggal, nama(b.kategori_id), b.nominal, b.catatan, namaUlar(b.snake_id)])]} />
       </FilterPeriode>
       <button type="button" className={`${emas} sm:w-fit`} onClick={() => setForm("baru")}><Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah pengeluaran</button>
       {form && <FormPengeluaran key={form === "baru" ? "baru" : form.id} lama={form === "baru" ? null : form} kategori={kategori} ular={ular} hariIni={hariIni} tutup={() => setForm(null)} />}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 lg:gap-5 lg:grid-cols-3">
         <div className="col-span-2 lg:col-span-1"><Angka label="Total pengeluaran" nilai={rp(semua)} kini={semua} lalu={totalLalu} ikon={<Wallet size={18} aria-hidden />} spark={tren.nilai} /></div>
         <Angka label="Jumlah catatan" nilai={String(baris.length)} ket={baris.length ? `rata-rata ${rp(Math.round(semua / baris.length))}` : "periode ini"} ikon={<ReceiptText size={18} aria-hidden />} />
         <Angka label="Kategori terbesar" nilai={perKategori[0]?.nama ?? "–"} ket={perKategori[0] ? rp(perKategori[0].nilai) : "belum ada"} ikon={<Tag size={18} aria-hidden />} />
       </div>
-      <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
         <Kartu judul="Pengeluaran per bulan" sub="Ketuk bulan untuk melihat angkanya">
           <GrafikBulanan jenis="batang" judul="Pengeluaran per bulan" label={tren.label} seri={[{ nama: "Pengeluaran", warna: "var(--k-1)", nilai: tren.nilai }]} />
         </Kartu>

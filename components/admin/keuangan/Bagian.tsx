@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
 import { persenUbah } from "@/lib/hitung/keuangan";
@@ -8,10 +9,10 @@ export const rp = (n: number) => (n < 0 ? "−" + formatRupiah(-n) : formatRupia
 
 export function Kartu({ judul, sub, children, className = "" }: { judul: string; sub?: string; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`d-kaca min-w-0 p-4 lg:p-5 ${className}`}>
-      <h2 className="font-display text-[22px] font-semibold leading-tight">{judul}</h2>
-      {sub && <p className="mt-0.5 text-[12.5px]" style={redup}>{sub}</p>}
-      <div className="mt-3">{children}</div>
+    <section className={`d-kaca flex min-w-0 flex-col p-5 ${className}`}>
+      <h2 className="font-display text-[24px] font-semibold leading-tight">{judul}</h2>
+      {sub && <p className="mt-1 text-[13px]" style={redup}>{sub}</p>}
+      <div className="mt-5">{children}</div>
     </section>
   );
 }
@@ -29,22 +30,26 @@ export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href }: { la
   const isi = (
     <>
       {(ikon || spark) && (
-        <span className="mb-3 flex items-start justify-between gap-2">
-          {ikon && <span className="d-ikon flex h-9 w-9 items-center justify-center rounded-[12px]">{ikon}</span>}
+        <span className="flex items-start justify-between gap-2">
+          {ikon && <span className="d-ikon flex h-9 w-9 items-center justify-center rounded-[12px] lg:h-10 lg:w-10 lg:rounded-[14px]">{ikon}</span>}
           {spark && <Spark data={spark} />}
+          {href && <ArrowUpRight size={16} strokeWidth={1.6} className="hidden opacity-60 lg:block" aria-hidden />}
         </span>
       )}
-      <span className="block text-[12.5px]" style={redup}>{label}</span>
-      <span className="tabular mt-1 block text-[18px] font-semibold leading-tight [overflow-wrap:anywhere] lg:text-[20px]">{nilai}</span>
-      <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11.5px]" style={redup}>
-        {banding && ubah !== null && <span className={`d-chip ${ubah > 0 ? "d-naik" : ubah < 0 ? "d-turun" : "d-netral"}`}>{ubah > 0 ? "+" : ""}{ubah}%</span>}
-        {ket ?? (banding ? (ubah === null ? "periode lalu: nihil" : "vs periode lalu") : null)}
+      <span className="block min-w-0">
+        <span className="mb-1 block text-[12px] leading-tight lg:text-[13px]" style={redup}>{label}</span>
+        <span className="block text-[20px] font-semibold leading-tight [overflow-wrap:anywhere] lg:text-[26px] xl:text-[28px]">{nilai}</span>
+        <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[12.5px]" style={redup}>
+          {banding && ubah !== null && <span className={`d-chip ${ubah > 0 ? "d-naik" : ubah < 0 ? "d-turun" : "d-netral"}`}>{ubah > 0 ? "+" : ""}{ubah}%</span>}
+          {ket ?? (banding ? (ubah === null ? "periode lalu: nihil" : "vs periode lalu") : null)}
+        </span>
       </span>
     </>
   );
+  const kelas = "d-kaca flex min-h-[136px] min-w-0 flex-col justify-between gap-3 p-3.5 lg:min-h-[148px] lg:p-5";
   return href
-    ? <Link href={href} className="d-kaca d-kacaTautan block min-w-0 p-4">{isi}</Link>
-    : <div className="d-kaca min-w-0 p-4">{isi}</div>;
+    ? <Link href={href} className={`${kelas} d-kacaTautan`}>{isi}</Link>
+    : <div className={kelas}>{isi}</div>;
 }
 
 export function Tabel({ kepala, baris, kosong, angka = [] }: { kepala: string[]; baris: { kunci: string; sel: React.ReactNode[] }[]; kosong: string; angka?: number[] }) {

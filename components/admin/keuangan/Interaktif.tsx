@@ -15,19 +15,19 @@ export function BatangMendatar({ data, format, kosong, pilih, onPilih }: { data:
   if (!data.length) return <p className="text-[13.5px]" style={redup}>{kosong}</p>;
   const maks = Math.max(...data.map((d) => d.nilai), 1);
   const total = data.reduce((a, d) => a + d.nilai, 0);
-  const sorot = aktif ?? (pilih || null);
+  const sorot = aktif ?? (pilih || data[0].nama);
   return (
     <ul className="flex flex-col gap-1" onPointerLeave={() => setAktif(null)}>
       {data.map((d) => (
         <li key={d.nama}>
           <button type="button" aria-pressed={onPilih ? pilih === d.nama : undefined} onPointerEnter={() => setAktif(d.nama)} onFocus={() => setAktif(d.nama)} onClick={() => (onPilih ? onPilih(d.nama) : setAktif(d.nama))}
-            className="d-baris block w-full rounded-[10px] px-2 py-1.5 text-left text-[13.5px] transition-opacity" style={{ opacity: sorot && sorot !== d.nama ? 0.55 : 1 }}>
+            className="block w-full px-1 py-1.5 text-left text-[14px]">
             <span className="flex justify-between gap-3">
               <span className="min-w-0 truncate">{d.nama}</span>
               <b className="tabular shrink-0 font-semibold">{sorot === d.nama && total > 0 && <span className="mr-2 font-normal" style={redup}>{Math.round((d.nilai / total) * 100)}%</span>}{tulis(d.nilai, format)}</b>
             </span>
             <span className="mt-1 block h-2 rounded-full" style={{ background: "var(--d-trek)" }} aria-hidden>
-              <span className="block h-2 rounded-full transition-[width] duration-300" style={{ width: `${Math.max((d.nilai / maks) * 100, 2)}%`, background: "var(--k-1)" }} />
+              <span className={`block h-2 rounded-full transition-[width,background] duration-300 ${sorot === d.nama ? "k-nyala" : ""}`} style={{ width: `${Math.max((d.nilai / maks) * 100, 2)}%`, background: sorot === d.nama ? "linear-gradient(90deg,#F8C690,#E08A40)" : "var(--d-batang)" }} />
             </span>
           </button>
         </li>
@@ -45,7 +45,7 @@ export function DonatBagian({ data, tengah, format }: { data: Data[]; tengah: { 
   const persen = (i: number) => (total ? Math.round((nilai[i] / total) * 100) : 0);
   return (
     <div className="flex flex-wrap items-center gap-4" onPointerLeave={() => setAktif(null)}>
-      <div className="relative h-[132px] w-[132px] shrink-0">
+      <div className="relative h-[124px] w-[124px] shrink-0">
         <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" role="img" aria-label={data.map((d) => `${d.nama} ${tulis(d.nilai, format)}`).join(", ")}>
           <circle cx="60" cy="60" r={R} fill="none" stroke="var(--d-trek)" strokeWidth="12" />
           {total > 0 && data.map((d, i) => nilai[i] > 0 && (
@@ -55,13 +55,13 @@ export function DonatBagian({ data, tengah, format }: { data: Data[]; tengah: { 
           ))}
         </svg>
         <span className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-[18px] font-semibold leading-none">{aktif === null ? tengah.angka : format === "rupiah" ? singkat(data[aktif].nilai) : data[aktif].nilai}</span>
+          <span className="text-[22px] font-semibold leading-none">{aktif === null ? tengah.angka : format === "rupiah" ? singkat(data[aktif].nilai) : data[aktif].nilai}</span>
           <span className="mt-1 max-w-[80px] text-[11px] leading-tight" style={redup}>{aktif === null ? tengah.label : `${data[aktif].nama} · ${persen(aktif)}%`}</span>
         </span>
       </div>
-      <ul className="min-w-[170px] flex-1 text-[13.5px]">
+      <ul className="min-w-[170px] flex-1 text-[14px]">
         {data.map((d, i) => (
-          <li key={d.nama} className="d-baris flex items-center justify-between gap-3 rounded-[10px] px-2 py-1" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
+          <li key={d.nama} className="flex cursor-default items-center justify-between gap-3 px-2 py-1" onPointerEnter={() => setAktif(i)} onClick={() => setAktif(i)}>
             <span className="flex min-w-0 items-center gap-2"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: WARNA[i] }} aria-hidden /><span className="truncate">{d.nama}</span></span>
             <span className="tabular shrink-0 font-semibold">{tulis(d.nilai, format)} <span className="font-normal" style={redup}>{persen(i)}%</span></span>
           </li>
@@ -89,18 +89,18 @@ export function GrafikTangga({ data }: { data: Anak[] }) {
       <ul className="flex flex-col gap-1">
         {batang.map((x, i) => (
           <li key={x.nama}>
-            <button type="button" onPointerEnter={() => setAktif(i)} onFocus={() => setAktif(i)} onClick={() => setAktif(i)} className="d-baris grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-[10px] px-2 py-1.5 text-left text-[13px] sm:grid-cols-[150px_1fr_120px]">
+            <button type="button" onPointerEnter={() => setAktif(i)} onFocus={() => setAktif(i)} onClick={() => setAktif(i)} className="grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-1 py-1.5 text-left text-[14px] sm:grid-cols-[150px_1fr_120px]">
               <span className={x.total ? "font-semibold" : ""}>{x.nama}</span>
               <span className="tabular text-right font-semibold sm:order-3">{rp(x.nilai)}</span>
               <span className="relative col-span-2 block h-3 rounded-full sm:order-2 sm:col-span-1" style={{ background: "var(--d-trek)" }} aria-hidden>
-                <span className="absolute inset-y-0 rounded-full" style={{ left: `${((x.a - min) / rentang) * 100}%`, width: `${x.nilai ? Math.max(((x.b - x.a) / rentang) * 100, 1.5) : 0}%`, background: x.total ? "var(--k-2)" : "var(--k-1)", opacity: aktif === null || aktif === i ? 1 : 0.45 }} />
+                <span className={`absolute inset-y-0 rounded-full ${aktif === i ? "k-nyala" : ""}`} style={{ left: `${((x.a - min) / rentang) * 100}%`, width: `${x.nilai ? Math.max(((x.b - x.a) / rentang) * 100, 1.5) : 0}%`, background: aktif !== null && aktif !== i ? "var(--d-batang)" : x.total ? "var(--k-1)" : "var(--k-3)" }} />
               </span>
             </button>
           </li>
         ))}
       </ul>
       <p className="mt-2 min-h-[18px] text-[12.5px]" style={redup} role="status">
-        {s && dasar > 0 ? `${s.nama}: ${formatRupiah(Math.abs(s.nilai))}, ${Math.round((Math.abs(s.nilai) / dasar) * 100)}% dari ${data[0].nama.toLowerCase()}.` : "Biru = posisi, jingga = potongan. Ketuk baris untuk melihat porsinya."}
+        {s && dasar > 0 ? `${s.nama}: ${formatRupiah(Math.abs(s.nilai))}, ${Math.round((Math.abs(s.nilai) / dasar) * 100)}% dari ${data[0].nama.toLowerCase()}.` : "Jingga = posisi, cokelat = potongan. Ketuk baris untuk melihat porsinya."}
       </p>
     </div>
   );
