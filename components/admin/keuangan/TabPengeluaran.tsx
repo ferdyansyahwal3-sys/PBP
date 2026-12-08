@@ -14,21 +14,20 @@ import { BatangMendatar } from "./Interaktif";
 
 type Ular = { id: string; nama: string };
 const isian = "h-11 w-full rounded-[14px] border border-sand bg-putih-hangat px-3 text-[14.5px]";
+const kecil = "h-9 w-full min-w-0 rounded-[12px] border border-sand bg-putih-hangat px-3 text-[13.5px]";
 const redup = { color: "var(--d-redup)" } as const;
 const emas = "d-tombolEmas tombol-tekan flex h-11 items-center justify-center gap-1.5 rounded-pil px-5 text-[14px] font-semibold disabled:opacity-60";
 const sub = "d-tombolSub tombol-tekan flex h-11 items-center justify-center gap-1.5 rounded-pil px-4 text-[14px]";
-const ikon = "d-tombolSub tombol-tekan flex h-10 w-10 shrink-0 items-center justify-center rounded-full";
+const ikon = "d-tombolSub tombol-tekan flex h-8 w-8 shrink-0 items-center justify-center rounded-full";
 
 export function TabPengeluaran({ baris, kategori, ular, hariIni, p, totalLalu, tren }: { baris: BarisPengeluaran[]; kategori: Kategori[]; ular: Ular[]; hariIni: string; p: Periode; totalLalu: number; tren: { label: string[]; nilai: number[] } }) {
   const [kat, setKat] = useState("");
-  const [q, setQ] = useState("");
   const [form, setForm] = useState<BarisPengeluaran | "baru" | null>(null);
   const [yakin, setYakin] = useState<string | null>(null);
   const [proses, mulai] = useTransition();
   const nama = (id: string | null) => kategori.find((k) => k.id === id)?.nama ?? "Tanpa kategori";
   const namaUlar = (id: string | null) => ular.find((u) => u.id === id)?.nama ?? null;
-  const cari = q.trim().toLowerCase();
-  const tampil = baris.filter((b) => (!kat || b.kategori_id === kat) && (!cari || [b.catatan, nama(b.kategori_id), namaUlar(b.snake_id), String(b.nominal)].some((t) => t?.toLowerCase().includes(cari))));
+  const tampil = baris.filter((b) => !kat || b.kategori_id === kat);
   const total = tampil.reduce((a, b) => a + b.nominal, 0);
   const semua = baris.reduce((a, b) => a + b.nominal, 0);
   const perKategori = [...baris.reduce((m, b) => m.set(nama(b.kategori_id), (m.get(nama(b.kategori_id)) ?? 0) + b.nominal), new Map<string, number>())].map(([nama, nilai]) => ({ nama, nilai })).sort((a, b) => b.nilai - a.nilai);
@@ -42,7 +41,7 @@ export function TabPengeluaran({ baris, kategori, ular, hariIni, p, totalLalu, t
       {form && <FormPengeluaran key={form === "baru" ? "baru" : form.id} lama={form === "baru" ? null : form} kategori={kategori} ular={ular} hariIni={hariIni} tutup={() => setForm(null)} />}
 
       <div className="grid grid-cols-2 gap-3 lg:gap-5 lg:grid-cols-3">
-        <div className="col-span-2 lg:col-span-1"><Angka label="Total pengeluaran" nilai={rp(semua)} kini={semua} lalu={totalLalu} ikon={<Wallet size={18} aria-hidden />} spark={tren.nilai} /></div>
+        <div className="col-span-2 grid lg:col-span-1"><Angka ringkas label="Total pengeluaran" nilai={rp(semua)} kini={semua} lalu={totalLalu} ikon={<Wallet size={18} aria-hidden />} spark={tren.nilai} /></div>
         <Angka label="Jumlah catatan" nilai={String(baris.length)} ket={baris.length ? `rata-rata ${rp(Math.round(semua / baris.length))}` : "periode ini"} ikon={<ReceiptText size={18} aria-hidden />} />
         <Angka label="Kategori terbesar" nilai={perKategori[0]?.nama ?? "–"} ket={perKategori[0] ? rp(perKategori[0].nilai) : "belum ada"} ikon={<Tag size={18} aria-hidden />} />
       </div>
@@ -56,34 +55,32 @@ export function TabPengeluaran({ baris, kategori, ular, hariIni, p, totalLalu, t
         </Kartu>
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-[1fr_220px]">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari catatan, ular, nominal" aria-label="Cari pengeluaran" className={isian} />
-        <select value={kat} onChange={(e) => setKat(e.target.value)} aria-label="Filter kategori" className={isian}>
-          <option value="">Semua kategori</option>
-          {kategori.map((k) => <option key={k.id} value={k.id}>{k.nama}</option>)}
-        </select>
-      </div>
-
       <section className="d-kaca p-4 lg:p-5">
-        <p className="text-[13px]" style={redup}>{tampil.length} catatan · total <b className="tabular" style={{ color: "var(--d-teks)" }}>{formatRupiah(total)}</b></p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px]" style={redup}>{tampil.length} catatan · total <b className="tabular" style={{ color: "var(--d-teks)" }}>{formatRupiah(total)}</b></p>
+          <select value={kat} onChange={(e) => setKat(e.target.value)} aria-label="Filter kategori" className="d-tombolSub h-8 max-w-full rounded-pil pl-3 pr-8 text-[13px]">
+            <option value="">Semua kategori</option>
+            {kategori.map((k) => <option key={k.id} value={k.id}>{k.nama}</option>)}
+          </select>
+        </div>
         {tampil.length === 0 ? (
           <p className="py-6 text-center text-[14px]" style={redup}>{baris.length ? "Tidak ada yang cocok dengan filter." : "Belum ada pengeluaran di periode ini."}</p>
         ) : (
           <ul className="mt-3 flex flex-col gap-2">
             {tampil.map((b) => (
-              <li key={b.id} className="d-sub flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-                <div className="min-w-0 flex-1 basis-[200px]">
-                  <p className="text-[14.5px] font-medium">{nama(b.kategori_id)}</p>
-                  <p className="text-[12.5px] [overflow-wrap:anywhere]" style={redup}>{labelTanggal(b.tanggal)}{namaUlar(b.snake_id) && ` · ${namaUlar(b.snake_id)}`}{b.catatan && ` · ${b.catatan}`}</p>
+              <li key={b.id} className="d-sub grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 px-4 py-3 sm:grid-cols-[1fr_auto_auto]">
+                <div className="row-span-2 min-w-0 sm:row-span-1">
+                  <p className="text-[14px] font-medium">{nama(b.kategori_id)}</p>
+                  <p className="text-[12px] [overflow-wrap:anywhere]" style={redup}>{labelTanggal(b.tanggal)}{namaUlar(b.snake_id) && ` · ${namaUlar(b.snake_id)}`}{b.catatan && ` · ${b.catatan}`}</p>
                 </div>
-                <b className="tabular text-[15px] font-semibold">{formatRupiah(b.nominal)}</b>
-                <div className="ml-auto flex items-center gap-1.5">
+                <b className="tabular text-right text-[14.5px] font-semibold">{formatRupiah(b.nominal)}</b>
+                <div className="col-start-2 flex items-center justify-end gap-1.5 sm:col-start-auto">
                   {b.nota_path && <a href={`/api/admin/nota?p=${encodeURIComponent(b.nota_path)}`} target="_blank" rel="noreferrer" aria-label="Lihat foto nota" title="Lihat foto nota" className={ikon}><Paperclip size={16} aria-hidden /></a>}
                   <button type="button" aria-label={`Ubah ${nama(b.kategori_id)} ${formatRupiah(b.nominal)}`} title="Ubah" className={ikon} onClick={() => { setForm(b); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Pencil size={16} aria-hidden /></button>
                   {yakin === b.id ? (
                     <>
-                      <button type="button" disabled={proses} className={`${sub} !h-10 font-semibold`} style={{ color: "var(--d-merah)" }} onClick={() => mulai(async () => { await hapusPengeluaranAksi(b.id); setYakin(null); })}>Ya, hapus</button>
-                      <button type="button" className={`${sub} !h-10`} onClick={() => setYakin(null)}>Batal</button>
+                      <button type="button" disabled={proses} className={`${sub} !h-8 !text-[13px] font-semibold`} style={{ color: "var(--d-merah)" }} onClick={() => mulai(async () => { await hapusPengeluaranAksi(b.id); setYakin(null); })}>Ya, hapus</button>
+                      <button type="button" className={`${sub} !h-8 !text-[13px]`} onClick={() => setYakin(null)}>Batal</button>
                     </>
                   ) : (
                     <button type="button" aria-label={`Hapus ${nama(b.kategori_id)} ${formatRupiah(b.nominal)}`} title="Hapus" className={ikon} onClick={() => setYakin(b.id)}><Trash2 size={16} aria-hidden /></button>
@@ -170,12 +167,12 @@ function KelolaKategori({ kategori }: { kategori: Kategori[] }) {
     if (h.ok) sesudah?.();
   });
   return (
-    <details className="d-kaca p-4 lg:p-5">
-      <summary className="cursor-pointer font-display text-[20px] font-semibold">Kelola kategori</summary>
+    <details className="d-kaca w-fit max-w-full px-4 py-2.5 open:w-full open:py-4 lg:max-w-[460px]">
+      <summary className="cursor-pointer text-[13.5px] font-medium">Kelola kategori</summary>
       <ul className="mt-3 flex flex-col gap-2">
         {kategori.map((k) => (
           <li key={k.id + k.nama} className="flex items-center gap-2">
-            <input defaultValue={k.nama} maxLength={60} aria-label={`Nama kategori ${k.nama}`} className={isian}
+            <input defaultValue={k.nama} maxLength={60} aria-label={`Nama kategori ${k.nama}`} className={kecil}
               onBlur={(e) => e.target.value.trim() !== k.nama && jalan(() => ubahKategoriAksi(k.id, e.target.value))}
               onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />
             <button type="button" disabled={proses} aria-label={`Hapus kategori ${k.nama}`} title="Hapus" className={ikon} onClick={() => jalan(() => hapusKategoriAksi(k.id))}><Trash2 size={16} aria-hidden /></button>
@@ -183,8 +180,8 @@ function KelolaKategori({ kategori }: { kategori: Kategori[] }) {
         ))}
       </ul>
       <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); jalan(() => tambahKategoriAksi(baru), () => setBaru("")); }}>
-        <input value={baru} onChange={(e) => setBaru(e.target.value)} maxLength={60} placeholder="Kategori baru" aria-label="Nama kategori baru" className={isian} />
-        <button className={emas} disabled={proses}>Tambah</button>
+        <input value={baru} onChange={(e) => setBaru(e.target.value)} maxLength={60} placeholder="Kategori baru" aria-label="Nama kategori baru" className={kecil} />
+        <button className={`${emas} !h-9 !px-4 !text-[13px]`} disabled={proses}>Tambah</button>
       </form>
       {error && <p role="alert" className="mt-2 text-[13.5px]" style={{ color: "var(--d-merah)" }}>{error}</p>}
       <p className="mt-2 text-[12px]" style={redup}>Ubah nama langsung di kotaknya. Kategori yang masih dipakai tidak bisa dihapus.</p>
