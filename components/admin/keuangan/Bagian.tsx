@@ -24,7 +24,7 @@ function Spark({ data }: { data: number[] }) {
 }
 
 /** Kartu angka; `lalu` diisi = tampilkan perbandingan dengan periode sebelumnya. `href` = kartu bisa diketuk. */
-export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href }: { label: string; nilai: string; kini?: number; lalu?: number; ket?: string; ikon?: React.ReactNode; spark?: number[]; href?: string }) {
+export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href, ringkas }: { ringkas?: boolean; label: string; nilai: string; kini?: number; lalu?: number; ket?: string; ikon?: React.ReactNode; spark?: number[]; href?: string }) {
   const ubah = kini !== undefined && lalu !== undefined ? persenUbah(kini, lalu) : null;
   const banding = lalu !== undefined;
   const isi = (
@@ -40,16 +40,18 @@ export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href }: { la
         <span className="mb-1 block text-[11.5px] leading-tight lg:text-[13px]" style={redup}>{label}</span>
         <span className="block text-[clamp(14px,4.4vw,19px)] font-semibold leading-tight [overflow-wrap:anywhere] lg:text-[26px] xl:text-[28px]">{nilai}</span>
         <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-snug lg:mt-1.5 lg:text-[12.5px]" style={redup}>
-          {banding && ubah !== null && <span className={`d-chip ${ubah > 0 ? "d-naik" : ubah < 0 ? "d-turun" : "d-netral"}`}>{ubah > 0 ? "+" : ""}{ubah}%</span>}
+          {banding && ubah !== null && <span className={`d-chip max-lg:!px-1.5 max-lg:!py-0 max-lg:!text-[9.5px] max-lg:!leading-4 ${ubah > 0 ? "d-naik" : ubah < 0 ? "d-turun" : "d-netral"}`}>{ubah > 0 ? "+" : ""}{ubah}%</span>}
           {ket ?? (banding ? (ubah === null ? "periode lalu: nihil" : "vs periode lalu") : null)}
         </span>
       </span>
     </>
   );
   const kelas = "d-kaca flex min-w-0 flex-col justify-start gap-2.5 p-3 lg:justify-between lg:min-h-[148px] lg:gap-3 lg:p-5";
+  // `ringkas`: di HP ikon di kiri dan angka di kanan, supaya kartu selebar layar tidak terasa kosong.
+  const susun = ringkas ? "max-lg:flex-row max-lg:items-center max-lg:gap-3" : "";
   return href
-    ? <Link href={href} className={`${kelas} d-kacaTautan`}>{isi}</Link>
-    : <div className={kelas}>{isi}</div>;
+    ? <Link href={href} className={`${kelas} ${susun} d-kacaTautan`}>{isi}</Link>
+    : <div className={`${kelas} ${susun}`}>{isi}</div>;
 }
 
 export function Tabel({ kepala, baris, kosong, angka = [] }: { kepala: string[]; baris: { kunci: string; sel: React.ReactNode[] }[]; kosong: string; angka?: number[] }) {

@@ -43,11 +43,11 @@ export function TabRingkasan({ d, p, bilah }: { d: DataKeuangan; p: Periode; bil
         <Angka label="Laba kotor" nilai={rp(kini.labaKotor)} kini={kini.labaKotor} lalu={lalu.labaKotor} ikon={<TrendingUp size={18} aria-hidden />} spark={tren.map((t) => t.labaKotor)} href={ke("laba")} />
         <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ket={`margin ${persen(kini.margin)} · lalu ${persen(lalu.margin)}`} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} href={ke("laba")} />
       </div>
-      <h2 className="mt-1 text-[13px] font-medium" style={redup}>Posisi saat ini (tidak mengikuti periode)</h2>
+      <hr className="mx-2 border-0 border-t" style={{ borderColor: "var(--d-batang)" }} />
       <div className="grid gap-3 sm:grid-cols-3 lg:gap-5">
-        <Angka label="Uang titipan" nilai={rp(titipan)} ket="DP booking/PO yang masih berjalan" ikon={<HandCoins size={18} aria-hidden />} href={ke("titipan")} />
-        <Angka label="Piutang" nilai={rp(piutang)} ket="sisa pelunasan booking/PO aktif" ikon={<WalletCards size={18} aria-hidden />} href={ke("titipan")} />
-        <Angka label="Refund belum selesai" nilai={rp(refund)} ket={`${d.refund.length} transaksi`} ikon={<RotateCcw size={18} aria-hidden />} href={ke("titipan")} />
+        <Angka ringkas label="Uang titipan" nilai={rp(titipan)} ket="DP booking/PO yang masih berjalan" ikon={<HandCoins size={18} aria-hidden />} href={ke("titipan")} />
+        <Angka ringkas label="Piutang" nilai={rp(piutang)} ket="sisa pelunasan booking/PO aktif" ikon={<WalletCards size={18} aria-hidden />} href={ke("titipan")} />
+        <Angka ringkas label="Refund belum selesai" nilai={rp(refund)} ket={`${d.refund.length} transaksi`} ikon={<RotateCcw size={18} aria-hidden />} href={ke("titipan")} />
       </div>
       <Kartu judul="Omzet bersih vs laba bersih" sub="Per bulan">
         <GrafikBulanan jenis="garis" judul="Tren omzet bersih dan laba bersih per bulan" label={bulan.map((b) => labelBulan(b))}
