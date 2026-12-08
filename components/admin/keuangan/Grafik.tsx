@@ -10,7 +10,7 @@ export const singkat = (n: number) => {
 function bulat(n: number) {
   if (n <= 0) return 0;
   const p = 10 ** Math.floor(Math.log10(n));
-  return [1, 2, 2.5, 4, 5, 10].map((k) => k * p).find((v) => v >= n)!;
+  return [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((k) => k * p).find((v) => v >= n)!;
 }
 
 /** Garis atau batang berkelompok per bulan, satu sumbu. Sentuh/arahkan ke bulan untuk melihat angkanya; tabel angka tersedia di bawah. */

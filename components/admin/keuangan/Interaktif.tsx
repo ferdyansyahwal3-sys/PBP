@@ -100,8 +100,29 @@ export function GrafikTangga({ data }: { data: Anak[] }) {
         ))}
       </ul>
       <p className="mt-2 min-h-[18px] text-[12.5px]" style={redup} role="status">
-        {s && dasar > 0 ? `${s.nama}: ${formatRupiah(Math.abs(s.nilai))}, ${Math.round((Math.abs(s.nilai) / dasar) * 100)}% dari ${data[0].nama.toLowerCase()}.` : "Jingga = posisi, cokelat = potongan. Ketuk baris untuk melihat porsinya."}
+        {s && dasar > 0 ? `${s.nama.replace(/^[−=] /, "")}: ${formatRupiah(Math.abs(s.nilai))}, ${Math.round((Math.abs(s.nilai) / dasar) * 100)}% dari ${data[0].nama.toLowerCase()}.` : "Jingga = hasil, cokelat = yang dikurangkan. Ketuk baris untuk melihat porsinya."}
       </p>
+    </div>
+  );
+}
+
+/** Laba rugi di HP: satu bulan sekaligus (pos di kiri, angka di kanan) supaya angkanya tidak terpotong. */
+export function LabaRingkas({ kolom, baris }: { kolom: string[]; baris: { label: string; tebal?: boolean; menjorok?: boolean; sel: string[] }[] }) {
+  const [pilih, setPilih] = useState<string | null>(null);
+  const i = pilih && kolom.includes(pilih) ? kolom.indexOf(pilih) : kolom.length - 1;
+  return (
+    <div className="lg:hidden print:hidden">
+      <div className="mb-2 flex flex-wrap gap-1.5">
+        {kolom.map((k, n) => <button key={k} type="button" aria-pressed={i === n} onClick={() => setPilih(k)} className={`tombol-tekan h-8 rounded-pil px-3 text-[12.5px] ${i === n ? "d-tombolEmas font-semibold" : "d-tombolSub"}`}>{k}</button>)}
+      </div>
+      <dl className="text-[13px]">
+        {baris.map((b) => (
+          <div key={b.label} className={`flex items-baseline justify-between gap-3 border-b py-2.5 ${b.tebal ? "font-semibold" : ""}`} style={{ borderColor: "var(--d-batang)" }}>
+            <dt className={`min-w-0 ${b.menjorok ? "pl-3" : ""}`}>{b.label}</dt>
+            <dd className="tabular shrink-0 text-right">{b.sel[i]}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
