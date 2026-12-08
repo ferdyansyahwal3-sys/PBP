@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { CalendarCheck, Coins, Percent, Tag, ShoppingBag, Wallet } from "lucide-react";
 import Link from "next/link";
 import { KepalaHalaman } from "@/components/admin/KepalaHalaman";
-import { Angka, Kartu, Tabel, rp } from "@/components/admin/keuangan/Bagian";
+import { Angka, DaftarHp, Kartu, Tabel, rp } from "@/components/admin/keuangan/Bagian";
 import { FilterPeriode } from "@/components/admin/keuangan/FilterPeriode";
 import { Ekspor } from "@/components/admin/keuangan/Ekspor";
 import { BatangMendatar, DonatBagian } from "@/components/admin/keuangan/Interaktif";
@@ -33,6 +34,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   const kini = ukur(p.dari, p.sampai), lalu = ukur(p.dariLalu, p.sampaiLalu);
   const konversi = (x: typeof kini) => (x.booking ? Math.round((x.lunas / x.booking) * 100) : null);
   const bulan = bulanDalam(p.dari, p.sampai, 6);
+  const tren = bulan.map((b) => ukur(`${b}-01`, akhirBulan(b)));
   const hitungPer = (kunci: (t: BarisTerjual) => string) => {
     const m = new Map<string, number>();
     for (const t of kini.terjual) m.set(kunci(t), (m.get(kunci(t)) ?? 0) + 1);
@@ -54,12 +56,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
       <div className="mt-4 flex flex-col gap-4 lg:gap-5">
         <h1 className="k-cetakSaja font-display text-2xl font-semibold">Presiden Ball Python · Laporan penjualan {labelTanggal(p.dari)} – {labelTanggal(p.sampai)}</h1>
         <div className="grid grid-cols-2 gap-3 lg:gap-5 lg:grid-cols-3">
-          <Angka label="Omzet kotor" nilai={rp(kini.omzet.kotor)} kini={kini.omzet.kotor} lalu={lalu.omzet.kotor} />
-          <Angka label="Omzet bersih" nilai={rp(kini.omzet.bersih)} kini={kini.omzet.bersih} lalu={lalu.omzet.bersih} />
-          <Angka label="Jumlah terjual" nilai={String(kini.terjual.length)} kini={kini.terjual.length} lalu={lalu.terjual.length} />
-          <Angka label="Rata-rata harga ular" nilai={rp(kini.rata)} kini={kini.rata} lalu={lalu.rata} />
-          <Angka label="Booking aktif" nilai={String(kini.aktif)} kini={kini.aktif} lalu={lalu.aktif} />
-          <Angka label="Konversi booking" nilai={konversi(kini) === null ? "–" : `${konversi(kini)}%`} ket={`${kini.lunas} dari ${kini.booking} lunas · lalu ${konversi(lalu) === null ? "–" : `${konversi(lalu)}%`}`} />
+          <Angka label="Omzet kotor" nilai={rp(kini.omzet.kotor)} kini={kini.omzet.kotor} lalu={lalu.omzet.kotor} ikon={<Coins size={18} aria-hidden />} spark={tren.map((t) => t.omzet.kotor)} />
+          <Angka label="Omzet bersih" nilai={rp(kini.omzet.bersih)} kini={kini.omzet.bersih} lalu={lalu.omzet.bersih} ikon={<Wallet size={18} aria-hidden />} spark={tren.map((t) => t.omzet.bersih)} />
+          <Angka label="Jumlah terjual" nilai={String(kini.terjual.length)} kini={kini.terjual.length} lalu={lalu.terjual.length} ikon={<ShoppingBag size={18} aria-hidden />} spark={tren.map((t) => t.terjual.length)} />
+          <Angka label="Rata-rata harga ular" nilai={rp(kini.rata)} kini={kini.rata} lalu={lalu.rata} ikon={<Tag size={18} aria-hidden />} spark={tren.map((t) => t.rata)} />
+          <Angka label="Booking aktif" nilai={String(kini.aktif)} kini={kini.aktif} lalu={lalu.aktif} ikon={<CalendarCheck size={18} aria-hidden />} spark={tren.map((t) => t.aktif)} />
+          <Angka ikon={<Percent size={18} aria-hidden />} label="Konversi booking" nilai={konversi(kini) === null ? "–" : `${konversi(kini)}%`} ket={`${kini.lunas} dari ${kini.booking} lunas · lalu ${konversi(lalu) === null ? "–" : `${konversi(lalu)}%`}`} />
         </div>
         <Kartu judul="Tren omzet" sub="Per bulan">
           <GrafikBulanan jenis="garis" judul="Tren omzet bulanan" label={bulan.map((b) => labelBulan(b))}
@@ -78,8 +80,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
             data={(["order", "booking", "po"] as const).map((t) => ({ nama: TIPE[t], nilai: kini.terjual.filter((x) => x.tipe === t).length }))} />
         </Kartu>
         <Kartu judul="Transaksi lunas">
-          <Tabel kepala={["Tanggal", "Kode", "Jalur", "Ular", "Pembeli", "Provinsi", "Total"]} angka={[6]} kosong="Belum ada transaksi lunas di periode ini."
+          <DaftarHp kosong="Belum ada transaksi lunas di periode ini." baris={kini.terjual.map((t) => ({ id: t.id, judul: `${t.nama} · ${t.ular}`, ket: `${labelTanggal(t.tgl)} · ${TIPE[t.tipe]} · ${t.provinsi}`, label: t.kode, nilai: rp(t.total) }))} />
+          <div className="hidden lg:block print:block">
+          <Tabel batas kepala={["Tanggal", "Kode", "Jalur", "Ular", "Pembeli", "Provinsi", "Total"]} angka={[6]} kosong="Belum ada transaksi lunas di periode ini."
             baris={kini.terjual.map((t) => ({ kunci: t.id, sel: [labelTanggal(t.tgl), <Link key="k" href={`/admin/transaksi/${t.id}`} className="underline">{t.kode}</Link>, TIPE[t.tipe], t.ular, t.nama, t.provinsi, rp(t.total)] }))} />
+          </div>
         </Kartu>
       </div>
     </div>

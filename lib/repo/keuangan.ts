@@ -30,10 +30,10 @@ export async function muatMasukan(): Promise<{ masukan: MasukanOmzet[]; ular: Ma
 }
 
 export interface BarisTitipan {
-  id: string; kode: string; tipe: TipeOrder; ular: string; nama: string;
+  id: string; kode: string; tipe: TipeOrder; ular: string; nama: string; tgl: string; // tanggal transaksi dibuat (WIB)
   dp: number; sisaHarga: number; ongkir: number; biayaMakan: number; sisa: number; batas: string | null;
 }
-export interface BarisRefund { id: string; kode: string; ular: string; nama: string; nominal: number; alasan: string }
+export interface BarisRefund { tgl: string; id: string; kode: string; ular: string; nama: string; nominal: number; alasan: string }
 export interface BarisTerjual { id: string; kode: string; tgl: string; tipe: TipeOrder; snakeId: string; ular: string; morph: string; provinsi: string; nama: string; harga: number; total: number; modal: number | null }
 
 export async function dataKeuangan() {
@@ -57,13 +57,13 @@ export async function dataKeuangan() {
       : o.token_tagihan_dibuat ? o.biaya_makan ?? 0
       : mingguDariFoto((await penyimpan.fotoMakanOf(o.id)).length) * set.biaya_makan_mingguan;
     const sisaHarga = Math.max(0, o.harga - dp), ongkir = o.ongkir ?? 0;
-    return { id: o.id, kode: o.kode, tipe: o.tipe, ular: namaUlar(o.snake_id), nama: o.nama, dp, sisaHarga, ongkir, biayaMakan, sisa: sisaHarga + ongkir + biayaMakan, batas: o.tipe === "booking" ? o.booking_batas : null };
+    return { tgl: tanggalWIB(o.dibuat_pada), id: o.id, kode: o.kode, tipe: o.tipe, ular: namaUlar(o.snake_id), nama: o.nama, dp, sisaHarga, ongkir, biayaMakan, sisa: sisaHarga + ongkir + biayaMakan, batas: o.tipe === "booking" ? o.booking_batas : null };
   }))).sort((a, b) => (a.batas ?? "9999").localeCompare(b.batas ?? "9999"));
 
   const refund: BarisRefund[] = masukan
     .filter(({ order: o, payments }) => aksiAdmin(o, payments).refund)
     .map(({ order: o, payments }) => ({
-      id: o.id, kode: o.kode, ular: namaUlar(o.snake_id), nama: o.nama, nominal: refundDefault(o, payments),
+      tgl: tanggalWIB(o.dibuat_pada), id: o.id, kode: o.kode, ular: namaUlar(o.snake_id), nama: o.nama, nominal: refundDefault(o, payments),
       alasan: o.status === "retur" ? "Retur / klaim garansi" : o.tipe === "po" ? "PO batal" : "Transaksi batal",
     }));
 

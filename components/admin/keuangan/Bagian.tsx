@@ -59,6 +59,23 @@ export function Angka({ label, nilai, kini, lalu, ket, ikon, spark, href, ringka
     : <div className={`${kelas} ${susun}`}>{isi}</div>;
 }
 
+/** HP: satu baris per transaksi (3 terlihat, sisanya digulir) supaya angkanya tidak terpotong tabel lebar. */
+export function DaftarHp({ baris, kosong }: { kosong: string; baris: { id: string; judul: string; ket: string; label: string; nilai: string }[] }) {
+  if (!baris.length) return <p className="text-[13.5px] lg:hidden print:hidden" style={redup}>{kosong}</p>;
+  return (
+    <Gulir className="d-gulir flex flex-col gap-2 lg:hidden print:hidden">
+      {baris.map((b) => (
+        <li key={b.id} className="shrink-0">
+          <Link href={`/admin/transaksi/${b.id}`} className="d-sub tombol-tekan flex items-center justify-between gap-3 px-4 py-3">
+            <span className="min-w-0"><b className="block text-[13.5px] font-semibold">{b.judul}</b><span className="block text-[12px]" style={redup}>{b.ket}</span></span>
+            <span className="shrink-0 text-right"><span className="block text-[11px]" style={redup}>{b.label}</span><b className="tabular text-[14px] font-semibold">{b.nilai}</b></span>
+          </Link>
+        </li>
+      ))}
+    </Gulir>
+  );
+}
+
 export function Tabel({ kepala, baris, kosong, angka = [], batas }: { batas?: boolean; kepala: string[]; baris: { kunci: string; sel: React.ReactNode[] }[]; kosong: string; angka?: number[] }) {
   if (!baris.length) return <p className="text-[13.5px]" style={redup}>{kosong}</p>;
   return (

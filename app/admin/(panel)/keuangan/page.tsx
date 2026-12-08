@@ -53,7 +53,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             tren={{ label: bulan.map((b) => labelBulan(b)), nilai: bulan.map((b) => d.pengeluaran.filter((x) => x.tanggal.startsWith(b)).reduce((a, x) => a + x.nominal, 0)) }}
           />
         )}
-        {tab === "titipan" && <TabTitipan d={d} bilah={bilah} />}
+        {tab === "titipan" && <TabTitipan d={d} p={p} bilah={bilah} />}
       </div>
     </div>
   );

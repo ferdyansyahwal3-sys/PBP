@@ -1,14 +1,18 @@
 import { HandCoins, RotateCcw, WalletCards } from "lucide-react";
 import Link from "next/link";
-import { labelTanggal, tanggalWIB } from "@/lib/hitung/keuangan";
+import { labelTanggal, tanggalWIB, type Periode } from "@/lib/hitung/keuangan";
 import type { DataKeuangan } from "@/lib/repo/keuangan";
-import { Angka, Kartu, Tabel, rp, redup } from "./Bagian";
+import { Angka, DaftarHp, Kartu, Tabel, rp, redup } from "./Bagian";
 import { BatangMendatar, DonatBagian } from "./Interaktif";
 import { Ekspor } from "./Ekspor";
 import { Gulir } from "./gulir";
 
-export function TabTitipan({ d, bilah }: { d: DataKeuangan; bilah: (ekspor: React.ReactNode) => React.ReactNode }) {
+export function TabTitipan({ d: semua, p, bilah }: { p: Periode; d: DataKeuangan; bilah: (ekspor: React.ReactNode) => React.ReactNode }) {
   const jumlah = (n: number[]) => n.reduce((a, x) => a + x, 0);
+  // Filter periode = tanggal transaksi dibuat. Yang di luar periode tetap diberi tahu supaya tagihan tidak terlewat.
+  const dalam = (x: { tgl: string }) => x.tgl >= p.dari && x.tgl <= p.sampai;
+  const d = { titipan: semua.titipan.filter(dalam), refund: semua.refund.filter(dalam) };
+  const luar = [...semua.titipan, ...semua.refund].filter((x) => !dalam(x)).length;
   const tautan = (id: string, kode: string) => <Link key="k" href={`/admin/transaksi/${id}`} className="underline">{kode}</Link>;
   const titipan = jumlah(d.titipan.map((t) => t.dp)), piutang = jumlah(d.titipan.map((t) => t.sisa)), refund = jumlah(d.refund.map((t) => t.nominal));
   const hariIni = Date.parse(tanggalWIB(new Date()));
@@ -19,6 +23,7 @@ export function TabTitipan({ d, bilah }: { d: DataKeuangan; bilah: (ekspor: Reac
       {bilah(<Ekspor nama="titipan-piutang" baris={[["Bagian", "Kode", "Ular", "Pembeli", "DP diterima", "Sisa harga", "Ongkir", "Biaya makan", "Piutang", "Batas booking", "Refund"],
         ...d.titipan.map((t) => [t.tipe === "po" ? "PO aktif" : "Booking aktif", t.kode, t.ular, t.nama, t.dp, t.sisaHarga, t.ongkir, t.biayaMakan, t.sisa, t.batas ? tanggalWIB(t.batas) : null, null]),
         ...d.refund.map((t) => [`Refund belum selesai (${t.alasan})`, t.kode, t.ular, t.nama, null, null, null, null, null, null, t.nominal])]} />)}
+      {luar > 0 && <p role="status" className="text-[12.5px]" style={redup}>{luar} transaksi lain yang belum selesai ada di luar periode ini. Perlebar periode untuk melihatnya.</p>}
       <div className="grid gap-3 lg:grid-cols-3 lg:gap-5">
         <Angka ringkas label="Uang titipan" nilai={rp(titipan)} ket={`${d.titipan.length} booking/PO aktif`} ikon={<HandCoins size={18} aria-hidden />} />
         <Angka ringkas label="Piutang" nilai={rp(piutang)} ket="masih harus dibayar pembeli" ikon={<WalletCards size={18} aria-hidden />} />
@@ -63,22 +68,5 @@ export function TabTitipan({ d, bilah }: { d: DataKeuangan; bilah: (ekspor: Reac
         </div>
       </Kartu>
     </div>
-  );
-}
-
-/** HP: satu baris per transaksi supaya angkanya tidak terpotong tabel lebar. */
-function DaftarHp({ baris, kosong }: { kosong: string; baris: { id: string; judul: string; ket: string; label: string; nilai: string }[] }) {
-  if (!baris.length) return <p className="text-[13.5px] lg:hidden print:hidden" style={redup}>{kosong}</p>;
-  return (
-    <Gulir className="d-gulir flex flex-col gap-2 lg:hidden print:hidden">
-      {baris.map((b) => (
-        <li key={b.id} className="shrink-0">
-          <Link href={`/admin/transaksi/${b.id}`} className="d-sub tombol-tekan flex items-center justify-between gap-3 px-4 py-3">
-            <span className="min-w-0"><b className="block text-[13.5px] font-semibold">{b.judul}</b><span className="block text-[12px]" style={redup}>{b.ket}</span></span>
-            <span className="shrink-0 text-right"><span className="block text-[11px]" style={redup}>{b.label}</span><b className="tabular text-[14px] font-semibold">{b.nilai}</b></span>
-          </Link>
-        </li>
-      ))}
-    </Gulir>
   );
 }
