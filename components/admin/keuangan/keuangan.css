@@ -21,7 +21,7 @@
   [data-adm-mode], [data-adm-mode="gelap"], [data-adm-mode="terang"] {
     --d-teks: #1d1408; --d-redup: #5c4a33; --d-garis: #d9cdbb; --d-trek: #e6dccd; --k-solid: #fff; --k-1: #D9741F; --k-2: #F0B36B; --k-3: #7A5230;
   }
-  body { background: #fff !important; }
+  html, body, .admin-root { background: #fff !important; }
   .d-sidebar, .nav-pbp, .k-tanpaCetak, .adm-isi header, .adm-isi svg[class*="opacity"] { display: none !important; }
   main { margin: 0 !important; }
   .adm-latar, [data-adm-mode="terang"] .adm-latar { background: #fff !important; padding: 0 !important; min-height: 0 !important; }
