@@ -128,3 +128,10 @@
 - Temuan kecil belum diperbaiki: bila halaman basi setelah redeploy, tombol "Buat pesanan" berputar terus (server action 409).
 - Data uji dibiarkan untuk presentasi klien (hapus nanti atas perintah Ferdy): ular demo & "Uji Backend (contoh)", testimoni "(contoh)", pesanan PBP-H6J6Y8AU & PBP-S3YQGQK5, 1 pengeluaran uji, rekening "BANK CONTOH", ongkir contoh (Sumatra 40rb, Jawa 20rb, Kalimantan 50rb, Sulawesi 50rb, Bali-NT 35rb, Maluku 70rb, Papua 90rb; WAJIB diganti tarif asli sebelum tayang).
 - Masih menunggu Ferdy: alamat resmi (Site URL Auth masih pbp-pyton1), push.
+
+## 2026-12-09 — uji putaran kedua di Supabase asli (selesai)
+- Lolos: PO → bukti → tolak → upload ulang → acc; batal PO → DP dikembalikan; ongkir tambahan sampai lunas; retur/garansi → refund; konten beranda, FAQ, perawatan, testimoni screenshot, data gen (ubah → tampil di toko → dikembalikan); ganti tema 1↔2; Analisis AI (Gemini aktif); lacak pesanan (kode benar dan salah). Tidak ada bug baru yang perlu diperbaiki.
+- Catatan UX: Simpan/order dari tab yang sudah basi setelah redeploy ditolak 409 (server action tidak dikenal) dan perubahan tidak tersimpan; muat ulang halaman menyelesaikannya. Belum ditangani di kode.
+- Sempat tertinggal "(UJI)" di deskripsi beranda karena 409 itu; sudah dikembalikan ke teks asli.
+- Sisa uji yang ikut data uji: 2 file screenshot uji di bucket media (sudah dilepas dari testimoni), 1 cache AI morph Pastel. Testimoni seed "(contoh)" berjenis teks, tidak tampil di toko (testimoni sekarang screenshot saja).
+- Belum diuji: daftar/masuk akun pembeli (password diisi Ferdy), email (menunggu Resend).
