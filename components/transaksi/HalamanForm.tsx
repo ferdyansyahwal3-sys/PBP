@@ -17,9 +17,9 @@ export async function HalamanForm({ slug, tipe }: { slug: string; tipe: TipeOrde
   return (
     <section className="mx-auto max-w-[1280px] px-5 pb-16 pt-4 lg:px-10 lg:pb-20 lg:pt-10">
       <Link href={`/ular/${slug}`} className="mb-4 inline-flex h-11 lg:mb-6 items-center gap-2 rounded-full border border-sand bg-putih-hangat pl-3 pr-4 text-[15px]"><ArrowLeft size={18} strokeWidth={1.6} aria-hidden /> {info.ular.nama}</Link>
-      <header className="mb-5 lg:mb-8">
+      <header className="mb-5 max-lg:text-center lg:mb-8">
         <p className="hidden text-xs font-medium uppercase tracking-[3px] text-mocha-700 lg:block">{tipe === "booking" ? "Amankan dengan DP" : tipe === "po" ? "Pesan di muka" : "Beli langsung"}</p>
-        <h1 className="font-display text-[36px] font-medium leading-none lg:mt-3 lg:text-[64px] lg:leading-[.95]">{judul}</h1>
+        <h1 className="font-display text-[36px] font-semibold leading-none lg:mt-3 lg:text-[64px] lg:leading-[.95]">{judul}</h1>
       </header>
       {bisa ? <FormTransaksi info={info} tipe={tipe} awal={awal} /> : (
         <div className="max-w-[520px] rounded-[22px] border border-sand bg-putih-hangat p-6">
