@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { UserRound } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DaftarPesanan } from "@/components/akun/DaftarPesanan";
@@ -33,9 +34,15 @@ export default async function Page() {
 
   return (
     <section className="mx-auto max-w-[1280px] px-5 pb-32 pt-12 lg:px-10 lg:pt-20">
-      <KepalaHalaman eyebrow="Lacak pesanan" deskripsi="Masukkan kode pesanan yang kamu terima setelah memesan. Tanpa akun, tanpa login.">Cek <em className="text-mocha-500">pesananmu</em></KepalaHalaman>
-      <div className="mt-8"><CariKode /></div>
-      {!s && <p className="mt-6 text-[15px] text-mocha-700 max-lg:text-center">Sudah punya akun? <Link href="/masuk?lanjut=/pesanan" className="font-medium text-mocha-900 underline-offset-2 hover:underline">Masuk</Link> supaya pesananmu muncul otomatis.</p>}
+      <KepalaHalaman eyebrow="Lacak pesanan" deskripsi="Masukkan kode pesanan yang kamu terima setelah memesan.">Cek <em className="text-mocha-500">pesananmu</em></KepalaHalaman>
+      {!s && (
+        <Link href="/masuk?lanjut=/pesanan" className="tombol-tekan mx-auto mt-8 flex max-w-[640px] items-center gap-3 rounded-[22px] bg-linen px-5 py-4 text-[15px] lg:mx-0 lg:max-w-[760px]">
+          <UserRound size={20} strokeWidth={1.6} aria-hidden className="shrink-0" />
+          <span className="flex-1"><b className="font-semibold">Belum masuk akun.</b> Masuk supaya pesananmu muncul otomatis, tanpa ketik kode. Atau cek manual dengan kode di bawah.</span>
+          <span className="shrink-0 font-medium underline underline-offset-2">Masuk</span>
+        </Link>
+      )}
+      <div className="mt-6"><CariKode /></div>
     </section>
   );
 }
