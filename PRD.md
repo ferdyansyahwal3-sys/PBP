@@ -681,6 +681,9 @@ Kode ada di `main` lokal, **belum di-push** dan belum dirilis. "Sudah" berarti j
 
 ## Changelog
 
+**v0.17 (2026-12-09, halaman admin Akun)**
+- **Admin `/admin/akun` (menu "Akun", di "Lainnya" pada HP):** daftar akun pembeli yang sudah daftar: nama, email, nomor HP (bila ada), tanggal daftar + cara daftar (email/Google), terakhir masuk, jumlah pesanan. Ringkasan: total akun, daftar 7 hari terakhir, masuk 30 hari terakhir, sudah punya pesanan. Cari (nama, email, nomor) dan urut (terbaru, terlama, terakhir masuk, pesanan terbanyak). Klik akun = `/admin/akun/[id]` berisi kontak + daftar pesanan (link ke detail transaksi). Akun admin tidak ikut daftar. Password/hash tidak pernah dibaca. Hanya admin (`requireAdmin`); data Auth dibaca lewat service role di server. Tanpa migrasi baru. Mode mock memakai `.data/mock-akun.json` (kolom baru `masuk_terakhir`).
+
 **v0.16 (2026-12-07, keputusan halaman admin; bila bentrok dengan bagian di atas atau entri lama, entri ini yang berlaku)**
 - **Latar admin:** halaman admin ikut memakai aksen daun + ular, tipis dan hanya di tepi (menggantikan "admin tanpa latar" di v0.12 dan v0.14).
 - **Tampilan admin:** gaya dashboard (hangat, kartu kaca), mode gelap/terang; login admin didesain ulang dan setelah masuk ke `/admin`.

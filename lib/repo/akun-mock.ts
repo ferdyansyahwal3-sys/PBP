@@ -11,7 +11,7 @@ import type { HasilAkun, Pembeli, PenyimpanAkun, Profil } from "./akun-types";
  * Akun pembeli mode tiruan (dev): .data/mock-akun.json, password di-scrypt, sesi = cookie bertanda HMAC.
  * Butuh MOCK_SESSION_SECRET; tanpanya akun tiruan mati (sama seperti admin tiruan).
  */
-interface Baris { id: string; email: string; nama: string; sandi: string | null; penyedia: "email" | "google"; profil: Profil | null; dibuat_pada: string }
+interface Baris { id: string; email: string; nama: string; sandi: string | null; penyedia: "email" | "google"; profil: Profil | null; dibuat_pada: string; masuk_terakhir?: string }
 interface Store { akun: Baris[] }
 const muat = () => bacaJson<Store>("akun", () => ({ akun: [] }));
 
@@ -40,6 +40,7 @@ async function cocokSandi(p: string, simpan: string) {
 const tanda = (v: string) => createHmac("sha256", process.env.MOCK_SESSION_SECRET ?? "").update(`pembeli:${v}`).digest("base64url");
 
 async function buatSesi(id: string) {
+  await ubah((s) => { const x = s.akun.find((u) => u.id === id); if (x) x.masuk_terakhir = new Date().toISOString(); });
   const isi = `${id}.${Date.now() + DURASI * 1000}`;
   (await cookies()).set(COOKIE, `${isi}.${tanda(isi)}`, opsiCookie(DURASI));
 }
