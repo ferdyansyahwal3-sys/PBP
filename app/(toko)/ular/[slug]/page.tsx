@@ -69,7 +69,7 @@ export default async function DetailUlar({ params }: Props) {
         <div className="lg:grid lg:grid-cols-[7fr_5fr] lg:gap-14">
           <GaleriUlar media={u.media} alt={`${u.nama}, ${u.morph}`} />
 
-          <div className="relative mt-6 lg:sticky lg:top-6 lg:mt-0 lg:self-start">
+          <div className="relative mt-6 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
             <Hiasan jenis="ular" className="right-0 -top-3 h-[58px] w-[124px] lg:right-0 lg:-top-5 lg:h-[80px] lg:w-[170px]" />
             <PilStatus status={u.status} solid />
             <h1 className="mt-4 font-display text-[40px] font-semibold leading-none lg:text-[56px]">{u.nama}</h1>
@@ -100,12 +100,14 @@ export default async function DetailUlar({ params }: Props) {
               </section>
             )}
 
+            <div className="mt-8 hidden lg:block"><TombolAksi ular={u} /></div>
+          </div>
+
+          {/* HP: lanjut di bawah info. Laptop: pindah ke kolom kiri di bawah galeri, supaya kolom kanan pendek dan tidak ada ruang kosong */}
+          <div className="lg:col-start-1 lg:row-start-2 lg:mt-10">
             <InfoIndukPakan pakan={u.pakan} betina={u.parent_betina} jantan={u.parent_jantan} />
             <GaransiRingkas />
-
             {info && <CekOngkir wilayah={info.wilayah} mode={info.pengaturan.ongkir_mode} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} />}
-
-            <div className="mt-8 hidden lg:block"><TombolAksi ular={u} /></div>
           </div>
         </div>
       </div>
