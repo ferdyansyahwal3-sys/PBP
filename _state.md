@@ -161,3 +161,9 @@
 ## 2026-12-09 — migrasi 0170 dan 0171 di Supabase asli
 - Diterapkan lewat SQL Editor (Ferdy acc via sesi induk). Hasil: 8 pulau (sumatra 10, jawa 6, kalimantan 5, sulawesi 6, maluku 2, papua 6, bali 1, nusa_tenggara 2 provinsi); tarif Bali dan Nusa Tenggara disalin dari tarif lama (35.000/kg) dan baris bali_nusa_tenggara dibuang; constraint tema menerima konsep5.
 - Uji web asli: cek ongkir halaman ular menampilkan 8 pulau (Bali Rp35.000, Nusa Tenggara Rp35.000, Jawa Rp20.000); tema Konsep 3 (konsep5) tersimpan dan beranda berubah, lalu dikembalikan ke semula (konsep4 = "Konsep 2"); /admin/akun termuat tanpa error di keempat urutan (0 akun pembeli, jadi baris "terakhir masuk" belum bisa dilihat berisi).
+
+## 2026-12-09 — data ular demo dilengkapi
+- `supabase/seed_demo_lengkap.sql` (jalankan setelah seed_demo.sql): 14 ular demo + "Uji Backend (contoh)" kini punya induk betina dan jantan (nama bertanda "(contoh)", morph, foto), het, tanggal lahir, deskripsi, catatan internal, dan modal; 2 ular punya keterangan minus (Spider, Mojave).
+- Diterapkan ke Supabase asli lewat API (nilai dihitung dari file SQL di PGlite, lalu PATCH 15 baris), dicek di halaman publik (induk, het, minus tampil).
+- `berat_diukur_pada` sengaja dikosongkan: tidak ada di form admin dan halaman ular menampilkannya sebagai tanggal mentah ("Berat · 2026-12-01"). Kalau mau dipakai, perlu kolomnya ditambah ke form dan diformat.
+- Data ini contoh, ikut dihapus bersama ular demo saat data asli masuk.
