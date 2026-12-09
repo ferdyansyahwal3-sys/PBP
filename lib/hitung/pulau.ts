@@ -1,10 +1,11 @@
-/** Ongkir per pulau (Revisi 1, D2/S2): 7 kelompok pulau Indonesia. Tarif diisi manual admin per pulau. */
+/** Ongkir per pulau (Revisi 1, D2/S2; Revisi 2: Bali dan Nusa Tenggara dipisah): 8 pulau Indonesia. Tarif diisi manual admin per pulau. */
 export const PULAU = [
-  { kunci: "sumatra", label: "Sumatra" },
   { kunci: "jawa", label: "Jawa" },
+  { kunci: "sumatra", label: "Sumatera" },
   { kunci: "kalimantan", label: "Kalimantan" },
   { kunci: "sulawesi", label: "Sulawesi" },
-  { kunci: "bali_nusa_tenggara", label: "Bali dan Nusa Tenggara" },
+  { kunci: "bali", label: "Bali" },
+  { kunci: "nusa_tenggara", label: "Nusa Tenggara" },
   { kunci: "maluku", label: "Maluku" },
   { kunci: "papua", label: "Papua" },
 ] as const;

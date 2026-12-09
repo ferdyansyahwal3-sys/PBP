@@ -6,7 +6,8 @@ export function pulauDariKode(kode: string): PulauKunci {
   const n = Number(kode);
   if (n >= 11 && n <= 21) return "sumatra";
   if (n >= 31 && n <= 36) return "jawa";
-  if (n >= 51 && n <= 53) return "bali_nusa_tenggara";
+  if (n === 51) return "bali";
+  if (n >= 52 && n <= 53) return "nusa_tenggara";
   if (n >= 61 && n <= 65) return "kalimantan";
   if (n >= 71 && n <= 76) return "sulawesi";
   if (n >= 81 && n <= 82) return "maluku";

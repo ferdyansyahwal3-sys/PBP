@@ -52,7 +52,7 @@ for (let putaran = 1; putaran <= 2; putaran++) {
     ["anon baca ongkir tambahan", await (async () => { await db.exec("set role anon"); try { await db.query("select * from ongkir_tambahan"); return "BOCOR"; } catch { return "ditolak"; } finally { await db.exec("reset role"); } })(), "ditolak"],
     ["pembeli baca foto makan", await sebagai(B, "select * from foto_makan"), 0],
     ["pembeli tulis foto makan", await sebagai(B, "insert into foto_makan (order_id, path) values (gen_random_uuid(), 'x')"), "ditolak"],
-    ["tujuh pulau terisi", (await db.query("select count(distinct pulau)::int n from regions")).rows[0].n, 7],
+    ["delapan pulau terisi", (await db.query("select count(distinct pulau)::int n from regions")).rows[0].n, 8],
   ];
   const meleset = harus.filter(([, dapat, mau]) => dapat !== mau);
   if (meleset.length) { console.log("GAGAL akses akun:", meleset); process.exit(1); }

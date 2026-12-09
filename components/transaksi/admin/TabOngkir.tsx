@@ -9,7 +9,7 @@ import { inputAdmin, tombolUtama } from "./Dialog";
 
 const kartu = "d-kaca p-5 lg:p-6";
 
-const CARA = [["pulau", "Per pulau", "7 tarif, satu per pulau."], ["kelompok", "Jawa, Luar Jawa, Papua", "3 tarif saja."]] as const;
+const CARA = [["pulau", "Per pulau", `${PULAU.length} tarif, satu per pulau.`], ["kelompok", "Jawa, Luar Jawa, Papua", "3 tarif saja."]] as const;
 const DAFTAR = { pulau: PULAU, kelompok: KELOMPOK } as const;
 type Cara = keyof typeof DAFTAR;
 

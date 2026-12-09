@@ -683,7 +683,7 @@ Tidak ada yang menghalangi pengerjaan. Yang masih perlu disiapkan Ferdy (bukan a
 - **Analisis AI gagal:** tampil prompt berisi nama ular (salin) + kolom tempel penjelasan manual.
 - **Garansi** mengikuti poster `aset/revisi-1/poster-garansi.jpg`; klaim "garansi hidup" dihapus. Garansi + SOP tampil di FAQ; SOP juga di Cara merawat dan di Lacak setelah bayar.
 - **PO:** DP dipilih pembeli, kelipatan 10% (30–90%) seperti booking.
-- **Ongkir:** tarif per pulau Indonesia (Sumatra, Jawa, Kalimantan, Sulawesi, Bali, Nusa Tenggara, Maluku, Papua), nominal diisi manual admin. Mode per provinsi dan dalam/luar Jawa dibuang.
+- **Ongkir:** tarif per pulau Indonesia (Jawa, Sumatera, Kalimantan, Sulawesi, Bali, Nusa Tenggara, Maluku, Papua; 8 pulau, Bali dan Nusa Tenggara dipisah 2026-12-09), nominal diisi manual admin. Mode per provinsi dan dalam/luar Jawa dibuang.
 - **Tambah ongkir** setelah pembayaran berhasil: admin isi nominal + keterangan → link bayar + upload bukti untuk pembeli.
 - **Rekening** tidak dibatasi jumlahnya.
 - **Akun pembeli** (mencabut aturan "pembeli tanpa login"): popup daftar wajib muncul setelah bayar dan **tidak bisa dilewati**; email + password atau Google. Pesanan dan alamat tersimpan otomatis di akun.

@@ -72,7 +72,7 @@ assert.equal((await T.aksiStatus(id1, "selesai")).ok, true);
 v = await T.lacak(kode); assert.equal(v.status, "selesai"); assert.equal(v.noResi, "JN123"); ok("kirim + resi → selesai");
 // ongkir per pulau
 const inf = await T.infoForm(ready[1].slug);
-assert.equal(inf.wilayah.find((w) => w.provinsi === "Bali").pulau, "bali_nusa_tenggara");
+assert.equal(inf.wilayah.find((w) => w.provinsi === "Bali").pulau, "bali");
 assert.equal(inf.wilayah.find((w) => w.provinsi === "Aceh").tarif, null);
 assert.equal(inf.wilayah.find((w) => w.provinsi === "DKI Jakarta").tarif, 30000); ok("ongkir per pulau: provinsi ikut tarif pulaunya");
 // tambah ongkir (S3): hanya setelah lunas, link + bukti sendiri
