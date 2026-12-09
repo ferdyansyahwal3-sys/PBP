@@ -6,7 +6,7 @@ import type { KodeStatus, KontenBeranda, UlarPublik } from "@/lib/types";
 import { Header } from "../Header";
 import { Logo } from "../Logo";
 
-const kaca = "border border-[rgba(253,243,221,.18)] bg-[rgba(42,27,6,.38)] backdrop-blur-[24px] backdrop-saturate-[1.4]";
+const kaca = "border border-[rgba(253,243,221,.14)] bg-[rgba(253,243,221,.06)] backdrop-blur-[24px] backdrop-saturate-[1.4]";
 const utama = "bg-[#FDF3DD] text-[#2A1B06]";
 const sekunder = "border border-[rgba(253,243,221,.25)] bg-[rgba(253,243,221,.10)] text-[#FDF3DD]";
 const tombol = "tombol-tekan flex items-center justify-center rounded-pil p-3.5 text-sm lg:text-[15px]";
