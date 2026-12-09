@@ -1,4 +1,4 @@
-import { ChevronRight, LogOut, MapPin, MessageCircle, PackageSearch, Store } from "lucide-react";
+import { ChevronRight, LogOut, HelpCircle, Leaf, MapPin, MessageCircle, PackageSearch, Store } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -91,6 +91,25 @@ export default async function Akun() {
                 ))}
               </ul>
             )}
+            {/* Khusus laptop: mengisi kolom kiri yang kosong di bawah daftar pesanan, tetap menempel saat form kanan digulir */}
+            <div className="mt-8 hidden flex-col gap-4 lg:sticky lg:top-24 lg:flex">
+              <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+                <h3 className="flex items-center gap-2 font-display text-xl font-semibold"><MapPin size={18} strokeWidth={1.6} aria-hidden /> Alamat tersimpan</h3>
+                {alamatLengkap ? (
+                  <p className="mt-2 text-[15px] leading-[1.6] text-mocha-900">{awal.nama} · {awal.hp}<br />{awal.jalan}{awal.rt ? `, RT ${awal.rt}` : ""}{awal.rw ? `/${awal.rw}` : ""}<br />{[awal.kelurahan, awal.kecamatan, awal.kota, awal.provinsi, awal.kode_pos].filter(Boolean).join(", ")}</p>
+                ) : (
+                  <p className="mt-2 text-[15px] leading-[1.6] text-mocha-700">Belum lengkap. Isi form di sebelah kanan, order berikutnya jadi sekali ketuk.</p>
+                )}
+              </div>
+              <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">
+                <h3 className="flex items-center gap-2 font-display text-xl font-semibold"><HelpCircle size={18} strokeWidth={1.6} aria-hidden /> Perlu bantuan?</h3>
+                <ul className="mt-3 flex flex-col gap-2 text-[15px]">
+                  <li><Link href="/faq#booking" className="inline-flex items-center gap-2 font-medium underline-offset-2 hover:underline"><ChevronRight size={16} strokeWidth={1.6} aria-hidden /> Cara booking dan DP</Link></li>
+                  <li><Link href="/faq" className="inline-flex items-center gap-2 font-medium underline-offset-2 hover:underline"><ChevronRight size={16} strokeWidth={1.6} aria-hidden /> Pertanyaan umum</Link></li>
+                  <li><Link href="/perawatan" className="inline-flex items-center gap-2 font-medium underline-offset-2 hover:underline"><Leaf size={16} strokeWidth={1.6} aria-hidden /> Panduan merawat ular</Link></li>
+                </ul>
+              </div>
+            </div>
           </section>
           <section aria-labelledby="judul-data">
             <h2 id="judul-data" className="font-display text-[28px] font-semibold">Data dan alamat</h2>

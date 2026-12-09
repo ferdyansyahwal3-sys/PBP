@@ -1,4 +1,4 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, UserRound } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { TipeOrder } from "@/lib/hitung/types";
@@ -21,6 +21,13 @@ export async function HalamanForm({ slug, tipe }: { slug: string; tipe: TipeOrde
         <p className="hidden text-xs font-medium uppercase tracking-[3px] text-mocha-700 lg:block">{tipe === "booking" ? "Amankan dengan DP" : tipe === "po" ? "Pesan di muka" : "Beli langsung"}</p>
         <h1 className="font-display text-[36px] font-semibold leading-none lg:mt-3 lg:text-[64px] lg:leading-[.95]">{judul}</h1>
       </header>
+      {bisa && !pembeli && (
+        <Link href={`/masuk?lanjut=${encodeURIComponent(tipe === "booking" ? `/booking/${slug}` : tipe === "po" ? `/order/${slug}?tipe=po` : `/order/${slug}`)}`} className="tombol-tekan mb-6 flex items-center gap-3 rounded-[22px] bg-linen px-5 py-4 text-[15px]">
+          <UserRound size={20} strokeWidth={1.6} aria-hidden className="shrink-0" />
+          <span className="flex-1"><b className="font-semibold">Sudah punya akun?</b> Masuk dulu, data dan alamatmu terisi otomatis. Tanpa akun juga bisa lanjut.</span>
+          <span className="shrink-0 font-medium underline underline-offset-2">Masuk</span>
+        </Link>
+      )}
       {bisa ? <FormTransaksi info={info} tipe={tipe} awal={awal} /> : (
         <div className="max-w-[520px] rounded-[22px] border border-sand bg-putih-hangat p-6">
           <p className="font-display text-2xl font-semibold">Ular ini sedang tidak bisa dipesan</p>
