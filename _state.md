@@ -157,3 +157,7 @@
 - Belum: jalankan `supabase/migrations/0171_tema_konsep5.sql` di Supabase asli, merge ke main, push (semua menunggu acc Ferdy). Tanpa 0170, menyimpan "Konsep 3" gagal.
 - Menunggu Ferdy: apakah font (Instrument Serif + Plus Jakarta Sans), warna, kartu katalog, filter, nav bawah, dan 3 kartu keunggulan di acuan juga mau dipakai.
 - `aset/tampilan-baru/` masih belum di-commit di folder utama.
+
+## 2026-12-09 — migrasi 0170 dan 0171 di Supabase asli
+- Diterapkan lewat SQL Editor (Ferdy acc via sesi induk). Hasil: 8 pulau (sumatra 10, jawa 6, kalimantan 5, sulawesi 6, maluku 2, papua 6, bali 1, nusa_tenggara 2 provinsi); tarif Bali dan Nusa Tenggara disalin dari tarif lama (35.000/kg) dan baris bali_nusa_tenggara dibuang; constraint tema menerima konsep5.
+- Uji web asli: cek ongkir halaman ular menampilkan 8 pulau (Bali Rp35.000, Nusa Tenggara Rp35.000, Jawa Rp20.000); tema Konsep 3 (konsep5) tersimpan dan beranda berubah, lalu dikembalikan ke semula (konsep4 = "Konsep 2"); /admin/akun termuat tanpa error di keempat urutan (0 akun pembeli, jadi baris "terakhir masuk" belum bisa dilihat berisi).
