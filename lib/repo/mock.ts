@@ -78,9 +78,9 @@ export const mockRepo: Repo = {
 
   async getSettingsPublik() {
     const s = (await muat()).settings;
-    // pratinjau dev: PBP_TEMA_UJI=konsep3|konsep4 memaksa tema tanpa mengubah data (menjalankan dua desain berdampingan)
+    // pratinjau dev: PBP_TEMA_UJI=konsep3|konsep4|konsep5 memaksa tema tanpa mengubah data (menjalankan dua desain berdampingan)
     const t = process.env.PBP_TEMA_UJI;
-    return t === "konsep3" || t === "konsep4" ? { ...s, tema_tampilan: t } : s;
+    return t === "konsep3" || t === "konsep4" || t === "konsep5" ? { ...s, tema_tampilan: t } : s;
   },
   async getKontenBeranda() {
     return bacaJson("beranda", () => beranda); // diubah dari /admin/konten

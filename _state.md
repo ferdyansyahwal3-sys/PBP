@@ -143,3 +143,17 @@
 - Revisi Ferdy: detail akun + alamat (dari profil) + "Riwayat pembelian" (ringkasan pesanan, lunas, total belanja; baris pesanan ditumpuk supaya angka tidak keluar layar di HP). node --test 80/80.
 - Daftar akun: tampil 5 baris, sisanya digulir di dalam kartu (tinggi baris tetap 136px HP / 76px desktop) + petunjuk "gulir ke bawah".
 - Menunggu acc Ferdy: merge ke main + push.
+
+## 2026-12-09 — beres-beres akhir
+- Site URL Supabase Auth diganti ke https://pbp-mocha.vercel.app; redirect URL pbp-mocha/** ditambah (yang pbp-pyton1 dibiarkan).
+- Migrasi 0162: kebijakan baca publik di bucket media dicabut (anon tidak bisa lagi mendaftar nama file; foto tetap tampil lewat URL publik; upload admin tetap jalan). Sudah diterapkan dan diuji.
+- Security Advisor sisa: 2 "Security Definer View" (snakes_public, settings_public) sengaja, adalah gerbang baca publik; adalah_admin() dipakai RLS; Leaked Password Protection hanya di paket Pro.
+- Paket Supabase Free: TIDAK ada backup otomatis. Perlu keputusan Ferdy (Pro, atau ekspor berkala).
+
+## 2026-12-09 — tampilan ke-3 (branch claude/brave-bell-22c1c4)
+- Permintaan Ferdy: tambah 1 tampilan, cakupan beda sama seperti tampilan 1 vs 2. Id `konsep5`, di admin "Konsep 3". Rincian: PRD §8.1.
+- Hero Konsep 3 desktop: blok cokelat tua tidak lagi selebar layar, dibuat inset bersudut bulat 44px seperti Konsep 2 ; menu atas di luar blok seperti Konsep 2 (di HP header tetap di dalam blok, selebar layar).
+- Cek lokal (mode mock): migrasi dari nol lolos, tsc bersih, eslint 0 error (4 warning lama), build lolos; ganti tema lewat admin 3→2→1, beranda 375 dan 1280 tanpa geser samping dan tanpa error console. Belum diuji di HP asli dan di Supabase asli.
+- Belum: jalankan `supabase/migrations/0171_tema_konsep5.sql` di Supabase asli, merge ke main, push (semua menunggu acc Ferdy). Tanpa 0170, menyimpan "Konsep 3" gagal.
+- Menunggu Ferdy: apakah font (Instrument Serif + Plus Jakarta Sans), warna, kartu katalog, filter, nav bawah, dan 3 kartu keunggulan di acuan juga mau dipakai.
+- `aset/tampilan-baru/` masih belum di-commit di folder utama.
