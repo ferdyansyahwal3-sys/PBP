@@ -3,7 +3,7 @@ import { adaSupabase } from "./index-mode";
 import { bacaJson } from "./mock-store";
 import { klienServis } from "./supabase-servis";
 import { penyimpanMock } from "./transaksi-mock";
-import type { AkunAdmin } from "../hitung/akun-admin";
+import { susunAlamat, type AkunAdmin } from "../hitung/akun-admin";
 import type { Order } from "../hitung/types";
 import { labelStatus } from "../hitung/label";
 import { dpDiterima, statusOrder, sudahLunas } from "../hitung/status";
@@ -16,20 +16,20 @@ import { penyimpan } from "./penyimpan";
  */
 const BATAS_AKUN = 5000;
 
-interface AkunMentah { id: string; nama: string; email: string; hp: string; lewat: "email" | "google"; dibuat_pada: string; masuk_terakhir: string | null }
+interface AkunMentah { id: string; nama: string; email: string; hp: string; alamat: string; lewat: "email" | "google"; dibuat_pada: string; masuk_terakhir: string | null }
 
 async function akunMentah(): Promise<AkunMentah[]> {
   if (!adaSupabase) {
-    const s = await bacaJson<{ akun: { id: string; email: string; nama: string; penyedia: "email" | "google"; profil: { hp?: string } | null; dibuat_pada: string; masuk_terakhir?: string | null }[] }>("akun", () => ({ akun: [] }));
-    return s.akun.map((u) => ({ id: u.id, nama: u.nama, email: u.email, hp: u.profil?.hp ?? "", lewat: u.penyedia, dibuat_pada: u.dibuat_pada, masuk_terakhir: u.masuk_terakhir ?? null }));
+    const s = await bacaJson<{ akun: { id: string; email: string; nama: string; penyedia: "email" | "google"; profil: Record<string, string> | null; dibuat_pada: string; masuk_terakhir?: string | null }[] }>("akun", () => ({ akun: [] }));
+    return s.akun.map((u) => ({ id: u.id, nama: u.nama, email: u.email, hp: u.profil?.hp ?? "", alamat: susunAlamat(u.profil), lewat: u.penyedia, dibuat_pada: u.dibuat_pada, masuk_terakhir: u.masuk_terakhir ?? null }));
   }
   const db = klienServis();
   const [{ data: admin }, { data: profil }] = await Promise.all([
     db.from("admin_pengguna").select("user_id"),
-    db.from("pembeli").select("user_id, nama, hp"),
+    db.from("pembeli").select("*"),
   ]);
   const adminId = new Set((admin ?? []).map((a) => a.user_id as string));
-  const p = new Map((profil ?? []).map((x) => [x.user_id as string, x as { nama: string; hp: string }]));
+  const p = new Map((profil ?? []).map((x) => [x.user_id as string, x as Record<string, string>]));
   const hasil: AkunMentah[] = [];
   for (let halaman = 1; hasil.length < BATAS_AKUN; halaman++) {
     const { data, error } = await db.auth.admin.listUsers({ page: halaman, perPage: 200 });
@@ -39,7 +39,7 @@ async function akunMentah(): Promise<AkunMentah[]> {
       const m = u.user_metadata ?? {};
       const nama = p.get(u.id)?.nama || String(m.nama ?? m.full_name ?? m.name ?? "");
       const provider = u.app_metadata?.provider;
-      hasil.push({ id: u.id, nama, email: u.email ?? "", hp: p.get(u.id)?.hp ?? "", lewat: provider === "google" ? "google" : "email", dibuat_pada: u.created_at, masuk_terakhir: u.last_sign_in_at ?? null });
+      hasil.push({ id: u.id, nama, email: u.email ?? "", hp: p.get(u.id)?.hp ?? "", alamat: susunAlamat(p.get(u.id)), lewat: provider === "google" ? "google" : "email", dibuat_pada: u.created_at, masuk_terakhir: u.last_sign_in_at ?? null });
     }
     if (data.users.length < 200) break;
   }
@@ -53,7 +53,7 @@ async function semuaOrder(): Promise<Order[]> {
   return (data ?? []) as Order[];
 }
 
-export interface PesananAkunAdmin { id: string; kode: string; tipe: string; label: string; status: string; namaUlar: string; total: number; dibuat_pada: string }
+export interface PesananAkunAdmin { id: string; kode: string; tipe: string; label: string; status: string; namaUlar: string; total: number; dibuat_pada: string; lunas: boolean }
 
 export const repoAkunAdmin = {
   async daftar(): Promise<AkunAdmin[]> {
@@ -75,7 +75,7 @@ export const repoAkunAdmin = {
     const baris = await Promise.all(orders.map(async (o) => {
       const ps = await penyimpan.paymentsOf(o.id);
       const st = statusOrder(o, ps);
-      return { id: o.id, kode: o.kode, tipe: o.tipe, status: st, label: labelStatus(st, { tipe: o.tipe, lunas: sudahLunas(ps), dpDiterima: dpDiterima(ps) }), namaUlar: ular.get(o.snake_id) ?? "Ular dihapus", total: o.total, dibuat_pada: o.dibuat_pada };
+      return { id: o.id, kode: o.kode, tipe: o.tipe, status: st, label: labelStatus(st, { tipe: o.tipe, lunas: sudahLunas(ps), dpDiterima: dpDiterima(ps) }), namaUlar: ular.get(o.snake_id) ?? "Ular dihapus", total: o.total, dibuat_pada: o.dibuat_pada, lunas: sudahLunas(ps) };
     }));
     return baris.sort((a, b) => b.dibuat_pada.localeCompare(a.dibuat_pada));
   },

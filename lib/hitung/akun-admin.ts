@@ -7,6 +7,8 @@ export interface AkunAdmin {
   nama: string;
   email: string;
   hp: string;
+  /** alamat dari profil akun (satu baris), kosong bila belum diisi */
+  alamat: string;
   /** cara mendaftar */
   lewat: "email" | "google";
   dibuat_pada: string;
@@ -64,4 +66,13 @@ export function nomorWA(hp: string): string {
   const d = hp.replace(/\D/g, "");
   const n = d.startsWith("62") ? d : d.startsWith("0") ? `62${d.slice(1)}` : d.startsWith("8") ? `62${d}` : d;
   return n.length >= 9 ? n : "";
+}
+
+/** Profil → satu baris alamat: "Jl. A No. 1, RT 02/RW 03, Kel. X, Kec. Y, Kota, Provinsi 12345". Bagian kosong dilewati. */
+export function susunAlamat(p: Partial<Record<string, string | null | undefined>> | null | undefined): string {
+  if (!p) return "";
+  const v = (k: string) => (p[k] ?? "").trim();
+  const rtrw = v("rt") || v("rw") ? `RT ${v("rt") || "-"}/RW ${v("rw") || "-"}` : "";
+  const prov = [v("provinsi"), v("kode_pos")].filter(Boolean).join(" ");
+  return [v("jalan"), rtrw, v("kelurahan") && `Kel. ${v("kelurahan")}`, v("kecamatan") && `Kec. ${v("kecamatan")}`, v("kota"), prov].filter(Boolean).join(", ");
 }

@@ -1,10 +1,10 @@
 // Uji logika halaman admin Akun. node --test scripts/uji/akun-admin.test.mjs
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cariAkun, jadiUrut, ringkasAkun, urutkanAkun } from "../../lib/hitung/akun-admin.ts";
+import { cariAkun, jadiUrut, ringkasAkun, susunAlamat, urutkanAkun } from "../../lib/hitung/akun-admin.ts";
 
 const SKRG = Date.parse("2026-12-09T12:00:00Z");
-const a = (o) => ({ id: o.id, nama: "", email: "", hp: "", lewat: "email", dibuat_pada: "2026-01-01T00:00:00Z", masuk_terakhir: null, jumlahPesanan: 0, ...o });
+const a = (o) => ({ id: o.id, nama: "", email: "", hp: "", alamat: "", lewat: "email", dibuat_pada: "2026-01-01T00:00:00Z", masuk_terakhir: null, jumlahPesanan: 0, ...o });
 const daftar = [
   a({ id: "1", nama: "Budi", email: "budi@x.id", hp: "0812-3456-7890", dibuat_pada: "2026-12-08T00:00:00Z", masuk_terakhir: "2026-12-09T08:00:00Z", jumlahPesanan: 2 }),
   a({ id: "2", nama: "Sari", email: "sari@x.id", dibuat_pada: "2026-11-01T00:00:00Z", masuk_terakhir: "2026-11-20T00:00:00Z" }),
@@ -42,4 +42,11 @@ test("nomor WA: 0812…, +62, 812… jadi 62…; terlalu pendek = kosong", async
   assert.equal(nomorWA("81234567890"), "6281234567890");
   assert.equal(nomorWA("12"), "");
   assert.equal(nomorWA(""), "");
+});
+test("alamat: bagian kosong dilewati, profil kosong = kosong", () => {
+  assert.equal(susunAlamat(null), "");
+  assert.equal(susunAlamat({ nama: "Budi" }), "");
+  assert.equal(susunAlamat({ jalan: "Jl. Mawar 1", rt: "02", rw: "03", kelurahan: "Cibinong", kecamatan: "Cibinong", kota: "Bogor", provinsi: "Jawa Barat", kode_pos: "16911" }),
+    "Jl. Mawar 1, RT 02/RW 03, Kel. Cibinong, Kec. Cibinong, Bogor, Jawa Barat 16911");
+  assert.equal(susunAlamat({ jalan: "Jl. A", rt: "5", kota: "Depok" }), "Jl. A, RT 5/RW -, Depok");
 });

@@ -140,4 +140,5 @@
 - Branch `claude/practical-edison-026386`. `/admin/akun` + `/admin/akun/[id]`, menu "Akun" di `lib/admin-menu.ts`. Logika murni `lib/hitung/akun-admin.ts` (cari, urut, ringkasan, nomor WA), data `lib/repo/akun-admin.ts` (Supabase: `auth.admin.listUsers` + `pembeli` + `orders.akun_id` lewat service role, admin dikecualikan; mock: `.data/mock-akun.json`). Detail PRD di Changelog v0.17. TANPA migrasi SQL baru.
 - Dicek mode mock: tsc bersih, eslint 0 error, `node --test` 79/79 (5 baru), `next build` lolos, akses tanpa login = redirect ke /admin/masuk (daftar dan detail), id ngawur = 404, tampilan 1280 dan 375 tanpa overflow, cari/urut/detail/link pesanan/link WA jalan.
 - BELUM diuji di Supabase asli (akses ke project asli dari sesi ini ditolak pengaman): `listUsers` + `last_sign_in_at`. Uji setelah merge: buka /admin/akun di pbp-mocha.
+- Revisi Ferdy: detail akun + alamat (dari profil) + "Riwayat pembelian" (ringkasan pesanan, lunas, total belanja; baris pesanan ditumpuk supaya angka tidak keluar layar di HP). node --test 80/80.
 - Menunggu acc Ferdy: merge ke main + push.
