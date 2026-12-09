@@ -66,7 +66,7 @@ export default async function DetailUlar({ params }: Props) {
           <SalinLink />
         </div>
 
-        <div className="lg:grid lg:grid-cols-[7fr_5fr] lg:gap-14">
+        <div className="lg:grid lg:grid-cols-[7fr_5fr] lg:grid-rows-[auto_1fr] lg:gap-x-14">
           <GaleriUlar media={u.media} alt={`${u.nama}, ${u.morph}`} />
 
           <div className="relative mt-6 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
@@ -79,9 +79,9 @@ export default async function DetailUlar({ params }: Props) {
 
             <dl className={`mt-6 grid grid-cols-2 gap-2 ${tile.length >= 4 ? "lg:grid-cols-4" : tile.length === 3 ? "lg:grid-cols-3" : ""}`}>
               {tile.map(([nilai, label]) => (
-                <div key={label} className="flex flex-col items-center justify-between rounded-[18px] border border-sand bg-putih-hangat px-2 py-3 text-center">
+                <div key={label} className="flex flex-col items-center rounded-[18px] border border-sand bg-putih-hangat px-2 py-3 text-center">
                   <dt className="mb-1 text-[11px] leading-tight text-mocha-700 lg:text-xs">{label}</dt>
-                  <dd className="text-[15px] font-semibold leading-tight">{nilai}</dd>
+                  <dd className="flex flex-1 items-center text-[15px] font-semibold leading-tight">{nilai}</dd>
                 </div>
               ))}
             </dl>
@@ -100,14 +100,16 @@ export default async function DetailUlar({ params }: Props) {
               </section>
             )}
 
+            {info && <div className="hidden lg:block"><CekOngkir wilayah={info.wilayah} mode={info.pengaturan.ongkir_mode} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} /></div>}
+
             <div className="mt-8 hidden lg:block"><TombolAksi ular={u} /></div>
           </div>
 
           {/* HP: lanjut di bawah info. Laptop: pindah ke kolom kiri di bawah galeri, supaya kolom kanan pendek dan tidak ada ruang kosong */}
-          <div className="lg:col-start-1 lg:row-start-2 lg:mt-10">
+          <div className="lg:col-start-1 lg:row-start-2 lg:mt-4">
             <InfoIndukPakan pakan={u.pakan} betina={u.parent_betina} jantan={u.parent_jantan} />
             <GaransiRingkas />
-            {info && <CekOngkir wilayah={info.wilayah} mode={info.pengaturan.ongkir_mode} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} />}
+            {info && <div className="lg:hidden"><CekOngkir wilayah={info.wilayah} mode={info.pengaturan.ongkir_mode} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} /></div>}
           </div>
         </div>
       </div>

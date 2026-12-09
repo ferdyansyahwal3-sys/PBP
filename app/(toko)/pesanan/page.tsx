@@ -36,10 +36,12 @@ export default async function Page() {
     <section className="mx-auto max-w-[1280px] px-5 pb-32 pt-12 lg:px-10 lg:pt-20">
       <KepalaHalaman eyebrow="Lacak pesanan" deskripsi="Masukkan kode pesanan yang kamu terima setelah memesan.">Cek <em className="text-mocha-500">pesananmu</em></KepalaHalaman>
       {!s && (
-        <Link href="/masuk?lanjut=/pesanan" className="tombol-tekan mx-auto mt-8 flex max-w-[640px] items-center gap-3 rounded-[22px] bg-linen px-5 py-4 text-[15px] lg:mx-0 lg:max-w-[760px]">
-          <UserRound size={20} strokeWidth={1.6} aria-hidden className="shrink-0" />
-          <span className="flex-1"><b className="font-semibold">Belum masuk akun.</b> Masuk supaya pesananmu muncul otomatis, tanpa ketik kode. Atau cek manual dengan kode di bawah.</span>
-          <span className="shrink-0 font-medium underline underline-offset-2">Masuk</span>
+        <Link href="/masuk?lanjut=/pesanan" className="tombol-tekan mx-auto mt-8 flex max-w-[640px] flex-col items-start gap-3 rounded-[22px] bg-linen px-5 py-4 text-[15px] lg:mx-0 lg:max-w-[760px] lg:flex-row lg:items-end">
+          <span className="flex flex-1 items-start gap-3">
+            <UserRound size={20} strokeWidth={1.6} aria-hidden className="mt-0.5 shrink-0" />
+            <span><b className="font-semibold">Belum masuk akun.</b> Masuk supaya pesananmu muncul otomatis, tanpa ketik kode. Atau cek manual dengan kode di bawah.</span>
+          </span>
+          <span className="shrink-0 pl-8 font-medium underline underline-offset-2 lg:pl-0">Masuk</span>
         </Link>
       )}
       <div className="mt-6"><CariKode /></div>
