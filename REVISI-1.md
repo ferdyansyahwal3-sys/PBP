@@ -10,19 +10,23 @@ Kode paling baru ada di branch `claude/fase-publik-gabung-e8a96b` (halaman order
 
 Aturan latar (U2 = M5): tidak jadi kelompok sendiri. Tiap kelompok mendesain latar **halamannya sendiri** (daun + ular, tipis, tidak ramai) memakai satu komponen bersama `Hiasan`.
 
-## Ringkasan urutan
+## Urutan FIX (acc Ferdy 2026-12-05: halaman publik dulu, admin belakangan)
+Menggantikan urutan awal. Rincian isi tiap kelompok ada di bawah; B dan D dipecah.
 
-| Urut | Kelompok | Halaman | Poin | Menunggu | Perkiraan token (tebakan) |
-|---|---|---|---|---|---|
-| 0 | Fondasi | – | – | acc dokumen ini | ±60rb |
-| 1 | A. Garansi & SOP | FAQ, Cara merawat, Kalkulator gen | M2, M3 | 0 | ±60rb |
-| 2 | B. Ular | Halaman ular + admin input ular | L1–L3, S1a–S1e | 0, A | ±200rb |
-| 3 | C. Beranda & Katalog | Beranda, Katalog | U1–U4, M1, T3 | B | ±150rb |
-| 4 | D. Transaksi | Order, PO, Booking, Lacak, Tagihan, admin transaksi & pengaturan | T1–T3, S2a, S2b, S3, S5 | A, B | ±250rb |
-| 5 | E. Akun pembeli | Popup daftar, masuk, akun saya, popup pasang di HP | T4, M6, S6 | D | ±250rb |
-| 6 | F. Booking: foto makan | Admin booking, Lacak, Beranda | S4 | D, E | ±150rb |
-| 7 | G. Email nota | Pengiriman email + tombol kirim ulang | M4, S7 | D, E, domain | ±100rb |
-| 8 | H. Uji & rilis | semua | cek U2/M5 | semua | ±200rb |
+| Tahap | Urut | Kelompok | Isi | Poin |
+|---|---|---|---|---|
+| Publik | 1 | A. Garansi & SOP | FAQ, cara merawat, kalkulator gen | M2, M3 |
+| Publik | 1 | C. Beranda & Katalog | katalog + filter harga, harga penuh, minus, tanggal PO | U1, U3, U4, M1 |
+| Publik | 2 | B1. Halaman ular | data baru (REV1-DATA) + halaman ular | L1–L3 |
+| Publik | 3 | D1. Order & Lacak | SOP setelah bayar, DP PO 30–90%, estimasi PO | T1–T3 |
+| Publik | 4 | E. Akun pembeli | popup daftar, Google, data tersimpan, pasang di HP | T4, M6, S6 |
+| Admin | 5 | B2. Input ular | form admin | S1a–S1e |
+| Admin | 6 | D2. Ongkir & rekening | per pulau, tambah ongkir, rekening tanpa batas | S2, S3, S5 |
+| Admin | 7 | F. Foto makan booking | hitungan minggu dari foto | S4 |
+| Admin | 8 | G. Email | invoice otomatis | M4, S7 |
+| Rilis | 9 | H. Uji & rilis | semua | – |
+
+U2/M5 (latar daun + ular) melekat di tiap kelompok publik. Sesi A+B: A → B1, nanti B2. Sesi C: C. Sampai Admin selesai, data baru hanya data contoh (belum bisa tayang).
 
 ## 0. Fondasi (sekali di awal)
 - Gabung branch `claude/fase-publik-gabung-e8a96b` ke `main`; commit `PRD.md` yang masih menggantung.
@@ -120,3 +124,7 @@ Menyusul dari Ferdy: domain, akun layanan email, kunci login Google (Google Clou
 6. Jika ada kendala atau kondisi yang tidak normal, segera hubungi aku dan sertakan foto/video.
 
 Terima kasih sudah mempercayakan Ball Python kepada Presiden Ball Python 🐍
+
+## Keputusan tambahan (2026-12-06)
+- Latar daun + ular **dipasang juga di halaman admin** (jawaban Ferdy untuk Q8, menggantikan "tidak dipasang"). Pakai `components/LatarHalaman.tsx`, dirancang per halaman admin, hanya di tepi (tidak di belakang tabel/form), lebih tipis dari halaman publik. Melekat di tiap kelompok admin.
+- Kelompok admin tersisa: B2 (jadi), D2, F, G, I (Dashboard + Pengaturan lengkap), J (Detail transaksi lengkap), K (Konten & data gen), L (Pengeluaran), M (Laporan & Keuangan), lalu H dan N (uji, keamanan, SEO, rilis).

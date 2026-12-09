@@ -58,7 +58,7 @@ export function DonatBagian({ data, tengah, format }: { data: Data[]; tengah: { 
         </svg>
         <span className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
           <span className="text-[22px] font-semibold leading-none">{aktif === null ? tengah.angka : format === "rupiah" ? singkat(data[aktif].nilai) : data[aktif].nilai}</span>
-          <span className="mt-1 max-w-[80px] text-[11px] leading-tight" style={redup}>{aktif === null ? tengah.label : `${data[aktif].nama} · ${persen(aktif)}%`}</span>
+          <span className="mt-1 max-w-[56px] text-[10px] leading-tight lg:max-w-[70px] lg:text-[11px]" style={redup}>{aktif === null ? tengah.label : `${data[aktif].nama} · ${persen(aktif)}%`}</span>
         </span>
       </div>
       <ul className="min-w-0 flex-1 text-[13px] lg:text-[14px]">

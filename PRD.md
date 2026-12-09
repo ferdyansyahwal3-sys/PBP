@@ -1,6 +1,6 @@
 # PRD — Presiden Ball Phyton (PBP) Webapp
 
-Nov 30, 2026 · **v0.15 (Revisi 1, lihat Changelog)** · @ferdy
+Nov 30, 2026 · **v0.16 (admin; status di §14, perubahan di Changelog)** · @ferdy
 Basis: v0.7 (acc Ferdy 2026-11-29). Perubahan ada di **Changelog** paling bawah. Desain acuan: §8.
 
 ---
@@ -653,7 +653,43 @@ Payment gateway, multi-admin, marketplace/multi-penjual, akun pembeli, penjualan
 
 Tidak ada yang menghalangi pengerjaan. Yang masih perlu disiapkan Ferdy (bukan agent): taruh 4 file HTML desain di `aset/desain/`, nomor rekening dan tarif ongkir (diisi lewat admin), foto ular asli, dan API key Gemini.
 
+## 14. Status pengerjaan (per 2026-12-07)
+
+Kode ada di `main` lokal, **belum di-push** dan belum dirilis. "Sudah" berarti jadi dan diuji di mode mock (data tiruan), bukan di Supabase asli.
+
+| Kelompok | Isi | Status |
+|---|---|---|
+| A, B1, C, D1, E | Revisi 1 halaman pembeli | Sudah |
+| B2 | Input ular di admin | Sudah |
+| D2 | Ongkir, ongkir tambahan, rekening, tampilan Transaksi dan Pengaturan | Sudah |
+| I | Dashboard dan Pengaturan (hal. 12, 17) | Sudah |
+| J | Detail transaksi lengkap (hal. 16) | Belum, cek dulu bagian yang sudah ikut di D2 |
+| F | Foto makan booking | Belum |
+| G | Email invoice (email pengirim sementara tanpa domain) | Belum |
+| K | Konten dan data gen (hal. 18) | Belum |
+| L | Pengeluaran | Belum |
+| M | Laporan dan Keuangan (hal. 19, 20), setelah L | Belum |
+| H, N | Uji, keamanan, SEO, rilis | Belum |
+
+**Belum diuji:** Supabase asli (termasuk migrasi 0110 dan 0120), login Google, HP asli, tampilan setelah penggabungan 2026-12-07.
+
+**Sisa kecil dari D2:** bukti ongkir tambahan yang menunggu acc belum muncul di tab "Menunggu konfirmasi" dan Dashboard; label riwayatnya masih "Link tagihan dibuat"; di kelompok M, ongkir tambahan yang di-acc harus dihitung sebagai ongkir ditagih.
+
+**Sebelum rilis:** buang testimoni, foto, dan data contoh; perpanjang password admin; publish layar persetujuan Google; ganti email pengirim setelah domain dibeli.
+
+---
+
 ## Changelog
+
+**v0.16 (2026-12-07, keputusan halaman admin; bila bentrok dengan bagian di atas atau entri lama, entri ini yang berlaku)**
+- **Latar admin:** halaman admin ikut memakai aksen daun + ular, tipis dan hanya di tepi (menggantikan "admin tanpa latar" di v0.12 dan v0.14).
+- **Tampilan admin:** gaya dashboard (hangat, kartu kaca), mode gelap/terang; login admin didesain ulang dan setelah masuk ke `/admin`.
+- **Form ular:** isian morph, het/pos het, asal, garansi, dan tanggal ukur berat dihapus. Morph = nama, slug mengikuti nama. Isi lama kolom tersebut hilang saat ular disimpan ulang.
+- **Daftar ular admin:** kartu seperti katalog dengan filter status.
+- **Ongkir:** dua cara, per pulau (7: Sumatra, Jawa, Kalimantan, Sulawesi, Bali dan Nusa Tenggara, Maluku, Papua) **atau** 3 kelompok (Dalam Pulau Jawa, Luar Pulau Jawa, Papua). Menggantikan aturan ongkir di v0.12.
+- **Ongkir tambahan:** setelah lunas, admin membuat link `/ongkir/[token]`; pembeli unggah bukti, admin acc/tolak. Total pesanan tidak berubah.
+- **Transaksi:** daftar berupa kartu dengan tab Semua; Acc/Tolak hanya di halaman detail; detail menampilkan alamat lengkap untuk resi; nama pembeli tampil menggantikan kode.
+- **Pengaturan:** berbentuk popup, ada profil toko (pemilik, email, alamat, tentang, foto). Nama tema tampilan jadi **Konsep 1** (dulu Konsep 3) dan **Konsep 2** (dulu Konsep 4).
 
 **v0.15 (2026-12-05, tampilan katalog; bila bentrok dengan bagian di atas, entri ini yang berlaku)**
 - `/katalog` menampilkan **semua** ular yang diizinkan tampil sekaligus, **tanpa** tombol "Muat lagi" atau muat bertahap.
