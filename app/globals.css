@@ -78,7 +78,7 @@
   --latar-dasar:#FFFFFF;
   --latar-desktop:#FFFFFF;
   --latar-hp:#FFFFFF;
-  --header-garis:1px solid #ECE4D6;
+  --header-garis:0 none;
 }
 
 body { background:var(--latar-dasar); color:var(--color-mocha-900); font-family:var(--font-sans); }
@@ -133,17 +133,13 @@ button:disabled { cursor:not-allowed; }
 .kaca-terang { background:var(--kaca-terang-bg); border:1px solid var(--kaca-terang-border); backdrop-filter:blur(20px) saturate(140%); -webkit-backdrop-filter:blur(20px) saturate(140%); }
 .kaca-gelap { background:var(--kaca-gelap-bg); border:1px solid rgba(251,243,228,.20); backdrop-filter:blur(20px) saturate(140%); -webkit-backdrop-filter:blur(20px) saturate(140%); }
 
-/* hero Konsep 5: blok cokelat tua; header di dalamnya diwarnai ulang (menu dan tombolnya tetap sama) */
+/* hero Konsep 5: blok cokelat tua; header HP di dalamnya diwarnai ulang */
 .hero-k5 { background:radial-gradient(90% 40% at 100% 0%,rgba(190,122,52,.62) 0%,rgba(190,122,52,0) 70%),radial-gradient(95% 28% at 25% 100%,rgba(150,94,40,.65) 0%,rgba(150,94,40,0) 72%),linear-gradient(180deg,#170E04 0%,#0F0902 100%); }
 @media (min-width:1024px){ .hero-k5 { background:radial-gradient(45% 55% at 100% 0%,rgba(190,122,52,.62) 0%,rgba(190,122,52,0) 70%),radial-gradient(42% 46% at 74% 100%,rgba(150,94,40,.65) 0%,rgba(150,94,40,0) 72%),linear-gradient(180deg,#170E04 0%,#0F0902 100%); } }
 .hero-k5 img[alt="PBP"] { filter:brightness(0) invert(94%) sepia(18%) saturate(400%) hue-rotate(350deg); }
 .hero-k5 :is(a,button):focus-visible { outline-color:var(--color-emas); }
 .hero-k5>header { border:0!important; }
-.hero-k5>header nav a { color:#CDB894; }
-.hero-k5>header nav a:hover, .hero-k5>header nav a[aria-current="page"] { color:#FDF3DD; border-color:#FDF3DD; }
-.hero-k5>header a[href="/pesanan"] { color:#FDF3DD; }
 .hero-k5>header a[href="/akun"] { color:#FDF3DD; background:rgba(253,243,221,.10); border-color:rgba(253,243,221,.25); }
-.hero-k5>header a[href^="https://wa.me"] { background:#FDF3DD!important; color:#2A1B06; }
 
 .cara-beli-bg { background:var(--g-cara-beli-hp); }
 @media (min-width:1024px){ .cara-beli-bg { background:var(--g-cara-beli-desktop); } }

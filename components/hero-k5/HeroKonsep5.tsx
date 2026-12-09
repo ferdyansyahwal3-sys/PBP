@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
 import type { KodeStatus, KontenBeranda, UlarPublik } from "@/lib/types";
-import { Header } from "../Header";
 import { Logo } from "../Logo";
 
 const kaca = "border border-[rgba(253,243,221,.14)] bg-[rgba(253,243,221,.06)] backdrop-blur-[24px] backdrop-saturate-[1.4]";
@@ -48,17 +47,16 @@ function Aksi({ ular }: { ular: UlarPublik }) {
 
 /**
  * Hero Konsep 5 (tampil di admin sebagai "Konsep 3"; acuan aset/tampilan-baru/desain1-*.html):
- * blok cokelat tua selebar layar berisi header, teks di kiri dan kartu kaca ular unggulan.
- * Font tetap Cormorant + Jost seperti tema lain. Header bawaan layout disembunyikan di halaman ini.
+ * blok cokelat tua (inset di desktop, header biasa di atasnya; di HP header ada di dalam blok), teks di kiri dan kartu kaca ular unggulan.
+ * Font tetap Cormorant + Jost seperti tema lain.
  */
-export function HeroKonsep5({ konten, unggulan, wa, pesan }: { konten: KontenBeranda; unggulan?: UlarPublik; wa: string; pesan: string }) {
+export function HeroKonsep5({ konten, unggulan }: { konten: KontenBeranda; unggulan?: UlarPublik }) {
   const foto = unggulan?.media.find((m) => m.tipe === "foto");
   const bulat = "flex h-11 w-11 items-center justify-center rounded-pil";
   return (
     <section className="mx-auto max-w-[1280px] lg:px-10 lg:pt-2" aria-label="Pembuka" data-hero-k5>
-      <style>{"body:has([data-hero-k5]) .latar-halaman>header{display:none}"}</style>
-      <div className="hero-k5 relative overflow-hidden rounded-b-[36px] pb-5 text-[#FDF3DD] lg:rounded-[44px] lg:pb-[72px]">
-      <Header wa={wa} pesan={pesan} />
+      <style>{"body:has([data-hero-k5]) [data-header-hp]{display:none}"}</style>
+      <div className="hero-k5 relative overflow-hidden rounded-b-[36px] pb-5 text-[#FDF3DD] lg:rounded-[44px] lg:py-[72px]">
       <header className="flex items-center justify-between px-5 pt-4 lg:hidden">
         <Logo tinggi={26} />
         <div className="flex gap-1">
@@ -67,7 +65,7 @@ export function HeroKonsep5({ konten, unggulan, wa, pesan }: { konten: KontenBer
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-[1280px] flex-col lg:flex-row lg:items-center lg:gap-14 lg:px-10 lg:pt-8">
+      <div className="mx-auto flex max-w-[1280px] flex-col lg:flex-row lg:items-center lg:gap-14 lg:px-[72px]">
         <div className="flex flex-col items-start gap-[18px] px-5 pt-10 lg:flex-[1.1_1_0] lg:gap-6 lg:p-0">
           <p className={`${kaca} rounded-pil px-3.5 py-[7px] text-xs font-medium text-emas lg:px-4 lg:py-2 lg:text-[13px]`}>{konten.eyebrow}</p>
           <h1 className="font-display text-[44px] font-semibold leading-[.95] tracking-[-0.5px] lg:text-[72px] lg:leading-[.95] lg:tracking-[-1px]">
