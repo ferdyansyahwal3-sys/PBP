@@ -103,7 +103,7 @@ export default async function DetailUlar({ params }: Props) {
             <InfoIndukPakan pakan={u.pakan} betina={u.parent_betina} jantan={u.parent_jantan} />
             <GaransiRingkas />
 
-            {info && <CekOngkir wilayah={info.wilayah} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} />}
+            {info && <CekOngkir wilayah={info.wilayah} mode={info.pengaturan.ongkir_mode} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} />}
 
             <div className="mt-8 hidden lg:block"><TombolAksi ular={u} /></div>
           </div>
