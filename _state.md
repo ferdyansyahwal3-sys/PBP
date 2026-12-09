@@ -135,3 +135,9 @@
 - Sempat tertinggal "(UJI)" di deskripsi beranda karena 409 itu; sudah dikembalikan ke teks asli.
 - Sisa uji yang ikut data uji: 2 file screenshot uji di bucket media (sudah dilepas dari testimoni), 1 cache AI morph Pastel. Testimoni seed "(contoh)" berjenis teks, tidak tampil di toko (testimoni sekarang screenshot saja).
 - Belum diuji: daftar/masuk akun pembeli (password diisi Ferdy), email (menunggu Resend).
+
+## 2026-12-09 — beres-beres akhir
+- Site URL Supabase Auth diganti ke https://pbp-mocha.vercel.app; redirect URL pbp-mocha/** ditambah (yang pbp-pyton1 dibiarkan).
+- Migrasi 0162: kebijakan baca publik di bucket media dicabut (anon tidak bisa lagi mendaftar nama file; foto tetap tampil lewat URL publik; upload admin tetap jalan). Sudah diterapkan dan diuji.
+- Security Advisor sisa: 2 "Security Definer View" (snakes_public, settings_public) sengaja, adalah gerbang baca publik; adalah_admin() dipakai RLS; Leaked Password Protection hanya di paket Pro.
+- Paket Supabase Free: TIDAK ada backup otomatis. Perlu keputusan Ferdy (Pro, atau ekspor berkala).
