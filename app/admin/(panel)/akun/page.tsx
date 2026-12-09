@@ -65,10 +65,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
           <div className={`hidden gap-4 px-4 py-2.5 text-[12px] font-semibold uppercase tracking-wide lg:grid ${KOLOM}`} style={{ color: "var(--d-redup)" }} aria-hidden>
             <span>Akun</span><span>Kontak</span><span>Daftar</span><span>Terakhir masuk</span><span className="text-right">Pesanan</span>
           </div>
-          <ul className="flex flex-col gap-1.5">
+          <ul tabIndex={baris.length > 5 ? 0 : undefined} aria-label="Daftar akun, bisa digulir" className="d-gulir flex max-h-[calc(5*136px+4*6px)] flex-col gap-1.5 overflow-y-auto overscroll-contain rounded-[16px] lg:max-h-[calc(5*76px+4*6px)]">
             {baris.map((a) => (
               <li key={a.id}>
-                <Link href={`/admin/akun/${a.id}`} className={`d-baris tombol-tekan grid gap-x-4 gap-y-1 rounded-[16px] px-4 py-3 text-[14px] lg:items-center ${KOLOM}`}>
+                <Link href={`/admin/akun/${a.id}`} className={`d-baris tombol-tekan grid h-[136px] content-center gap-x-4 gap-y-1 overflow-hidden rounded-[16px] px-4 text-[14px] lg:h-[76px] lg:items-center ${KOLOM}`}>
                   <span className="flex min-w-0 items-start justify-between gap-3 lg:block">
                     <span className="min-w-0">
                       <span className="block truncate font-semibold">{a.nama || "Tanpa nama"}</span>
@@ -84,6 +84,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
               </li>
             ))}
           </ul>
+          {baris.length > 5 && <p className="px-4 pb-1 pt-2.5 text-center text-[12.5px]" style={{ color: "var(--d-redup)" }}>Menampilkan 5 akun, gulir ke bawah untuk melihat {baris.length - 5} lainnya.</p>}
         </section>
       )}
     </div>
