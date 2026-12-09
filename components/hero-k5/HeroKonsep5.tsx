@@ -55,8 +55,9 @@ export function HeroKonsep5({ konten, unggulan, wa, pesan }: { konten: KontenBer
   const foto = unggulan?.media.find((m) => m.tipe === "foto");
   const bulat = "flex h-11 w-11 items-center justify-center rounded-pil";
   return (
-    <section className="hero-k5 relative overflow-hidden rounded-b-[36px] pb-5 text-[#FDF3DD] lg:rounded-b-[48px] lg:pb-[72px]" aria-label="Pembuka" data-hero-k5>
+    <section className="mx-auto max-w-[1280px] lg:px-10 lg:pt-2" aria-label="Pembuka" data-hero-k5>
       <style>{"body:has([data-hero-k5]) .latar-halaman>header{display:none}"}</style>
+      <div className="hero-k5 relative overflow-hidden rounded-b-[36px] pb-5 text-[#FDF3DD] lg:rounded-[44px] lg:pb-[72px]">
       <Header wa={wa} pesan={pesan} />
       <header className="flex items-center justify-between px-5 pt-4 lg:hidden">
         <Logo tinggi={26} />
@@ -66,7 +67,7 @@ export function HeroKonsep5({ konten, unggulan, wa, pesan }: { konten: KontenBer
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-[1280px] flex-col lg:flex-row lg:items-center lg:gap-14 lg:px-10 lg:pt-12">
+      <div className="mx-auto flex max-w-[1280px] flex-col lg:flex-row lg:items-center lg:gap-14 lg:px-10 lg:pt-8">
         <div className="flex flex-col items-start gap-[18px] px-5 pt-10 lg:flex-[1.1_1_0] lg:gap-6 lg:p-0">
           <p className={`${kaca} rounded-pil px-3.5 py-[7px] text-xs font-medium text-emas lg:px-4 lg:py-2 lg:text-[13px]`}>{konten.eyebrow}</p>
           <h1 className="font-display text-[44px] font-semibold leading-[.95] tracking-[-0.5px] lg:text-[72px] lg:leading-[.95] lg:tracking-[-1px]">
@@ -112,6 +113,7 @@ export function HeroKonsep5({ konten, unggulan, wa, pesan }: { konten: KontenBer
             </div>
           </div>
         )}
+      </div>
       </div>
     </section>
   );

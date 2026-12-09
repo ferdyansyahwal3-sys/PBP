@@ -138,6 +138,7 @@
 
 ## 2026-12-09 — tampilan ke-3 (branch claude/brave-bell-22c1c4)
 - Permintaan Ferdy: tambah 1 tampilan, cakupan beda sama seperti tampilan 1 vs 2. Id `konsep5`, di admin "Konsep 3". Rincian: PRD §8.1.
+- Hero Konsep 3 desktop: blok cokelat tua tidak lagi selebar layar, dibuat inset bersudut bulat 44px seperti Konsep 2 (header tetap di dalam blok); HP tetap selebar layar.
 - Cek lokal (mode mock): migrasi dari nol lolos, tsc bersih, eslint 0 error (4 warning lama), build lolos; ganti tema lewat admin 3→2→1, beranda 375 dan 1280 tanpa geser samping dan tanpa error console. Belum diuji di HP asli dan di Supabase asli.
 - Belum: jalankan `supabase/migrations/0170_tema_konsep5.sql` di Supabase asli, merge ke main, push (semua menunggu acc Ferdy). Tanpa 0170, menyimpan "Konsep 3" gagal.
 - Menunggu Ferdy: apakah font (Instrument Serif + Plus Jakarta Sans), warna, kartu katalog, filter, nav bawah, dan 3 kartu keunggulan di acuan juga mau dipakai.
