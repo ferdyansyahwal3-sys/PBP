@@ -39,7 +39,7 @@ export async function simpanPenahananAksi(masuk: unknown): Promise<Hasil> {
 
 export async function simpanTemaAksi(masuk: unknown): Promise<Hasil> {
   await requireAdmin();
-  const p = z.enum(["konsep3", "konsep4"]).safeParse(masuk);
+  const p = z.enum(["konsep3", "konsep4", "konsep5"]).safeParse(masuk);
   if (!p.success) return { ok: false, error: "Tema tidak dikenal" };
   try { await simpanTema(p.data); } catch (e) { return { ok: false, error: e instanceof Error ? e.message : "Gagal menyimpan" }; }
   segarkan();

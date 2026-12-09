@@ -528,6 +528,8 @@ Web utama punya dua tema yang dipilih di **Pengaturan › Tampilan** (`settings.
 | Atas HP | Header terang bergaris tipis, hero teks, tiga kapsul kecil, tombol "Lihat yang ready" | Blok gradasi gelap → emas dengan header kaca di dalamnya, hero teks, kartu unggulan + tombol Order/Booking |
 | Cara beli HP | Kartu langkah turun miring | Kartu langkah sejajar penuh |
 
+**Tema ke-3** (`konsep5`, di admin bernama "Konsep 3"; dua kolom di atas = "Konsep 1" dan "Konsep 2"). Acuan `aset/tampilan-baru/desain1-desktop.html` dan `desain1-hp.html`, hanya untuk bagian yang memang berbeda antar tema: latar putih polos; hero blok cokelat tua selebar layar (header di dalamnya, teks krem + emas, kartu kaca ular unggulan dengan tombol Order/Booking), komponen `HeroKonsep5`. Cara beli dan menu titik tiga sama dengan Konsep 1. Font, warna di luar hero, kartu katalog, dan nav acuan tidak dipakai (menunggu keputusan Ferdy). Skema: migrasi 0171.
+
 Implementasi: tema dibaca di server (layout root) lalu dipasang sebagai `data-tema` di `<html>`; warna latar lewat CSS variable, hero lewat komponen `HeroKonsep3` / `HeroKonsep4`. Tanpa flash tema salah dan tanpa deploy ulang saat admin mengganti tema.
 
 ### 8.2 Palet (mocha & beige)

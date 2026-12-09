@@ -80,7 +80,7 @@ export interface SettingsPublik {
   pesan_wa_default: string;
   instagram: string | null;
   tiktok: string | null;
-  tema_tampilan: "konsep3" | "konsep4";
+  tema_tampilan: "konsep3" | "konsep4" | "konsep5";
 }
 
 export interface KontenBeranda {
