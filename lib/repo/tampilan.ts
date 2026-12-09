@@ -3,9 +3,10 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { adaSupabase } from "./index-mode";
 import { klienAdmin } from "./supabase";
+import type { SettingsPublik } from "../types";
 
 /** Simpan tema web utama (settings.tema_tampilan). Dibaca layout tiap permintaan, jadi berlaku langsung tanpa deploy. */
-export type Tema = "konsep3" | "konsep4";
+export type Tema = SettingsPublik["tema_tampilan"];
 
 export async function simpanTema(tema: Tema): Promise<void> {
   if (adaSupabase) {

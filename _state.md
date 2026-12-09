@@ -135,3 +135,29 @@
 - Sempat tertinggal "(UJI)" di deskripsi beranda karena 409 itu; sudah dikembalikan ke teks asli.
 - Sisa uji yang ikut data uji: 2 file screenshot uji di bucket media (sudah dilepas dari testimoni), 1 cache AI morph Pastel. Testimoni seed "(contoh)" berjenis teks, tidak tampil di toko (testimoni sekarang screenshot saja).
 - Belum diuji: daftar/masuk akun pembeli (password diisi Ferdy), email (menunggu Resend).
+
+## 2026-12-09 — halaman admin Akun (permintaan Ferdy: "mantau akun yang daftar")
+- Branch `claude/practical-edison-026386`. `/admin/akun` + `/admin/akun/[id]`, menu "Akun" di `lib/admin-menu.ts`. Logika murni `lib/hitung/akun-admin.ts` (cari, urut, ringkasan, nomor WA), data `lib/repo/akun-admin.ts` (Supabase: `auth.admin.listUsers` + `pembeli` + `orders.akun_id` lewat service role, admin dikecualikan; mock: `.data/mock-akun.json`). Detail PRD di Changelog v0.17. TANPA migrasi SQL baru.
+- Dicek mode mock: tsc bersih, eslint 0 error, `node --test` 79/79 (5 baru), `next build` lolos, akses tanpa login = redirect ke /admin/masuk (daftar dan detail), id ngawur = 404, tampilan 1280 dan 375 tanpa overflow, cari/urut/detail/link pesanan/link WA jalan.
+- BELUM diuji di Supabase asli (akses ke project asli dari sesi ini ditolak pengaman): `listUsers` + `last_sign_in_at`. Uji setelah merge: buka /admin/akun di pbp-mocha.
+- Revisi Ferdy: detail akun + alamat (dari profil) + "Riwayat pembelian" (ringkasan pesanan, lunas, total belanja; baris pesanan ditumpuk supaya angka tidak keluar layar di HP). node --test 80/80.
+- Daftar akun: tampil 5 baris, sisanya digulir di dalam kartu (tinggi baris tetap 136px HP / 76px desktop) + petunjuk "gulir ke bawah".
+- Menunggu acc Ferdy: merge ke main + push.
+
+## 2026-12-09 — beres-beres akhir
+- Site URL Supabase Auth diganti ke https://pbp-mocha.vercel.app; redirect URL pbp-mocha/** ditambah (yang pbp-pyton1 dibiarkan).
+- Migrasi 0162: kebijakan baca publik di bucket media dicabut (anon tidak bisa lagi mendaftar nama file; foto tetap tampil lewat URL publik; upload admin tetap jalan). Sudah diterapkan dan diuji.
+- Security Advisor sisa: 2 "Security Definer View" (snakes_public, settings_public) sengaja, adalah gerbang baca publik; adalah_admin() dipakai RLS; Leaked Password Protection hanya di paket Pro.
+- Paket Supabase Free: TIDAK ada backup otomatis. Perlu keputusan Ferdy (Pro, atau ekspor berkala).
+
+## 2026-12-09 — tampilan ke-3 (branch claude/brave-bell-22c1c4)
+- Permintaan Ferdy: tambah 1 tampilan, cakupan beda sama seperti tampilan 1 vs 2. Id `konsep5`, di admin "Konsep 3". Rincian: PRD §8.1.
+- Hero Konsep 3 desktop: blok cokelat tua tidak lagi selebar layar, dibuat inset bersudut bulat 44px seperti Konsep 2 ; menu atas di luar blok seperti Konsep 2 (di HP header tetap di dalam blok, selebar layar).
+- Cek lokal (mode mock): migrasi dari nol lolos, tsc bersih, eslint 0 error (4 warning lama), build lolos; ganti tema lewat admin 3→2→1, beranda 375 dan 1280 tanpa geser samping dan tanpa error console. Belum diuji di HP asli dan di Supabase asli.
+- Belum: jalankan `supabase/migrations/0171_tema_konsep5.sql` di Supabase asli, merge ke main, push (semua menunggu acc Ferdy). Tanpa 0170, menyimpan "Konsep 3" gagal.
+- Menunggu Ferdy: apakah font (Instrument Serif + Plus Jakarta Sans), warna, kartu katalog, filter, nav bawah, dan 3 kartu keunggulan di acuan juga mau dipakai.
+- `aset/tampilan-baru/` masih belum di-commit di folder utama.
+
+## 2026-12-09 — migrasi 0170 dan 0171 di Supabase asli
+- Diterapkan lewat SQL Editor (Ferdy acc via sesi induk). Hasil: 8 pulau (sumatra 10, jawa 6, kalimantan 5, sulawesi 6, maluku 2, papua 6, bali 1, nusa_tenggara 2 provinsi); tarif Bali dan Nusa Tenggara disalin dari tarif lama (35.000/kg) dan baris bali_nusa_tenggara dibuang; constraint tema menerima konsep5.
+- Uji web asli: cek ongkir halaman ular menampilkan 8 pulau (Bali Rp35.000, Nusa Tenggara Rp35.000, Jawa Rp20.000); tema Konsep 3 (konsep5) tersimpan dan beranda berubah, lalu dikembalikan ke semula (konsep4 = "Konsep 2"); /admin/akun termuat tanpa error di keempat urutan (0 akun pembeli, jadi baris "terakhir masuk" belum bisa dilihat berisi).
