@@ -22,12 +22,9 @@ export async function HalamanForm({ slug, tipe }: { slug: string; tipe: TipeOrde
         <h1 className="font-display text-[36px] font-semibold leading-none lg:mt-3 lg:text-[64px] lg:leading-[.95]">{judul}</h1>
       </header>
       {bisa && !pembeli && (
-        <Link href={`/masuk?lanjut=${encodeURIComponent(tipe === "booking" ? `/booking/${slug}` : tipe === "po" ? `/order/${slug}?tipe=po` : `/order/${slug}`)}`} className="tombol-tekan mb-6 flex flex-col items-start gap-3 rounded-[22px] bg-linen px-5 py-4 text-[15px] lg:flex-row lg:items-center">
-          <span className="flex flex-1 items-start gap-3">
-            <UserRound size={20} strokeWidth={1.6} aria-hidden className="mt-0.5 shrink-0" />
-            <span><b className="font-semibold">Sudah punya akun?</b> Masuk dulu, data dan alamatmu terisi otomatis. Tanpa akun juga bisa lanjut.</span>
-          </span>
-          <span className="shrink-0 pl-8 font-medium underline underline-offset-2 lg:pl-0">Masuk</span>
+        <Link href={`/masuk?lanjut=${encodeURIComponent(tipe === "booking" ? `/booking/${slug}` : tipe === "po" ? `/order/${slug}?tipe=po` : `/order/${slug}`)}`} className="tombol-tekan mb-6 flex items-start gap-3 rounded-[22px] bg-linen px-5 py-4 text-[15px] lg:w-fit lg:items-center">
+          <UserRound size={20} strokeWidth={1.6} aria-hidden className="mt-0.5 shrink-0" />
+          <span><b className="font-semibold">Sudah punya akun?</b> Masuk dulu, data dan alamatmu terisi otomatis. Tanpa akun juga bisa lanjut.<span className="ml-4 whitespace-nowrap font-medium underline underline-offset-2">Masuk</span></span>
         </Link>
       )}
       {bisa ? <FormTransaksi info={info} tipe={tipe} awal={awal} /> : (
