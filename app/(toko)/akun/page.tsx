@@ -1,4 +1,4 @@
-import { ChevronRight, LogOut } from "lucide-react";
+import { ChevronRight, LogOut, MapPin, MessageCircle, PackageSearch, Store } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -7,7 +7,7 @@ import { LatarAkun } from "@/components/akun/LatarAkun";
 import { TombolPasang } from "@/components/akun/PopupPasang";
 import { KepalaHalaman } from "@/components/konten/KepalaHalaman";
 import { PilOrder } from "@/components/transaksi/PilOrder";
-import { formatRupiah } from "@/lib/format";
+import { formatRupiah, linkWA } from "@/lib/format";
 import type { StatusOrder } from "@/lib/hitung/types";
 import { repoAkun, sesiPembeli } from "@/lib/repo/akun";
 import { jadiProfil } from "@/lib/repo/akun-types";
@@ -22,18 +22,51 @@ const tanggal = (iso: string) => new Date(iso).toLocaleDateString("id-ID", { day
 export default async function Akun() {
   const s = await sesiPembeli();
   if (!s) redirect("/masuk?lanjut=/akun");
-  const [profil, pesanan, regions] = await Promise.all([repoAkun.profil(s.id), repoAkun.pesanan(s.id), repoPengaturan.regions()]);
+  const [profil, pesanan, regions, pengaturan] = await Promise.all([repoAkun.profil(s.id), repoAkun.pesanan(s.id), repoPengaturan.regions(), repoPengaturan.get()]);
   const awal = profil ?? jadiProfil({ nama: s.nama, email: s.email });
+  const nama = awal.nama || s.nama;
+  const SELESAI = ["selesai", "batal", "kedaluwarsa", "retur"];
+  const berjalan = pesanan.filter((p) => !SELESAI.includes(p.status)).length;
+  const alamatLengkap = Boolean(awal.hp && awal.provinsi && awal.kota && awal.jalan);
+  const statistik = [["Pesanan", pesanan.length], ["Berjalan", berjalan], ["Selesai", pesanan.filter((p) => p.status === "selesai").length]] as const;
+  const pintasan = [
+    { href: "/pesanan", label: "Lacak pesanan", Ikon: PackageSearch },
+    { href: "/katalog", label: "Lihat katalog", Ikon: Store },
+    { href: linkWA(pengaturan.wa, "Halo Presiden Ball Phyton, saya mau tanya."), label: "Chat admin", Ikon: MessageCircle },
+  ];
   return (
     <LatarAkun jenis="akun">
       <section className="mx-auto max-w-[1080px] px-5 pb-36 pt-8 lg:px-10 lg:pt-14">
-        <KepalaHalaman eyebrow="Akun saya" deskripsi={s.email}>Halo, <em className="text-mocha-500">{(awal.nama || s.nama).split(" ")[0] || "kamu"}</em></KepalaHalaman>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <TombolPasang />
-          <form action={keluarAksi}>
-            <button type="submit" className="tombol-tekan inline-flex items-center gap-2 rounded-pil border border-sand bg-putih-hangat px-6 py-3 text-[15px]"><LogOut size={18} strokeWidth={1.6} aria-hidden /> Keluar</button>
-          </form>
+        <KepalaHalaman eyebrow="Akun saya" deskripsi={s.email}>Halo, <em className="text-mocha-500">{nama.split(" ")[0] || "kamu"}</em></KepalaHalaman>
+        <div className="mx-auto mt-8 flex max-w-[640px] flex-col gap-5 rounded-[28px] border border-sand bg-putih-hangat p-5 lg:mx-0 lg:max-w-none lg:flex-row lg:items-center lg:gap-8 lg:p-6">
+          <div className="flex items-center gap-4">
+            <span aria-hidden className="grid size-16 shrink-0 place-items-center rounded-full font-display text-3xl font-semibold text-krem" style={{ background: "var(--g-tombol)" }}>{(nama.trim()[0] || "?").toUpperCase()}</span>
+            <div className="min-w-0"><p className="truncate font-display text-2xl font-semibold">{nama}</p><p className="truncate text-[14px] text-mocha-700">{s.email}</p></div>
+          </div>
+          <dl className="grid flex-1 grid-cols-3 gap-2 text-center lg:max-w-[360px]">
+            {statistik.map(([label, n]) => (
+              <div key={label} className="rounded-[18px] bg-linen px-2 py-3"><dd className="tabular font-display text-2xl font-semibold">{n}</dd><dt className="text-[12px] text-mocha-700">{label}</dt></div>
+            ))}
+          </dl>
+          <div className="flex flex-wrap gap-3 lg:ml-auto">
+            <TombolPasang />
+            <form action={keluarAksi}>
+              <button type="submit" className="tombol-tekan inline-flex items-center gap-2 rounded-pil border border-sand bg-putih-hangat px-6 py-3 text-[15px]"><LogOut size={18} strokeWidth={1.6} aria-hidden /> Keluar</button>
+            </form>
+          </div>
         </div>
+        {!alamatLengkap && (
+          <a href="#judul-data" className="tombol-tekan mx-auto mt-4 flex max-w-[640px] items-center gap-3 rounded-[22px] bg-linen px-5 py-4 text-[15px] lg:mx-0 lg:max-w-none">
+            <MapPin size={20} strokeWidth={1.6} aria-hidden className="shrink-0" />
+            <span className="flex-1"><b className="font-semibold">Lengkapi alamat.</b> Order berikutnya jadi sekali ketuk, formnya terisi otomatis.</span>
+            <ChevronRight size={18} strokeWidth={1.6} aria-hidden className="shrink-0" />
+          </a>
+        )}
+        <nav aria-label="Pintasan" className="mx-auto mt-4 grid max-w-[640px] grid-cols-3 gap-3 lg:mx-0 lg:max-w-none lg:flex lg:flex-wrap">
+          {pintasan.map(({ href, label, Ikon }) => (
+            <Link key={label} href={href} className="tombol-tekan flex flex-col items-center gap-2 rounded-[22px] border border-sand bg-putih-hangat px-2 py-4 text-center text-[13px] font-medium lg:flex-row lg:gap-3 lg:px-6 lg:text-[15px]"><Ikon size={20} strokeWidth={1.6} aria-hidden />{label}</Link>
+          ))}
+        </nav>
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-14">
           <section aria-labelledby="judul-pesanan">
             <h2 id="judul-pesanan" className="font-display text-[28px] font-semibold">Pesananku</h2>
