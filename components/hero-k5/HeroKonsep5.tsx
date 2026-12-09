@@ -1,11 +1,10 @@
-import { ArrowRight, Camera, Search, UserRound } from "lucide-react";
+import { Camera, Search, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
 import type { KodeStatus, KontenBeranda, UlarPublik } from "@/lib/types";
 import { Header } from "../Header";
 import { Logo } from "../Logo";
-import { PilStatus } from "../PilStatus";
 
 const kaca = "border border-[rgba(253,243,221,.14)] bg-[rgba(253,243,221,.06)] backdrop-blur-[24px] backdrop-saturate-[1.4]";
 const utama = "bg-[#FDF3DD] text-[#2A1B06]";
@@ -52,9 +51,8 @@ function Aksi({ ular }: { ular: UlarPublik }) {
  * blok cokelat tua selebar layar berisi header, teks di kiri dan kartu kaca ular unggulan.
  * Font tetap Cormorant + Jost seperti tema lain. Header bawaan layout disembunyikan di halaman ini.
  */
-export function HeroKonsep5({ konten, unggulan, baru, wa, pesan }: { konten: KontenBeranda; unggulan?: UlarPublik; baru?: UlarPublik; wa: string; pesan: string }) {
+export function HeroKonsep5({ konten, unggulan, wa, pesan }: { konten: KontenBeranda; unggulan?: UlarPublik; wa: string; pesan: string }) {
   const foto = unggulan?.media.find((m) => m.tipe === "foto");
-  const fotoBaru = baru?.media.find((m) => m.tipe === "foto");
   const bulat = "flex h-11 w-11 items-center justify-center rounded-pil";
   return (
     <section className="hero-k5 relative overflow-hidden rounded-b-[36px] pb-5 text-[#FDF3DD] lg:rounded-b-[48px] lg:pb-[72px]" aria-label="Pembuka" data-hero-k5>
@@ -84,7 +82,7 @@ export function HeroKonsep5({ konten, unggulan, baru, wa, pesan }: { konten: Kon
 
         {unggulan && (
           <div className="px-4 pt-6 lg:flex-[1_1_0] lg:p-0">
-            <div className={`${kaca} hero-masuk rounded-[30px] p-2.5 lg:hidden`} style={{ ["--i" as string]: 1 }}>
+            <div className={`${kaca} hero-masuk rounded-[30px] p-2.5 lg:rounded-kaca lg:p-3`} style={{ ["--i" as string]: 1 }}>
               <Link
                 href={`/ular/${unggulan.slug}`}
                 className="relative block aspect-[4/3] overflow-hidden rounded-[22px] border border-[rgba(253,243,221,.08)] lg:aspect-[16/10] lg:rounded-kaca-dalam"
@@ -111,50 +109,6 @@ export function HeroKonsep5({ konten, unggulan, baru, wa, pesan }: { konten: Kon
                 <p className="text-[13px] text-[#CDB894] lg:text-sm">{[unggulan.jenis_kelamin, unggulan.het_info, `${unggulan.berat_gram} g`].filter(Boolean).join(" · ")}</p>
                 <div className="mt-1"><Aksi ular={unggulan} /></div>
               </div>
-            </div>
-
-            {/* desktop: kartu kaca terang seperti Konsep 2 (kartu unggulan + kartu kecil "Baru masuk") */}
-            <div className="relative hidden lg:block lg:pl-9 lg:pt-9">
-              <div className="kaca-terang hero-masuk rounded-kaca p-3 shadow-kaca" style={{ ["--i" as string]: 1 }}>
-                <Link
-                  href={`/ular/${unggulan.slug}`}
-                  className="relative block aspect-[5/4] overflow-hidden rounded-kaca-dalam"
-                  style={{ background: "var(--g-foto-unggulan)" }}
-                  aria-label={`${unggulan.nama}, lihat detail`}
-                >
-                  {foto ? (
-                    <Image src={foto.url} alt={`${unggulan.nama}, ${unggulan.morph}`} fill sizes="440px" className="object-cover" loading="eager" fetchPriority="high" />
-                  ) : (
-                    <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-[rgba(85,55,20,.4)]">
-                      <Camera size={26} strokeWidth={1.2} aria-hidden />
-                      <span className="text-[13px] tracking-[1px]">Foto ular unggulan</span>
-                    </span>
-                  )}
-                  <span className="absolute right-3 top-3"><PilStatus status={unggulan.status} /></span>
-                </Link>
-                <div className="flex flex-wrap items-center justify-between gap-4 px-3 pb-2 pt-[18px] text-mocha-900">
-                  <div className="flex min-w-0 flex-col gap-0.5">
-                    <span className="text-[13px] text-mocha-700">Unggulan minggu ini</span>
-                    <Link href={`/ular/${unggulan.slug}`} className="font-display text-[34px] font-semibold leading-[1.05]">{unggulan.nama}</Link>
-                  </div>
-                  <Link href={`/ular/${unggulan.slug}`} className="tombol-tekan flex items-center gap-2.5 rounded-pil py-2 pl-5 pr-2 text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
-                    {formatRupiah(unggulan.harga)}
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-krem text-mocha-900"><ArrowRight size={16} strokeWidth={1.8} aria-hidden /></span>
-                  </Link>
-                </div>
-              </div>
-              {baru && (
-                <Link href={`/ular/${baru.slug}`} className="kaca-terang hero-masuk absolute left-0 top-0 flex items-center gap-3 rounded-kaca-kecil py-3 pl-3 pr-[18px] text-mocha-900 shadow-baru" style={{ ["--i" as string]: 2 }}>
-                  <span className="relative h-[50px] w-[50px] shrink-0 overflow-hidden rounded-[14px]" style={{ background: "var(--g-thumb-baru)" }}>
-                    {fotoBaru && <Image src={fotoBaru.url} alt="" fill sizes="50px" className="object-cover" />}
-                  </span>
-                  <span className="flex flex-col gap-px">
-                    <span className="text-xs text-mocha-700">Baru masuk</span>
-                    <span className="text-[15px] font-medium">{baru.nama}</span>
-                    <span className="text-sm font-semibold">{formatRupiah(baru.harga)}</span>
-                  </span>
-                </Link>
-              )}
             </div>
           </div>
         )}

@@ -45,7 +45,7 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
       {/* hiasan daun/ular: garis tipis, opasitas rendah, hanya di tepi (permintaan Ferdy) */}
       <LatarHalaman susunan={LATAR}>
         {k5 ? (
-          <HeroKonsep5 konten={konten} unggulan={unggulan[0]} baru={pilihBaruMasuk(semua, unggulan[0])} wa={settings.wa} pesan={settings.pesan_wa_default} />
+          <HeroKonsep5 konten={konten} unggulan={unggulan[0]} wa={settings.wa} pesan={settings.pesan_wa_default} />
         ) : k4 ? (
           <HeroKonsep4 konten={konten} unggulan={unggulan[0]} baru={pilihBaruMasuk(semua, unggulan[0])} />
         ) : (
