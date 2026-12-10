@@ -33,8 +33,8 @@ export function AksiBukti({ paymentId, jenis, nominal, path, rekening, ringkas =
   }
 
   // ringkas (kartu "Perlu tindakan" di dashboard): tombol lebih kecil
-  const kecil = ringkas ? " min-h-9 gap-1! px-3! py-1.5! text-[13px]!" : "";
-  const ikon = ringkas ? 14 : 16;
+  const kecil = ringkas ? " min-h-8 gap-1! px-2.5! py-1! text-xs!" : "";
+  const ikon = ringkas ? 12 : 16;
 
   return (
     <div className={`flex ${ringkas ? "flex-wrap items-center gap-3" : "flex-col gap-4"}`}>
