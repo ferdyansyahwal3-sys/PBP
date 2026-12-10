@@ -213,3 +213,4 @@
 ## 2026-12-10 push + popup pasang di layar utama (acc Ferdy)
 - **Sudah di-push** ke origin/main (744aace): jenis pakan, harga coret, tombol Acc/Tolak kecil; email nota sesi lain ikut tergabung. Local `main` di folder utama belum di-`git pull`.
 - Popup pasang (`components/akun/PopupPasang.tsx`): saat pertama buka web (localStorage `pbp_pasang_dilihat`) dan setelah daftar akun. BELUM di-push.
+- 2026-12-10 Popup pasang (fbc5cd5) digabung ke `main` LOKAL atas perintah Ferdy, **sengaja belum di-push ke GitHub**: push nanti sekalian dengan revisian dari chat lain.
