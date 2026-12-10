@@ -82,32 +82,44 @@ export const supabaseRepo: Repo = {
   },
   async listUlarPublik() {
     const db = publik();
-    const { data: ular } = await db.from("snakes_public").select("*").order("dibuat_pada", { ascending: false });
-    const ids = (ular ?? []).map((u) => u.id);
-    const { data: media } = ids.length ? await db.from("snake_media").select("*").in("snake_id", ids) : { data: [] };
-    return publikDari(ular ?? [], (media ?? []) as Media[], await ambilTransaksiAktif());
+    const ambil = async () => {
+      const { data: ular } = await db.from("snakes_public").select("*").order("dibuat_pada", { ascending: false });
+      const ids = (ular ?? []).map((u) => u.id);
+      const { data: media } = ids.length ? await db.from("snake_media").select("*").in("snake_id", ids) : { data: [] };
+      return { ular: ular ?? [], media: (media ?? []) as Media[] };
+    };
+    const [{ ular, media }, tx] = await Promise.all([ambil(), ambilTransaksiAktif()]); // paralel, bukan antre
+    return publikDari(ular, media, tx);
   },
   async getUlarPublik(slug) {
     const db = publik();
-    const { data: u } = await db.from("snakes_public").select("*").eq("slug", slug).maybeSingle();
-    if (!u) return null;
-    const { data: media } = await db.from("snake_media").select("*").eq("snake_id", u.id);
-    return publikDari([u], (media ?? []) as Media[], await ambilTransaksiAktif())[0];
+    const ambil = async () => {
+      const { data: u } = await db.from("snakes_public").select("*").eq("slug", slug).maybeSingle();
+      if (!u) return null;
+      const { data: media } = await db.from("snake_media").select("*").eq("snake_id", u.id);
+      return { u, media: (media ?? []) as Media[] };
+    };
+    const [hasil, tx] = await Promise.all([ambil(), ambilTransaksiAktif()]);
+    return hasil ? publikDari([hasil.u], hasil.media, tx)[0] : null;
   },
 
   async listUlarAdmin() {
     const db = await klienAdmin();
-    const { data: ular } = await db.from("snakes").select("*").order("dibuat_pada", { ascending: false });
-    const { data: media } = await db.from("snake_media").select("*");
-    const tx = await ambilTransaksiAktif();
+    const [{ data: ular }, { data: media }, tx] = await Promise.all([
+      db.from("snakes").select("*").order("dibuat_pada", { ascending: false }),
+      db.from("snake_media").select("*"),
+      ambilTransaksiAktif(),
+    ]);
     return ((ular ?? []) as Snake[]).map((u) => dengan(u, (media ?? []) as Media[], tx));
   },
   async getUlarAdmin(id) {
     const db = await klienAdmin();
-    const { data: u } = await db.from("snakes").select("*").eq("id", id).maybeSingle();
-    if (!u) return null;
-    const { data: media } = await db.from("snake_media").select("*").eq("snake_id", id);
-    return dengan(u as Snake, (media ?? []) as Media[], await ambilTransaksiAktif());
+    const [{ data: u }, { data: media }, tx] = await Promise.all([
+      db.from("snakes").select("*").eq("id", id).maybeSingle(),
+      db.from("snake_media").select("*").eq("snake_id", id),
+      ambilTransaksiAktif(),
+    ]);
+    return u ? dengan(u as Snake, (media ?? []) as Media[], tx) : null;
   },
   async simpanUlar(input: UlarInput): Promise<HasilSimpan> {
     const db = await klienAdmin();

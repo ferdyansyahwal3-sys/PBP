@@ -17,6 +17,7 @@ import { LatarHalaman } from "@/components/LatarHalaman";
 import { JUMLAH_BERANDA, parseFilter, pilihUnggulan, terapkanFilter } from "@/lib/katalog";
 import { linkWA } from "@/lib/format";
 import { repo } from "@/lib/repo";
+import { getFaqBeranda, getTestimoni } from "@/lib/repo/konten";
 
 /** Daun di kanan hero dan kiri daftar ular, ular di kanan bawah. Semua di tepi. */
 const LATAR: PropsHiasan[] = [
@@ -34,7 +35,8 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const lama = Object.entries(await searchParams).filter((e): e is [string, string] => PARAM_KATALOG.includes(e[0]) && typeof e[1] === "string");
   if (lama.length) redirect(`/katalog?${new URLSearchParams(lama)}`);
 
-  const [semua, konten, settings] = await Promise.all([repo.listUlarPublik(), repo.getKontenBeranda(), repo.getSettingsPublik()]);
+  // testimoni dan FAQ ikut diminta sekarang; komponennya di bawah memakai request yang sama (dedupe fetch React)
+  const [semua, konten, settings] = await Promise.all([repo.listUlarPublik(), repo.getKontenBeranda(), repo.getSettingsPublik(), getTestimoni(), getFaqBeranda()]);
   const terbaru = terapkanFilter(semua, parseFilter({})).slice(0, JUMLAH_BERANDA);
   const wa = linkWA(settings.wa, settings.pesan_wa_default);
   const k4 = settings.tema_tampilan === "konsep4";

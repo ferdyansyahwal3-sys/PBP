@@ -37,7 +37,7 @@ export interface BarisRefund { tgl: string; id: string; kode: string; ular: stri
 export interface BarisTerjual { id: string; kode: string; tgl: string; tipe: TipeOrder; snakeId: string; ular: string; morph: string; provinsi: string; nama: string; harga: number; total: number; modal: number | null }
 
 export async function dataKeuangan() {
-  const [{ masukan, ular }, pengeluaran, kategori, set] = await Promise.all([muatMasukan(), repoPengeluaran.semua(), repoPengeluaran.kategori(), repoPengaturan.get()]);
+  const [{ masukan, ular }, pengeluaran, kategori, set, regions] = await Promise.all([muatMasukan(), repoPengeluaran.semua(), repoPengeluaran.kategori(), repoPengaturan.get(), repoPengaturan.regions()]);
   const namaUlar = (id: string) => ular.get(id)?.nama ?? "Ular dihapus";
   const namaKategori = new Map(kategori.map((k) => [k.id, k.nama]));
   const kode = new Map(masukan.map((m) => [m.order.id, m.order.kode]));
@@ -68,7 +68,6 @@ export async function dataKeuangan() {
     }));
 
   /** Transaksi lunas (retur dan batal tidak dihitung terjual), terbaru dulu. */
-  const regions = await repoPengaturan.regions();
   const provinsi = new Set(regions.map((r) => r.provinsi));
   const terjual: BarisTerjual[] = masukan.flatMap((m) => {
     const tgl = tanggalLunas(m), o = m.order;

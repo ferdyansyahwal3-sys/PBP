@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import {
   bookingBatas, dpValid, hampirJatuhTempo, hitungDP, MAKS_FOTO_MAKAN, mingguDariFoto, rincianTagihan, sisaHari, tambahJam,
 } from "../hitung/biaya";
@@ -40,14 +41,15 @@ async function sinkron(o: Order, payments: Payment[], sekarang = new Date()): Pr
   return { ...o, status: st };
 }
 
-async function sapu(): Promise<void> {
+/** cache: sekali per render, walau beberapa daftar() berjalan bersamaan (di aksi/route tetap jalan tiap dipanggil). */
+const sapu = cache(async (): Promise<void> => {
   const [orders, payments] = await Promise.all([penyimpan.semuaOrder(), penyimpan.semuaPayment()]);
   const sekarang = new Date();
   for (const o of orders) {
     const st = statusOrder(o, payments.filter((p) => p.order_id === o.id), sekarang);
     if (st !== o.status) await sinkron(o, payments.filter((p) => p.order_id === o.id), sekarang);
   }
-}
+});
 
 // ---------- ular ----------
 async function ambilUlar(ids: string[]): Promise<Map<string, RingkasUlar>> {
@@ -110,9 +112,8 @@ export const repoTransaksi = {
   /** Data untuk form Order/PO/Booking dan cek ongkir di Detail ular. null = ular tidak ada. */
   async infoForm(slug: string): Promise<FormInfo | null> {
     const { repo } = await import("./index");
-    const u = await repo.getUlarPublik(slug);
+    const [u, set, regions, tarif] = await Promise.all([repo.getUlarPublik(slug), repoPengaturan.get(), repoPengaturan.regions(), repoPengaturan.tarif()]);
     if (!u) return null;
-    const [set, regions, tarif] = await Promise.all([repoPengaturan.get(), repoPengaturan.regions(), repoPengaturan.tarif()]);
     return {
       ular: { id: u.id, nama: u.nama, slug: u.slug, morph: u.morph, foto: u.media.find((m) => m.tipe === "foto")?.url ?? null, harga: u.harga, berat_gram: u.berat_gram, status: u.status.kode, po_estimasi: u.po_estimasi },
       pengaturan: { dp_opsi: set.dp_opsi, po_dp_persen: set.po_dp_persen, biaya_makan_mingguan: set.biaya_makan_mingguan, booking_maks_hari: set.booking_maks_hari, tahan_jam: set.tahan_jam, wa: set.wa, ongkir_mode: set.ongkir_mode },
@@ -189,8 +190,7 @@ export const repoTransaksi = {
   async lacak(kodeMentah: string, akunId: string | null = null): Promise<LacakView | null> {
     const o0 = await penyimpan.orderByKode(normalisasiKode(kodeMentah));
     if (!o0) return null;
-    const [payments, events, set, ular, tambahan] = await Promise.all([penyimpan.paymentsOf(o0.id), penyimpan.eventsOf(o0.id), repoPengaturan.get(), ambilUlar([o0.snake_id]), penyimpan.tambahanOf(o0.id)]);
-    const foto = o0.tipe === "booking" ? await penyimpan.fotoMakanOf(o0.id) : [];
+    const [payments, events, set, ular, tambahan, foto] = await Promise.all([penyimpan.paymentsOf(o0.id), penyimpan.eventsOf(o0.id), repoPengaturan.get(), ambilUlar([o0.snake_id]), penyimpan.tambahanOf(o0.id), o0.tipe === "booking" ? penyimpan.fotoMakanOf(o0.id) : []]);
     const pemilik = !!akunId && o0.akun_id === akunId;
     const o = await sinkron(o0, payments);
     const st = statusOrder(o, payments);
@@ -243,10 +243,10 @@ export const repoTransaksi = {
   },
 
   // =============== ADMIN (pemanggil wajib lolos requireAdmin) ===============
-  async daftar(tab: TabTransaksi, f: { status?: "aktif" | "selesai" | "batal" | "kedaluwarsa" | "semua"; q?: string; dari?: string; sampai?: string } = {}): Promise<BarisTransaksi[]> {
+  async daftar(tab: TabTransaksi, f: { status?: "aktif" | "selesai" | "batal" | "kedaluwarsa" | "semua"; q?: string; dari?: string; sampai?: string; tanpaUlar?: boolean } = {}): Promise<BarisTransaksi[]> {
     await sapu();
     const [orders, payments, tambahan] = await Promise.all([penyimpan.semuaOrder(), penyimpan.semuaPayment(), penyimpan.semuaTambahan()]);
-    const ular = await ambilUlar([...new Set(orders.map((o) => o.snake_id))]);
+    const ular = await ambilUlar(f.tanpaUlar ? [] : [...new Set(orders.map((o) => o.snake_id))]);
     const sekarang = new Date();
     const q = f.q?.trim().toLowerCase();
     const baris: BarisTransaksi[] = [];
@@ -281,17 +281,17 @@ export const repoTransaksi = {
 
   /** Jumlah per tab (badge). */
   async hitungTab(): Promise<Record<TabTransaksi, number>> {
-    const [a, b, c, d] = await Promise.all((["pembelian", "menunggu", "po", "booking"] as const).map((t) => this.daftar(t, { status: "aktif" })));
+    const [a, b, c, d] = await Promise.all((["pembelian", "menunggu", "po", "booking"] as const).map((t) => this.daftar(t, { status: "aktif", tanpaUlar: true })));
     return { semua: 0, pembelian: a.length, menunggu: b.length, po: c.length, booking: d.length };
   },
 
   /** Untuk dashboard (kelompok G): semua yang perlu tindakan. */
   async perluTindakan() {
-    const [menunggu, booking, kedaluwarsa, tahan] = await Promise.all([
+    const [menunggu, booking, kedaluwarsa, tahan, po] = await Promise.all([
       this.daftar("menunggu", { status: "aktif" }), this.daftar("booking", { status: "aktif" }),
       this.daftar("booking", { status: "kedaluwarsa" }), this.daftar("pembelian", { status: "aktif" }),
+      this.daftar("po", { status: "aktif" }),
     ]);
-    const po = await this.daftar("po", { status: "aktif" });
     const sekarang = Date.now();
     const semuaOrder = await penyimpan.semuaOrder();
     const habis = [...tahan, ...po].filter((b) => b.status === "menunggu_pembayaran" && (new Date(semuaOrder.find((o) => o.id === b.id)!.batas_bayar ?? 0).getTime() - sekarang) < 6 * 3_600_000);
@@ -301,14 +301,14 @@ export const repoTransaksi = {
   async detail(id: string): Promise<DetailAdmin | null> {
     const o0 = await penyimpan.orderById(id);
     if (!o0) return null;
-    const [payments, events, set, regions, tarif, tambahan] = await Promise.all([penyimpan.paymentsOf(id), penyimpan.eventsOf(id), repoPengaturan.get(), repoPengaturan.regions(), repoPengaturan.tarif(), penyimpan.tambahanOf(id)]);
+    const [payments, events, set, regions, tarif, tambahan, petaUlar, fotoMakan] = await Promise.all([penyimpan.paymentsOf(id), penyimpan.eventsOf(id), repoPengaturan.get(), repoPengaturan.regions(), repoPengaturan.tarif(), penyimpan.tambahanOf(id),
+      ambilUlar([o0.snake_id]), o0.tipe === "booking" ? penyimpan.fotoMakanOf(id) : []]);
     const o = await sinkron(o0, payments);
     const sekarang = new Date();
     const st = statusOrder(o, payments, sekarang);
-    const ular = (await ambilUlar([o.snake_id])).get(o.snake_id) ?? null;
+    const ular = petaUlar.get(o.snake_id) ?? null;
     const aksi = aksiAdmin(o, payments, sekarang);
     const dp = dpDiterima(payments), lunas = sudahLunas(payments);
-    const fotoMakan = o.tipe === "booking" ? await penyimpan.fotoMakanOf(id) : [];
     const mingguBeku = o.biaya_makan && set.biaya_makan_mingguan ? Math.round(o.biaya_makan / set.biaya_makan_mingguan) : 0;
     let rincian: DetailAdmin["rincianTagihan"] = null;
     if (aksi.buatTagihan && ular) {

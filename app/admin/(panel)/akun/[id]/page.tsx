@@ -18,9 +18,8 @@ const TIPE: Record<string, string> = { order: "Order", booking: "Booking", po: "
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
   const { id } = await params;
-  const a = await repoAkunAdmin.satu(id);
+  const [a, pesanan] = await Promise.all([repoAkunAdmin.satu(id), repoAkunAdmin.pesanan(id)]);
   if (!a) notFound();
-  const pesanan = await repoAkunAdmin.pesanan(id);
   const sekarang = new Date().getTime();
   /** belanja = pesanan yang sudah lunas dan tidak batal/retur */
   const lunas = pesanan.filter((p) => p.lunas && p.status !== "batal" && p.status !== "kedaluwarsa" && p.status !== "retur");

@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { adaSupabase } from "./repo";
 import { klienAdmin } from "./repo/supabase";
@@ -24,12 +25,12 @@ function samaAman(a: string, b: string): boolean {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-export async function getAdmin(): Promise<{ email: string } | null> {
+/** cache: satu pengecekan per request, walau layout dan halaman sama-sama memanggil. */
+export const getAdmin = cache(async (): Promise<{ email: string } | null> => {
   if (adaSupabase) {
     const db = await klienAdmin();
-    const { data } = await db.auth.getUser();
+    const [{ data }, { data: admin }] = await Promise.all([db.auth.getUser(), db.rpc("adalah_admin")]);
     if (!data.user?.email) return null;
-    const { data: admin } = await db.rpc("adalah_admin");
     return admin === true ? { email: data.user.email } : null; // gagal cek = bukan admin
   }
   if (!process.env.MOCK_SESSION_SECRET) return null;
@@ -38,7 +39,7 @@ export async function getAdmin(): Promise<{ email: string } | null> {
   const [exp, sig] = v.split(".");
   if (!exp || !sig || !samaAman(sig, tanda(exp)) || Number(exp) < Date.now()) return null;
   return { email: process.env.MOCK_ADMIN_EMAIL ?? "admin" };
-}
+});
 
 /** Dipakai di setiap halaman, aksi, dan route admin. */
 export async function requireAdmin(): Promise<{ email: string }> {

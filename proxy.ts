@@ -53,8 +53,8 @@ export async function proxy(req: NextRequest) {
 
   let res = NextResponse.next({ request: req });
   const db = klien(req, (r) => { res = r; });
-  const { data } = await db.auth.getUser();
-  const admin = data.user ? (await db.rpc("adalah_admin")).data === true : false;
+  const [{ data }, cek] = await Promise.all([db.auth.getUser(), db.rpc("adalah_admin")]); // paralel: dua syarat tetap wajib
+  const admin = Boolean(data.user) && cek.data === true;
   if (halamanMasuk) return admin ? NextResponse.redirect(new URL("/admin/ular", req.url)) : res;
   return admin ? res : tolak(req);
 }

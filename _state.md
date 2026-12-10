@@ -167,3 +167,12 @@
 - Diterapkan ke Supabase asli lewat API (nilai dihitung dari file SQL di PGlite, lalu PATCH 15 baris), dicek di halaman publik (induk, het, minus tampil).
 - `berat_diukur_pada` sengaja dikosongkan: tidak ada di form admin dan halaman ular menampilkannya sebagai tanggal mentah ("Berat · 2026-12-01"). Kalau mau dipakai, perlu kolomnya ditambah ke form dan diformat.
 - Data ini contoh, ikut dihapus bersama ular demo saat data asli masuk.
+
+## 2026-12-10 navigasi terasa lambat/freeze (permintaan Ferdy)
+- **Penyebab utama:** fungsi Vercel jalan di `iad1` (Washington, dari header `x-vercel-id`), Supabase di Tokyo (`ap-northeast-1`). Tambah: query berantai dan tidak ada `loading.tsx` sama sekali.
+- **Diubah:** `vercel.json` region `hnd1` (Tokyo); query dibuat paralel (`lib/repo/supabase.ts`, `transaksi.ts`, `keuangan.ts`, cek admin di `lib/auth.ts` + `proxy.ts`, Beranda, akun/[id], pengaturan); `sapu()` sekali per render; `loading.tsx` toko, katalog, detail ular, panel admin, slot `@modal` (tanpa ini kerangka admin tertahan); `components/Kerangka.tsx`.
+- **Situs live SEBELUM** (curl dari Mac Ferdy, TTFB): beranda 2,4–2,9 dtk, katalog 1,6–2,1, FAQ 1,3, admin/masuk 1,9–2,3, lainnya 0,6–1,3. SESUDAH belum bisa diukur (belum deploy).
+- **Build produksi lokal + Supabase tiruan, jeda 150 ms/query:** beranda 629→329 ms, katalog 480→323, detail ular 643→329, admin/dashboard 654→494, admin lain 785–1100→490–646. Jeda 5 ms (server dekat DB): semua 11–34 ms (sebelumnya 11–57). Kerangka muncul ±20 ms sejak klik.
+- Cek: tsc bersih, eslint 0 error (app/components/lib/proxy), node --test 80/80, transaksi-servis lolos, konsol browser bersih. Halaman admin diuji dengan sesi tiruan, bukan login asli.
+- **Efek samping loading.tsx:** URL ular yang tidak ada/disembunyikan tetap menampilkan halaman "tidak ditemukan" tapi status HTTP 200 + noindex (dulu 404); redirect `/?status=…` dan redirect di /pesanan, /akun saat dibuka langsung kini lewat halaman (bukan 307).
+- Tidak dikerjakan (dampak kecil): lazy-load JS, next/image untuk thumbnail admin, cache lintas request.
