@@ -209,3 +209,7 @@
 - Daftar ular di admin tetap menampilkan harga asli saja (tidak diminta).
 - 2026-12-10 **0174 SUDAH dijalankan di Supabase asli** (acc Ferdy, lewat SQL Editor): 2 kolom + 2 batasan ada, ikut di view publik, anon hanya baca; 10 ular tidak berubah; beranda, katalog, FAQ, admin/masuk situs asli 200. Sisa: gabung ke main + push (belum diminta).
 - 2026-12-10 dashboard "Perlu tindakan": tombol Acc/Tolak diperkecil (46→32 px tinggi, sebaris di HP dan 1280); detail transaksi tidak diubah. Belum di-push.
+
+## 2026-12-10 push + popup pasang di layar utama (acc Ferdy)
+- **Sudah di-push** ke origin/main (744aace): jenis pakan, harga coret, tombol Acc/Tolak kecil; email nota sesi lain ikut tergabung. Local `main` di folder utama belum di-`git pull`.
+- Popup pasang (`components/akun/PopupPasang.tsx`): saat pertama buka web (localStorage `pbp_pasang_dilihat`) dan setelah daftar akun. BELUM di-push.

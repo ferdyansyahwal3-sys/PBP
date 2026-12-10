@@ -1,6 +1,6 @@
 /** Nama dan opsi cookie akun pembeli. Tanpa dependensi server supaya bisa dipakai proxy.ts. */
 export const COOKIE_PEMBELI_SUPABASE = "pbp-pembeli";
-/** Dibaca JavaScript di Beranda untuk menampilkan panduan pasang sekali setelah akun jadi (M6). */
+/** Dibaca JavaScript di toko untuk menampilkan panduan pasang sekali setelah akun jadi (M6). */
 export const COOKIE_PASANG = "pbp_pasang";
 
 export const opsiCookie = (maxAge: number) => ({
