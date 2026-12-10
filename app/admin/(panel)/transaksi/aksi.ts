@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { kirimNota } from "@/lib/email/nota-order";
+import { kirimNotif } from "@/lib/email/notif-order";
 import { hapusBerkas } from "@/lib/repo/bukti";
 import { repoTransaksi } from "@/lib/repo/transaksi";
 import type { Hasil } from "@/lib/repo/transaksi-types";
@@ -24,13 +25,55 @@ export async function accAksi(paymentId: string) {
     return h;
   });
 }
-export async function tolakAksi(paymentId: string, alasan: string) { return jalan(() => repoTransaksi.tolak(paymentId, alasan)); }
-export async function statusAksi(id: string, aksi: "dikemas" | "selesai" | "batal" | "kembaliKatalog", catatan = "") { return jalan(() => repoTransaksi.aksiStatus(id, aksi, catatan)); }
-export async function kirimAksi(id: string, kurir: string, resi: string, ongkirAktual: number | null) { return jalan(() => repoTransaksi.kirim(id, { kurir, resi, ongkirAktual })); }
-export async function returAksi(id: string, alasan: string, nominal: number | null) { return jalan(() => repoTransaksi.retur(id, { alasan, nominal })); }
-export async function refundAksi(id: string) { return jalan(() => repoTransaksi.refundSelesai(id)); }
-export async function tagihanAksi(id: string, hitungUlang = false) { return jalan(() => repoTransaksi.buatTagihan(id, { hitungUlang })); }
-export async function tambahOngkirAksi(id: string, nominal: number, catatan: string) { return jalan(() => repoTransaksi.tambahOngkir(id, { nominal, catatan })); }
+export async function tolakAksi(paymentId: string, alasan: string) {
+  return jalan(async () => {
+    const h = await repoTransaksi.tolak(paymentId, alasan);
+    if (h.ok && h.orderId) { const id = h.orderId; after(() => kirimNotif("bukti_ditolak", id)); }
+    return h;
+  });
+}
+export async function statusAksi(id: string, aksi: "dikemas" | "selesai" | "batal" | "kembaliKatalog", catatan = "") {
+  return jalan(async () => {
+    const h = await repoTransaksi.aksiStatus(id, aksi, catatan);
+    if (h.ok && aksi === "batal") after(() => kirimNotif("batal", id));
+    return h;
+  });
+}
+export async function kirimAksi(id: string, kurir: string, resi: string, ongkirAktual: number | null) {
+  return jalan(async () => {
+    const h = await repoTransaksi.kirim(id, { kurir, resi, ongkirAktual });
+    if (h.ok) after(() => kirimNotif("dikirim", id));
+    return h;
+  });
+}
+export async function returAksi(id: string, alasan: string, nominal: number | null) {
+  return jalan(async () => {
+    const h = await repoTransaksi.retur(id, { alasan, nominal });
+    if (h.ok) after(() => kirimNotif("retur", id));
+    return h;
+  });
+}
+export async function refundAksi(id: string) {
+  return jalan(async () => {
+    const h = await repoTransaksi.refundSelesai(id);
+    if (h.ok) after(() => kirimNotif("refund", id));
+    return h;
+  });
+}
+export async function tagihanAksi(id: string, hitungUlang = false) {
+  return jalan(async () => {
+    const h = await repoTransaksi.buatTagihan(id, { hitungUlang });
+    if (h.ok) after(() => kirimNotif("tagihan", id));
+    return h;
+  });
+}
+export async function tambahOngkirAksi(id: string, nominal: number, catatan: string) {
+  return jalan(async () => {
+    const h = await repoTransaksi.tambahOngkir(id, { nominal, catatan });
+    if (h.ok) { const token = h.path.split("/").pop(); after(() => kirimNotif("ongkir_tambahan", id, { token })); }
+    return h;
+  });
+}
 export async function batalTambahanAksi(tambahanId: string) { return jalan(() => repoTransaksi.batalkanTambahan(tambahanId)); }
 export async function accTambahanAksi(tambahanId: string) {
   return jalan(async () => {
@@ -39,7 +82,13 @@ export async function accTambahanAksi(tambahanId: string) {
     return h;
   });
 }
-export async function tolakTambahanAksi(tambahanId: string, alasan: string) { return jalan(() => repoTransaksi.tolakTambahan(tambahanId, alasan)); }
+export async function tolakTambahanAksi(tambahanId: string, alasan: string) {
+  return jalan(async () => {
+    const h = await repoTransaksi.tolakTambahan(tambahanId, alasan);
+    if (h.ok && h.orderId) { const id = h.orderId; after(() => kirimNotif("ongkir_ditolak", id, { tambahanId })); }
+    return h;
+  });
+}
 export async function hapusFotoMakanAksi(fotoId: string) {
   return jalan(async () => {
     const h = await repoTransaksi.hapusFotoMakan(fotoId);

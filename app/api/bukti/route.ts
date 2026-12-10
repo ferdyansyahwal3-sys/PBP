@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
+import { kirimNotif } from "@/lib/email/notif-order";
 import { batasi, ipKlien } from "@/lib/repo/ratelimit";
 import { MAKS_BUKTI, simpanBukti, tipeDariIsi } from "@/lib/repo/bukti";
 import { repoTransaksi } from "@/lib/repo/transaksi";
@@ -25,5 +26,8 @@ export async function POST(req: Request) {
   const h = p.data.tambahan
     ? await repoTransaksi.kirimBuktiTambahan({ token: p.data.tambahan, buktiPath: path, rekeningTujuan: p.data.rekening })
     : await repoTransaksi.kirimBukti({ kode: p.data.kode, token: p.data.token, buktiPath: path, rekeningTujuan: p.data.rekening });
-  return NextResponse.json(h, { status: h.ok ? 200 : 409 });
+  if (!h.ok) return NextResponse.json(h, { status: 409 });
+  const id = h.orderId;
+  if (id) after(() => kirimNotif("admin_bukti", id));
+  return NextResponse.json({ ok: true }); // id pesanan tidak diberikan ke pembeli
 }

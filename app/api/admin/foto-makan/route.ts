@@ -1,7 +1,8 @@
 import { revalidatePath } from "next/cache";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAdmin } from "@/lib/auth";
+import { kirimNotif } from "@/lib/email/notif-order";
 import { hapusBerkas, MAKS_BUKTI, simpanBukti, tipeDariIsi } from "@/lib/repo/bukti";
 import { repoTransaksi } from "@/lib/repo/transaksi";
 
@@ -23,6 +24,9 @@ export async function POST(req: Request) {
   const path = await simpanBukti(bytes, mime);
   const h = await repoTransaksi.tambahFotoMakan(p.data.id, { path, keterangan: p.data.keterangan });
   if (!h.ok) await hapusBerkas(path);
-  else revalidatePath("/admin", "layout");
+  else {
+    revalidatePath("/admin", "layout");
+    after(() => kirimNotif("foto_makan", p.data.id, { keterangan: p.data.keterangan }));
+  }
   return NextResponse.json(h, { status: h.ok ? 200 : 409 });
 }

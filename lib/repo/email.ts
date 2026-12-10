@@ -25,3 +25,13 @@ export async function emailTerakhir(orderId: string): Promise<LogEmail | null> {
   }
   return (await bacaJson<LogEmail[]>("email", () => [])).filter((x) => x.order_id === orderId).at(-1) ?? null;
 }
+
+/** Untuk pengiriman terjadwal: jangan kirim email yang sama dua kali. */
+export async function sudahTerkirim(orderId: string, subjek: string): Promise<boolean> {
+  if (adaSupabase) {
+    const { data, error } = await klienServis().from("email_log").select("id").eq("order_id", orderId).eq("subjek", subjek).eq("status", "terkirim").limit(1);
+    if (error) throw new Error(`email_log: ${error.message}`); // ragu = jangan kirim
+    return data.length > 0;
+  }
+  return (await bacaJson<LogEmail[]>("email", () => [])).some((x) => x.order_id === orderId && x.subjek === subjek && x.status === "terkirim");
+}

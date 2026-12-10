@@ -1,5 +1,7 @@
 "use server";
+import { after } from "next/server";
 import { z } from "zod";
+import { notifPesananBaru } from "@/lib/email/notif-order";
 import { repoAkun } from "@/lib/repo/akun";
 import { batasi, hashIp, ipKlien } from "@/lib/repo/ratelimit";
 import { repoTransaksi } from "@/lib/repo/transaksi";
@@ -36,6 +38,10 @@ export async function buatPesanan(input: InputForm): Promise<Hasil<{ kode: strin
   // satu kolom `alamat` tetap dipakai di seluruh sistem (admin, WA, resi); disusun dari bagian-bagiannya
   const alamat = `${jalan}, RT ${rt}/RW ${rw}, Kel. ${kelurahan}, Kec. ${kecamatan}`;
   const hasil = await repoTransaksi.buat({ ...sisa, alamat, ipHash: hashIp(ip) });
-  if (hasil.ok) await repoAkun.catatPesanan(hasil.kode, p.data); // S6: data tersimpan ke akun
+  if (hasil.ok) {
+    await repoAkun.catatPesanan(hasil.kode, p.data); // S6: data tersimpan ke akun
+    const { kode } = hasil;
+    after(() => notifPesananBaru(kode));
+  }
   return hasil;
 }
