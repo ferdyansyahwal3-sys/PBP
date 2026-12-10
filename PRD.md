@@ -683,6 +683,10 @@ Kode ada di `main` lokal, **belum di-push** dan belum dirilis. "Sudah" berarti j
 
 ## Changelog
 
+**v0.18 (2026-12-10, form ular: jenis pakan + harga coret)**
+- Pakan: dropdown "Jenis" (Frozen / Live, boleh dua-duanya), opsional, tampil di bagian Makan halaman ular.
+- `harga_coret` (opsional, harus > `harga`): tampil dicoret di kartu, unggulan, dan detail. Keranjang/form order, pesanan, nota, laporan, filter, dan urutan harga tetap memakai `harga`.
+
 **v0.17 (2026-12-09, halaman admin Akun)**
 - **Admin `/admin/akun` (menu "Akun", di "Lainnya" pada HP):** daftar akun pembeli yang sudah daftar: nama, email, nomor HP (bila ada), tanggal daftar + cara daftar (email/Google), terakhir masuk, jumlah pesanan. Ringkasan: total akun, daftar 7 hari terakhir, masuk 30 hari terakhir, sudah punya pesanan. Cari (nama, email, nomor) dan urut (terbaru, terlama, terakhir masuk, pesanan terbanyak). Klik akun = `/admin/akun/[id]` berisi kontak + daftar pesanan (link ke detail transaksi). Akun admin tidak ikut daftar. Password/hash tidak pernah dibaca. Hanya admin (`requireAdmin`); data Auth dibaca lewat service role di server. Tanpa migrasi baru. Mode mock memakai `.data/mock-akun.json` (kolom baru `masuk_terakhir`).
 

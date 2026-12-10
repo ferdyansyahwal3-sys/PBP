@@ -1,6 +1,7 @@
 import { Camera, Search, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { HargaCoret } from "@/components/HargaCoret";
 import { formatRupiah } from "@/lib/format";
 import type { KodeStatus, KontenBeranda, UlarPublik } from "@/lib/types";
 import { Logo } from "../Logo";
@@ -103,7 +104,10 @@ export function HeroKonsep5({ konten, unggulan }: { konten: KontenBeranda; unggu
                   <h2 className="font-display text-[34px] font-semibold leading-none lg:text-[44px]">
                     <Link href={`/ular/${unggulan.slug}`}>{unggulan.nama}</Link>
                   </h2>
-                  <span className="text-base font-semibold lg:text-[22px]">{formatRupiah(unggulan.harga)}</span>
+                  <span className="flex flex-wrap items-baseline gap-x-2.5 text-base font-semibold lg:text-[22px]">
+                    <HargaCoret ular={unggulan} className="text-[13px] lg:text-base" />
+                    {formatRupiah(unggulan.harga)}
+                  </span>
                 </div>
                 <p className="text-[13px] text-[#CDB894] lg:text-sm">{[unggulan.jenis_kelamin, unggulan.het_info, `${unggulan.berat_gram} g`].filter(Boolean).join(" · ")}</p>
                 <div className="mt-1"><Aksi ular={unggulan} /></div>

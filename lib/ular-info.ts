@@ -1,4 +1,4 @@
-import type { Pakan } from "./types";
+import type { JenisPakan, Pakan } from "./types";
 
 /** Data ular Revisi 1: ukuran pakan (PRD v0.13, aset/revisi-1/ukuran-pakan.jpg) dan format tanggal. Data murni, aman di klien. */
 const BERSAPIH = ["Pinkies", "Pinkbul", "Sapih", "Jumper", "Small", "Medium", "Dewasa", "Afkir"] as const;
@@ -9,6 +9,10 @@ export const KATEGORI_PAKAN: { kunci: keyof Pakan; label: string; ukuran: readon
   { kunci: "mencit", label: "Mencit", ukuran: BERSAPIH.filter((u) => u !== "Sapih") },
 ];
 
+export const JENIS_PAKAN: Record<JenisPakan, string> = { frozen: "Frozen", live: "Live" };
+/** "Frozen, Live" dalam urutan baku; kosong → "". */
+export const formatJenisPakan = (j: readonly JenisPakan[] | null | undefined) =>
+  (Object.keys(JENIS_PAKAN) as JenisPakan[]).filter((k) => j?.includes(k)).map((k) => JENIS_PAKAN[k]).join(", ");
 export const MAKS_PAKAN = 2;
 export const MAKS_JANTAN = 2;
 export const pakanKosong = (): Pakan => ({ asf: [], rat: [], mencit: [] });

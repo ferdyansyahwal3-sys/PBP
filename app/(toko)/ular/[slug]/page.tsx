@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { GaleriUlar } from "@/components/GaleriUlar";
 import { Hiasan, type PropsHiasan } from "@/components/Hiasan";
 import { GaransiRingkas } from "@/components/konten/GaransiRingkas";
+import { HargaCoret } from "@/components/HargaCoret";
 import { InfoIndukPakan } from "@/components/ular/InfoIndukPakan";
 import { LatarHalaman } from "@/components/LatarHalaman";
 import { PilStatus } from "@/components/PilStatus";
@@ -74,7 +75,10 @@ export default async function DetailUlar({ params }: Props) {
             <PilStatus status={u.status} solid />
             <h1 className="mt-4 font-display text-[40px] font-semibold leading-none lg:text-[56px]">{u.nama}</h1>
             {(u.morph !== u.nama || u.het_info) && <p className="mt-2 text-base text-mocha-700">{[u.morph !== u.nama && u.morph, u.het_info].filter(Boolean).join(" · ")}</p>}
-            <p className="mt-4 text-2xl font-semibold lg:text-[28px]">{formatRupiah(u.harga)}</p>
+            <p className="mt-4 flex flex-wrap items-baseline gap-x-3 text-2xl font-semibold lg:text-[28px]">
+              {formatRupiah(u.harga)}
+              <HargaCoret ular={u} className="text-base lg:text-lg" />
+            </p>
             {catatanStatus && <p className="mt-3 text-[15px] text-mocha-700">{catatanStatus}</p>}
 
             <dl className={`mt-6 grid grid-cols-2 gap-2 ${tile.length >= 4 ? "lg:grid-cols-4" : tile.length === 3 ? "lg:grid-cols-3" : ""}`}>
@@ -107,7 +111,7 @@ export default async function DetailUlar({ params }: Props) {
 
           {/* HP: lanjut di bawah info. Laptop: pindah ke kolom kiri di bawah galeri, supaya kolom kanan pendek dan tidak ada ruang kosong */}
           <div className="lg:col-start-1 lg:row-start-2 lg:mt-4">
-            <InfoIndukPakan pakan={u.pakan} betina={u.parent_betina} jantan={u.parent_jantan} />
+            <InfoIndukPakan pakan={u.pakan} jenisPakan={u.pakan_jenis} betina={u.parent_betina} jantan={u.parent_jantan} />
             <GaransiRingkas />
             {info && <div className="lg:hidden"><CekOngkir wilayah={info.wilayah} mode={info.pengaturan.ongkir_mode} beratGram={u.berat_gram} wa={info.pengaturan.wa} namaUlar={u.nama} /></div>}
           </div>
@@ -117,7 +121,7 @@ export default async function DetailUlar({ params }: Props) {
       {/* bar tempel HP (DESIGN §3.12): harga + 3 tombol */}
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-sand bg-[rgba(255,253,249,.94)] px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-[18px] lg:hidden">
         <div className="mb-2.5 flex items-baseline justify-between">
-          <p className="text-base font-semibold">{formatRupiah(u.harga)}</p>
+          <p className="flex flex-wrap items-baseline gap-x-2 text-base font-semibold">{formatRupiah(u.harga)}<HargaCoret ular={u} className="text-[13px]" /></p>
           <p className="text-xs text-mocha-700">{u.status.label}</p>
         </div>
         <TombolAksi ular={u} baris />

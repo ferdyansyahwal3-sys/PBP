@@ -37,6 +37,22 @@ for (let putaran = 1; putaran <= 2; putaran++) {
   for (const t of ["konsep4", "konsep5", "konsep3"]) await db.exec(`update settings set tema_tampilan='${t}'`);
   let unik = "ok";
   try { await db.exec("update snakes set unggulan_urutan=1 where slug='lavender-albino'"); unik = "GAGAL"; } catch {}
+  // jenis pakan dan harga coret (0174): batasan skema dan kolomnya terbaca pengunjung
+  const lolos = async (sql) => { try { await db.exec(sql); return "diterima"; } catch { return "ditolak"; } };
+  const k = "update snakes set";
+  const di = "where slug='lavender-albino'";
+  const uji174 = [
+    [await lolos(`${k} harga_coret = harga + 1, pakan_jenis = '{frozen}' ${di}`), "diterima"],
+    [await lolos(`${k} pakan_jenis = '{frozen,live}' ${di}`), "diterima"],
+    [await lolos(`${k} harga_coret = harga ${di}`), "ditolak"],
+    [await lolos(`${k} harga = harga_coret ${di}`), "ditolak"],
+    [await lolos(`${k} pakan_jenis = '{beku}' ${di}`), "ditolak"],
+    [await lolos(`${k} harga_coret = null, pakan_jenis = '{}' ${di}`), "diterima"],
+    [await lolos("set role anon; select harga_coret, pakan_jenis from snakes_public; reset role"), "diterima"],
+  ];
+  await db.exec("reset role");
+  if (uji174.some(([dapat, mau]) => dapat !== mau)) { console.log("GAGAL 0174:", uji174); process.exit(1); }
+  console.log(`putaran ${putaran}: harga coret dan jenis pakan ${uji174.length}/${uji174.length} sesuai`);
   // akun pembeli (0100): pengguna login yang BUKAN admin tidak boleh membaca atau mengubah apa pun
   const A = "00000000-0000-0000-0000-00000000000a", B = "00000000-0000-0000-0000-00000000000b";
   await db.exec(`insert into auth.users (id) values ('${A}'), ('${B}'); insert into admin_pengguna (user_id) values ('${A}');

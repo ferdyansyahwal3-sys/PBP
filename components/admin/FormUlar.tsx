@@ -8,11 +8,11 @@ import { simpanUlarAksi } from "@/app/admin/(panel)/ular/aksi";
 import { slugify, titikRibuan } from "@/lib/format";
 import { cekBerkas, posterVideo, unggah } from "@/lib/unggah";
 import { BATAS_VIDEO_MB } from "@/lib/media";
-import type { Induk, Pakan, UlarAdmin } from "@/lib/types";
+import type { Induk, JenisPakan, Pakan, UlarAdmin } from "@/lib/types";
 import { hariIni, MAKS_JANTAN, pakanKosong } from "@/lib/ular-info";
 import { indukBaru, indukTerisi, InputInduk, type NilaiInduk } from "./InputInduk";
 import { PemangkasFoto } from "./PemangkasFoto";
-import { PilihPakan } from "./PilihPakan";
+import { PilihJenisPakan, PilihPakan } from "./PilihPakan";
 import { TombolAnalisisAI } from "./TombolAnalisisAI";
 import { useToast } from "./Toast";
 
@@ -53,7 +53,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
   const [v, setV] = useState({
     nama: ular?.nama ?? "", slug: ular?.slug ?? "",
     jenis_kelamin: (ular?.jenis_kelamin ?? "Belum diketahui") as string, tanggal_lahir: ular?.tanggal_lahir ?? "", berat_gram: ular ? String(ular.berat_gram) : "",
-    harga: ular ? String(ular.harga) : "", status_dasar: ular?.status_dasar ?? "tersedia",
+    harga: ular ? String(ular.harga) : "", harga_coret: ular?.harga_coret ? String(ular.harga_coret) : "", status_dasar: ular?.status_dasar ?? "tersedia",
     po_estimasi_tanggal: ular?.po_estimasi_tanggal ?? "", minus_info: ular?.minus_info ?? "",
     deskripsi: ular?.deskripsi ?? "", tampil: ular?.tampil ?? true, unggulan_urutan: ular?.unggulan_urutan ? String(ular.unggulan_urutan) : "",
     catatan_internal: ular?.catatan_internal ?? "", modal: ular?.modal != null ? String(ular.modal) : "",
@@ -62,6 +62,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
     (ular?.media ?? []).map((m) => ({ key: m.id, tipe: m.tipe, url: m.url, poster_url: m.poster_url, progress: 1, status: "ok" as const })),
   );
   const [pakan, setPakan] = useState<Pakan>(ular?.pakan ?? pakanKosong());
+  const [jenisPakan, setJenisPakan] = useState<JenisPakan[]>(ular?.pakan_jenis ?? []);
   const [betina, setBetina] = useState<NilaiInduk>(keNilai(ular?.parent_betina));
   const [jantan, setJantan] = useState<(NilaiInduk & { key: string })[]>(
     (ular?.parent_jantan.length ? ular.parent_jantan : [null]).map((i, n) => ({ ...keNilai(i), key: `j${n}` })),
@@ -152,7 +153,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
     const payload = {
       id: ular?.id, nama: v.nama, slug: slugEfektif,
       jenis_kelamin: v.jenis_kelamin, tanggal_lahir: v.tanggal_lahir, berat_gram: v.berat_gram,
-      harga: v.harga, status_dasar: v.status_dasar, po_estimasi_tanggal: v.status_dasar === "po" ? v.po_estimasi_tanggal : "",
+      harga: v.harga, harga_coret: v.harga_coret || null, pakan_jenis: jenisPakan, status_dasar: v.status_dasar, po_estimasi_tanggal: v.status_dasar === "po" ? v.po_estimasi_tanggal : "",
       parent_betina: indukTerisi(betina) ? keData(betina) : null, parent_jantan: jantan.filter(indukTerisi).map(keData), pakan, minus_info: v.minus_info,
       deskripsi: v.deskripsi, tampil: v.tampil,
       unggulan_urutan: v.unggulan_urutan ? Number(v.unggulan_urutan) : null,
@@ -201,9 +202,10 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
       </Bagian>
 
       <Bagian judul="Pakan">
-        <p className="text-[13px] text-mocha-700 lg:col-span-2">Pilih ukuran yang dimakan, maksimal 2 per jenis. Jenis yang kosong tidak tampil di web.</p>
+        <p className="text-[13px] text-mocha-700 lg:col-span-2">Pilih ukuran yang dimakan, maksimal 2 per kategori. Yang kosong tidak tampil di web.</p>
         {err.pakan && <p role="alert" className="flex items-center gap-1.5 text-[13px] text-bata lg:col-span-2"><AlertCircle size={14} aria-hidden /> {err.pakan}</p>}
         <PilihPakan nilai={pakan} onUbah={(p) => { setPakan(p); setDirty(true); }} />
+        <PilihJenisPakan nilai={jenisPakan} error={err.pakan_jenis} onUbah={(j) => { setJenisPakan(j); setDirty(true); }} />
       </Bagian>
 
       <Bagian judul="Indukan">
@@ -227,6 +229,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
 
       <Bagian judul="Penjualan">
         <Field label="Harga (Rp) *" error={err.harga}><input name="harga" inputMode="numeric" value={titikRibuan(String(v.harga))} onChange={(e) => set("harga", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
+        <Field label="Harga coret (Rp)" error={err.harga_coret} hint="Opsional, untuk promo. Tampil dicoret di web dan harus lebih besar dari harga. Pembeli tetap membayar harga asli."><input name="harga_coret" inputMode="numeric" value={titikRibuan(v.harga_coret)} onChange={(e) => set("harga_coret", e.target.value.replace(/\D/g, ""))} className={input} /></Field>
         <Field label="Status dasar" error={err.status_dasar}>
           <select name="status_dasar" value={v.status_dasar} onChange={(e) => set("status_dasar", e.target.value as "tersedia" | "po")} className={input}>
             <option value="tersedia">Tersedia (Ready)</option><option value="po">PO</option>
