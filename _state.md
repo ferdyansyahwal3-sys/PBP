@@ -215,7 +215,7 @@
 - **Pembeli:** kolom "Kode diskon" + tombol Pakai di form order, booking, PO. Potongan tampil di ringkasan, halaman pesanan, tagihan, detail admin, nota, dan email.
 - **Aturan:** potongan dari harga ular saja (ongkir tidak); DP dihitung dari harga setelah potongan; potongan harus lebih kecil dari harga ular. Pemakaian = pesanan yang tidak batal/kedaluwarsa (kuota kembali sendiri). Satu kuota dipakai per pesanan, tidak dibatasi per orang.
 - **Data:** `orders.harga` = harga SETELAH potongan (keuangan/DP/refund otomatis ikut), plus `orders.diskon`, `kode_diskon`, `diskon_id`. Pengecekan akhir ada di `a_buat_transaksi` (`0180_diskon.sql`) supaya kuota tidak jebol.
-- **WAJIB sebelum deploy:** jalankan `supabase/migrations/0180_diskon.sql` di Supabase asli. Belum dijalankan. Tanpa itu halaman Diskon error dan kode tidak bisa dipakai.
+- **`0180_diskon.sql` SUDAH dijalankan di Supabase asli** (2026-12-10, acc Ferdy, lewat SQL Editor): tabel + 3 kolom ada, RLS admin saja, anon ditolak, RPC hanya service_role, isi fungsi sama dengan repo. Kode diskon belum dicoba di situs asli (kode belum di-push).
 - **Uji:** `scripts/uji/diskon.test.mjs`, `transaksi-servis.mjs`, `uji-migrasi.mjs` (PGlite), dan Chrome mode mock (order sampai halaman pesanan; booking/PO sampai potongan di ringkasan).
 
 ## 2026-12-10 jenis pakan + harga coret di form ular (permintaan Ferdy)
