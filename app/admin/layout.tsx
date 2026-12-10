@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LayarMasuk } from "@/components/admin/LayarMasuk";
 import { ToastProvider } from "@/components/admin/Toast";
 
 export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin PBP" }, robots: { index: false, follow: false } };
@@ -8,6 +9,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="admin-root">
       <ToastProvider>{children}</ToastProvider>
+      <LayarMasuk />
     </div>
   );
 }

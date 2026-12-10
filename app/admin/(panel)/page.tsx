@@ -3,6 +3,7 @@ import { ArrowRight, CalendarClock, CheckCircle2, Clock, Plus, ReceiptText, Rota
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { Hiasan } from "@/components/Hiasan";
+import { SiapAdmin } from "@/components/admin/LayarMasuk";
 import { AksiBukti } from "@/components/transaksi/admin/AksiBukti";
 import { Donat } from "@/components/admin/dashboard/Donat";
 import { GrafikOmzet } from "@/components/admin/dashboard/GrafikOmzet";
@@ -88,6 +89,7 @@ export default async function Page() {
 
   return (
     <div className={`${s.root} -mx-5 -mb-[120px] -mt-8 min-h-screen px-5 pb-[120px] pt-8 lg:-mx-10 lg:-mb-12 lg:px-10 lg:pb-12`}>
+      <SiapAdmin />
       {/* Daun HP: di belakang kartu (kartu kaca tembus pandang), bukan di dalamnya. Ular tidak dipakai di HP. */}
       <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-30px] !top-[1.5%] !h-[200px] !w-[140px] !text-[var(--d-daun)] !opacity-[.5]" />
       <Hiasan jenis="daun" sisi="kanan" className="lg:!hidden !right-[-34px] !top-[34%] !h-[190px] !w-[132px] !text-[var(--d-daun)] !opacity-[.5]" />

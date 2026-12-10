@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { TamanLogin } from "@/components/admin/TamanLogin";
 import { Logo } from "@/components/Logo";
 import { getAdmin } from "@/lib/auth";
 import { repo } from "@/lib/repo";
@@ -10,7 +10,9 @@ import "./masuk.css";
 export const metadata: Metadata = { title: "Masuk" };
 
 export default async function Masuk() {
-  if (await getAdmin()) redirect("/admin/ular");
+  // Setelah login, Next merender ulang halaman ini di dalam request aksi itu juga. Jangan redirect di situ:
+  // FormMasuk yang menampilkan layar memuat lalu pindah ke dashboard.
+  if ((await getAdmin()) && !(await headers()).has("next-action")) redirect("/admin/ular");
   // Hanya angka dari katalog publik (sudah terlihat semua pengunjung), bukan data pesanan.
   const ular = await repo.listUlarPublik().catch(() => []);
   const ready = ular.filter((u) => u.status.kode === "ready").length;
@@ -24,14 +26,11 @@ export default async function Masuk() {
     <div className="ms">
       <div className="ms-latar" aria-hidden="true"><i /><i /><i /></div>
 
-      {/* Panel samping (laptop): taman, ular di pohon */}
-      <aside className="ms-side" aria-hidden="true">
-        <TamanLogin className="ms-taman" />
-        <div className="ms-foto" />
-        <div className="ms-skrim" />
-        <div className="ms-mesh"><i /><i /><i /></div>
-        <div className="ms-logo ms-logo-putih"><Logo tinggi={34} /></div>
-        <div className="ms-ruang">
+      {/* Panel samping (laptop): logo toko di tengah */}
+      <aside className="ms-side">
+        <div className="ms-mesh" aria-hidden="true"><i /><i /><i /></div>
+        <div className="ms-logo ms-logo-putih ms-logo-besar"><Logo tinggi={100} /></div>
+        <div className="ms-ruang" aria-hidden="true">
           {chip.map((c, i) => (
             <span key={c.t} className={`ms-ob ms-chipstat ms-pos${i + 1}`}><span className="dot" /><b>{c.n}</b> {c.t}</span>
           ))}

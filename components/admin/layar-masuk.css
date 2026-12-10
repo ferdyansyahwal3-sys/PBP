@@ -1,0 +1,12 @@
+/* Muncul seketika; memudar singkat saat hilang (halaman di bawahnya sudah bisa dipakai selama memudar). */
+.lm { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; color: #F2CF98; background: radial-gradient(420px 320px at 50% 45%, rgba(229, 154, 50, 0.28), transparent 70%), linear-gradient(180deg, #2B1608, #3B2008); visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 0.22s ease, visibility 0s linear 0.22s; }
+.lm[data-tampil="true"] { visibility: visible; opacity: 1; pointer-events: auto; transition: none; }
+.lm-logo { width: auto; height: 76px; filter: brightness(0) invert(1); }
+.lm-garis { position: relative; width: 150px; height: 3px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.18); }
+.lm-garis::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: inherit; background: #E59A32; animation: lm-jalan 1s ease-in-out infinite; }
+.lm p { margin: 0; font-size: 13px; font-weight: 500; }
+@keyframes lm-jalan { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) {
+  .lm { transition: none; }
+  .lm-garis::after { animation: none; width: 100%; opacity: 0.7; }
+}

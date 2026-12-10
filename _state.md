@@ -200,3 +200,10 @@
 - Cek: tsc bersih, eslint 0 error (app/components/lib/proxy), node --test 80/80, transaksi-servis lolos, konsol browser bersih. Halaman admin diuji dengan sesi tiruan, bukan login asli.
 - **Efek samping loading.tsx:** URL ular yang tidak ada/disembunyikan tetap menampilkan halaman "tidak ditemukan" tapi status HTTP 200 + noindex (dulu 404); redirect `/?status=…` dan redirect di /pesanan, /akun saat dibuka langsung kini lewat halaman (bukan 307).
 - Tidak dikerjakan (dampak kecil): lazy-load JS, next/image untuk thumbnail admin, cache lintas request.
+
+## 2026-12-10 login admin: logo + layar memuat (permintaan Ferdy)
+- **Panel laptop /admin/masuk:** foto ular (`login-hero.jpg`) dan SVG taman diganti logo toko putih di tengah panel cokelat; chip angka tetap. `TamanLogin.tsx` dihapus; `public/brand/login-hero.jpg` dibiarkan (tidak dipakai lagi). Tampilan HP tidak berubah (memang tidak memakai gambar ular).
+- **Layar memuat:** `components/admin/LayarMasuk.tsx` (+`layar-masuk.css`), terpasang di `app/admin/layout.tsx`; muncul hanya setelah login berhasil, hilang saat `<SiapAdmin/>` di dashboard terpasang (batas aman 10 dtk). Tanpa jeda buatan; reduced-motion = tanpa animasi.
+- **Alur berubah:** `masukAksi` tidak lagi `redirect`, tetapi mengembalikan `sukses`, lalu `FormMasuk` `router.replace("/admin")`. Konsekuensi: tambah satu permintaan ke server saat login. `masuk/page.tsx` tidak mengalihkan bila request membawa header `next-action` (render ulang setelah cookie terpasang).
+- **Uji:** build produksi, mode mock, Chrome (1440, 375, 1280 reduced-motion): salah password tidak memunculkan, berhasil muncul lalu hilang setelah isi dashboard ada, pindah menu tidak muncul, konsol bersih. Belum diuji dengan Supabase asli. Belum push/merge.
+- Logo di situs hanya 256x86 px, jadi di panel besar sedikit lembut di layar retina; ganti bila ada berkas resolusi tinggi/SVG.
