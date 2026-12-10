@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { FotoKosong } from "@/components/FotoKosong";
-import { daftarPakan } from "@/lib/ular-info";
-import type { Induk, Pakan } from "@/lib/types";
+import { daftarPakan, JENIS_PAKAN } from "@/lib/ular-info";
+import type { Induk, JenisPakan, Pakan } from "@/lib/types";
 
 /** Halaman ular: keterangan makan (hanya yang dipilih) dan indukan (Revisi 1, L1). Bagian kosong tidak tampil. */
-export function InfoIndukPakan({ pakan, betina, jantan }: { pakan: Pakan; betina: Induk | null; jantan: Induk[] }) {
-  const makan = daftarPakan(pakan);
+export function InfoIndukPakan({ pakan, jenisPakan, betina, jantan }: { pakan: Pakan; jenisPakan: JenisPakan | null; betina: Induk | null; jantan: Induk[] }) {
+  const makan: [string, string][] = [...(jenisPakan ? [["Jenis", JENIS_PAKAN[jenisPakan]] as [string, string]] : []), ...daftarPakan(pakan)];
   const induk: [string, Induk][] = [
     ...(betina ? [["Betina", betina] as [string, Induk]] : []),
     ...jantan.map((j, i) => [jantan.length > 1 ? `Jantan ${i + 1}` : "Jantan", j] as [string, Induk]),

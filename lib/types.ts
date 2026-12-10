@@ -25,12 +25,16 @@ export interface Pakan {
   mencit: string[];
 }
 
-/** Field Revisi 1 pada ular. */
+export type JenisPakan = "frozen" | "live";
+
+/** Field Revisi 1 pada ular (+ jenis pakan dan harga coret). */
 export interface DataUlarRev1 {
   tanggal_lahir: string | null; // YYYY-MM-DD
   parent_betina: Induk | null;
   parent_jantan: Induk[]; // maks 2
   pakan: Pakan;
+  pakan_jenis: JenisPakan | null;
+  harga_coret: number | null; // harga lama yang dicoret di web; selalu > harga, tidak ikut transaksi
   minus_info: string | null; // ada isi = ular punya minus
   po_estimasi_tanggal: string | null; // YYYY-MM-DD
 }

@@ -27,7 +27,7 @@ function seed(): Store {
       berat_diukur_pada: null, harga: d.harga, status_dasar: d.status_dasar as Snake["status_dasar"],
       tampil: d.tampil, unggulan_urutan: d.unggulan_urutan as Snake["unggulan_urutan"],
       tanggal_lahir: d.tanggal_lahir, parent_betina: d.parent_betina as Induk | null, parent_jantan: d.parent_jantan as Induk[],
-      pakan: d.pakan as Pakan, minus_info: d.minus_info, po_estimasi_tanggal: d.po_estimasi_tanggal,
+      pakan: d.pakan as Pakan, pakan_jenis: null, harga_coret: null, minus_info: d.minus_info, po_estimasi_tanggal: d.po_estimasi_tanggal,
       po_estimasi: d.po_estimasi_tanggal ? formatTanggal(d.po_estimasi_tanggal) : null, asal: d.asal as Snake["asal"], garansi: d.garansi,
       deskripsi: d.deskripsi, catatan_internal: null, modal: null,
       dibuat_pada: new Date(Date.now() - d.dibuat_hari_lalu * 86_400_000).toISOString(),
@@ -46,7 +46,7 @@ function seed(): Store {
 const lengkapi = (u: Snake): Snake => ({
   ...u,
   tanggal_lahir: u.tanggal_lahir ?? null, parent_betina: u.parent_betina ?? null, parent_jantan: u.parent_jantan ?? [],
-  pakan: u.pakan ?? pakanKosong(), minus_info: u.minus_info ?? null, po_estimasi_tanggal: u.po_estimasi_tanggal ?? null,
+  pakan: u.pakan ?? pakanKosong(), pakan_jenis: u.pakan_jenis ?? null, harga_coret: u.harga_coret ?? null, minus_info: u.minus_info ?? null, po_estimasi_tanggal: u.po_estimasi_tanggal ?? null,
 });
 const muat = async () => {
   const s = await bacaJson<Store>("ular", seed);

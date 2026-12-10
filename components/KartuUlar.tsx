@@ -4,6 +4,7 @@ import { formatRupiah } from "@/lib/format";
 import { formatTanggal } from "@/lib/ular-info";
 import type { UlarPublik } from "@/lib/types";
 import { FotoKosong } from "./FotoKosong";
+import { HargaCoret } from "./HargaCoret";
 import Link from "next/link";
 import { PilMinus } from "./PilMinus";
 import { PilStatus } from "./PilStatus";
@@ -42,8 +43,11 @@ export function KartuUlar({ ular, prioritas = false, sizes }: { ular: UlarPublik
           {ular.het_info && <span className="hidden lg:inline"> · {ular.het_info}</span>}
         </p>
         {estimasi && <p className="mt-0.5 text-xs font-medium text-karamel lg:text-sm">Estimasi {formatTanggal(estimasi)}</p>}
-        <div className="mt-1 flex items-center justify-between lg:mt-2">
-          <span className="text-sm font-semibold tracking-[.2px] lg:text-[17px]">{formatRupiah(ular.harga)}</span>
+        <div className="mt-1 flex items-center justify-between gap-2 lg:mt-2">
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-sm font-semibold tracking-[.2px] lg:text-[17px]">
+            {formatRupiah(ular.harga)}
+            <HargaCoret ular={ular} className="text-xs lg:text-[13px]" />
+          </span>
           <span className="hidden items-center gap-1 text-sm text-mocha-700 lg:flex">
             Detail <ArrowRight size={16} strokeWidth={1.8} aria-hidden />
           </span>
