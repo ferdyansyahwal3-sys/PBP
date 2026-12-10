@@ -1,7 +1,7 @@
-// Uji email nota lewat layanan asli dalam mode mock (tidak ada email yang benar-benar terkirim).
+// Uji email nota dan pemberitahuan lewat layanan asli dalam mode mock (tidak ada email yang benar-benar terkirim).
 // node scripts/uji/email-nota.mjs [folder-hasil]
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -98,5 +98,87 @@ assert.deepEqual(h, { ok: false, error: "Pembeli tidak mengisi email" });
 assert.equal(berkas().length, n);
 console.log("OK 4-tanpa-email ·", h.error);
 
+
+// 5. pemberitahuan lain
+const { kirimNotif, notifPesananBaru, kirimKedaluwarsa } = B("email/notif-order.js");
+const { buatNotif } = B("email/notif.js");
+const { emailTerakhir } = B("repo/email.js");
+process.env.EMAIL_ADMIN = "admin@contoh.test";
+async function notif(nama, jenis, id, x = {}) {
+  await new Promise((r) => setTimeout(r, 5));
+  const sebelum = berkas();
+  assert.equal(await kirimNotif(jenis, id, x), true, `${nama} tidak terkirim`);
+  const baru = berkas().filter((f) => !sebelum.includes(f));
+  assert.equal(baru.length, 1, nama);
+  cpSync(path.join(keluar, baru[0]), path.join(hasil, `n-${nama}.html`));
+  const set = await P.get();
+  const n = buatNotif(jenis, await T.detail(id), { situs: process.env.NEXT_PUBLIC_SITE_URL, wa: set.wa, rekening: set.rekening_list, ...x });
+  const angka = (t) => [...new Set(t.match(/Rp[\d.]+/g))].sort();
+  assert.deepEqual(angka(n.teks), angka(n.html.replace(/<div style="display:none.*?<\/div>/, "")), `${nama}: nominal teks dan HTML beda`);
+  writeFileSync(path.join(hasil, `n-${nama}.txt`), `${n.subjek}\n\n${n.teks}\n`);
+  assert.ok(!/undefined|null|NaN/.test(n.teks), `${nama}: ada isian kosong\n${n.teks}`);
+  console.log("OK", nama, "·", n.subjek);
+  return n;
+}
+const lain = (await repo.listUlarPublik()).filter((u) => u.status.kode === "ready");
+const bukti = async (id, token) => { const o = await penyimpan.orderById(id); const r = await T.kirimBukti({ kode: o.kode, token, buktiPath: "x.webp", rekeningTujuan: "BCA" }); assert.ok(r.ok && r.orderId === id, r.error); return (await penyimpan.paymentsOf(id)).at(-1); };
+
+const d1 = await pesan(lain[0].slug);
+await notif("01-pesanan-dibuat", "pesanan_dibuat", d1);
+await notif("05a-admin-pesanan", "admin_pesanan", d1);
+let p = await bukti(d1);
+await notif("05b-admin-bukti", "admin_bukti", d1);
+assert.equal((await T.tolak(p.id, "Nominal kurang Rp10.000")).orderId, d1);
+await notif("02-bukti-ditolak", "bukti_ditolak", d1);
+p = await bukti(d1); assert.ok((await T.acc(p.id)).ok);
+const tt = await T.tambahOngkir(d1, { nominal: 50000, catatan: "Sehari sampai" }); assert.ok(tt.ok);
+const token = tt.path.split("/").pop();
+await notif("08a-ongkir-tambahan", "ongkir_tambahan", d1, { token });
+assert.ok((await T.kirimBuktiTambahan({ token, buktiPath: "t.webp", rekeningTujuan: "BCA" })).ok);
+const tid = (await T.detail(d1)).tambahan[0].id;
+assert.equal((await T.tolakTambahan(tid, "Foto buram")).orderId, d1);
+await notif("08b-ongkir-ditolak", "ongkir_ditolak", d1, { tambahanId: tid });
+assert.ok((await T.kirim(d1, { kurir: "JNE", resi: "JN123456", ongkirAktual: null })).ok);
+await notif("04-dikirim", "dikirim", d1);
+assert.ok((await T.retur(d1, { alasan: "Ular sakit saat sampai", nominal: 1000000 })).ok);
+await notif("10a-retur", "retur", d1);
+assert.ok((await T.refundSelesai(d1)).ok);
+await notif("10b-refund", "refund", d1);
+
+const bk = await pesan(lain[1].slug, { tipe: "booking", dp_persen: 30 });
+p = await bukti(bk); assert.ok((await T.acc(p.id)).ok);
+assert.ok((await T.tambahFotoMakan(bk, { path: "m.webp", keterangan: "ASF 1 ekor" })).ok);
+await notif("11-foto-makan", "foto_makan", bk, { keterangan: "ASF 1 ekor" });
+assert.ok((await T.buatTagihan(bk)).ok);
+const nt = await notif("03-tagihan", "tagihan", bk);
+const dt = await T.detail(bk);
+assert.ok(nt.teks.includes(`Harus dibayar: Rp${dt.biaya.sisa.toLocaleString("id-ID")}`));
+assert.equal(dt.biaya.harga + dt.biaya.ongkir + (dt.biaya.biayaMakan ?? 0) - dt.biaya.dibayar, dt.biaya.sisa, "rincian tagihan tidak cocok dengan total");
+
+const bt = await pesan(lain[2].slug); p = await bukti(bt); assert.ok((await T.acc(p.id)).ok);
+assert.ok((await T.aksiStatus(bt, "batal", "uji")).ok);
+const nb = await notif("09a-batal-sudah-bayar", "batal", bt);
+assert.match(nb.teks, /akan kami kembalikan/);
+
+// kedaluwarsa lewat jadwal harian: sekali saja, DP booking hangus
+const ke1 = await pesan(lain[3].slug);
+const ke2 = await pesan(lain[4].slug, { tipe: "booking", dp_persen: 30 }); p = await bukti(ke2); assert.ok((await T.acc(p.id)).ok);
+const lalu = new Date(Date.now() - 3_600_000).toISOString();
+await penyimpan.patchOrder(ke1, { batas_bayar: lalu });
+await penyimpan.patchOrder(ke2, { booking_batas: lalu });
+assert.equal(await kirimKedaluwarsa(), 2);
+assert.equal(await kirimKedaluwarsa(), 0, "jadwal mengirim dua kali");
+assert.match((await emailTerakhir(ke2)).subjek, /^Pesanan kedaluwarsa/);
+assert.equal(await kirimKedaluwarsa(new Date(Date.now() + 10 * 86_400_000)), 0);
+await notif("09b-kedaluwarsa-dp-hangus", "kedaluwarsa", ke2);
+
+// tanpa email pembeli: diam; admin tetap dikabari
+const tanpa = await pesan((await repo.listUlarPublik()).filter((u) => u.status.kode === "ready")[0].slug, { email: null });
+let jumlah = berkas().length;
+assert.equal(await kirimNotif("pesanan_dibuat", tanpa), false);
+assert.equal(berkas().length, jumlah);
+await notifPesananBaru((await penyimpan.orderById(tanpa)).kode);
+assert.equal(berkas().length, jumlah + 1);
+console.log("OK jadwal kedaluwarsa dan pesanan tanpa email");
+
 console.log("Hasil:", hasil);
-console.log(readFileSync(path.join(hasil, "1-order-biasa.txt"), "utf8"));

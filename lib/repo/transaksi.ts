@@ -165,7 +165,7 @@ export const repoTransaksi = {
   },
 
   /** Kirim bukti pembayaran. `kode` untuk DP/penuh dari halaman lacak/order; `token` untuk pelunasan dari halaman tagihan. */
-  async kirimBukti(p: { kode?: string; token?: string; buktiPath: string; rekeningTujuan: string }): Promise<Hasil> {
+  async kirimBukti(p: { kode?: string; token?: string; buktiPath: string; rekeningTujuan: string }): Promise<Hasil<{ orderId?: string }>> {
     const o = p.token ? await penyimpan.orderByToken(p.token) : p.kode ? await penyimpan.orderByKode(normalisasiKode(p.kode)) : null;
     if (!o) return { ok: false, error: "Pesanan tidak ditemukan" };
     const payments = await penyimpan.paymentsOf(o.id);
@@ -183,7 +183,7 @@ export const repoTransaksi = {
     const nominal = jenis === "penuh" ? o2.total : jenis === "dp" ? (o2.dp_nominal ?? 0) : o2.total - (o2.dp_nominal ?? 0);
     await penyimpan.tambahPayment({ order_id: o2.id, jenis, nominal, bukti_path: p.buktiPath, status: "menunggu", rekening_tujuan: p.rekeningTujuan });
     await terapkan(o2, T.buktiMasuk({ jenis }));
-    return { ok: true };
+    return { ok: true, orderId: o2.id };
   },
 
   /** `akunId` = pembeli yang sedang masuk; foto makan hanya diberikan ke pemilik booking. */
@@ -345,7 +345,7 @@ export const repoTransaksi = {
     return { ok: true, orderId: o.id };
   },
 
-  async tolak(paymentId: string, alasan: string): Promise<Hasil> {
+  async tolak(paymentId: string, alasan: string): Promise<Hasil<{ orderId?: string }>> {
     if (!alasan.trim()) return { ok: false, error: "Pilih atau tulis alasan penolakan", field: "alasan" };
     const p = await penyimpan.paymentById(paymentId);
     if (!p || p.status !== "menunggu") return { ok: false, error: "Pembayaran ini sudah diproses" };
@@ -354,7 +354,7 @@ export const repoTransaksi = {
     const set = await repoPengaturan.get();
     await penyimpan.patchPayment(p.id, { status: "ditolak", alasan_tolak: alasan.trim(), dikonfirmasi_pada: new Date().toISOString() });
     await terapkan(o, T.tolak(p, alasan.trim(), konteks(set), tambahJam));
-    return { ok: true };
+    return { ok: true, orderId: o.id };
   },
 
   async aksiStatus(id: string, aksi: "dikemas" | "selesai" | "batal" | "kembaliKatalog", catatan = ""): Promise<Hasil> {
@@ -460,13 +460,13 @@ export const repoTransaksi = {
     return { ok: true, orderId: t.order_id };
   },
 
-  async tolakTambahan(tambahanId: string, alasan: string): Promise<Hasil> {
+  async tolakTambahan(tambahanId: string, alasan: string): Promise<Hasil<{ orderId?: string }>> {
     if (!alasan.trim()) return { ok: false, error: "Pilih atau tulis alasan penolakan", field: "alasan" };
     const t = await penyimpan.tambahanById(tambahanId);
     if (!t || t.status !== "menunggu_konfirmasi") return { ok: false, error: "Bukti ini sudah diproses" };
     await penyimpan.patchTambahan(t.id, { status: "menunggu_bayar", alasan_tolak: alasan.trim() });
     await penyimpan.tambahEvent(t.order_id, "ditolak", `Bukti ongkir tambahan ditolak: ${alasan.trim()}`);
-    return { ok: true };
+    return { ok: true, orderId: t.order_id };
   },
 
   /** Pembeli: halaman bayar ongkir tambahan lewat token. */
@@ -480,14 +480,14 @@ export const repoTransaksi = {
   },
 
   /** Pembeli: kirim bukti ongkir tambahan. */
-  async kirimBuktiTambahan(p: { token: string; buktiPath: string; rekeningTujuan: string }): Promise<Hasil> {
+  async kirimBuktiTambahan(p: { token: string; buktiPath: string; rekeningTujuan: string }): Promise<Hasil<{ orderId?: string }>> {
     const t = await penyimpan.tambahanByToken(p.token);
     if (!t || t.status === "dibatalkan") return { ok: false, error: "Link ongkir tambahan tidak berlaku. Hubungi admin lewat WA." };
     if (t.status === "acc") return { ok: false, error: "Ongkir tambahan ini sudah lunas" };
     if (t.status === "menunggu_konfirmasi") return { ok: false, error: "Bukti sudah dikirim dan sedang dicek admin" };
     await penyimpan.patchTambahan(t.id, { status: "menunggu_konfirmasi", bukti_path: p.buktiPath, rekening_tujuan: p.rekeningTujuan, alasan_tolak: null });
     await penyimpan.tambahEvent(t.order_id, "bukti_masuk", `Bukti ongkir tambahan Rp${t.nominal.toLocaleString("id-ID")} diterima, menunggu konfirmasi`);
-    return { ok: true };
+    return { ok: true, orderId: t.order_id };
   },
 
   // ---------- foto makan booking (S4) ----------
