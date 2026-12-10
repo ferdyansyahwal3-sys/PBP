@@ -52,16 +52,16 @@ export function LayarMasuk() {
     <div className="lm" data-tampil={tampil} role="status">
       <div className="lm-logo" aria-hidden="true">
         {/* Huruf utuh (digambar mengikuti logo) muncul satu per satu, lalu disapu oleh logo asli beserta ularnya. */}
-        <svg viewBox="0 0 256 86" className="lm-huruf" fill="#fff" fillOpacity={0.92} fillRule="evenodd">
+        <svg viewBox="0 0 256 86" className="lm-huruf" fill="#fff" fillRule="evenodd">
           <path d={HURUF_P} transform="translate(-127 0)" />
           <path d={HURUF_B} />
           <path d={HURUF_P} />
         </svg>
-        {/* eslint-disable-next-line @next/next/no-img-element -- berkas kecil, harus sudah termuat sebelum animasi */}
-        <img src="/brand/logo-pbp.png" alt="" width={256} height={86} className="lm-utuh" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- vektor kecil, harus sudah termuat sebelum animasi */}
+        <img src="/brand/logo-pbp.svg" alt="" width={256} height={86} className="lm-utuh" />
       </div>
       <i className="lm-garis" aria-hidden="true" />
-      {tampil && <p>Menyiapkan dashboard…</p>}
+      {tampil && <span className="sr-only">Memuat</span>}
     </div>
   );
 }

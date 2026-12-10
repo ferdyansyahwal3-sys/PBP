@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { getAdmin } from "@/lib/auth";
@@ -29,7 +30,10 @@ export default async function Masuk() {
       {/* Panel samping (laptop): logo toko di tengah */}
       <aside className="ms-side">
         <div className="ms-mesh" aria-hidden="true"><i /><i /><i /></div>
-        <div className="ms-logo ms-logo-putih ms-logo-besar"><Logo tinggi={100} /></div>
+        <Link href="/" aria-label="Presiden Ball Phyton, beranda" className="ms-logo ms-logo-putih ms-logo-besar">
+          {/* eslint-disable-next-line @next/next/no-img-element -- vektor, tidak perlu dioptimasi */}
+          <img src="/brand/logo-pbp.svg" alt="PBP" width={298} height={100} />
+        </Link>
         <div className="ms-ruang" aria-hidden="true">
           {chip.map((c, i) => (
             <span key={c.t} className={`ms-ob ms-chipstat ms-pos${i + 1}`}><span className="dot" /><b>{c.n}</b> {c.t}</span>
