@@ -684,7 +684,7 @@ Kode ada di `main` lokal, **belum di-push** dan belum dirilis. "Sudah" berarti j
 ## Changelog
 
 **v0.18 (2026-12-10, form ular: jenis pakan + harga coret)**
-- Pakan: dropdown "Jenis" (Frozen / Live), opsional, tampil di bagian Makan halaman ular.
+- Pakan: dropdown "Jenis" (Frozen / Live, boleh dua-duanya), opsional, tampil di bagian Makan halaman ular.
 - `harga_coret` (opsional, harus > `harga`): tampil dicoret di kartu, unggulan, dan detail. Keranjang/form order, pesanan, nota, laporan, filter, dan urutan harga tetap memakai `harga`.
 
 **v0.17 (2026-12-09, halaman admin Akun)**

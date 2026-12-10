@@ -46,7 +46,7 @@ export const ularSchema = z
     parent_betina: indukSchema.nullable().optional().transform((v) => v ?? null),
     parent_jantan: z.array(indukSchema).max(MAKS_JANTAN, `Maksimal ${MAKS_JANTAN} parent jantan`).default([]),
     pakan: z.object({ asf: pilihanPakan("asf"), rat: pilihanPakan("rat"), mencit: pilihanPakan("mencit") }).default(pakanKosong),
-    pakan_jenis: z.enum(["frozen", "live"], { message: "Pilih Frozen atau Live" }).nullable().optional().transform((v) => v ?? null),
+    pakan_jenis: z.array(z.enum(["frozen", "live"], { message: "Pilih Frozen atau Live" })).default([]).transform((v) => [...new Set(v)].sort()),
     minus_info: teks(1000),
     asal: z.enum(["CB", "WC"]).nullable().optional().transform((v) => v ?? null),
     garansi: teks(120),

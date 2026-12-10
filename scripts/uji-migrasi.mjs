@@ -42,12 +42,12 @@ for (let putaran = 1; putaran <= 2; putaran++) {
   const k = "update snakes set";
   const di = "where slug='lavender-albino'";
   const uji174 = [
-    [await lolos(`${k} harga_coret = harga + 1, pakan_jenis = 'frozen' ${di}`), "diterima"],
-    [await lolos(`${k} pakan_jenis = 'live' ${di}`), "diterima"],
+    [await lolos(`${k} harga_coret = harga + 1, pakan_jenis = '{frozen}' ${di}`), "diterima"],
+    [await lolos(`${k} pakan_jenis = '{frozen,live}' ${di}`), "diterima"],
     [await lolos(`${k} harga_coret = harga ${di}`), "ditolak"],
     [await lolos(`${k} harga = harga_coret ${di}`), "ditolak"],
-    [await lolos(`${k} pakan_jenis = 'beku' ${di}`), "ditolak"],
-    [await lolos(`${k} harga_coret = null, pakan_jenis = null ${di}`), "diterima"],
+    [await lolos(`${k} pakan_jenis = '{beku}' ${di}`), "ditolak"],
+    [await lolos(`${k} harga_coret = null, pakan_jenis = '{}' ${di}`), "diterima"],
     [await lolos("set role anon; select harga_coret, pakan_jenis from snakes_public; reset role"), "diterima"],
   ];
   await db.exec("reset role");

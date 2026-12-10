@@ -1,13 +1,13 @@
--- Jenis pakan (frozen / live) dan harga coret (harga lama yang dicoret di web, hanya tampilan).
+-- Jenis pakan (frozen dan/atau live) dan harga coret (harga lama yang dicoret di web, hanya tampilan).
 -- Keduanya opsional. Yang dibayar pembeli tetap kolom `harga`.
 -- WAJIB dijalankan SEBELUM kode yang memakainya tayang (tanpa kolom ini, menyimpan ular gagal).
 
 alter table snakes
-  add column pakan_jenis text,
+  add column pakan_jenis text[] not null default '{}',
   add column harga_coret integer;
 
 alter table snakes
-  add constraint pakan_jenis_sah check (pakan_jenis in ('frozen', 'live')),
+  add constraint pakan_jenis_sah check (pakan_jenis <@ array['frozen', 'live']),
   add constraint harga_coret_lebih_besar check (harga_coret > harga);
 
 -- view publik: kolom baru ditambahkan di ujung (hak akses view tetap)

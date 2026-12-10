@@ -33,7 +33,7 @@ export interface DataUlarRev1 {
   parent_betina: Induk | null;
   parent_jantan: Induk[]; // maks 2
   pakan: Pakan;
-  pakan_jenis: JenisPakan | null;
+  pakan_jenis: JenisPakan[]; // boleh dua-duanya; kosong = belum diisi
   harga_coret: number | null; // harga lama yang dicoret di web; selalu > harga, tidak ikut transaksi
   minus_info: string | null; // ada isi = ular punya minus
   po_estimasi_tanggal: string | null; // YYYY-MM-DD

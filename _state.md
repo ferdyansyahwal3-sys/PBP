@@ -204,6 +204,6 @@
 ## 2026-12-10 jenis pakan + harga coret di form ular (permintaan Ferdy)
 - Branch `claude/nostalgic-keller-c73794`. **BELUM di-push/merge, migrasi BELUM dijalankan di Supabase asli** (menunggu acc Ferdy).
 - **URUTAN WAJIB:** jalankan `supabase/migrations/0174_pakan_jenis_harga_coret.sql` di Supabase asli DULU, baru push kode. Terbalik = admin gagal menyimpan ular.
-- Isi: `snakes.pakan_jenis` (frozen/live), `snakes.harga_coret` (check > harga), view `snakes_public` + 2 kolom. Komponen `components/HargaCoret.tsx` (kartu, hero 3 tema, detail + bar HP). Transaksi tidak diubah: tetap `harga`.
+- Isi: `snakes.pakan_jenis` (text[] frozen/live; revisi Ferdy: boleh dua-duanya, 0174 diubah sebelum pernah dijalankan di Supabase), `snakes.harga_coret` (check > harga), view `snakes_public` + 2 kolom. Komponen `components/HargaCoret.tsx` (kartu, hero 3 tema, detail + bar HP). Transaksi tidak diubah: tetap `harga`.
 - Cek: uji-migrasi dari nol 2x (+7 cek 0174), tsc, eslint 0 error, node --test 80/80, transaksi-servis, next build; Playwright mode mock: validasi, simpan/kosongkan, form order hanya harga asli, 375 + 1280 di 3 tema tanpa geser samping dan tanpa error console. Sesi admin uji memakai cookie lokal sekali pakai (tanpa password); `.env.local` dan `.data` uji sudah dihapus.
 - Daftar ular di admin tetap menampilkan harga asli saja (tidak diminta).
