@@ -32,8 +32,12 @@ export function AksiBukti({ paymentId, jenis, nominal, path, rekening, ringkas =
     });
   }
 
+  // ringkas (kartu "Perlu tindakan" di dashboard): tombol lebih kecil
+  const kecil = ringkas ? " min-h-9 gap-1! px-3! py-1.5! text-[13px]!" : "";
+  const ikon = ringkas ? 14 : 16;
+
   return (
-    <div className={`flex gap-4 ${ringkas ? "flex-wrap items-center" : "flex-col"}`}>
+    <div className={`flex ${ringkas ? "flex-wrap items-center gap-3" : "flex-col gap-4"}`}>
       {gambar && (
         <a href={gambar} target="_blank" rel="noreferrer" aria-label="Buka bukti ukuran penuh" className="block shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -43,9 +47,9 @@ export function AksiBukti({ paymentId, jenis, nominal, path, rekening, ringkas =
       <div className="min-w-0 flex-1">
         <p className="text-sm text-mocha-700">{tambahan ? "Ongkir tambahan" : jenis === "dp" ? "DP" : jenis === "pelunasan" ? "Pelunasan" : "Pembayaran penuh"}{rekening ? ` · ke ${rekening}` : ""}</p>
         <p className="tabular text-xl font-semibold">{formatRupiah(nominal)}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={acc} disabled={proses} className={tombolUtama} style={{ background: "var(--g-tombol)" }}><Check size={16} strokeWidth={1.8} aria-hidden /> Acc</button>
-          <button type="button" onClick={() => setTolak(true)} disabled={proses} className={tombolBahaya}><X size={16} strokeWidth={1.8} aria-hidden /> Tolak</button>
+        <div className={`mt-3 flex flex-wrap ${ringkas ? "gap-1.5" : "gap-2"}`}>
+          <button type="button" onClick={acc} disabled={proses} className={tombolUtama + kecil} style={{ background: "var(--g-tombol)" }}><Check size={ikon} strokeWidth={1.8} aria-hidden /> Acc</button>
+          <button type="button" onClick={() => setTolak(true)} disabled={proses} className={tombolBahaya + kecil}><X size={ikon} strokeWidth={1.8} aria-hidden /> Tolak</button>
         </div>
       </div>
       {tolak && (

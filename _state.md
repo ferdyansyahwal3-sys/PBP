@@ -208,3 +208,4 @@
 - Cek: uji-migrasi dari nol 2x (+7 cek 0174), tsc, eslint 0 error, node --test 80/80, transaksi-servis, next build; Playwright mode mock: validasi, simpan/kosongkan, form order hanya harga asli, 375 + 1280 di 3 tema tanpa geser samping dan tanpa error console. Sesi admin uji memakai cookie lokal sekali pakai (tanpa password); `.env.local` dan `.data` uji sudah dihapus.
 - Daftar ular di admin tetap menampilkan harga asli saja (tidak diminta).
 - 2026-12-10 **0174 SUDAH dijalankan di Supabase asli** (acc Ferdy, lewat SQL Editor): 2 kolom + 2 batasan ada, ikut di view publik, anon hanya baca; 10 ular tidak berubah; beranda, katalog, FAQ, admin/masuk situs asli 200. Sisa: gabung ke main + push (belum diminta).
+- 2026-12-10 dashboard "Perlu tindakan": tombol Acc/Tolak diperkecil (46→36 px tinggi, sebaris di HP dan 1280); detail transaksi tidak diubah. Belum di-push.
