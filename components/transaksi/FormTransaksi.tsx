@@ -2,7 +2,7 @@
 import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { buatPesanan } from "@/app/(toko)/order/aksi";
+import { buatPesanan, cekKodeDiskon } from "@/app/(toko)/order/aksi";
 import { formatRupiah } from "@/lib/format";
 import { hitungDP, simulasiBiayaMakan } from "@/lib/hitung/biaya";
 import { hitungOngkir, kgDibulatkan } from "@/lib/hitung/ongkir";
@@ -28,6 +28,9 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
   const [gal, setGal] = useState<Gal>({});
   const [proses, setProses] = useState(false);
   const [dariLokasi, setDariLokasi] = useState(false);
+  const [kodeDiskon, setKodeDiskon] = useState("");
+  const [diskon, setDiskon] = useState<{ kode: string; potongan: number } | null>(null);
+  const [cekDiskonJalan, setCekDiskonJalan] = useState(false);
   const [kotaManual, setKotaManual] = useState(false);
   const ubah = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF((s) => ({ ...s, [k]: e.target.value }));
 
@@ -61,11 +64,21 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
   const kg = kgDibulatkan(ular.berat_gram);
   const ongkir = w?.tarif != null ? hitungOngkir(ular.berat_gram, w.tarif) : null;
   const persen = tipe === "order" ? null : dp;
-  const dpNominal = persen ? hitungDP(ular.harga, persen) : null;
-  const bayarSekarang = tipe === "order" ? ular.harga + (ongkir ?? 0) : (dpNominal ?? 0);
+  const harga = ular.harga - (diskon?.potongan ?? 0);
+  const dpNominal = persen ? hitungDP(harga, persen) : null;
+  const bayarSekarang = tipe === "order" ? harga + (ongkir ?? 0) : (dpNominal ?? 0);
   const sim = useMemo(() => simulasiBiayaMakan(set.biaya_makan_mingguan), [set]);
   const maksMakan = sim[sim.length - 1].nominal;
-  const sisaHarga = dpNominal !== null ? ular.harga - dpNominal : 0;
+  const sisaHarga = dpNominal !== null ? harga - dpNominal : 0;
+
+  async function pakaiKode() {
+    if (!kodeDiskon.trim() || cekDiskonJalan) return;
+    setCekDiskonJalan(true);
+    const r = await cekKodeDiskon(ular.slug, kodeDiskon);
+    setCekDiskonJalan(false);
+    setDiskon(r.ok ? { kode: r.kode, potongan: r.potongan } : null);
+    setGal((g) => ({ ...g, kode_diskon: r.ok ? undefined : r.error }));
+  }
 
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
@@ -88,9 +101,10 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
     if (Object.keys(g).length) { document.querySelector<HTMLElement>("[role=alert]")?.scrollIntoView({ block: "center" }); return; }
     setProses(true);
     const { kelKode: _kk, ...kirimF } = f; // eslint-disable-line @typescript-eslint/no-unused-vars
-    const r = await buatPesanan({ slug: ular.slug, tipe, ...kirimF, dp_persen: dp });
+    const r = await buatPesanan({ slug: ular.slug, tipe, ...kirimF, dp_persen: dp, kode_diskon: kodeDiskon.trim() || null });
     if (r.ok) { router.push(`/pesanan/${r.kode}?baru=1`); return; }
     setProses(false);
+    if (r.field === "kode_diskon") setDiskon(null);
     setGal({ [r.field || "umum"]: r.error });
   }
 
@@ -216,6 +230,7 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
           <h2 className="font-display text-2xl font-semibold">Ringkasan biaya</h2>
           <div className="mt-2 divide-y divide-sand">
             <Baris label="Harga ular" nilai={formatRupiah(ular.harga)} />
+            {diskon && <Baris label={`Diskon ${diskon.kode}`} nilai={`−${formatRupiah(diskon.potongan)}`} />}
             {tipe === "order" && <Baris label="Ongkir" kecil={w?.tarif != null ? `${kg} kg × ${formatRupiah(w.tarif)}` : undefined} nilai={ongkir !== null ? formatRupiah(ongkir) : "Pilih wilayah"} />}
             {tipe !== "order" && <Baris label={tipe === "po" ? `DP PO (${persen}%)` : `DP (${persen ?? "–"}%)`} nilai={dpNominal !== null ? formatRupiah(dpNominal) : "–"} />}
             {tipe !== "order" && <Baris label="Sisa harga, dibayar nanti" nilai={dpNominal !== null ? formatRupiah(sisaHarga) : "–"} />}
@@ -224,6 +239,17 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
               <span className="text-mocha-700">{tipe === "order" ? "Total" : "Bayar sekarang"}</span>
               <span className="tabular text-[28px] font-semibold">{formatRupiah(bayarSekarang)}</span>
             </div>
+          </div>
+          <div className="mt-5">
+            <label htmlFor="kode-diskon" className="text-sm font-medium">Kode diskon <span className="font-normal text-mocha-700">(kalau ada)</span></label>
+            <div className="mt-1.5 flex gap-2">
+              <input id="kode-diskon" className={`${kelasInput(gal.kode_diskon)} min-w-0 flex-1 uppercase`} value={kodeDiskon} maxLength={20} autoComplete="off" autoCapitalize="characters"
+                onChange={(e) => { setKodeDiskon(e.target.value.toUpperCase()); setDiskon(null); setGal((g) => ({ ...g, kode_diskon: undefined })); }}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); pakaiKode(); } }} />
+              <button type="button" onClick={pakaiKode} disabled={!kodeDiskon.trim() || cekDiskonJalan} className="tombol-tekan shrink-0 rounded-pil border border-mocha-900 px-5 text-[15px] font-medium disabled:opacity-50">{cekDiskonJalan ? "Cek…" : "Pakai"}</button>
+            </div>
+            {gal.kode_diskon && <p role="alert" className="mt-1.5 text-[13px] text-bata">{gal.kode_diskon}</p>}
+            {diskon && <p role="status" className="mt-1.5 text-[13px] text-mocha-700">Kode dipakai, hemat {formatRupiah(diskon.potongan)}.</p>}
           </div>
           <button type="submit" disabled={proses} className="tombol-tekan mt-5 flex w-full items-center justify-center gap-2 rounded-pil px-8 py-3 text-[15px] lg:py-[17px] lg:text-base font-medium text-krem disabled:opacity-60" style={{ background: "var(--g-tombol)" }}>
             {proses && <Loader2 size={18} className="animate-spin" aria-hidden />} {judulTombol}

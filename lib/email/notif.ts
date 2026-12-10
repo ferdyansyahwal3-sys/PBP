@@ -50,7 +50,8 @@ export function buatNotif(j: JenisNotif, d: DetailAdmin, k: KonteksNotif): Nota 
         pembuka: `Pesanan ${o.kode} sudah kami catat. Selesaikan pembayaran lalu kirim bukti transfernya.`,
         info: [...info, ["Jenis", TIPE[o.tipe]]],
         bagian: [["Rincian pesanan", [
-          { label: ular, nilai: rp(d.biaya.harga) },
+          { label: ular, nilai: rp(d.biaya.harga + (d.biaya.diskon ?? 0)) },
+          ...(d.biaya.diskon ? [{ label: `Diskon ${d.biaya.kodeDiskon ?? ""}`.trim(), nilai: `-${rp(d.biaya.diskon)}` }] : []),
           { label: "Ongkir", nilai: rp(d.biaya.ongkir) },
           { label: "Total", nilai: rp(d.biaya.total), tebal: true },
         ]], ...rekening],
@@ -79,7 +80,8 @@ export function buatNotif(j: JenisNotif, d: DetailAdmin, k: KonteksNotif): Nota 
         pembuka: `Tagihan pelunasan untuk pesanan ${o.kode} sudah siap.`,
         info,
         bagian: [["Rincian pelunasan", [
-          { label: "Harga", nilai: rp(d.biaya.harga) },
+          { label: "Harga", nilai: rp(d.biaya.harga + (d.biaya.diskon ?? 0)) },
+          ...(d.biaya.diskon ? [{ label: `Diskon ${d.biaya.kodeDiskon ?? ""}`.trim(), nilai: `-${rp(d.biaya.diskon)}` }] : []),
           { label: "Ongkir", nilai: rp(d.biaya.ongkir) },
           ...(d.biaya.biayaMakan ? [{ label: "Biaya makan", nilai: rp(d.biaya.biayaMakan) }] : []),
           { label: "Sudah dibayar", nilai: `-${rp(d.biaya.dibayar)}` },

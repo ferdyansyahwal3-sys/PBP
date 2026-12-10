@@ -8,6 +8,8 @@ export interface FotoMakanView { id: string; keterangan: string; dibuat_pada: st
 export interface RingkasUlar { id: string; nama: string; slug: string; morph: string; foto: string | null; berat_gram: number; harga: number; po_estimasi?: string | null }
 
 export interface Biaya {
+  /** harga setelah potongan; harga asli = harga + diskon */
+  diskon: number; kodeDiskon: string | null;
   harga: number; ongkir: number; dp: number | null; biayaMakan: number | null;
   total: number; dibayar: number; sisa: number;
 }
@@ -39,7 +41,7 @@ export type HasilTambahan = { ok: true; data: TambahanView } | { ok: false; wa: 
 
 export interface TagihanView {
   kode: string; ular: RingkasUlar | null; tipe: "booking" | "po";
-  rincian: { harga: number; dp: number; sisaHarga: number; ongkir: number; biayaMakan: number; minggu: number; total: number };
+  rincian: { harga: number; diskon: number; kodeDiskon: string | null; dp: number; sisaHarga: number; ongkir: number; biayaMakan: number; minggu: number; total: number };
   status: StatusOrder; menungguKonfirmasi: boolean; lunas: boolean;
   alasanTolak: string | null; bookingBatas: string | null; sisaHari: number | null;
   rekening: Rekening[]; wa: string;
@@ -72,5 +74,5 @@ export type Hasil<T = object> = ({ ok: true } & T) | { ok: false; error: string;
 
 export interface InputBuat {
   slug: string; tipe: TipeOrder; nama: string; hp: string; email?: string | null; alamat: string; kota: string;
-  kode_pos: string; provinsi: string; dp_persen?: number | null; ipHash: string | null;
+  kode_pos: string; provinsi: string; dp_persen?: number | null; kode_diskon?: string | null; ipHash: string | null;
 }

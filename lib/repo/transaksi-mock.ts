@@ -1,5 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
+import { cekDiskon, type KodeDiskon } from "../hitung/diskon";
 import { ringkasAktif, statusOrder } from "../hitung/status";
 import type { EventOrder, FotoMakan, Order, OngkirTambahan, Payment } from "../hitung/types";
 import { bacaJson, tulisJson } from "./mock-store";
@@ -36,7 +37,7 @@ export const penyimpanMock: Penyimpan = {
     return (await muat()).events.filter((e) => e.order_id === orderId).sort((a, b) => a.dibuat_pada.localeCompare(b.dibuat_pada));
   },
 
-  buat: (p) => ubah((s) => {
+  buat: (p) => ubah(async (s) => {
     const sekarang = new Date();
     const pay = (id: string) => s.payments.filter((x) => x.order_id === id);
     const catat = (o: Order, jenis: EventOrder["jenis"], catatan: string) =>
@@ -54,10 +55,19 @@ export const penyimpanMock: Penyimpan = {
     if (menunggu.filter((o) => o.hp === p.hp).length >= p.maks_menunggu ||
         (p.ip_hash && menunggu.filter((o) => o.ip_hash === p.ip_hash).length >= p.maks_menunggu))
       return { ok: false as const, galat: "batas_iseng" as const };
+    // kode diskon dicek di dalam antrean yang sama (cermin a_buat_transaksi)
+    let kodeDiskon: string | null = null;
+    if (p.diskon_id) {
+      const k = (await bacaJson<{ kode: KodeDiskon[] }>("diskon", () => ({ kode: [] }))).kode.find((x) => x.id === p.diskon_id) ?? null;
+      const terpakai = s.orders.filter((o) => o.diskon_id === p.diskon_id && !["batal", "kedaluwarsa"].includes(statusOrder(o, pay(o.id), sekarang))).length;
+      const c = cekDiskon(k, terpakai, p.harga + p.diskon);
+      if (!c.ok || c.potongan !== p.diskon) return { ok: false as const, galat: "diskon" as const };
+      kodeDiskon = k!.kode;
+    }
     const o: Order = {
       id: randomUUID(), kode: p.kode, snake_id: p.snake_id, tipe: p.tipe, status: "menunggu_pembayaran",
       nama: p.nama, hp: p.hp, email: p.email, alamat: p.alamat, kota: p.kota, kode_pos: p.kode_pos,
-      wilayah_mode: p.wilayah_mode, wilayah_kunci: p.wilayah_kunci, harga: p.harga,
+      wilayah_mode: p.wilayah_mode, wilayah_kunci: p.wilayah_kunci, harga: p.harga, diskon_id: p.diskon_id, kode_diskon: kodeDiskon, diskon: p.diskon,
       berat_gram_snapshot: p.berat_gram, tarif_snapshot: p.tarif, ongkir: p.ongkir,
       dp_persen: p.dp_persen, dp_nominal: p.dp_nominal, biaya_makan: null, total: p.total, batas_bayar: p.batas_bayar,
       booking_mulai: null, booking_batas: null, token_tagihan: null, token_tagihan_dibuat: null, kurir: null, no_resi: null,

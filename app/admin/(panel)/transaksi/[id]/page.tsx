@@ -72,7 +72,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <section className={kartu}>
             <h2 className="font-display text-2xl font-semibold">Biaya</h2>
             <div className="mt-2 divide-y divide-sand">
-              <Baris label="Harga" nilai={formatRupiah(b.harga)} />
+              <Baris label="Harga" nilai={formatRupiah(b.harga + b.diskon)} />
+              {b.diskon > 0 && <Baris label={`Diskon ${b.kodeDiskon ?? ""}`} nilai={`−${formatRupiah(b.diskon)}`} />}
               <Baris label="Ongkir (snapshot)" kecil={o.berat_gram_snapshot ? `${o.berat_gram_snapshot} g × ${formatRupiah(o.tarif_snapshot ?? 0)}/kg` : undefined} nilai={formatRupiah(b.ongkir)} />
               {b.dp !== null && <Baris label={`DP${o.dp_persen ? ` ${o.dp_persen}%` : ""}`} nilai={formatRupiah(b.dp)} />}
               {b.biayaMakan !== null && <Baris label="Biaya makan" nilai={formatRupiah(b.biayaMakan)} />}

@@ -39,7 +39,11 @@ export interface Order {
   alamat: string; kota: string; kode_pos: string;
   wilayah_mode: "pulau" | "provinsi" | "kelompok" | null;
   wilayah_kunci: string | null;
+  /** harga ular SETELAH potongan diskon */
   harga: number;
+  diskon_id?: string | null;
+  kode_diskon?: string | null;
+  diskon?: number;
   berat_gram_snapshot: number | null;
   tarif_snapshot: number | null;
   ongkir: number | null;

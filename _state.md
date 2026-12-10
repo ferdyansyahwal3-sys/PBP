@@ -209,3 +209,11 @@
 - Logo di situs hanya 256x86 px, jadi di panel besar sedikit lembut di layar retina; ganti bila ada berkas resolusi tinggi/SVG.
 - **Susulan (Ferdy: "huruf 1 per 1 baru uler"):** layar memuat kini animasi logo: P, B, P utuh (SVG di `LayarMasuk.tsx`, digambar mengikuti `logo-pbp.png`) muncul satu per satu, lalu disapu logo asli dari kepala ke ekor ular. Total 1,5 dtk. **Layar sengaja ditahan minimal 1,6 dtk** (`ANIMASI_MS`) supaya animasi tidak terpotong; ini mengubah aturan awal "tanpa jeda" (reduced-motion tetap tanpa tahan). Bila logo diganti, bentuk huruf harus digambar ulang.
 - **Susulan (Ferdy: logo buram saat ular masuk):** logo asli hanya 256x86, jadi dijiplak jadi vektor `public/brand/logo-pbp.svg` (`node scripts/buat-logo-svg.cjs`), dipakai di layar memuat dan panel masuk laptop; tempat lain tetap webp. Teks "Menyiapkan dashboard…" dihapus. Bila Ferdy punya berkas vektor asli, timpa SVG itu.
+
+## 2026-12-10 kode diskon (permintaan Ferdy)
+- **Admin:** menu baru **Diskon** (`/admin/diskon`): nama kode, potongan rupiah, tanggal mulai–sampai (WIB, keduanya ikut), jumlah pemakaian; bisa ubah, matikan, hapus.
+- **Pembeli:** kolom "Kode diskon" + tombol Pakai di form order, booking, PO. Potongan tampil di ringkasan, halaman pesanan, tagihan, detail admin, nota, dan email.
+- **Aturan:** potongan dari harga ular saja (ongkir tidak); DP dihitung dari harga setelah potongan; potongan harus lebih kecil dari harga ular. Pemakaian = pesanan yang tidak batal/kedaluwarsa (kuota kembali sendiri). Satu kuota dipakai per pesanan, tidak dibatasi per orang.
+- **Data:** `orders.harga` = harga SETELAH potongan (keuangan/DP/refund otomatis ikut), plus `orders.diskon`, `kode_diskon`, `diskon_id`. Pengecekan akhir ada di `a_buat_transaksi` (`0180_diskon.sql`) supaya kuota tidak jebol.
+- **WAJIB sebelum deploy:** jalankan `supabase/migrations/0180_diskon.sql` di Supabase asli. Belum dijalankan. Tanpa itu halaman Diskon error dan kode tidak bisa dipakai.
+- **Uji:** `scripts/uji/diskon.test.mjs`, `transaksi-servis.mjs`, `uji-migrasi.mjs` (PGlite), dan Chrome mode mock (order sampai halaman pesanan; booking/PO sampai potongan di ringkasan).

@@ -123,7 +123,8 @@ export function buatNota(d: DetailAdmin, situs: string, toko: InfoToko = {}): No
     ["Status pesanan", d.label],
   ];
   const rincian: Baris[] = [
-    { label: d.ular?.nama ?? "Ball python", ket: d.ular && d.ular.morph !== d.ular.nama ? d.ular.morph : undefined, nilai: rp(b.harga) },
+    { label: d.ular?.nama ?? "Ball python", ket: d.ular && d.ular.morph !== d.ular.nama ? d.ular.morph : undefined, nilai: rp(b.harga + (b.diskon ?? 0)) },
+    ...(b.diskon ? [{ label: `Diskon ${b.kodeDiskon ?? ""}`.trim(), nilai: `-${rp(b.diskon)}` }] : []),
     { label: "Ongkir", nilai: rp(b.ongkir) },
     ...(b.biayaMakan ? [{ label: "Biaya makan", nilai: rp(b.biayaMakan) }] : []),
     { label: "Total", nilai: rp(b.total), tebal: true },

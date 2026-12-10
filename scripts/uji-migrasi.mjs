@@ -69,6 +69,25 @@ for (let putaran = 1; putaran <= 2; putaran++) {
     })(), "avatar-uji.webp,induk-uji.webp,ular-01.jpg"],
     ["media dipakai: pembeli ditolak", await sebagai(B, "select a_media_dipakai(array['ular-01.jpg'])"), "ditolak"],
     ["media dipakai: anon ditolak", await (async () => { await db.exec("set role anon"); try { await db.query("select a_media_dipakai(array['a'])"); return "BOCOR"; } catch { return "ditolak"; } finally { await db.exec("reset role"); } })(), "ditolak"],
+    // kode diskon (0180): hanya admin; kuota, tanggal, dan potongan ditegakkan di a_buat_transaksi
+    ["pembeli baca kode diskon", await sebagai(B, "select * from discount_codes"), 0],
+    ["pembeli buat kode diskon", await sebagai(B, "insert into discount_codes (kode, potongan, mulai, selesai, kuota) values ('CURANG', 1000, current_date, current_date, 1)"), "ditolak"],
+    ["diskon: dipotong, kuota habis, batal mengembalikan, tanggal & potongan dicek", await (async () => {
+      const hari = "(now() at time zone 'Asia/Jakarta')::date";
+      const kode = async (nama, mulai, selesai) => (await db.query(`insert into discount_codes (kode, potongan, mulai, selesai, kuota) values ('${nama}', 100000, ${mulai}, ${selesai}, 1) returning id`)).rows[0].id;
+      const d = await kode("PAKAI1", hari, hari), lewat = await kode("LEWAT", `${hari} - 3`, `${hari} - 1`);
+      const ular = (await db.query("select id, harga from snakes where tampil and status_dasar='tersedia' limit 4")).rows;
+      let n = 0;
+      const buat = async (u, diskonId, diskon = 100000) => (await db.query("select a_buat_transaksi($1::jsonb) r", [JSON.stringify({
+        snake_id: u.id, tipe: "order", nama: "Uji", hp: `62800000000${++n}`, alamat: "Jl uji", kota: "Uji", kode_pos: "12345", wilayah_mode: "pulau", wilayah_kunci: "Bali",
+        tarif: 1, ongkir: 0, total: u.harga - diskon, batas_bayar: new Date(Date.now() + 3600000).toISOString(), kode: `UJIDISKON${n}`, diskon_id: diskonId, diskon })])).rows[0].r;
+      const a = await buat(ular[0], d);
+      const o = (await db.query("select harga, diskon, kode_diskon from orders where id=$1", [a.id])).rows[0];
+      const habis = await buat(ular[1], d), basi = await buat(ular[1], lewat);
+      await db.query("update orders set status='batal' where id=$1", [a.id]);
+      const beda = await buat(ular[1], d, 5), kembali = await buat(ular[1], d);
+      return [o.harga === ular[0].harga - 100000, o.diskon === 100000, o.kode_diskon === "PAKAI1", habis.galat, basi.galat, beda.galat, kembali.ok].join(",");
+    })(), "true,true,true,diskon,diskon,diskon,true"],
     ["delapan pulau terisi", (await db.query("select count(distinct pulau)::int n from regions")).rows[0].n, 8],
   ];
   const meleset = harus.filter(([, dapat, mau]) => dapat !== mau);

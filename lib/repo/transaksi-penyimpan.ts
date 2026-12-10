@@ -7,8 +7,10 @@ export interface ParamBuat {
   kode_pos: string; wilayah_mode: "pulau" | "provinsi" | "kelompok"; wilayah_kunci: string; harga: number; berat_gram: number;
   tarif: number; ongkir: number; dp_persen: number | null; dp_nominal: number | null; total: number;
   batas_bayar: string; kode: string; ip_hash: string | null; maks_menunggu: number;
+  /** `harga` sudah dipotong; `diskon` = potongannya */
+  diskon_id: string | null; diskon: number;
 }
-export type HasilBuat = { ok: true; id: string; kode: string } | { ok: false; galat: "tidak_ada" | "tidak_tersedia" | "batas_iseng" };
+export type HasilBuat = { ok: true; id: string; kode: string } | { ok: false; galat: "tidak_ada" | "tidak_tersedia" | "batas_iseng" | "diskon" };
 
 export interface Penyimpan {
   semuaOrder(): Promise<Order[]>;

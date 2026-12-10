@@ -2,6 +2,8 @@
 import { after } from "next/server";
 import { z } from "zod";
 import { notifPesananBaru } from "@/lib/email/notif-order";
+import { cekDiskon, rapikanKode } from "@/lib/hitung/diskon";
+import { repoDiskon } from "@/lib/repo/diskon";
 import { repoAkun } from "@/lib/repo/akun";
 import { batasi, hashIp, ipKlien } from "@/lib/repo/ratelimit";
 import { repoTransaksi } from "@/lib/repo/transaksi";
@@ -22,6 +24,7 @@ const Skema = z.object({
   kode_pos: z.string().trim().regex(/^\d{5}$/, "Kode pos 5 angka"),
   provinsi: z.string().trim().min(2, "Pilih wilayah pengiriman").max(60),
   dp_persen: z.number().int().min(1).max(100).nullable().optional(),
+  kode_diskon: z.string().trim().max(30).nullable().optional(),
 });
 export type InputForm = z.infer<typeof Skema>;
 
@@ -44,4 +47,16 @@ export async function buatPesanan(input: InputForm): Promise<Hasil<{ kode: strin
     after(() => notifPesananBaru(kode));
   }
   return hasil;
+}
+
+/** Pratinjau potongan di form. Pesanan tetap memeriksa ulang kodenya saat dibuat. */
+export async function cekKodeDiskon(slug: string, kode: string): Promise<Hasil<{ kode: string; potongan: number }>> {
+  const bersih = rapikanKode(String(kode)).slice(0, 30);
+  if (!bersih) return { ok: false, error: "Isi kode diskonnya" };
+  if (!batasi(`diskon:${await ipKlien()}`, 15, 600)) return { ok: false, error: "Terlalu banyak percobaan. Coba lagi beberapa menit lagi." };
+  const info = await repoTransaksi.infoForm(String(slug).slice(0, 100));
+  if (!info) return { ok: false, error: "Ular tidak ditemukan" };
+  const k = await repoDiskon.cari(bersih);
+  const c = cekDiskon(k, k?.terpakai ?? 0, info.ular.harga);
+  return c.ok ? { ok: true, kode: bersih, potongan: c.potongan } : c;
 }

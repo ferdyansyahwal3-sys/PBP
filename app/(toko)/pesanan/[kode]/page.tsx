@@ -114,7 +114,8 @@ export default async function Lacak({ params, searchParams }: Props) {
           <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">
             <h2 className="font-display text-2xl font-semibold">Biaya</h2>
             <div className="mt-2 divide-y divide-sand">
-              <Baris label="Harga ular" nilai={formatRupiah(b.harga)} />
+              <Baris label="Harga ular" nilai={formatRupiah(b.harga + b.diskon)} />
+              {b.diskon > 0 && <Baris label={`Diskon ${b.kodeDiskon ?? ""}`} nilai={`−${formatRupiah(b.diskon)}`} />}
               <Baris label={v.tipe === "order" ? "Ongkir" : "Ongkir (estimasi)"} nilai={formatRupiah(b.ongkir)} />
               {b.dp !== null && <Baris label="DP" nilai={formatRupiah(b.dp)} />}
               {b.biayaMakan !== null && b.biayaMakan > 0 && <Baris label="Biaya makan" nilai={formatRupiah(b.biayaMakan)} />}

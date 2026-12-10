@@ -3,6 +3,7 @@ import { cache } from "react";
 import {
   bookingBatas, dpValid, hampirJatuhTempo, hitungDP, MAKS_FOTO_MAKAN, mingguDariFoto, rincianTagihan, sisaHari, tambahJam,
 } from "../hitung/biaya";
+import { cekDiskon } from "../hitung/diskon";
 import { buatKodeLacak, buatTokenTagihan, normalisasiHP, normalisasiKode, samarkanHP } from "../hitung/kode";
 import { labelStatus, penjelasanStatus } from "../hitung/label";
 import { cariTarif, hitungOngkir } from "../hitung/ongkir";
@@ -10,6 +11,7 @@ import type { PulauKunci } from "../hitung/pulau";
 import { aksiAdmin, dpDiterima, jenisBayarBerikut, statusOrder, sudahLunas, tokenTagihanBerlaku, totalDibayar } from "../hitung/status";
 import * as T from "../hitung/transisi";
 import type { HasilTransisi, Order, Payment, PengaturanTransaksi, Region } from "../hitung/types";
+import { repoDiskon } from "./diskon";
 import { adaSupabase } from "./index-mode";
 import { penyimpan } from "./penyimpan";
 import { repoPengaturan } from "./pengaturan";
@@ -76,7 +78,7 @@ async function ambilUlar(ids: string[]): Promise<Map<string, RingkasUlar>> {
 // ---------- hitung bantu ----------
 function biayaDari(o: Order, payments: Payment[]): Biaya {
   const dibayar = totalDibayar(payments);
-  return { harga: o.harga, ongkir: o.ongkir ?? 0, dp: o.dp_nominal, biayaMakan: o.biaya_makan, total: o.total, dibayar, sisa: Math.max(0, o.total - dibayar) };
+  return { diskon: o.diskon ?? 0, kodeDiskon: o.kode_diskon ?? null, harga: o.harga, ongkir: o.ongkir ?? 0, dp: o.dp_nominal, biayaMakan: o.biaya_makan, total: o.total, dibayar, sisa: Math.max(0, o.total - dibayar) };
 }
 
 function regionDari(regions: Region[], provinsi: string) {
@@ -138,7 +140,16 @@ export const repoTransaksi = {
       if (input.dp_persen == null || !dpValid(input.dp_persen, set.dp_opsi)) return { ok: false, error: "Pilih besar DP", field: "dp_persen" };
       dpPersen = input.dp_persen;
     }
-    if (dpPersen !== null) dpNominal = hitungDP(u.harga, dpPersen);
+    let diskon = 0, diskonId: string | null = null;
+    if (input.kode_diskon?.trim()) {
+      const k = await repoDiskon.cari(input.kode_diskon);
+      const c = cekDiskon(k, k?.terpakai ?? 0, u.harga);
+      if (c.ok === false) return { ok: false, error: c.error, field: "kode_diskon" };
+      diskon = c.potongan;
+      diskonId = k!.id;
+    }
+    const harga = u.harga - diskon;
+    if (dpPersen !== null) dpNominal = hitungDP(harga, dpPersen);
 
     const ongkir = hitungOngkir(u.berat_gram, w.tarif);
     for (let i = 0; i < 4; i++) {
@@ -149,8 +160,8 @@ export const repoTransaksi = {
         hasil = await penyimpan.buat({
           snake_id: u.id, tipe: input.tipe, nama: input.nama.trim(), hp, email: input.email?.trim() || null,
           alamat: input.alamat.trim(), kota: input.kota.trim(), kode_pos: input.kode_pos.trim(),
-          wilayah_mode: set.ongkir_mode, wilayah_kunci: input.provinsi, harga: u.harga, berat_gram: u.berat_gram,
-          tarif: w.tarif, ongkir, dp_persen: dpPersen, dp_nominal: dpNominal, total: u.harga + ongkir,
+          wilayah_mode: set.ongkir_mode, wilayah_kunci: input.provinsi, harga, diskon_id: diskonId, diskon, berat_gram: u.berat_gram,
+          tarif: w.tarif, ongkir, dp_persen: dpPersen, dp_nominal: dpNominal, total: harga + ongkir,
           batas_bayar: tambahJam(new Date(), set.tahan_jam).toISOString(), kode, ip_hash: input.ipHash, maks_menunggu: MAKS_MENUNGGU,
         });
       } catch (e) {
@@ -158,6 +169,7 @@ export const repoTransaksi = {
         throw e;
       }
       if (hasil.ok) return { ok: true, kode: hasil.kode };
+      if (hasil.galat === "diskon") return { ok: false, error: "Kode diskon baru saja tidak berlaku lagi. Hapus atau ganti kodenya.", field: "kode_diskon" };
       if (hasil.galat === "batas_iseng") return { ok: false, error: "Selesaikan pesanan sebelumnya dulu sebelum membuat yang baru." };
       return { ok: false, error: "Ular ini baru saja diambil pembeli lain atau sudah tidak tersedia. Data isianmu tidak hilang, lihat ular lain di katalog." };
     }
@@ -234,7 +246,7 @@ export const repoTransaksi = {
       alasanTolak: !menunggu && tolak ? tolak.alasan_tolak : null, bookingBatas: o.booking_batas,
       sisaHari: o.booking_batas ? sisaHari(o.booking_batas, new Date()) : null,
       rincian: {
-        harga: o.harga, dp, sisaHarga: Math.max(0, o.harga - dp), ongkir: o.ongkir ?? 0, biayaMakan: makan,
+        harga: o.harga, diskon: o.diskon ?? 0, kodeDiskon: o.kode_diskon ?? null, dp, sisaHarga: Math.max(0, o.harga - dp), ongkir: o.ongkir ?? 0, biayaMakan: makan,
         minggu: o.tipe === "booking" && set.biaya_makan_mingguan ? Math.round(makan / set.biaya_makan_mingguan) : 0, total: o.total - dp,
       },
       rekening: set.rekening_list, wa: set.wa,

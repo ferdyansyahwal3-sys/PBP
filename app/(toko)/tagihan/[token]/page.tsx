@@ -41,7 +41,8 @@ export default async function Tagihan({ params }: { params: Promise<{ token: str
           <div className="rounded-[22px] border border-sand bg-putih-hangat p-5">
             <h2 className="font-display text-2xl font-semibold">Rincian</h2>
             <div className="mt-2 divide-y divide-sand">
-              <Baris label="Harga ular" nilai={formatRupiah(r.harga)} />
+              <Baris label="Harga ular" nilai={formatRupiah(r.harga + r.diskon)} />
+              {r.diskon > 0 && <Baris label={`Diskon ${r.kodeDiskon ?? ""}`} nilai={`− ${formatRupiah(r.diskon)}`} />}
               <Baris label="DP sudah dibayar" nilai={`− ${formatRupiah(r.dp)}`} />
               <Baris label="Sisa harga" nilai={formatRupiah(r.sisaHarga)} />
               <Baris label="Ongkir" nilai={formatRupiah(r.ongkir)} />
