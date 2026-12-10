@@ -1,15 +1,17 @@
 "use client";
 import { KepalaHalaman } from "./KepalaHalaman";
-import { AlertCircle, ArrowLeft, ArrowRight, ImagePlus, Play, Trash2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Crop, ImagePlus, Play, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { simpanUlarAksi } from "@/app/admin/(panel)/ular/aksi";
 import { slugify, titikRibuan } from "@/lib/format";
-import { cekBerkas, kompresFoto, posterVideo, unggah } from "@/lib/unggah";
+import { cekBerkas, posterVideo, unggah } from "@/lib/unggah";
+import { BATAS_VIDEO_MB } from "@/lib/media";
 import type { Induk, Pakan, UlarAdmin } from "@/lib/types";
 import { hariIni, MAKS_JANTAN, pakanKosong } from "@/lib/ular-info";
 import { indukBaru, indukTerisi, InputInduk, type NilaiInduk } from "./InputInduk";
+import { PemangkasFoto } from "./PemangkasFoto";
 import { PilihPakan } from "./PilihPakan";
 import { TombolAnalisisAI } from "./TombolAnalisisAI";
 import { useToast } from "./Toast";
@@ -65,6 +67,10 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
     (ular?.parent_jantan.length ? ular.parent_jantan : [null]).map((i, n) => ({ ...keNilai(i), key: `j${n}` })),
   );
   const fileRef = useRef<HTMLInputElement>(null);
+  // jendela potong foto: satu per satu; janji selesai saat admin menekan Pakai atau Lewati
+  const [pangkas, setPangkas] = useState<{ id: string; sumber: File | string; ket?: string; selesai: (b: Blob | null) => void } | null>(null);
+  const mintaPangkas = (sumber: File | string, ket?: string) =>
+    new Promise<Blob | null>((ok) => setPangkas({ id: crypto.randomUUID(), sumber, ket, selesai: (b) => { setPangkas(null); ok(b); } }));
   const set = <K extends keyof typeof v>(k: K, nilai: (typeof v)[K]) => {
     setV((x) => ({ ...x, [k]: nilai }));
     setDirty(true);
@@ -82,15 +88,24 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
   async function tambah(files: FileList | null) {
     if (!files) return;
     let video = media.filter((m) => m.tipe === "video").length;
-    for (const f of Array.from(files)) {
+    const daftar = Array.from(files);
+    const jumlahFoto = daftar.filter((f) => !f.type.startsWith("video/")).length;
+    let noFoto = 0;
+    for (const f of daftar) {
       const e = cekBerkas(f);
       if (e) { toast(e, true); continue; }
       const isVideo = f.type.startsWith("video/");
       if (isVideo && video >= 2) { toast("Maksimal 2 video per ular", true); continue; }
       if (isVideo) video++;
+      let hasilPotong: Blob | null = null;
+      if (!isVideo) {
+        noFoto++;
+        try { hasilPotong = await mintaPangkas(f, jumlahFoto > 1 ? `Foto ${noFoto} dari ${jumlahFoto}` : undefined); } catch { hasilPotong = null; }
+        if (!hasilPotong) continue; // dilewati atau tidak terbaca
+      }
       const key = crypto.randomUUID();
       setDirty(true);
-      setMedia((m) => [...m, { key, tipe: isVideo ? "video" : "foto", url: "", poster_url: null, progress: 0, status: "unggah", pratinjau: isVideo ? undefined : URL.createObjectURL(f) }]);
+      setMedia((m) => [...m, { key, tipe: isVideo ? "video" : "foto", url: "", poster_url: null, progress: 0, status: "unggah", pratinjau: hasilPotong ? URL.createObjectURL(hasilPotong) : undefined }]);
       try {
         if (isVideo) {
           const poster = await posterVideo(f);
@@ -98,7 +113,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
           const url = await unggah(f, (p) => ubahItem(key, { progress: p }));
           ubahItem(key, { url, poster_url: posterUrl, status: "ok", progress: 1 });
         } else {
-          const url = await unggah(await kompresFoto(f), (p) => ubahItem(key, { progress: p }));
+          const url = await unggah(hasilPotong!, (p) => ubahItem(key, { progress: p }));
           ubahItem(key, { url, status: "ok", progress: 1 });
         }
       } catch (x) {
@@ -107,6 +122,21 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
       }
     }
     if (fileRef.current) fileRef.current.value = "";
+  }
+
+  async function potongUlang(m: Item) {
+    const lama = { url: m.url, pratinjau: m.pratinjau };
+    const blob = await mintaPangkas(m.url).catch((x) => { toast(x instanceof Error ? x.message : "Foto tidak bisa dibuka", true); return null; });
+    if (!blob) return;
+    setDirty(true);
+    ubahItem(m.key, { status: "unggah", progress: 0, pratinjau: URL.createObjectURL(blob) });
+    try {
+      const url = await unggah(blob, (p) => ubahItem(m.key, { progress: p }));
+      ubahItem(m.key, { url, status: "ok", progress: 1 });
+    } catch (x) {
+      ubahItem(m.key, { ...lama, status: "ok", progress: 1 });
+      toast(x instanceof Error ? x.message : "Upload gagal", true);
+    }
   }
 
   const geser = (i: number, d: -1 | 1) => {
@@ -218,7 +248,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
 
       <section className="d-kaca p-5 lg:p-7">
         <h2 className="mb-1 font-display text-2xl font-semibold">Foto dan video</h2>
-        <p className="mb-5 text-[13px] text-mocha-700">Media pertama jadi cover. Foto dikecilkan otomatis; video maksimal 20 MB, 2 per ular.</p>
+        <p className="mb-5 text-[13px] text-mocha-700">{`Media pertama jadi cover. Setiap foto bisa digeser dan di-zoom dulu sebelum disimpan (rasio sama dengan kartu ular), lalu dikecilkan otomatis. Video maksimal ${BATAS_VIDEO_MB} MB, 2 per ular.`}</p>
         {err.media && <p role="alert" className="mb-3 flex items-center gap-1.5 text-[13px] text-bata"><AlertCircle size={14} aria-hidden /> {err.media}</p>}
         <input ref={fileRef} type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime" className="sr-only" id="berkas" onChange={(e) => tambah(e.target.files)} />
         <label htmlFor="berkas" className="flex cursor-pointer flex-col items-center gap-2 rounded-[22px] border-[1.5px] border-dashed border-taupe bg-putih-hangat p-7 text-center text-[15px] text-mocha-700">
@@ -232,6 +262,9 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
                   {(m.pratinjau || m.poster_url || (m.tipe === "foto" && m.url)) && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={m.pratinjau ?? m.poster_url ?? m.url} alt={`Media ${i + 1}`} className="h-full w-full object-cover" />
+                  )}
+                  {m.tipe === "foto" && m.status === "ok" && (
+                    <button type="button" onClick={() => potongUlang(m)} aria-label="Atur potongan foto" className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-full bg-krem/90 text-mocha-900 shadow"><Crop size={17} aria-hidden /></button>
                   )}
                   {m.tipe === "video" && <Play size={22} fill="currentColor" className="absolute inset-0 m-auto text-krem drop-shadow" aria-hidden />}
                   {i === 0 && m.status === "ok" && <span className="absolute left-2 top-2 rounded-pil bg-krem px-2.5 py-0.5 text-[11px] font-semibold">Cover</span>}
@@ -272,6 +305,7 @@ export function FormUlar({ ular }: { ular?: UlarAdmin }) {
         {!ular && <button type="button" disabled={pending} onClick={() => simpan(true)} className="order-last col-span-2 rounded-pil border border-mocha-900 px-6 py-3.5 text-[15px] font-medium disabled:opacity-60 lg:order-none">Simpan &amp; tambah lagi</button>}
         <Link href="/admin/ular" className="rounded-pil border border-sand px-6 py-3.5 text-center text-[15px] text-mocha-700 lg:border-transparent">Batal</Link>
       </div>
+      {pangkas && <PemangkasFoto key={pangkas.id} sumber={pangkas.sumber} keterangan={pangkas.ket} onSelesai={pangkas.selesai} />}
     </form>
   );
 }

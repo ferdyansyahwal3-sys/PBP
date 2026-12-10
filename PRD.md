@@ -502,7 +502,7 @@ Berlaku di form Order, PO, dan Booking (halaman 7 dan 8).
 - **Kode lacak acak** minimal 10 karakter tanpa huruf mirip (mis. `PBP-7K3QX9M2`), bukan nomor urut. **Token tagihan** terpisah, acak 32 karakter, bisa dibuat ulang (yang lama otomatis tidak berlaku).
 - Halaman lacak **menyamarkan data pribadi** (HP `0822****4495`, alamat hanya kota/provinsi).
 - **Upload bukti:** bucket privat, hanya jpg/png/webp/heic, maks 5 MB, nama file acak, dikompres di browser sebelum upload. Admin melihat lewat signed URL.
-- **Upload media ular:** hanya admin. Foto dikompres/di-resize, video maks 20 MB dan 2 video per ular dan diputar senyap tanpa autoload berat.
+- **Upload media ular:** hanya admin. Foto dikompres/di-resize, video maks 50 MB (batas paket gratis Supabase) dan 2 video per ular dan diputar senyap tanpa autoload berat.
 - **Admin:** Supabase Auth, satu akun yang dibuat skrip seed dari env (password tidak boleh ditulis literal di kode atau git), pendaftaran dimatikan, semua route `/admin` dan `/api/admin/*` mengecek sesi di server (middleware).
 - **Rate limit:** pembuatan transaksi dan upload bukti dibatasi per IP/HP (§5.2). Route `/api/lokasi` (§5.10) juga dibatasi per IP.
 - **Lokasi pembeli:** koordinat GPS hanya dipakai sesaat di browser dan route server untuk mencari alamat; **tidak disimpan** di database atau log. Yang tersimpan hanya teks alamat yang sudah dicek dan diedit pembeli.
@@ -768,3 +768,4 @@ Kode ada di `main` lokal, **belum di-push** dan belum dirilis. "Sudah" berarti j
 - Target "50% minggu ini" dihapus; fase cukup urutan pengerjaan. Pengaturan minimal ditarik ke Fase 2 karena tarif ongkir dibutuhkan untuk order.
 
 **v0.7 (2026-11-28)** — versi awal yang di-acc Ferdy, mulai Fase 0–1.
+- (2026-12-10) Batas video dinaikkan ke 50 MB (Ferdy).

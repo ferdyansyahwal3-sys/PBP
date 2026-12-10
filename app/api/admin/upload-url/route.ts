@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { getAdmin } from "@/lib/auth";
 import { adaSupabase } from "@/lib/repo";
 import { klienAdmin } from "@/lib/repo/supabase";
-import { BATAS_FOTO, BATAS_VIDEO, EKSTENSI, TIPE_FOTO, TIPE_VIDEO } from "@/lib/media";
+import { BATAS_FOTO, BATAS_VIDEO, BATAS_VIDEO_MB, EKSTENSI, TIPE_FOTO, TIPE_VIDEO } from "@/lib/media";
 
 /** Minta tujuan upload. Browser lalu mengirim file langsung (Supabase: URL bertanda; mock: PUT ke route lokal). */
 export async function POST(req: Request) {
@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   const video = !!type && TIPE_VIDEO.includes(type);
   if (!type || !(foto || video)) return NextResponse.json({ error: "Format tidak didukung (jpg, png, webp, mp4, webm)" }, { status: 400 });
   if (typeof size !== "number" || size <= 0 || size > (video ? BATAS_VIDEO : BATAS_FOTO))
-    return NextResponse.json({ error: video ? "Video maksimal 20 MB" : "Foto terlalu besar" }, { status: 400 });
+    return NextResponse.json({ error: video ? `Video maksimal ${BATAS_VIDEO_MB} MB` : "Foto terlalu besar" }, { status: 400 });
 
   const nama = `${randomBytes(12).toString("hex")}.${EKSTENSI[type]}`; // nama acak
   if (adaSupabase) {

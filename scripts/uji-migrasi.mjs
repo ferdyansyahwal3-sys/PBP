@@ -60,6 +60,15 @@ for (let putaran = 1; putaran <= 2; putaran++) {
     ["anon baca ongkir tambahan", await (async () => { await db.exec("set role anon"); try { await db.query("select * from ongkir_tambahan"); return "BOCOR"; } catch { return "ditolak"; } finally { await db.exec("reset role"); } })(), "ditolak"],
     ["pembeli baca foto makan", await sebagai(B, "select * from foto_makan"), 0],
     ["pembeli tulis foto makan", await sebagai(B, "insert into foto_makan (order_id, path) values (gen_random_uuid(), 'x')"), "ditolak"],
+    // pembersih berkas yatim (0173): berkas yang disebut data mana pun TIDAK boleh dianggap yatim
+    ["media dipakai: admin, nama di tabel + jsonb induk + metadata akun", await (async () => {
+      await db.exec(`update snakes set parent_betina = '{"nama":"X","foto_url":"https://x.supabase.co/storage/v1/object/public/media/induk-uji.webp"}'::jsonb where slug='lavender-albino';
+        update auth.users set raw_user_meta_data = '{"avatar":"avatar-uji.webp"}'::jsonb where id='${B}'`);
+      await db.exec(`set role authenticated; set request.jwt.claim.sub = '${A}'`);
+      try { return (await db.query("select a_media_dipakai(array['ular-01.jpg','zz-yatim.webp','induk-uji.webp','avatar-uji.webp']) r")).rows[0].r.sort().join(","); } catch (e) { return "ERR " + e.message; } finally { await db.exec("reset role"); }
+    })(), "avatar-uji.webp,induk-uji.webp,ular-01.jpg"],
+    ["media dipakai: pembeli ditolak", await sebagai(B, "select a_media_dipakai(array['ular-01.jpg'])"), "ditolak"],
+    ["media dipakai: anon ditolak", await (async () => { await db.exec("set role anon"); try { await db.query("select a_media_dipakai(array['a'])"); return "BOCOR"; } catch { return "ditolak"; } finally { await db.exec("reset role"); } })(), "ditolak"],
     ["delapan pulau terisi", (await db.query("select count(distinct pulau)::int n from regions")).rows[0].n, 8],
   ];
   const meleset = harus.filter(([, dapat, mau]) => dapat !== mau);

@@ -21,7 +21,11 @@ const nextConfig: NextConfig = {
       ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
       : [],
   },
-  experimental: { serverActions: { bodySizeLimit: "2mb" } },
+  experimental: {
+    serverActions: { bodySizeLimit: "2mb" }, // aksi form hanya membawa teks dan URL; file tidak lewat sini
+    // proxy.ts menjaga /api/admin; tanpa ini upload mock (dev) terpotong di 10 MB. Mode Supabase mengirim file langsung ke storage.
+    proxyClientMaxBodySize: "55mb",
+  },
 };
 
 export default nextConfig;

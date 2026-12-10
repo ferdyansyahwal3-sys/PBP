@@ -1,5 +1,5 @@
 "use client";
-import { BATAS_VIDEO, TIPE_FOTO, TIPE_VIDEO } from "./media";
+import { BATAS_VIDEO, BATAS_VIDEO_MB, TIPE_FOTO, TIPE_VIDEO } from "./media";
 import { klienBrowser } from "./supabase-browser";
 
 /** Kecilkan foto di browser (maks 1600px) dan ubah ke webp/jpeg sebelum upload. */
@@ -68,7 +68,7 @@ export async function unggah(blob: Blob, onProgress?: (p: number) => void): Prom
 }
 
 export function cekBerkas(file: File): string | null {
-  if (TIPE_VIDEO.includes(file.type)) return file.size > BATAS_VIDEO ? `${file.name}: video maksimal 20 MB` : null;
+  if (TIPE_VIDEO.includes(file.type)) return file.size > BATAS_VIDEO ? `${file.name}: video maksimal ${BATAS_VIDEO_MB} MB (ukuranmu ${(file.size / 1024 / 1024).toFixed(1)} MB)` : null;
   if (TIPE_FOTO.includes(file.type) || file.type === "image/heic") return null;
   return `${file.name}: format tidak didukung`;
 }

@@ -1,5 +1,5 @@
 "use client";
-import { CalendarClock, ChevronLeft, ChevronRight, CreditCard, ExternalLink, Palette, Phone, Timer, Truck, X, type LucideIcon } from "lucide-react";
+import { CalendarClock, ChevronLeft, ChevronRight, CreditCard, ExternalLink, HardDrive, Palette, Phone, Timer, Truck, X, type LucideIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { createPortal } from "react-dom";
@@ -16,7 +16,7 @@ import "./d2.css";
 
 const TAB = [["pembayaran", "Pembayaran"], ["kontak", "Kontak"], ["ongkir", "Ongkir"]] as const;
 const kartu = "d-kaca p-5 lg:p-6";
-const IKON: Record<string, LucideIcon> = { pembayaran: CreditCard, kontak: Phone, ongkir: Truck, booking: CalendarClock, penahanan: Timer, tampilan: Palette };
+const IKON: Record<string, LucideIcon> = { pembayaran: CreditCard, kontak: Phone, ongkir: Truck, booking: CalendarClock, penahanan: Timer, tampilan: Palette, penyimpanan: HardDrive };
 
 /** Pengaturan sebagai popup ala Claude: laptop = jendela dengan menu di kiri; HP = layar penuh, daftar menu lalu isi. */
 export function FormPengaturan({ profil, p, tarif, tabLain = [], popup = false }: { profil: Profil; p: PengaturanTransaksi; tarif: Tarif[]; tabLain?: { id: string; label: string; nilai?: string; isi: React.ReactNode }[]; popup?: boolean }) {
@@ -50,7 +50,7 @@ export function FormPengaturan({ profil, p, tarif, tabLain = [], popup = false }
     ongkir: p.ongkir_mode === "kelompok" ? "3 kelompok" : "Per pulau",
     ...Object.fromEntries(tabLain.map((t) => [t.id, t.nilai])),
   };
-  const GRUP = [["Toko", ["pembayaran", "kontak", "ongkir"]], ["Aturan", ["booking", "penahanan"]], ["Aplikasi", ["tampilan"]]] as const;
+  const GRUP = [["Toko", ["pembayaran", "kontak", "ongkir"]], ["Aturan", ["booking", "penahanan"]], ["Aplikasi", ["tampilan", "penyimpanan"]]] as const;
 
   return createPortal(
     <div className="adm-isi anim-latar fixed inset-0 z-[35] flex items-end justify-center bg-[rgba(10,6,3,.7)] pt-[max(env(safe-area-inset-top),14px)] lg:items-center lg:p-8" onMouseDown={(e) => e.target === e.currentTarget && tutup()}>
