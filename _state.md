@@ -241,4 +241,4 @@
 
 ## 2026-12-10 QRIS (permintaan Ferdy)
 - Pengaturan > Pembayaran: unggah foto QRIS; halaman bayar bisa pilih QRIS + unduh gambar. Disimpan sebagai entri di `settings.rekening_list` (field `qris`), **tanpa migrasi**.
-- Diuji mode mock (375 & 1280, unduh, kirim bukti "Ke QRIS"). Belum diuji dengan Supabase Storage asli / HP asli. Commit di branch, BELUM digabung ke main, belum di-push.
+- Diuji mode mock (375 & 1280, unduh, kirim bukti "Ke QRIS"). Belum diuji dengan Supabase Storage asli / HP asli. Digabung ke main dan di-push 2026-12-10 (acc Ferdy).
