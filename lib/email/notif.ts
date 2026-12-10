@@ -111,7 +111,7 @@ export function buatNotif(j: JenisNotif, d: DetailAdmin, k: KonteksNotif): Nota 
         pembuka: ditolak ? `Bukti ongkir tambahan untuk pesanan ${o.kode} belum bisa kami terima.` : `Ada ongkir tambahan untuk pesanan ${o.kode}.`,
         info: [...info, ["Keterangan", t.catatan], ["Nominal", rp(t.nominal)]],
         sorot: ditolak ? { teks: `Alasan: ${t.alasan_tolak ?? "-"}`, warna: W.batal } : { teks: `Mohon bayar ${rp(t.nominal)} supaya pesanan bisa diproses sesuai keterangan.`, warna: W.belum },
-        tombol: [...link(ditolak ? "Kirim ulang bukti" : "Bayar ongkir tambahan", `/ongkir/${t.token}`), ...tombolWa],
+        tombol: [...link(ditolak ? "Kirim ulang bukti" : "Bayar ongkir", `/ongkir/${t.token}`), ...tombolWa],
       });
     }
     case "batal":

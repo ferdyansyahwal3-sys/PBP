@@ -57,8 +57,12 @@ export function susun(e: IsiEmail, situs: string): Nota {
     const huruf = `font-family:${SANS};font-size:14px;line-height:1.5;color:${W.mocha};${x.tebal ? "font-weight:bold;" : ""}`;
     return `<tr><td valign="top" style="padding:10px 12px 10px 0;${garis};${huruf}${bungkus}">${aman(x.label)}${x.ket ? `<br><span style="font-size:12px;font-weight:normal;color:${W.muted}">${aman(x.ket)}</span>` : ""}</td><td valign="top" align="right" style="padding:10px 0;${garis};${huruf}white-space:nowrap">${aman(x.nilai)}</td></tr>`;
   };
-  const tombolHtml = (t: { teks: string; url: string }, utama: boolean) =>
-    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto 10px"><tr><td align="center" bgcolor="${utama ? W.mocha : W.kartu}" style="border-radius:999px;border:1px solid ${W.mocha}"><a href="${aman(t.url)}" style="display:inline-block;padding:13px 30px;font-family:${SANS};font-size:14px;font-weight:bold;color:${utama ? W.kartu : W.mocha};text-decoration:none">${aman(t.teks)}</a></td></tr></table>`;
+  // Tombol berdampingan, termasuk di HP: satu baris tabel, lebar dibagi rata, tinggi otomatis sama.
+  const tombolHtml = () => {
+    const sel = tombol.map((t, i) =>
+      `<td align="center" valign="middle" width="${tombol.length > 1 ? "50%" : "100%"}" bgcolor="${i === 0 ? W.mocha : W.kartu}" style="border-radius:999px;border:1px solid ${W.mocha}"><a href="${aman(t.url)}" style="display:block;padding:13px 6px;font-family:${SANS};font-size:13px;line-height:1.3;font-weight:bold;color:${i === 0 ? W.kartu : W.mocha};text-decoration:none">${aman(t.teks)}</a></td>`);
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="8" border="0" align="center" style="width:100%;max-width:${tombol.length > 1 ? 380 : 220}px;margin:20px auto 0;border-collapse:separate"><tr>${sel.join("")}</tr></table>`;
+  };
 
   const logo = dasar ? `<img src="${aman(`${dasar}/brand/logo-pbp-email.png`)}" width="108" height="36" alt="PBP" style="display:block;margin:0 auto 8px;border:0;color:${W.emas};font-family:${SERIF};font-size:24px">` : "";
   const cap = e.cap ? `<td valign="middle" align="right" style="padding-left:10px"><span style="display:inline-block;padding:6px 14px;border-radius:999px;background:${e.cap.warna};color:#ffffff;font-family:${SANS};font-size:12px;font-weight:bold;white-space:nowrap">${aman(e.cap.teks)}</span></td>` : "";
@@ -77,7 +81,7 @@ ${info.length ? tabel(info.map(([k, v]) => `<tr><td valign="top" style="padding:
 ${bagian.map(([j, x]) => eyebrow(j) + tabel(x.map(barisHtml).join(""))).join("\n")}
 ${e.sorot ? tabel(`<tr><td bgcolor="${W.latar}" style="padding:14px 16px;border-radius:12px;font-family:${SANS};font-size:15px;line-height:1.5;font-weight:bold;color:${e.sorot.warna};${bungkus}">${aman(e.sorot.teks)}</td></tr>`, "margin-top:18px;border-collapse:separate") : ""}
 ${e.alamat ? `${eyebrow(e.alamat.judul)}<p style="margin:0;font-family:${SANS};font-size:14px;line-height:1.6;color:${W.mocha};${bungkus}"><strong>${aman(e.alamat.tebal)}</strong><br>${aman(e.alamat.isi)}</p>` : ""}
-${tombol.length ? `<div style="margin-top:28px;text-align:center">${tombol.map((t, i) => tombolHtml(t, i === 0)).join("")}</div>` : ""}
+${tombol.length ? tombolHtml() : ""}
 </td></tr></table>
 <p style="max-width:520px;margin:14px auto 0;font-family:${SANS};font-size:12px;line-height:1.6;color:${W.muted};text-align:center">${aman(kaki)}</p>
 </td></tr>`, `background:${W.latar}`)}
