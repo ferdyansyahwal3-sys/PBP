@@ -238,3 +238,7 @@
 - Bila ular terjual lewat transaksi itu, ular disembunyikan (`tampil=false`) supaya tidak tampil Ready lagi.
 - Tanpa migrasi. Uji: tsc, eslint, node --test 83/83, build produksi mode mock di salinan. Belum diuji di Supabase asli. Di-push ke main (acc Ferdy).
 - Catatan: di `next dev`, `/admin/masuk` 404 (strict route matching + slot @modal); build produksi normal.
+
+## 2026-12-10 QRIS (permintaan Ferdy)
+- Pengaturan > Pembayaran: unggah foto QRIS; halaman bayar bisa pilih QRIS + unduh gambar. Disimpan sebagai entri di `settings.rekening_list` (field `qris`), **tanpa migrasi**.
+- Diuji mode mock (375 & 1280, unduh, kirim bukti "Ke QRIS"). Belum diuji dengan Supabase Storage asli / HP asli. Commit di branch, BELUM digabung ke main, belum di-push.

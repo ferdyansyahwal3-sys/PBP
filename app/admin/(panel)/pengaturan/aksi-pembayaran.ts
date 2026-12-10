@@ -17,11 +17,24 @@ const Rekening = z.array(z.object({
   atas_nama: z.string().trim().min(2, "Isi atas nama").max(60),
 })).max(200);
 
-export async function simpanRekeningAksi(masuk: unknown): Promise<Hasil> {
+// QRIS: hanya gambar yang diunggah ke penyimpanan toko sendiri (bucket media; mode mock: /uploads).
+const gambarToko = (url: string) => {
+  const dasar = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  return dasar ? url.startsWith(`${dasar.replace(/\/$/, "")}/storage/v1/object/public/media/`) : url.startsWith("/uploads/");
+};
+const Qris = z.object({
+  url: z.string().max(600).refine(gambarToko, "Gambar QRIS tidak valid, unggah ulang"),
+  atas_nama: z.string().trim().max(60),
+}).nullable();
+
+export async function simpanRekeningAksi(masuk: unknown, qrisMasuk: unknown = null): Promise<Hasil> {
   await requireAdmin();
   const p = Rekening.safeParse(masuk);
   if (!p.success) return galat(p.error);
-  await repoPengaturan.simpan({ rekening_list: p.data.map((r) => ({ ...r, no: r.no.replace(/[\s-]/g, "") })) });
+  const q = Qris.safeParse(qrisMasuk);
+  if (!q.success) return galat(q.error);
+  const qris = q.data ? [{ bank: "QRIS", no: "", atas_nama: q.data.atas_nama, qris: q.data.url }] : [];
+  await repoPengaturan.simpan({ rekening_list: [...p.data.map((r) => ({ ...r, no: r.no.replace(/[\s-]/g, "") })), ...qris] });
   segarkan();
   return { ok: true };
 }

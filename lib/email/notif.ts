@@ -35,7 +35,7 @@ export function buatNotif(j: JenisNotif, d: DetailAdmin, k: KonteksNotif): Nota 
   const tombolWa = wa ? [{ teks: "Chat WhatsApp", url: wa }] : [];
   const lacak = link("Lihat pesanan", `/pesanan/${encodeURIComponent(o.kode)}`);
   const info: [string, string][] = [["Nomor", o.kode], ["Ular", ular]];
-  const rekening: [string, Baris[]][] = [["Transfer ke rekening", (k.rekening ?? []).map((r) => ({ label: r.bank, ket: `a.n. ${r.atas_nama}`, nilai: r.no }))]];
+  const rekening: [string, Baris[]][] = [["Transfer ke rekening", (k.rekening ?? []).map((r) => ({ label: r.bank, ket: r.atas_nama ? `a.n. ${r.atas_nama}` : "", nilai: r.qris ? "Unduh di halaman pesanan" : r.no }))]];
   const dp = d.payments.some((p) => p.status === "acc" && p.jenis === "dp");
 
   /** Email ke pembeli: subjek diawali judul singkat, sapaan dan tombol seragam. */

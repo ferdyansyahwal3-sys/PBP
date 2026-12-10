@@ -5,6 +5,7 @@ import { useId, useRef, useState } from "react";
 import { formatRupiah, linkWA } from "@/lib/format";
 import type { Rekening } from "@/lib/hitung/types";
 import { kompresFoto } from "@/lib/unggah";
+import { QrisBayar } from "./QrisBayar";
 import { Salin } from "./Salin";
 import css from "./transaksi.module.css";
 
@@ -21,6 +22,7 @@ export function PanelBayar({ kode, token, tambahan, nominal, rekening, wa, judul
   const [selesai, setSelesai] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const uid = useId();
+  const adaQris = rekening.some((r) => r.qris);
 
   if (!rekening.length)
     return (
@@ -46,14 +48,14 @@ export function PanelBayar({ kode, token, tambahan, nominal, rekening, wa, judul
   }
 
   function kirim() {
-    if (pilih < 0) return setError("Pilih rekening yang kamu pakai untuk transfer");
+    if (pilih < 0) return setError(adaQris ? "Pilih rekening atau QRIS yang kamu pakai" : "Pilih rekening yang kamu pakai untuk transfer");
     if (!file) return setError("Lampirkan foto bukti transfer");
     setError(null);
     const fd = new FormData();
     if (kode) fd.set("kode", kode);
     if (token) fd.set("token", token);
     if (tambahan) fd.set("tambahan", tambahan);
-    fd.set("rekening", `${rekening[pilih].bank} ${rekening[pilih].no}`);
+    fd.set("rekening", rekening[pilih].qris ? "QRIS" : `${rekening[pilih].bank} ${rekening[pilih].no}`);
     fd.set("file", file, "bukti.webp");
     const x = new XMLHttpRequest();
     x.open("POST", "/api/bukti");
@@ -84,22 +86,22 @@ export function PanelBayar({ kode, token, tambahan, nominal, rekening, wa, judul
     <section className="flex flex-col gap-5 rounded-[22px] border border-sand bg-putih-hangat p-5 lg:p-6" aria-labelledby="judul-bayar">
       <div>
         <h2 id="judul-bayar" className="font-display text-2xl font-semibold">{judul}</h2>
-        <p className="mt-1 text-[15px] text-mocha-700">Transfer tepat <b className="tabular text-mocha-900">{formatRupiah(nominal)}</b>, lalu kirim fotonya di bawah.</p>
+        <p className="mt-1 text-[15px] text-mocha-700">{adaQris ? "Bayar" : "Transfer"} tepat <b className="tabular text-mocha-900">{formatRupiah(nominal)}</b>, lalu kirim fotonya di bawah.</p>
         <div className="mt-2"><Salin teks={String(nominal)} label="Salin nominal" /></div>
       </div>
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-1 text-sm font-medium">Rekening tujuan{rekening.length > 1 && " (pilih yang kamu pakai)"}</legend>
+        <legend className="mb-1 text-sm font-medium">{adaQris ? "Cara bayar" : "Rekening tujuan"}{rekening.length > 1 && " (pilih yang kamu pakai)"}</legend>
         {rekening.map((r, i) => (
-          <div key={r.no} className={`rounded-[22px] border p-4 ${pilih === i ? "border-mocha-900" : "border-sand"}`}>
+          <div key={r.qris ?? r.no} className={`rounded-[22px] border p-4 ${pilih === i ? "border-mocha-900" : "border-sand"}`}>
             <label className="flex cursor-pointer items-start gap-3">
               <input type="radio" name={`${uid}-rek`} checked={pilih === i} onChange={() => setPilih(i)} className="mt-1.5 h-4 w-4 accent-[#553714]" />
               <span>
-                <span className="block text-[13px] text-mocha-700">{r.bank} · a.n. {r.atas_nama}</span>
-                <span className="tabular block text-xl font-semibold tracking-wide">{r.no}</span>
+                <span className="block text-[13px] text-mocha-700">{r.qris ? (r.atas_nama ? `a.n. ${r.atas_nama}` : "Semua bank dan e-wallet") : `${r.bank} · a.n. ${r.atas_nama}`}</span>
+                <span className="tabular block text-xl font-semibold tracking-wide">{r.qris ? "QRIS" : r.no}</span>
               </span>
             </label>
-            <div className="mt-3 pl-7"><Salin teks={r.no} label="Salin no. rekening" /></div>
+            {r.qris ? pilih === i && <QrisBayar url={r.qris} /> : <div className="mt-3 pl-7"><Salin teks={r.no} label="Salin no. rekening" /></div>}
           </div>
         ))}
       </fieldset>

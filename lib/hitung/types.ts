@@ -12,7 +12,8 @@ export type JenisEvent =
 export interface Region { kode: string; provinsi: string; pulau: import("./pulau").PulauKunci }
 /** Tarif ongkir per pulau (jenis "pulau", kunci = PulauKunci). Jenis lama hanya ada di data sebelum Revisi 1. */
 export interface Tarif { jenis: "pulau" | "provinsi" | "kelompok"; kunci: string; tarif_per_kg: number }
-export interface Rekening { bank: string; no: string; atas_nama: string }
+/** Tujuan bayar di `settings.rekening_list`. Entri QRIS (paling banyak satu): bank "QRIS", no kosong, `qris` = URL gambar kodenya. */
+export interface Rekening { bank: string; no: string; atas_nama: string; qris?: string }
 
 export interface PengaturanTransaksi {
   wa: string;

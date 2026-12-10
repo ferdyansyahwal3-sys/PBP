@@ -46,7 +46,7 @@ export function FormPengaturan({ profil, p, tarif, tabLain = [], popup = false }
   const judul = tab === "profil" ? "Profil" : menu.find(([id]) => id === tab)?.[1];
   // HP: baris dikelompokkan dalam kartu, dengan nilai saat ini di kanan.
   const nilai: Record<string, string | undefined> = {
-    pembayaran: `${p.rekening_list.length} rekening`,
+    pembayaran: `${p.rekening_list.filter((r) => !r.qris).length} rekening${p.rekening_list.some((r) => r.qris) ? " + QRIS" : ""}`,
     ongkir: p.ongkir_mode === "kelompok" ? "3 kelompok" : "Per pulau",
     ...Object.fromEntries(tabLain.map((t) => [t.id, t.nilai])),
   };
