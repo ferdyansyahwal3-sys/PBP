@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { kirimNota } from "@/lib/email/nota-order";
@@ -38,6 +39,12 @@ export async function statusAksi(id: string, aksi: "dikemas" | "selesai" | "bata
     if (h.ok && aksi === "batal") after(() => kirimNotif("batal", id));
     return h;
   });
+}
+/** Berhasil → pindah ke daftar (halaman detailnya sudah tidak ada). */
+export async function hapusTransaksiAksi(id: string) {
+  const h = await jalan(() => repoTransaksi.hapus(id));
+  if (h.ok) redirect("/admin/transaksi");
+  return h;
 }
 export async function kirimAksi(id: string, kurir: string, resi: string, ongkirAktual: number | null) {
   return jalan(async () => {

@@ -63,6 +63,10 @@ export interface DetailAdmin {
   ular: RingkasUlar | null; aksi: AksiAdmin; biaya: Biaya;
   refundDefault: number; sisaHari: number | null; h3: boolean; linkTagihan: string | null;
   tambahan: OngkirTambahan[]; bolehTambahOngkir: boolean;
+  /** null = riwayat boleh dihapus; selain itu alasan kenapa belum boleh */
+  halanganHapus: string | null;
+  /** ular terjual lewat transaksi ini, jadi disembunyikan dari katalog saat riwayatnya dihapus */
+  hapusSembunyikanUlar: boolean;
   fotoMakan: FotoMakan[]; bolehFotoMakan: boolean;
   /** minggu makan yang sudah dibekukan di link tagihan; null = belum ada link */
   mingguDitagih: number | null;

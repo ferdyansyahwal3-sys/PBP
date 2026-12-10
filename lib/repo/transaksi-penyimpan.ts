@@ -23,6 +23,8 @@ export interface Penyimpan {
   eventsOf(orderId: string): Promise<EventOrder[]>;
   buat(p: ParamBuat): Promise<HasilBuat>;
   patchOrder(id: string, patch: Partial<Order>): Promise<void>;
+  /** Beserta pembayaran, riwayat, ongkir tambahan, dan foto makan (di database lewat cascade). */
+  hapusOrder(id: string): Promise<void>;
   tambahPayment(p: Omit<Payment, "id" | "dibuat_pada" | "dikonfirmasi_pada" | "alasan_tolak"> & Partial<Payment>): Promise<Payment>;
   patchPayment(id: string, patch: Partial<Payment>): Promise<void>;
   tambahEvent(orderId: string, jenis: JenisEvent, catatan?: string | null): Promise<void>;

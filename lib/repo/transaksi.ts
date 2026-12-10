@@ -10,7 +10,8 @@ import { cariTarif, hitungOngkir } from "../hitung/ongkir";
 import type { PulauKunci } from "../hitung/pulau";
 import { aksiAdmin, dpDiterima, jenisBayarBerikut, statusOrder, sudahLunas, tokenTagihanBerlaku, totalDibayar } from "../hitung/status";
 import * as T from "../hitung/transisi";
-import type { HasilTransisi, Order, Payment, PengaturanTransaksi, Region } from "../hitung/types";
+import type { HasilTransisi, Order, OngkirTambahan, Payment, PengaturanTransaksi, Region } from "../hitung/types";
+import { hapusBerkas } from "./bukti";
 import { repoDiskon } from "./diskon";
 import { adaSupabase } from "./index-mode";
 import { penyimpan } from "./penyimpan";
@@ -76,6 +77,18 @@ async function ambilUlar(ids: string[]): Promise<Map<string, RingkasUlar>> {
 }
 
 // ---------- hitung bantu ----------
+/** Hanya transaksi yang sudah berakhir, tanpa uang atau bukti yang masih menggantung. */
+function halanganHapus(o: Order, payments: Payment[], tambahan: OngkirTambahan[]): string | null {
+  const st = statusOrder(o, payments);
+  if (!["selesai", "batal", "kedaluwarsa", "retur"].includes(st)) return "Riwayat baru bisa dihapus setelah transaksi selesai, batal, kedaluwarsa, atau retur.";
+  if (aksiAdmin(o, payments).refund && !o.refund_pada) return "Tandai dulu refund sudah dikirim, baru riwayatnya bisa dihapus.";
+  if (tambahan.some((t) => t.status === "menunggu_konfirmasi")) return "Cek dulu bukti ongkir tambahan yang menunggu konfirmasi.";
+  return null;
+}
+function masihTerjual(o: Order, payments: Payment[]): boolean {
+  const st = statusOrder(o, payments);
+  return st !== "batal" && st !== "kedaluwarsa" && !o.kembali_ke_katalog && sudahLunas(payments);
+}
 function biayaDari(o: Order, payments: Payment[]): Biaya {
   const dibayar = totalDibayar(payments);
   return { diskon: o.diskon ?? 0, kodeDiskon: o.kode_diskon ?? null, harga: o.harga, ongkir: o.ongkir ?? 0, dp: o.dp_nominal, biayaMakan: o.biaya_makan, total: o.total, dibayar, sisa: Math.max(0, o.total - dibayar) };
@@ -341,6 +354,7 @@ export const repoTransaksi = {
       h3: !!o.booking_batas && dp && !lunas && st !== "kedaluwarsa" && o.tipe === "booking" && hampirJatuhTempo(o.booking_batas, sekarang),
       linkTagihan: tokenTagihanBerlaku(o, payments) ? `/tagihan/${o.token_tagihan}` : null, rincianTagihan: rincian,
       tambahan, bolehTambahOngkir: bolehTambahOngkir(o, payments),
+      halanganHapus: halanganHapus(o, payments, tambahan), hapusSembunyikanUlar: masihTerjual(o, payments),
       fotoMakan, bolehFotoMakan: bolehFotoMakan(o, payments), mingguDitagih: o.token_tagihan_dibuat ? mingguBeku : null,
     };
   },
@@ -541,6 +555,24 @@ export const repoTransaksi = {
       foto: (await penyimpan.fotoMakanOf(o.id)).reverse().map(({ id, keterangan, dibuat_pada }) => ({ id, keterangan, dibuat_pada })),
     })));
     return hasil.filter((x) => x.foto.length > 0);
+  },
+
+  /** Admin: hapus permanen riwayat satu transaksi beserta berkas buktinya. */
+  async hapus(id: string): Promise<Hasil> {
+    const o = await penyimpan.orderById(id);
+    if (!o) return { ok: false, error: "Transaksi tidak ditemukan" };
+    const [payments, tambahan, foto] = await Promise.all([penyimpan.paymentsOf(id), penyimpan.tambahanOf(id), penyimpan.fotoMakanOf(id)]);
+    const halangan = halanganHapus(o, payments, tambahan);
+    if (halangan) return { ok: false, error: halangan };
+    // Status ular dihitung dari transaksi: tanpa ini ular terjual tampil Ready lagi.
+    if (masihTerjual(o, payments)) {
+      const { repo } = await import("./index");
+      await repo.setTampil(o.snake_id, false);
+    }
+    await penyimpan.hapusOrder(id);
+    const berkas = [...payments.map((p) => p.bukti_path), ...tambahan.map((t) => t.bukti_path), ...foto.map((f) => f.path)];
+    await Promise.all(berkas.filter((x): x is string => !!x).map(hapusBerkas));
+    return { ok: true };
   },
 
   async simpanCatatan(id: string, catatan: string): Promise<void> { await penyimpan.patchOrder(id, { catatan_admin: catatan.trim() || null }); },

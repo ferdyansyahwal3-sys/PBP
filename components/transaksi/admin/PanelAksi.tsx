@@ -1,8 +1,8 @@
 "use client";
-import { Copy, MessageCircle, PackageCheck, Truck, Undo2 } from "lucide-react";
+import { Copy, MessageCircle, PackageCheck, Trash2, Truck, Undo2 } from "lucide-react";
 import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
 import { useToast } from "@/components/admin/Toast";
-import { catatanAksi, kirimAksi, refundAksi, returAksi, statusAksi, tagihanAksi } from "@/app/admin/(panel)/transaksi/aksi";
+import { catatanAksi, hapusTransaksiAksi, kirimAksi, refundAksi, returAksi, statusAksi, tagihanAksi } from "@/app/admin/(panel)/transaksi/aksi";
 import { formatRupiah, linkWA, titikRibuan } from "@/lib/format";
 import { JUDUL_TEMPLATE, templateWA, type JenisTemplate } from "@/lib/hitung/wa";
 import type { DetailAdmin } from "@/lib/repo/transaksi-types";
@@ -27,7 +27,7 @@ function templateAwal(d: DetailAdmin): JenisTemplate {
 export function PanelAksi({ d }: { d: DetailAdmin }) {
   const toast = useToast();
   const [proses, mulai] = useTransition();
-  const [dlg, setDlg] = useState<null | "kirim" | "retur" | "batal" | "tagihanUlang">(null);
+  const [dlg, setDlg] = useState<null | "kirim" | "retur" | "batal" | "tagihanUlang" | "hapus">(null);
   const [kurir, setKurir] = useState(""), [resi, setResi] = useState(""), [ongkirAktual, setOngkirAktual] = useState("");
   const [alasan, setAlasan] = useState(""), [nominal, setNominal] = useState(String(d.biaya.dibayar));
   const [tpl, setTpl] = useState<JenisTemplate>(templateAwal(d));
@@ -133,6 +133,12 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
         <button type="button" disabled={proses} onClick={() => mulai(async () => { await catatanAksi(o.id, catatan); toast("Catatan tersimpan"); })} className={`${tombolOutline} d-tombolSub mt-3`}>Simpan catatan</button>
       </section>
 
+      <section className="d-kaca p-5">
+        <h2 className="font-display text-2xl font-semibold">Hapus riwayat</h2>
+        <p className="mt-2 text-[15px] text-mocha-700">{d.halanganHapus ?? "Hapus transaksi ini dari riwayat untuk selamanya."}</p>
+        {!d.halanganHapus && <button type="button" onClick={() => setDlg("hapus")} className={`${tombolBahaya} mt-4`}><Trash2 size={16} aria-hidden /> Hapus transaksi</button>}
+      </section>
+
       {dlg === "kirim" && (
         <Dialog judul="Tandai dikirim" onTutup={() => setDlg(null)}>
           <div className="flex flex-col gap-3">
@@ -166,6 +172,15 @@ export function PanelAksi({ d }: { d: DetailAdmin }) {
           <div className="mt-5 flex justify-end gap-2">
             <button type="button" onClick={() => setDlg(null)} className="rounded-pil px-5 py-3 text-[15px]">Kembali</button>
             <button type="button" disabled={proses} onClick={() => tindak(() => statusAksi(o.id, "batal", alasan), "Transaksi dibatalkan")} className={tombolBahaya}>Ya, batalkan</button>
+          </div>
+        </Dialog>
+      )}
+      {dlg === "hapus" && (
+        <Dialog judul={`Hapus ${o.kode}?`} onTutup={() => setDlg(null)}>
+          <p className="text-[15px] leading-[1.6] text-mocha-700">Data transaksi, riwayat, dan foto buktinya dihapus permanen. Angkanya juga hilang dari laporan keuangan, dan pembeli tidak bisa melacak kode ini lagi.{d.hapusSembunyikanUlar && ` ${d.ular?.nama ?? "Ular ini"} sudah terjual, jadi disembunyikan dari katalog supaya tidak tampil dijual lagi.`}</p>
+          <div className="mt-5 flex justify-end gap-2">
+            <button type="button" onClick={() => setDlg(null)} className="rounded-pil px-5 py-3 text-[15px]">Kembali</button>
+            <button type="button" disabled={proses} onClick={() => mulai(async () => { const h = await hapusTransaksiAksi(o.id); if (h && !h.ok) toast(h.error ?? "Gagal", true); })} className={tombolBahaya}>Ya, hapus permanen</button>
           </div>
         </Dialog>
       )}

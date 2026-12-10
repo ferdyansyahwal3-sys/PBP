@@ -22,6 +22,7 @@ export const penyimpanSupabase: Penyimpan = {
     return data as HasilBuat;
   },
   async patchOrder(id, patch) { const { error } = await klienServis().from("orders").update(patch).eq("id", id); gagal(error); },
+  async hapusOrder(id) { const { error } = await klienServis().from("orders").delete().eq("id", id); gagal(error); },
   async tambahPayment(p) {
     const { data, error } = await klienServis().from("payments").insert(p).select("*").single();
     gagal(error);

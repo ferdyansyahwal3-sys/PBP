@@ -80,6 +80,13 @@ export const penyimpanMock: Penyimpan = {
   }),
 
   patchOrder: (id, patch) => ubah((s) => { const o = s.orders.find((x) => x.id === id); if (o) Object.assign(o, patch); }),
+  hapusOrder: (id) => ubah((s) => {
+    s.orders = s.orders.filter((x) => x.id !== id);
+    s.payments = s.payments.filter((x) => x.order_id !== id);
+    s.events = s.events.filter((x) => x.order_id !== id);
+    s.tambahan = (s.tambahan ?? []).filter((x) => x.order_id !== id);
+    s.fotoMakan = (s.fotoMakan ?? []).filter((x) => x.order_id !== id);
+  }),
   tambahPayment: (p) => ubah((s) => {
     const baru: Payment = { alasan_tolak: null, dikonfirmasi_pada: null, ...p, id: randomUUID(), dibuat_pada: new Date().toISOString() };
     s.payments.push(baru);

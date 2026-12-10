@@ -231,3 +231,10 @@
 - **Sudah di-push** ke origin/main (744aace): jenis pakan, harga coret, tombol Acc/Tolak kecil; email nota sesi lain ikut tergabung. Local `main` di folder utama belum di-`git pull`.
 - Popup pasang (`components/akun/PopupPasang.tsx`): saat pertama buka web (localStorage `pbp_pasang_dilihat`) dan setelah daftar akun. BELUM di-push.
 - 2026-12-10 Popup pasang (fbc5cd5) digabung ke `main` LOKAL atas perintah Ferdy, **sengaja belum di-push ke GitHub**: push nanti sekalian dengan revisian dari chat lain.
+
+## 2026-12-10 hapus riwayat transaksi (permintaan Ferdy)
+- Tombol "Hapus transaksi" di detail transaksi admin, dengan konfirmasi. Hanya untuk selesai/batal/kedaluwarsa/retur, tanpa refund atau bukti ongkir yang menggantung.
+- Hapus permanen: order + pembayaran, riwayat, ongkir tambahan, foto makan (cascade) dan berkas di bucket `bukti`. Angkanya ikut hilang dari laporan keuangan; kuota kode diskon yang dipakai kembali.
+- Bila ular terjual lewat transaksi itu, ular disembunyikan (`tampil=false`) supaya tidak tampil Ready lagi.
+- Tanpa migrasi. Uji: tsc, eslint, node --test 83/83, build produksi mode mock di salinan. Belum diuji di Supabase asli. Di-push ke main (acc Ferdy).
+- Catatan: di `next dev`, `/admin/masuk` 404 (strict route matching + slot @modal); build produksi normal.
