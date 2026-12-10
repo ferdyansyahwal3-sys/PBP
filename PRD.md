@@ -683,6 +683,9 @@ Kode ada di `main` lokal, **belum di-push** dan belum dirilis. "Sudah" berarti j
 
 ## Changelog
 
+**v0.19 (2026-12-10, popup pasang di layar utama; menggantikan "sekali di Beranda setelah akun jadi")**
+- Muncul sekali per perangkat saat pertama membuka web (tidak di halaman pesanan/bayar/masuk), dan sekali lagi setelah daftar akun, di halaman mana pun pembeli mendarat. Tidak muncul bila dibuka dari layar utama.
+
 **v0.18 (2026-12-10, form ular: jenis pakan + harga coret)**
 - Pakan: dropdown "Jenis" (Frozen / Live, boleh dua-duanya), opsional, tampil di bagian Makan halaman ular.
 - `harga_coret` (opsional, harus > `harga`): tampil dicoret di kartu, unggulan, dan detail. Keranjang/form order, pesanan, nota, laporan, filter, dan urutan harga tetap memakai `harga`.
