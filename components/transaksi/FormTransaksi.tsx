@@ -241,12 +241,12 @@ export function FormTransaksi({ info, tipe, awal }: { info: FormInfo; tipe: Tipe
             </div>
           </div>
           <div className="mt-5">
-            <label htmlFor="kode-diskon" className="text-sm font-medium">Kode diskon <span className="font-normal text-mocha-700">(kalau ada)</span></label>
-            <div className="mt-1.5 flex gap-2">
-              <input id="kode-diskon" className={`${kelasInput(gal.kode_diskon)} min-w-0 flex-1 uppercase`} value={kodeDiskon} maxLength={20} autoComplete="off" autoCapitalize="characters"
+            <label htmlFor="kode-diskon" className="text-[13px] font-medium">Kode diskon <span className="font-normal text-mocha-700">(kalau ada)</span></label>
+            <div className="mt-1.5 flex max-w-[300px] gap-2">
+              <input id="kode-diskon" className={`h-10 w-full min-w-0 flex-1 rounded-pil border bg-putih-hangat px-4 text-[14px] uppercase text-mocha-900 ${gal.kode_diskon ? "border-bata" : "border-sand"}`} value={kodeDiskon} maxLength={20} autoComplete="off" autoCapitalize="characters"
                 onChange={(e) => { setKodeDiskon(e.target.value.toUpperCase()); setDiskon(null); setGal((g) => ({ ...g, kode_diskon: undefined })); }}
                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); pakaiKode(); } }} />
-              <button type="button" onClick={pakaiKode} disabled={!kodeDiskon.trim() || cekDiskonJalan} className="tombol-tekan shrink-0 rounded-pil border border-mocha-900 px-5 text-[15px] font-medium disabled:opacity-50">{cekDiskonJalan ? "Cek…" : "Pakai"}</button>
+              <button type="button" onClick={pakaiKode} disabled={!kodeDiskon.trim() || cekDiskonJalan} className="tombol-tekan h-10 shrink-0 rounded-pil border border-mocha-900 px-4 text-[13px] font-medium disabled:opacity-50">{cekDiskonJalan ? "Cek…" : "Pakai"}</button>
             </div>
             {gal.kode_diskon && <p role="alert" className="mt-1.5 text-[13px] text-bata">{gal.kode_diskon}</p>}
             {diskon && <p role="status" className="mt-1.5 text-[13px] text-mocha-700">Kode dipakai, hemat {formatRupiah(diskon.potongan)}.</p>}
