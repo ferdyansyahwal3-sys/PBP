@@ -2,6 +2,7 @@ import { ArrowRight, Camera, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { HargaCoret } from "@/components/HargaCoret";
+import { hargaTampil } from "@/lib/status";
 import { formatRupiah } from "@/lib/format";
 import type { KontenBeranda, UlarPublik } from "@/lib/types";
 import { Logo } from "../Logo";
@@ -93,16 +94,14 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
                     </Link>
                   </div>
                   <span className="flex shrink-0 flex-col items-end text-base font-semibold leading-tight lg:hidden">
-                    <HargaCoret ular={unggulan} className="text-[13px]" />
-                    {formatRupiah(unggulan.harga)}
+                    {hargaTampil(unggulan) && <><HargaCoret ular={unggulan} className="text-[13px]" />{formatRupiah(unggulan.harga)}</>}
                   </span>
                   <Link
                     href={`/ular/${unggulan.slug}`}
                     className="tombol-tekan hidden items-center gap-2.5 rounded-pil py-2 pl-5 pr-2 text-base font-medium text-krem lg:flex"
                     style={{ background: "var(--g-tombol)" }}
                   >
-                    <HargaCoret ular={unggulan} className="text-sm" />
-                    {formatRupiah(unggulan.harga)}
+                    {hargaTampil(unggulan) ? <><HargaCoret ular={unggulan} className="text-sm" />{formatRupiah(unggulan.harga)}</> : "Detail"}
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-krem text-mocha-900">
                       <ArrowRight size={16} strokeWidth={1.8} aria-hidden />
                     </span>
@@ -124,7 +123,7 @@ export function HeroKonsep4({ konten, unggulan, baru }: { konten: KontenBeranda;
                 <span className="flex flex-col gap-px">
                   <span className="text-xs text-mocha-700">Baru masuk</span>
                   <span className="text-[15px] font-medium">{baru.nama}</span>
-                  <span className="flex items-baseline gap-1.5 text-sm font-semibold">{formatRupiah(baru.harga)}<HargaCoret ular={baru} className="text-xs" /></span>
+                  <span className="flex items-baseline gap-1.5 text-sm font-semibold">{hargaTampil(baru) ? <>{formatRupiah(baru.harga)}<HargaCoret ular={baru} className="text-xs" /></> : baru.status.label}</span>
                 </span>
               </Link>
             )}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatRupiah } from "@/lib/format";
 import { HargaCoret } from "./HargaCoret";
+import { hargaTampil } from "@/lib/status";
 import { formatTanggal } from "@/lib/ular-info";
 import type { KontenBeranda, UlarPublik } from "@/lib/types";
 
@@ -48,8 +49,8 @@ export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggu
               {u && (
                 <div className={`relative flex flex-col items-center gap-0.5 text-center ${terang ? "text-krem" : "text-mocha-900"}`}>
                   <span className="font-display text-[17px] font-semibold leading-none lg:text-2xl">{u.nama}</span>
-                  <span className={`text-[11px] lg:text-[13px] ${i === 1 ? "text-linen" : ""}`}>{formatRupiah(u.harga)}</span>
-                  <HargaCoret ular={u} className="text-[10px] leading-tight lg:text-xs" />
+                  <span className={`text-[11px] lg:text-[13px] ${i === 1 ? "text-linen" : ""}`}>{hargaTampil(u) ? formatRupiah(u.harga) : u.status.label}</span>
+                  {hargaTampil(u) && <HargaCoret ular={u} className="text-[10px] leading-tight lg:text-xs" />}
                   {u.status.kode === "po" && u.po_estimasi_tanggal && <span className="text-[11px] leading-tight lg:text-[13px]">PO · estimasi {formatTanggal(u.po_estimasi_tanggal)}</span>}
                 </div>
               )}
@@ -60,7 +61,7 @@ export function HeroKonsep3({ konten, unggulan }: { konten: KontenBeranda; unggu
           }`;
           const gaya = { background: GRADASI[i], ["--i" as string]: i } as React.CSSProperties;
           return u ? (
-            <Link key={i} href={`/ular/${u.slug}`} className={kelas} style={gaya} aria-label={[u.nama, formatRupiah(u.harga), u.harga_coret && `harga sebelumnya ${formatRupiah(u.harga_coret)}`, u.status.kode === "po" && u.po_estimasi_tanggal && `PO estimasi ${formatTanggal(u.po_estimasi_tanggal)}`].filter(Boolean).join(", ")}>
+            <Link key={i} href={`/ular/${u.slug}`} className={kelas} style={gaya} aria-label={[u.nama, hargaTampil(u) ? formatRupiah(u.harga) : u.status.label, hargaTampil(u) && u.harga_coret && `harga sebelumnya ${formatRupiah(u.harga_coret)}`, u.status.kode === "po" && u.po_estimasi_tanggal && `PO estimasi ${formatTanggal(u.po_estimasi_tanggal)}`].filter(Boolean).join(", ")}>
               {kapsul}
             </Link>
           ) : (

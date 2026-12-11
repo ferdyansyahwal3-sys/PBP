@@ -49,6 +49,9 @@ export function hitungStatusUlar(
   return { kode: "ready", label: "Ready" };
 }
 
+/** Ular terjual tidak menampilkan harga di halaman publik (permintaan Ferdy). */
+export const hargaTampil = (u: { status: Pick<StatusUlar, "kode"> }) => u.status.kode !== "sold";
+
 /** Kelompok untuk filter katalog. */
 export type KelompokStatus = "ready" | "po" | "dibooking" | "sold";
 export function kelompokStatus(kode: KodeStatus): KelompokStatus | "lain" {

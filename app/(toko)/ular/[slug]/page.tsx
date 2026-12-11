@@ -6,6 +6,7 @@ import { GaleriUlar } from "@/components/GaleriUlar";
 import { Hiasan, type PropsHiasan } from "@/components/Hiasan";
 import { GaransiRingkas } from "@/components/konten/GaransiRingkas";
 import { HargaCoret } from "@/components/HargaCoret";
+import { hargaTampil } from "@/lib/status";
 import { InfoIndukPakan } from "@/components/ular/InfoIndukPakan";
 import { LatarHalaman } from "@/components/LatarHalaman";
 import { PilStatus } from "@/components/PilStatus";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const u = await repo.getUlarPublik((await params).slug);
   if (!u) return { title: "Ular tidak ditemukan" };
   const cover = u.media.find((m) => m.tipe === "foto")?.url;
-  const deskripsi = `${u.morph} · ${u.jenis_kelamin} · ${formatBerat(u.berat_gram)} · ${formatRupiah(u.harga)}. ${u.status.label}.`;
+  const deskripsi = `${u.morph} · ${u.jenis_kelamin} · ${formatBerat(u.berat_gram)} ${hargaTampil(u) ? ` · ${formatRupiah(u.harga)}` : ""}. ${u.status.label}.`;
   return {
     title: u.nama,
     description: deskripsi,
@@ -75,10 +76,12 @@ export default async function DetailUlar({ params }: Props) {
             <PilStatus status={u.status} solid />
             <h1 className="mt-4 font-display text-[40px] font-semibold leading-none lg:text-[56px]">{u.nama}</h1>
             {(u.morph !== u.nama || u.het_info) && <p className="mt-2 text-base text-mocha-700">{[u.morph !== u.nama && u.morph, u.het_info].filter(Boolean).join(" · ")}</p>}
-            <p className="mt-4 flex flex-wrap items-baseline gap-x-3 text-2xl font-semibold lg:text-[28px]">
-              {formatRupiah(u.harga)}
-              <HargaCoret ular={u} className="text-base lg:text-lg" />
-            </p>
+            {hargaTampil(u) && (
+              <p className="mt-4 flex flex-wrap items-baseline gap-x-3 text-2xl font-semibold lg:text-[28px]">
+                {formatRupiah(u.harga)}
+                <HargaCoret ular={u} className="text-base lg:text-lg" />
+              </p>
+            )}
             {catatanStatus && <p className="mt-3 text-[15px] text-mocha-700">{catatanStatus}</p>}
 
             <dl className={`mt-6 grid grid-cols-2 gap-2 ${tile.length >= 4 ? "lg:grid-cols-4" : tile.length === 3 ? "lg:grid-cols-3" : ""}`}>
@@ -121,7 +124,7 @@ export default async function DetailUlar({ params }: Props) {
       {/* bar tempel HP (DESIGN §3.12): harga + 3 tombol */}
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-sand bg-[rgba(255,253,249,.94)] px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-[18px] lg:hidden">
         <div className="mb-2.5 flex items-baseline justify-between">
-          <p className="flex flex-wrap items-baseline gap-x-2 text-base font-semibold">{formatRupiah(u.harga)}<HargaCoret ular={u} className="text-[13px]" /></p>
+          <p className="flex flex-wrap items-baseline gap-x-2 text-base font-semibold">{hargaTampil(u) ? <>{formatRupiah(u.harga)}<HargaCoret ular={u} className="text-[13px]" /></> : u.nama}</p>
           <p className="text-xs text-mocha-700">{u.status.label}</p>
         </div>
         <TombolAksi ular={u} baris />

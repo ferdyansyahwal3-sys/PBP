@@ -242,3 +242,7 @@
 ## 2026-12-10 QRIS (permintaan Ferdy)
 - Pengaturan > Pembayaran: unggah foto QRIS; halaman bayar bisa pilih QRIS + unduh gambar. Disimpan sebagai entri di `settings.rekening_list` (field `qris`), **tanpa migrasi**.
 - Diuji mode mock (375 & 1280, unduh, kirim bukti "Ke QRIS"). Belum diuji dengan Supabase Storage asli / HP asli. Digabung ke main dan di-push 2026-12-10 (acc Ferdy).
+
+## 2026-12-11 ular sold tanpa harga di publik (permintaan Ferdy)
+- `hargaTampil()` di `lib/status.ts`: kartu katalog, detail (termasuk bar HP dan deskripsi meta), dan hero 3 tema tidak menampilkan harga/harga coret untuk ular sold. Halaman pesanan/tagihan pembeli tetap menampilkan harga.
+- Uji: tsc, eslint, node --test 83/83, mode mock (katalog, detail, beranda). Di-push ke main (acc Ferdy).
