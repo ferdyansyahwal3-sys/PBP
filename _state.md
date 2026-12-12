@@ -278,3 +278,19 @@
 - `0190_notifikasi.sql` SUDAH dijalankan di Supabase asli (SQL Editor): 4 tabel ber-RLS, anon tidak bisa baca, 12 ular lama ditandai sudah dikabarkan. Konektor Supabase MCP tidak punya akses ke proyek ini.
 - `claude/seo-notif` di-merge ke main dan di-push (67a4862). Situs asli: sitemap (17 URL), robots, sw.js, halaman utama 200.
 - Belum dicek (butuh login/HP Ferdy): kunci VAPID terbaca di Vercel (Pengaturan > Notifikasi harus menampilkan tombol, bukan pesan "kunci belum diisi"), `CRON_SECRET`, notifikasi di HP asli, email Resend asli.
+
+### 2026-12-12 keuangan + favicon (branch `claude/keuangan-logo`, BELUM di-push)
+- Ferdy tanya kenapa omzet kotor − bersih cuma Rp80.000. Dicek di data asli: rumus benar (4 pesanan lunas Rp10.080.000, ongkir 4 x 20.000; modal 6.700.000 baru dipotong di laba kotor). Rumus TIDAK diubah; kartu ringkasan diberi keterangan rumus + angka potongannya.
+- `app/favicon.ico` bawaan Next/Vercel diganti logo ular (dibuat `scripts/buat-ikon.mjs`); ikon metadata pakai `/ikon/ikon-192.png`.
+- Menunggu acc Ferdy: push (atau ganti definisi omzet bersih).
+
+### 2026-12-12 popup pasang di layar utama (branch `claude/keuangan-logo`, BELUM di-push)
+- Popup otomatis di toko dan admin: paling sering seminggu sekali per perangkat, berhenti setelah "Sudah dipasang" (tafsiran atas permintaan Ferdy).
+- Panduan pasang juga di menu titik tiga + footer toko, halaman Akun (sudah ada), dan Pengaturan admin > Aplikasi.
+- Manifest admin terpisah (`app/manifest-admin.webmanifest`): ikon admin membuka `/admin`. Yang sudah memasang ikon toko perlu memasang ulang dari halaman admin.
+- Catatan: `scripts/uji/akun.mjs` sudah usang (menunggu `/admin/ular` dan form ongkir lama), bukan akibat perubahan ini.
+
+### 2026-12-12 TAYANG: keuangan, favicon, popup pasang, ejaan "Python"
+- Ferdy acc: ganti "Phyton" → "Python" di web (menggantikan keputusan PRD "Phyton sengaja") dan push ke main.
+- DB asli: `settings.pesan_wa_default` diperbarui; riwayat `email_log.subjek` dibiarkan. Folder proyek tetap `presiden-ball-phyton`.
+- Sisa dari Ferdy: cek di HP, pasang ulang ikon admin, Google Search Console, link web di bio Instagram.
