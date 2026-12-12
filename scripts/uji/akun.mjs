@@ -122,7 +122,7 @@ for (const lebar of [375, 1280]) {
   const teks = await pasang(p).innerText();
   cek("panduan sesuai perangkat", lebar < 600 ? teks.includes("Buka web ini di Safari.") && teks.includes("Tambah ke Layar Utama") : teks.includes("Instal"), "");
   await p.screenshot({ path: `${OUT}/${lebar}-pasang.png` });
-  await pasang(p).getByRole("button", { name: "Mengerti" }).click();
+  await pasang(p).getByRole("button", { name: "Nanti saja" }).click();
   await pasang(p).waitFor({ state: "detached" });
   await p.reload(); await p.waitForTimeout(600);
   cek("panduan hanya muncul sekali", (await pasang(p).count()) === 0);

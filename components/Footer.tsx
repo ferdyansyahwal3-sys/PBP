@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TombolPasang } from "./akun/PopupPasang";
 import { tampilNomorWA } from "@/lib/format";
 import { Logo } from "./Logo";
 
@@ -15,6 +16,7 @@ export function Footer({ wa, instagram }: { wa: string; instagram: string | null
         <Link href="/pesanan" className="tautan">Lacak pesanan</Link>
         <Link href="/faq" className="tautan">FAQ</Link>
         <Link href="/faq#booking" className="tautan">Aturan booking</Link>
+        <TombolPasang ikon={false} className="tautan" />
         <a href={`https://wa.me/${wa}`} className="tautan">WA {tampilNomorWA(wa)}</a>
         {instagram && <a href={instagram} className="tautan" rel="noopener">Instagram</a>}
       </nav>

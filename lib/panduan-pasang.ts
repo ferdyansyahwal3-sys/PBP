@@ -14,6 +14,11 @@ export const NAMA_PERAMBAN: Record<Peramban, string> = { safari: "Safari", chrom
 
 export interface Deteksi { perangkat: Perangkat; peramban: Peramban; dalamAplikasi: boolean }
 
+const SEMINGGU = 7 * 86_400_000;
+/** Popup pasang otomatis: paling sering seminggu sekali, berhenti total setelah "Sudah dipasang". */
+export const bolehTawarkan = (dilihat: string | null, sudah: string | null, sekarang: number) =>
+  sudah !== "1" && sekarang - (Number(dilihat) || 0) >= SEMINGGU;
+
 export function deteksi(ua: string, titikSentuh = 0): Deteksi {
   const ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && titikSentuh > 1); // iPadOS menyamar sebagai Mac
   const iphone = !ipad && /iPhone|iPod/.test(ua);

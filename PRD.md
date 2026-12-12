@@ -686,6 +686,8 @@ Kode ada di `main` lokal, **belum di-push** dan belum dirilis. "Sudah" berarti j
 **v0.20 (2026-12-10, QRIS)**
 - Pengaturan > Pembayaran: owner mengunggah satu foto QRIS (+ atas nama opsional). Halaman bayar (DP/penuh, pelunasan, ongkir tambahan): pembeli bisa memilih QRIS, melihat gambarnya, dan mengunduhnya; bukti tetap diunggah dan di-Acc admin seperti transfer.
 
+**v0.20 (2026-12-12, popup pasang): berlaku di toko dan admin; muncul otomatis paling sering seminggu sekali sampai tombol "Sudah dipasang" diketuk. Panduannya juga ada di menu ⋮ dan footer toko serta Pengaturan admin. Admin punya manifest sendiri (ikon membuka /admin).**
+
 **v0.19 (2026-12-10, popup pasang di layar utama; menggantikan "sekali di Beranda setelah akun jadi")**
 - Muncul sekali per perangkat saat pertama membuka web (tidak di halaman pesanan/bayar/masuk), dan sekali lagi setelah daftar akun, di halaman mana pun pembeli mendarat. Tidak muncul bila dibuka dari layar utama.
 

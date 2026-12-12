@@ -17,7 +17,7 @@ if (typeof window !== "undefined") {
 const langganan = (f: () => void) => { pendengar.add(f); return () => { pendengar.delete(f); }; };
 
 /** M6: popup cara menaruh web di layar utama. Perangkat dan browser ditebak, bisa diganti. */
-export function PanduanPasang({ onTutup }: { onTutup: () => void }) {
+export function PanduanPasang({ onTutup, onSudah, admin = false }: { onTutup: () => void; onSudah?: () => void; admin?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [d] = useState<Deteksi>(() => deteksi(navigator.userAgent, navigator.maxTouchPoints));
   const [perangkat, setPerangkat] = useState<Perangkat>(d.perangkat);
@@ -38,7 +38,7 @@ export function PanduanPasang({ onTutup }: { onTutup: () => void }) {
           <Image src="/ikon/ikon-192.png" alt="" width={56} height={56} className="rounded-[14px]" />
           <div className="flex-1">
             <h2 id="judul-pasang" className="font-display text-[28px] font-semibold leading-none">Taruh PBP di layar utama</h2>
-            <p className="mt-2 text-[14px] leading-[1.5] text-mocha-700">Sekali ketuk untuk cek pesananmu, tanpa mencari link lagi.</p>
+            <p className="mt-2 text-[14px] leading-[1.5] text-mocha-700">{admin ? "Sekali ketuk untuk buka admin dan menerima notifikasi pesanan." : "Sekali ketuk untuk cek pesananmu, tanpa mencari link lagi."}</p>
           </div>
           <button type="button" onClick={() => ref.current?.close()} aria-label="Tutup" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-sand bg-putih-hangat"><X size={18} aria-hidden /></button>
         </div>
@@ -46,7 +46,7 @@ export function PanduanPasang({ onTutup }: { onTutup: () => void }) {
         {d.dalamAplikasi && <p className="mt-4 rounded-[18px] bg-linen px-4 py-3 text-[13px]">Kamu membuka web ini dari dalam aplikasi lain. Buka dulu di {d.perangkat === "iphone" || d.perangkat === "ipad" ? "Safari" : "Chrome"} (menu ⋯ → buka di browser), lalu ikuti langkah di bawah.</p>}
 
         {tawaran && perangkat === d.perangkat && (
-          <button type="button" onClick={async () => { const r = await tawaran.prompt(); ajakan = null; kabari(); if (r.outcome === "accepted") ref.current?.close(); }}
+          <button type="button" onClick={async () => { const r = await tawaran.prompt(); ajakan = null; kabari(); if (r.outcome === "accepted") (onSudah ?? (() => ref.current?.close()))(); }}
             className="tombol-tekan mt-4 flex w-full items-center justify-center gap-2 rounded-pil px-6 py-3 text-[15px] font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
             <Download size={18} strokeWidth={1.8} aria-hidden /> Pasang sekarang
           </button>
@@ -68,7 +68,8 @@ export function PanduanPasang({ onTutup }: { onTutup: () => void }) {
         </ol>
         {isi.catatan && <p className="mt-3 text-[13px] leading-[1.5] text-mocha-700">{isi.catatan}</p>}
         <p className="mt-2 text-[13px] text-mocha-700">Nama menu bisa sedikit berbeda tergantung versi dan bahasa perangkat.</p>
-        <button type="button" onClick={() => ref.current?.close()} className="tombol-tekan mt-5 w-full rounded-pil border border-mocha-900 px-6 py-3 text-[15px] font-medium">Mengerti</button>
+        {onSudah && <button type="button" onClick={onSudah} className="tombol-tekan mt-5 w-full rounded-pil px-6 py-3 text-[15px] font-medium text-krem" style={{ background: "var(--g-tombol)" }}>Sudah dipasang</button>}
+        <button type="button" onClick={() => ref.current?.close()} className={`tombol-tekan w-full rounded-pil border border-mocha-900 px-6 py-3 text-[15px] font-medium ${onSudah ? "mt-3" : "mt-5"}`}>{onSudah ? "Nanti saja" : "Mengerti"}</button>
       </div>
     </dialog>
   );

@@ -1,8 +1,9 @@
 "use client";
-import { Dna, EllipsisVertical, House, LayoutGrid, Leaf, MessageCircle, PackageSearch } from "lucide-react";
+import { Dna, EllipsisVertical, House, LayoutGrid, Leaf, MessageCircle, PackageSearch, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { PanduanPasang } from "./akun/PanduanPasang";
 import { linkWA } from "@/lib/format";
 
 /**
@@ -19,6 +20,7 @@ export function NavBawah({ wa, pesan }: { wa: string; pesan: string }) {
   // menu terbuka diikat ke halaman tempat dibuka, jadi pindah halaman otomatis menutupnya
   const [bukaDi, setBukaDi] = useState<string | null>(null);
   const buka = bukaDi === path;
+  const [panduan, setPanduan] = useState(false);
   const tombol = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
 
@@ -70,7 +72,11 @@ export function NavBawah({ wa, pesan }: { wa: string; pesan: string }) {
             <Ikon strokeWidth={1.7} aria-hidden />
           </Link>
         ))}
+        <button type="button" className="nav-lain-item" aria-label="Pasang di layar utama" title="Pasang di layar utama" onClick={() => { setBukaDi(null); setPanduan(true); }}>
+          <Smartphone strokeWidth={1.7} aria-hidden />
+        </button>
       </div>
+      {panduan && <PanduanPasang onTutup={() => setPanduan(false)} />}
       <nav className="nav-pbp" data-kecil={kecil ? "ya" : "tidak"} aria-label="Navigasi bawah" style={{ "--i": Math.max(idx, 0), "--n": 4 } as React.CSSProperties}>
         {idx >= 0 && <span className="nav-lampu" aria-hidden><i className="nav-bar" /><i className="nav-sorot" /></span>}
         {utama.map(({ href, label, Ikon, aktif }) => (

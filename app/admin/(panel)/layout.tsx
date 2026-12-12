@@ -1,3 +1,4 @@
+import { PopupPasang } from "@/components/akun/PopupPasang";
 import { NavAdmin } from "@/components/admin/NavAdmin";
 import { LatarHalaman } from "@/components/LatarHalaman";
 import type { PropsHiasan } from "@/components/Hiasan";
@@ -35,6 +36,7 @@ export default async function PanelLayout({ children, modal }: { children: React
         </div>
       </main>
       {modal}
+      <PopupPasang jenis="admin" />
     </div>
   );
 }

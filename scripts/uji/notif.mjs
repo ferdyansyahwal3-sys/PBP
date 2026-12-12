@@ -39,7 +39,7 @@ await p.locator("form button[type=submit]").first().click();
 await p.waitForURL(B + "/", { timeout: 15000 });
 // akun baru disambut popup "pasang di layar utama": tandai sudah dilihat supaya tidak menutupi halaman
 await pembeli.ctx.clearCookies({ name: "pbp_pasang" });
-await p.evaluate(() => localStorage.setItem("pbp_pasang_dilihat", "1"));
+await p.evaluate(() => localStorage.setItem("pbp_pasang_sudah", "1"));
 await p.goto(B + "/akun", { waitUntil: "networkidle" });
 cek("kartu Kabar ular baru ada, email aktif bawaan", await p.getByRole("switch", { name: "Email saat ada ular baru" }).isChecked());
 const pushPembeli = await nyalakan(p);
