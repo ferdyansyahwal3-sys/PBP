@@ -294,3 +294,14 @@
 - Ferdy acc: ganti "Phyton" → "Python" di web (menggantikan keputusan PRD "Phyton sengaja") dan push ke main.
 - DB asli: `settings.pesan_wa_default` diperbarui; riwayat `email_log.subjek` dibiarkan. Folder proyek tetap `presiden-ball-phyton`.
 - Sisa dari Ferdy: cek di HP, pasang ulang ikon admin, Google Search Console, link web di bio Instagram.
+
+### 2026-12-12 ajakan notifikasi (branch `claude/popup-notif`, BELUM di-push)
+- Ferdy: "notifikasi aplikasi pop up belum muncul" (ditafsirkan: ajakan menyalakan notifikasi). Dibuat `components/notif/PopupNotif.tsx` (admin + pembeli yang sudah masuk), seminggu sekali, menunggu popup lain ditutup.
+- JSON-LD WebSite di Beranda supaya Google memakai nama "Presiden Ball Python". Judul/ikon lama di Google = cache; perlu Search Console.
+
+### 2026-12-12 Google Search Console
+- File `public/google6b2c59c850e2cd09.html` dan tag meta verifikasi sudah tayang di main (commit de3ae5b). Jangan dihapus. Ferdy klik Verifikasi, kirim sitemap.xml, minta pengindeksan.
+- Branch `claude/popup-notif` (dbd05a5) masih menunggu acc.
+
+### 2026-12-12 TAYANG: ajakan notifikasi + nama situs
+- Ferdy acc; popup-notif digabung ke main dan di-push.
