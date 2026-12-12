@@ -246,3 +246,35 @@
 ## 2026-12-11 ular sold tanpa harga di publik (permintaan Ferdy)
 - `hargaTampil()` di `lib/status.ts`: kartu katalog, detail (termasuk bar HP dan deskripsi meta), dan hero 3 tema tidak menampilkan harga/harga coret untuk ular sold. Halaman pesanan/tagihan pembeli tetap menampilkan harga.
 - Uji: tsc, eslint, node --test 83/83, mode mock (katalog, detail, beranda). Di-push ke main (acc Ferdy).
+
+## 2026-12-12 SEO + notifikasi (permintaan Ferdy, sesi w-web baru) — BELUM dikerjakan
+1. **SEO:** `sitemap.xml` + `robots.txt` (keduanya 404 di www.presidenballpython.com per 2026-12-12).
+2. **Notifikasi admin saat ada order.** Sudah ada email admin (`lib/email/notif-order.ts`, tujuan `EMAIL_ADMIN` > email Profil admin > `EMAIL_BALASAN`); belum ada web push (tidak ada service worker). Tanyakan Ferdy bentuknya: notifikasi HP (web push) dan/atau cukup email.
+3. **Notifikasi ular baru untuk customer yang punya akun.** Belum ada. Tanyakan channel (email / web push), dan kapan dipicu (otomatis saat ular tampil, atau tombol kirim di admin).
+
+| Tahap | Estimasi (tebakan) | Aktual |
+|---|---|---|
+| SEO | ~10 mnt · ±50rb token | ±5 mnt · ±60rb token |
+| Notifikasi (admin + ular baru) | ~45-90 mnt · ±300rb token | ±30 mnt · konteks sesi 195rb→295rb · kuota 5 jam 13%→21%, mingguan 6%→7% |
+
+### 2026-12-12 SEO selesai (branch `claude/seo-notif`, worktree `.claude/worktrees/seo-notif`, commit b31c1ed; BELUM di-push/merge)
+- `app/sitemap.ts`, `app/robots.ts`, `lib/situs.ts` (alamat dari `NEXT_PUBLIC_SITE_URL`, cadangan https://www.presidenballpython.com).
+- Uji build produksi mode mock: robots dan sitemap tampil benar; ular yang disembunyikan hilang dari sitemap. Halaman pribadi/admin/API tidak masuk. Tidak perlu migrasi atau env baru.
+- Kuota awal sesi: 5 jam 4% / mingguan 5% terpakai.
+
+### 2026-12-12 keputusan notifikasi (Ferdy)
+- Admin saat order: notifikasi HP (web push) + email. Customer saat ular baru: email + notifikasi HP.
+- Dikirim lewat TOMBOL di admin (bukan otomatis). Customer bisa berhenti; bawaan aktif.
+
+### 2026-12-12 notifikasi selesai (branch `claude/seo-notif`, commit fcb07a3 + perbaikan uji; BELUM di-push/merge, migrasi BELUM dijalankan)
+- Admin: Pengaturan > Aplikasi > **Notifikasi** (nyalakan per perangkat); notifikasi HP untuk pesanan baru DAN bukti bayar masuk. Halaman Ular: kartu **Kabari customer** (pilih ular lalu kirim).
+- Customer: kartu **Kabar ular baru** di /akun (saklar email + tombol notifikasi HP); link "Berhenti dikabari" di email → /berhenti. iPhone: web harus dipasang di layar utama.
+- Email kabar dicicil: maks 70 per 24 jam (`KABAR_EMAIL_PER_HARI`), sisanya dikirim cron harian 09.00 WIB (butuh `CRON_SECRET` di Vercel).
+- Baru: `0190_notifikasi.sql` (4 tabel, hanya server; ular yang sudah ada ditandai sudah dikabarkan), dependency `web-push`, `public/sw.js`.
+- Uji: `scripts/uji/notif.mjs` 16/16 dua kali (Chrome asli, push lewat FCM; email mock); uji-migrasi 25/25, node --test 83/83, transaksi-servis, tsc, eslint 0 error, build. BELUM diuji: Supabase asli, email Resend asli, HP asli (terutama iPhone). Tidak ada review terpisah oleh u-review.
+- **Urutan tayang (menunggu acc Ferdy):** (1) jalankan 0190 di Supabase asli; (2) isi `VAPID_PUBLIC_KEY` + `VAPID_PRIVATE_KEY` di Vercel (buat dengan `npx web-push generate-vapid-keys`; Ferdy sendiri yang tempel), cek `CRON_SECRET`; (3) merge ke main + push; (4) uji di HP asli.
+
+### 2026-12-12 TAYANG (acc Ferdy: "Ya, tayangkan")
+- `0190_notifikasi.sql` SUDAH dijalankan di Supabase asli (SQL Editor): 4 tabel ber-RLS, anon tidak bisa baca, 12 ular lama ditandai sudah dikabarkan. Konektor Supabase MCP tidak punya akses ke proyek ini.
+- `claude/seo-notif` di-merge ke main dan di-push (67a4862). Situs asli: sitemap (17 URL), robots, sw.js, halaman utama 200.
+- Belum dicek (butuh login/HP Ferdy): kunci VAPID terbaca di Vercel (Pengaturan > Notifikasi harus menampilkan tombol, bukan pesan "kunci belum diisi"), `CRON_SECRET`, notifikasi di HP asli, email Resend asli.
