@@ -38,10 +38,10 @@ export function TabRingkasan({ d, p, bilah }: { d: DataKeuangan; p: Periode; bil
         </div>
       )}
       <div className="grid grid-cols-2 gap-3 lg:gap-5 lg:grid-cols-4">
-        <Angka label="Omzet kotor" nilai={rp(kini.kotor)} kini={kini.kotor} lalu={lalu.kotor} ikon={<Coins size={18} aria-hidden />} spark={tren.map((t) => t.kotor)} href={ke("laba")} />
-        <Angka label="Omzet bersih" nilai={rp(kini.bersih)} kini={kini.bersih} lalu={lalu.bersih} ikon={<Wallet size={18} aria-hidden />} spark={tren.map((t) => t.bersih)} href={ke("arus")} />
-        <Angka label="Laba kotor" nilai={rp(kini.labaKotor)} kini={kini.labaKotor} lalu={lalu.labaKotor} ikon={<TrendingUp size={18} aria-hidden />} spark={tren.map((t) => t.labaKotor)} href={ke("laba")} />
-        <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ket={`margin ${persen(kini.margin)} · lalu ${persen(lalu.margin)}`} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} href={ke("laba")} />
+        <Angka label="Omzet kotor" nilai={rp(kini.kotor)} kini={kini.kotor} lalu={lalu.kotor} ket="harga ular + ongkir + biaya makan" ikon={<Coins size={18} aria-hidden />} spark={tren.map((t) => t.kotor)} href={ke("laba")} />
+        <Angka label="Omzet bersih" nilai={rp(kini.bersih)} kini={kini.bersih} lalu={lalu.bersih} ket={`omzet kotor − ongkir ekspedisi ${rp(kini.ongkirAktual)}`} ikon={<Wallet size={18} aria-hidden />} spark={tren.map((t) => t.bersih)} href={ke("arus")} />
+        <Angka label="Laba kotor" nilai={rp(kini.labaKotor)} kini={kini.labaKotor} lalu={lalu.labaKotor} ket={`omzet bersih − modal ular ${rp(kini.hpp)}`} ikon={<TrendingUp size={18} aria-hidden />} spark={tren.map((t) => t.labaKotor)} href={ke("laba")} />
+        <Angka label="Laba bersih" nilai={rp(kini.labaBersih)} kini={kini.labaBersih} lalu={lalu.labaBersih} ket={`laba kotor − pengeluaran ${rp(kini.totalBeban)} · margin ${persen(kini.margin)}`} ikon={<PiggyBank size={18} aria-hidden />} spark={tren.map((t) => t.labaBersih)} href={ke("laba")} />
       </div>
       <hr className="mx-2 border-0 border-t" style={{ borderColor: "var(--d-batang)" }} />
       <div className="grid gap-3 sm:grid-cols-3 lg:gap-5">
