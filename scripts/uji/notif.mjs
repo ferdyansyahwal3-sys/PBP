@@ -94,6 +94,7 @@ await p.getByLabel("Nama lengkap").fill("Pembeli Uji");
 await p.getByLabel("Email", { exact: false }).first().fill("pembeli@uji.test");
 await p.getByLabel("Nomor HP (WhatsApp)").fill("081234567890");
 await p.getByLabel("Wilayah pengiriman").selectOption({ label: "Jawa Barat" });
+await p.locator("option", { hasText: "Kota Bandung" }).first().waitFor({ state: "attached" });
 await p.getByLabel("Kota/kabupaten").selectOption({ label: "Kota Bandung" });
 const kel = p.getByLabel("Kelurahan/desa"); await kel.locator("option").nth(1).waitFor({ state: "attached" });
 await kel.selectOption({ index: 2 });
