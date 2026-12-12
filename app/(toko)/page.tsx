@@ -16,6 +16,7 @@ import { Kosong } from "@/components/Kosong";
 import { LatarHalaman } from "@/components/LatarHalaman";
 import { JUMLAH_BERANDA, parseFilter, pilihUnggulan, terapkanFilter } from "@/lib/katalog";
 import { linkWA } from "@/lib/format";
+import { alamatSitus } from "@/lib/situs";
 import { repo } from "@/lib/repo";
 import { getFaqBeranda, getTestimoni } from "@/lib/repo/konten";
 
@@ -44,6 +45,8 @@ export default async function Beranda({ searchParams }: { searchParams: Promise<
   const unggulan = pilihUnggulan(semua);
   return (
     <>
+      {/* nama situs untuk hasil pencarian Google */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Presiden Ball Python", alternateName: "PBP", url: `${alamatSitus}/` }) }} />
       {/* hiasan daun/ular: garis tipis, opasitas rendah, hanya di tepi (permintaan Ferdy) */}
       <LatarHalaman susunan={LATAR}>
         {k5 ? (

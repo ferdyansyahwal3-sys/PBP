@@ -16,6 +16,8 @@ const profil = mkdtempSync(`${tmpdir()}/pbp-notif-`);
 const buka = async (nama, w = 375) => {
   const ctx = await chromium.launchPersistentContext(`${profil}/${nama}`, { channel: "chrome", headless: true, viewport: { width: w, height: 812 }, ignoreDefaultArgs: ["--disable-background-networking", "--disable-component-update"] });
   await ctx.grantPermissions(["notifications"], { origin: B });
+  // ajakan otomatis (pasang dan notifikasi) dimatikan supaya tidak menutupi tombol yang diuji
+  await ctx.addInitScript(() => { const k = String(Date.now()); for (const n of ["pbp_notif_admin_dilihat", "pbp_notif_pembeli_dilihat", "pbp_pasang_admin_dilihat"]) localStorage.setItem(n, k); });
   const p = ctx.pages()[0] ?? (await ctx.newPage());
   const err = [];
   p.on("console", (m) => m.type() === "error" && err.push(m.text().slice(0, 200)));

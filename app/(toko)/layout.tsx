@@ -8,11 +8,17 @@ import { SembunyiDiHPUlar } from "@/components/SembunyiDiHPUlar";
 import { NavBawah } from "@/components/NavBawah";
 import { WaProvider } from "@/components/WaContext";
 import { COOKIE_PASANG } from "@/lib/akun-cookie";
+import { PopupNotif } from "@/components/notif/PopupNotif";
+import { kunciPush } from "@/lib/push";
+import { sesiPembeli } from "@/lib/repo/akun";
 import { repo } from "@/lib/repo";
 
 export default async function TokoLayout({ children }: { children: React.ReactNode }) {
   const s = await repo.getSettingsPublik();
   const pasang = (await cookies()).has(COOKIE_PASANG);
+  // notifikasi HP pembeli butuh akun, jadi ajakannya hanya untuk yang sudah masuk
+  const kunci = kunciPush();
+  const pembeli = kunci ? await sesiPembeli().catch(() => null) : null;
   return (
     <WaProvider wa={s.wa}>
     <div className="latar-halaman">
@@ -24,6 +30,7 @@ export default async function TokoLayout({ children }: { children: React.ReactNo
       {/* akun pembeli (Revisi 1 E): popup wajib setelah bayar; panduan pasang saat pertama buka web dan setelah daftar */}
       <GerbangAkun wa={s.wa} />
       <PopupPasang tawarkan={pasang} />
+      {kunci && pembeli && <PopupNotif jenis="pembeli" kunci={kunci} />}
     </div>
     </WaProvider>
   );

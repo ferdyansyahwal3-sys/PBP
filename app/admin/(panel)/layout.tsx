@@ -1,4 +1,6 @@
 import { PopupPasang } from "@/components/akun/PopupPasang";
+import { PopupNotif } from "@/components/notif/PopupNotif";
+import { kunciPush } from "@/lib/push";
 import { NavAdmin } from "@/components/admin/NavAdmin";
 import { LatarHalaman } from "@/components/LatarHalaman";
 import type { PropsHiasan } from "@/components/Hiasan";
@@ -26,6 +28,7 @@ export default async function PanelLayout({ children, modal }: { children: React
     redirect("/admin/masuk");
   }
   const tab = await repoTransaksi.hitungTab();
+  const kunci = kunciPush();
   const mode = (await cookies()).get("pbp_adm_mode")?.value === "terang" ? "terang" : "gelap";
   return (
     <div data-adm-mode={mode}>
@@ -37,6 +40,7 @@ export default async function PanelLayout({ children, modal }: { children: React
       </main>
       {modal}
       <PopupPasang jenis="admin" />
+      {kunci && <PopupNotif jenis="admin" kunci={kunci} />}
     </div>
   );
 }
