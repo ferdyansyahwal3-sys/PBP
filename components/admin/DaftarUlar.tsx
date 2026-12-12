@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
+import { KabarCustomer } from "./KabarCustomer";
+import type { RingkasKabar } from "@/lib/kabar";
 import { KepalaHalaman } from "./KepalaHalaman";
 import { duplikatUlarAksi, hapusUlarAksi, setStatusDasarAksi, setTampilAksi } from "@/app/admin/(panel)/ular/aksi";
 import { formatRupiah } from "@/lib/format";
@@ -25,7 +27,7 @@ function PilihRingkas({ ikon, aktif, children }: { ikon: React.ReactNode; aktif:
   );
 }
 
-export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
+export function DaftarUlar({ awal, kabar }: { awal: UlarAdmin[]; kabar?: RingkasKabar | null }) {
   const router = useRouter();
   const toast = useToast();
   const [, mulai] = useTransition();
@@ -111,6 +113,8 @@ export function DaftarUlar({ awal }: { awal: UlarAdmin[] }) {
           </Link>
         </KepalaHalaman>
       </div>
+
+      {kabar && <KabarCustomer r={kabar} />}
 
       <div className="mt-4 flex gap-2.5 lg:mt-6">
         <div className="relative min-w-0 flex-1 lg:w-[360px] lg:flex-none">

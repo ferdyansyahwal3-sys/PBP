@@ -4,6 +4,7 @@ import { catatEmail, sudahTerkirim } from "../repo/email";
 import { repoPengaturan } from "../repo/pengaturan";
 import { penyimpan } from "../repo/penyimpan";
 import { repoTransaksi } from "../repo/transaksi";
+import { kirimPush } from "../push";
 import { kirimEmail } from "./kirim";
 import { buatNotif, untukAdmin, type JenisNotif, type KonteksNotif } from "./notif";
 
@@ -25,6 +26,13 @@ export async function kirimNotif(jenis: JenisNotif, orderId: string, x: Tambahan
   try {
     const d = await repoTransaksi.detail(orderId);
     if (!d) return false;
+    if (untukAdmin(jenis)) // notifikasi HP tidak bergantung pada email
+      await kirimPush("admin", {
+        judul: jenis === "admin_pesanan" ? "Pesanan baru" : "Bukti bayar masuk",
+        isi: `${d.ular?.nama ?? "Ball python"} · ${d.order.nama} · ${d.order.kode}`,
+        url: `/admin/transaksi/${orderId}`,
+        tag: `${jenis}-${d.order.kode}`,
+      });
     const ke = untukAdmin(jenis) ? await emailAdmin() : d.order.email?.trim();
     if (!ke) return false;
     const set = await repoPengaturan.get();

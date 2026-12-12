@@ -2,6 +2,7 @@ import { ChevronRight, LogOut, HelpCircle, Leaf, MapPin, MessageCircle, PackageS
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { KabarUlar } from "@/components/akun/KabarUlar";
 import { FormProfil } from "@/components/akun/FormProfil";
 import { LatarAkun } from "@/components/akun/LatarAkun";
 import { TombolPasang } from "@/components/akun/PopupPasang";
@@ -12,6 +13,8 @@ import type { StatusOrder } from "@/lib/hitung/types";
 import { repoAkun, sesiPembeli } from "@/lib/repo/akun";
 import { jadiProfil } from "@/lib/repo/akun-types";
 import { repoPengaturan } from "@/lib/repo/pengaturan";
+import { kunciPush } from "@/lib/push";
+import { repoNotif } from "@/lib/repo/notif";
 import { keluarAksi } from "./aksi";
 
 export const metadata: Metadata = { title: "Akun saya", robots: { index: false } };
@@ -22,7 +25,7 @@ const tanggal = (iso: string) => new Date(iso).toLocaleDateString("id-ID", { day
 export default async function Akun() {
   const s = await sesiPembeli();
   if (!s) redirect("/masuk?lanjut=/akun");
-  const [profil, pesanan, regions, pengaturan] = await Promise.all([repoAkun.profil(s.id), repoAkun.pesanan(s.id), repoPengaturan.regions(), repoPengaturan.get()]);
+  const [profil, pesanan, regions, pengaturan, emailKabar] = await Promise.all([repoAkun.profil(s.id), repoAkun.pesanan(s.id), repoPengaturan.regions(), repoPengaturan.get(), repoNotif.emailAktif(s.id).catch(() => true)]);
   const awal = profil ?? jadiProfil({ nama: s.nama, email: s.email });
   const nama = awal.nama || s.nama;
   const SELESAI = ["selesai", "batal", "kedaluwarsa", "retur"];
@@ -67,6 +70,7 @@ export default async function Akun() {
             <Link key={label} href={href} className="tombol-tekan flex flex-col items-center gap-2 rounded-[22px] border border-sand bg-putih-hangat px-2 py-4 text-center text-[13px] font-medium lg:flex-row lg:gap-3 lg:px-6 lg:text-[15px]"><Ikon size={20} strokeWidth={1.6} aria-hidden />{label}</Link>
           ))}
         </nav>
+        <div className="mx-auto mt-4 max-w-[640px] lg:mx-0 lg:max-w-none"><KabarUlar aktif={emailKabar} kunci={kunciPush()} /></div>
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-14">
           <section aria-labelledby="judul-pesanan">
             <h2 id="judul-pesanan" className="font-display text-[28px] font-semibold">Pesananku</h2>

@@ -104,6 +104,11 @@ for (let putaran = 1; putaran <= 2; putaran++) {
       const beda = await buat(ular[1], d, 5), kembali = await buat(ular[1], d);
       return [o.harga === ular[0].harga - 100000, o.diskon === 100000, o.kode_diskon === "PAKAI1", habis.galat, basi.galat, beda.galat, kembali.ok].join(",");
     })(), "true,true,true,diskon,diskon,diskon,true"],
+    // notifikasi (0190): hanya server; pembeli dan anon tidak bisa membaca atau menulis
+    ["pembeli baca langganan push", await sebagai(B, "select * from push_langganan"), "ditolak"],
+    ["pembeli tulis langganan admin", await sebagai(B, "insert into push_langganan (endpoint, p256dh, auth, jenis) values ('x','y','z','admin')"), "ditolak"],
+    ["pembeli baca antrean email", await sebagai(B, "select * from kabar_antrean"), "ditolak"],
+    ["pembeli ubah pilihan email", await sebagai(B, `insert into kabar_pref (user_id, email_ular) values ('${B}', false)`), "ditolak"],
     ["delapan pulau terisi", (await db.query("select count(distinct pulau)::int n from regions")).rows[0].n, 8],
   ];
   const meleset = harus.filter(([, dapat, mau]) => dapat !== mau);
