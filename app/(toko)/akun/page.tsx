@@ -35,7 +35,7 @@ export default async function Akun() {
   const pintasan = [
     { href: "/pesanan", label: "Lacak pesanan", Ikon: PackageSearch },
     { href: "/katalog", label: "Lihat katalog", Ikon: Store },
-    { href: linkWA(pengaturan.wa, "Halo Presiden Ball Phyton, saya mau tanya."), label: "Chat admin", Ikon: MessageCircle },
+    { href: linkWA(pengaturan.wa, "Halo Presiden Ball Python, saya mau tanya."), label: "Chat admin", Ikon: MessageCircle },
   ];
   return (
     <LatarAkun jenis="akun">

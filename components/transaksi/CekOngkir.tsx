@@ -30,7 +30,7 @@ export function CekOngkir({ wilayah, mode, beratGram, wa, namaUlar }: {
       {w && (
         <p className="mt-3 text-[15px] text-mocha-700" role="status">
           {w.tarif === null ? (
-            <>Ongkir ke {w.label} belum diatur. <a className="font-medium text-mocha-900 underline-offset-2 hover:underline" href={linkWA(wa, `Halo Presiden Ball Phyton, berapa ongkir ${namaUlar} ke ${w.label}?`)}>Tanyakan ongkir via WA</a>.</>
+            <>Ongkir ke {w.label} belum diatur. <a className="font-medium text-mocha-900 underline-offset-2 hover:underline" href={linkWA(wa, `Halo Presiden Ball Python, berapa ongkir ${namaUlar} ke ${w.label}?`)}>Tanyakan ongkir via WA</a>.</>
           ) : (
             <>{kg} kg × {formatRupiah(w.tarif)} = <b className="tabular text-mocha-900">{formatRupiah(hitungOngkir(beratGram, w.tarif))}</b> <span className="block text-[13px]">Estimasi, sudah termasuk packing.</span></>
           )}

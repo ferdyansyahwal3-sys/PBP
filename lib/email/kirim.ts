@@ -14,7 +14,7 @@ import type { Nota } from "./nota";
  */
 export async function kirimEmail(ke: string, nota: Nota): Promise<void> {
   const pengirim = process.env.EMAIL_PENGIRIM?.trim();
-  const nama = "Presiden Ball Phyton";
+  const nama = "Presiden Ball Python";
   // Alamat pengirim domain tidak punya kotak masuk: balasan pembeli diarahkan ke EMAIL_BALASAN bila diisi.
   const balasan = process.env.EMAIL_BALASAN?.trim() || pengirim;
 

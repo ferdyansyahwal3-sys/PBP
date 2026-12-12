@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Presiden Ball Phyton",
+    name: "Presiden Ball Python",
     short_name: "PBP",
     description: "Ball python pilihan, langsung dari breeder. Order, booking, atau PO lewat web.",
     lang: "id",

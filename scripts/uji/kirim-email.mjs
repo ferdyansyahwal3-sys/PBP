@@ -16,5 +16,5 @@ const nota = buatNota({
   tambahan: [], ular: { nama: "Ular Contoh" }, label: "Lunas",
 }, "");
 const t = nodemailer.createTransport({ service: "gmail", auth: { user, pass: pass.replace(/\s/g, "") } });
-const h = await t.sendMail({ from: { name: "Presiden Ball Phyton", address: user }, to: ke, subject: `[UJI] ${nota.subjek}`, html: nota.html, text: nota.teks });
+const h = await t.sendMail({ from: { name: "Presiden Ball Python", address: user }, to: ke, subject: `[UJI] ${nota.subjek}`, html: nota.html, text: nota.teks });
 console.log("Terkirim:", h.response);

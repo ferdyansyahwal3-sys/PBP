@@ -38,7 +38,7 @@ function seed(): Store {
   }
   return {
     snakes, media,
-    settings: { wa: "6282241834495", pesan_wa_default: "Halo Presiden Ball Phyton, saya mau tanya.", instagram: null, tiktok: null, tema_tampilan: "konsep3" },
+    settings: { wa: "6282241834495", pesan_wa_default: "Halo Presiden Ball Python, saya mau tanya.", instagram: null, tiktok: null, tema_tampilan: "konsep3" },
   };
 }
 

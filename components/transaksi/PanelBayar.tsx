@@ -29,7 +29,7 @@ export function PanelBayar({ kode, token, tambahan, nominal, rekening, wa, judul
       <section className="rounded-[22px] border border-sand bg-putih-hangat p-5">
         <h2 className="font-display text-2xl font-semibold">{judul}</h2>
         <p className="mt-2 text-[15px] text-mocha-700">Rekening tujuan belum tersedia. Minta nomor rekening lewat WA, pesananmu tetap aman.</p>
-        <a href={linkWA(wa, `Halo Presiden Ball Phyton, saya mau bayar pesanan ${kode ?? ""}. Boleh minta nomor rekeningnya?`)} className="tombol-tekan mt-4 inline-flex rounded-pil border border-mocha-900 px-6 py-3 text-[15px] font-medium">Tanya rekening via WA</a>
+        <a href={linkWA(wa, `Halo Presiden Ball Python, saya mau bayar pesanan ${kode ?? ""}. Boleh minta nomor rekeningnya?`)} className="tombol-tekan mt-4 inline-flex rounded-pil border border-mocha-900 px-6 py-3 text-[15px] font-medium">Tanya rekening via WA</a>
       </section>
     );
 

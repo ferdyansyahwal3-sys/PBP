@@ -9,7 +9,7 @@ function Tonjol({ teks }: { teks: string }) {
 export function PeraturanGaransi({ id = "peraturan-garansi" }: { id?: string }) {
   return (
     <section id={id} aria-labelledby={`h-${id}`} className="scroll-mt-6">
-      <p className="text-[11px] font-medium uppercase tracking-[3px] text-mocha-700 lg:text-xs">Presiden Ball Phyton</p>
+      <p className="text-[11px] font-medium uppercase tracking-[3px] text-mocha-700 lg:text-xs">Presiden Ball Python</p>
       <h2 id={`h-${id}`} className="mt-3 font-display text-[40px] font-medium leading-[.98] lg:text-[56px]">
         Peraturan <em className="text-mocha-500">garansi</em>
       </h2>

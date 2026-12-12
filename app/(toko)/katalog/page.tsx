@@ -12,7 +12,7 @@ import { repo } from "@/lib/repo";
 
 export const metadata: Metadata = {
   title: "Katalog ball python",
-  description: "Semua ball python Presiden Ball Phyton: cari morph, saring rentang harga, urutkan termurah atau termahal.",
+  description: "Semua ball python Presiden Ball Python: cari morph, saring rentang harga, urutkan termurah atau termahal.",
 };
 
 /** Daun di kiri atas dan kanan tengah, ular di kanan bawah. Semua di tepi, tidak menimpa kartu. */

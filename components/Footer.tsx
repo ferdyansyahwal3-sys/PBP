@@ -9,7 +9,7 @@ export function Footer({ wa, instagram }: { wa: string; instagram: string | null
     <footer className="mx-auto flex max-w-[1280px] flex-wrap justify-between gap-x-7 gap-y-4 px-5 pb-[132px] pt-8 text-sm text-mocha-700 lg:px-10 lg:pb-11 lg:pt-10 lg:text-[15px]">
       <div className="flex items-center gap-3.5">
         <Logo tinggi={24} />
-        <span>© {new Date().getFullYear()} Presiden Ball Phyton</span>
+        <span>© {new Date().getFullYear()} Presiden Ball Python</span>
       </div>
       <nav aria-label="Tautan footer" className="flex flex-wrap gap-x-5 gap-y-3 lg:gap-x-6">
         <Link href="/katalog" className="tautan">Katalog</Link>

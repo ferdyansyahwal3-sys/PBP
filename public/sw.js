@@ -5,7 +5,7 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { /* isi bukan JSON */ }
-  e.waitUntil(self.registration.showNotification(d.judul || "Presiden Ball Phyton", {
+  e.waitUntil(self.registration.showNotification(d.judul || "Presiden Ball Python", {
     body: d.isi || "",
     icon: "/ikon/ikon-192.png",
     badge: "/ikon/ikon-192.png",

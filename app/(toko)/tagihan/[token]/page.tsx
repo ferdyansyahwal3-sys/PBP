@@ -25,7 +25,7 @@ export default async function Tagihan({ params }: { params: Promise<{ token: str
       <section className="mx-auto max-w-[1280px] px-5 pb-20 pt-12 lg:px-10 lg:pt-20">
         <KepalaHalaman eyebrow="Tagihan" deskripsi={boleh ? teks : "Terlalu banyak percobaan. Coba lagi sebentar lagi."}>{alasan === "lunas" ? "Sudah lunas" : <>Link tidak <em className="text-mocha-500">berlaku</em></>}</KepalaHalaman>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={linkWA(wa, kode ? `Halo Presiden Ball Phyton, link tagihan pesanan ${kode} tidak berlaku. Boleh minta yang baru?` : "Halo Presiden Ball Phyton, saya butuh link tagihan.")} className="tombol-tekan inline-flex items-center gap-2 rounded-pil px-8 py-[15px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}><MessageCircle size={18} strokeWidth={1.6} aria-hidden /> Hubungi admin via WA</a>
+          <a href={linkWA(wa, kode ? `Halo Presiden Ball Python, link tagihan pesanan ${kode} tidak berlaku. Boleh minta yang baru?` : "Halo Presiden Ball Python, saya butuh link tagihan.")} className="tombol-tekan inline-flex items-center gap-2 rounded-pil px-8 py-[15px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}><MessageCircle size={18} strokeWidth={1.6} aria-hidden /> Hubungi admin via WA</a>
           {kode && <Link href={`/pesanan/${kode}`} className="tombol-tekan inline-flex items-center rounded-pil border border-mocha-900 px-8 py-[15px] text-base font-medium">Lihat status pesanan</Link>}
         </div>
       </section>

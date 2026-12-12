@@ -15,7 +15,7 @@ export function QrisBayar({ url }: { url: string }) {
       const b = await r.blob();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(b);
-      a.download = `QRIS-Presiden-Ball-Phyton.${b.type.split("/")[1]?.replace("jpeg", "jpg") || "png"}`;
+      a.download = `QRIS-Presiden-Ball-Python.${b.type.split("/")[1]?.replace("jpeg", "jpg") || "png"}`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
     } catch {
@@ -28,7 +28,7 @@ export function QrisBayar({ url }: { url: string }) {
   return (
     <div className="mt-3 flex flex-col items-center gap-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt="Kode QRIS Presiden Ball Phyton" className="w-full max-w-[280px] rounded-[14px] border border-sand bg-white object-contain p-2" />
+      <img src={url} alt="Kode QRIS Presiden Ball Python" className="w-full max-w-[280px] rounded-[14px] border border-sand bg-white object-contain p-2" />
       <button type="button" onClick={unduh} disabled={proses} className="tombol-tekan inline-flex items-center justify-center gap-2 rounded-pil border border-mocha-900 px-6 py-3 text-[15px] font-medium disabled:opacity-60">
         <Download size={18} strokeWidth={1.8} aria-hidden /> {proses ? "Mengunduh…" : "Unduh gambar QRIS"}
       </button>

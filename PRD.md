@@ -9,7 +9,7 @@ Basis: v0.7 (acc Ferdy 2026-11-29). Perubahan ada di **Changelog** paling bawah.
 
 Web app toko online untuk **Presiden Ball Phyton (PBP)**, usaha jual beli ball python milik klien Ferdy. Pembeli melihat katalog, lalu **order**, **booking**, atau **PO**, dan bayar lewat transfer manual. **Semua pembelian diarahkan lewat web.** Admin (satu akun, klien) mengatur seluruh isi web dari panel sendiri.
 
-- **Nama web:** Presiden Ball Phyton (ejaan "Phyton" sengaja, sesuai logo). Logo: `aset/logo-pbp.webp`. Tagline menyusul.
+- **Nama web:** Presiden Ball Python (2026-12-12: ejaan di web diganti dari "Phyton" supaya cocok dengan domain, Instagram, dan pencarian Google). Logo: `aset/logo-pbp.webp`. Tagline menyusul.
 - **Tujuan bisnis:** semua listing, order, booking, dan tagihan pindah dari chat ke satu tempat yang rapi, dengan tampilan yang membuat PBP terlihat profesional.
 - **Pengguna:** pembeli (tanpa akun), admin (satu akun, klien), Ferdy sebagai pembuat.
 - **Stack:** Next.js (App Router) + Supabase (Postgres, Storage foto/video/bukti, Auth admin) + Tailwind. Repo di GitHub; deploy Vercel dan domain diurus Ferdy, bukan agent.

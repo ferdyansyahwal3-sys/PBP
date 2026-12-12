@@ -11,7 +11,7 @@ type Jenis = "order" | "booking" | "po" | "diskusi";
 export function pesanWA(jenis: Jenis, u: Pick<UlarPublik, "nama" | "slug">, origin: string): string {
   const link = `${origin}/ular/${u.slug}`;
   const aksi = { order: "mau order", booking: "mau booking", po: "mau pesan PO", diskusi: "tertarik dengan" }[jenis];
-  return `Halo Presiden Ball Phyton, saya ${aksi} ${u.nama} (${link})${jenis === "diskusi" ? ". Masih tersedia?" : "."}`;
+  return `Halo Presiden Ball Python, saya ${aksi} ${u.nama} (${link})${jenis === "diskusi" ? ". Masih tersedia?" : "."}`;
 }
 
 /**

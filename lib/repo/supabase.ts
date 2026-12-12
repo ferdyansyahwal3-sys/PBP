@@ -74,7 +74,7 @@ export const supabaseRepo: Repo = {
 
   async getSettingsPublik(): Promise<SettingsPublik> {
     const { data } = await publik().from("settings_public").select("wa,pesan_wa_default,instagram,tiktok,tema_tampilan").maybeSingle();
-    return (data as SettingsPublik) ?? { wa: "6282241834495", pesan_wa_default: "Halo Presiden Ball Phyton, saya mau tanya.", instagram: null, tiktok: null, tema_tampilan: "konsep3" };
+    return (data as SettingsPublik) ?? { wa: "6282241834495", pesan_wa_default: "Halo Presiden Ball Python, saya mau tanya.", instagram: null, tiktok: null, tema_tampilan: "konsep3" };
   },
   async getKontenBeranda(): Promise<KontenBeranda> {
     const { data } = await publik().from("content").select("isi").eq("kunci", "beranda").maybeSingle();

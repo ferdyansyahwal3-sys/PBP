@@ -10,7 +10,7 @@ import { klienServis } from "./supabase-servis";
 
 /** Profil di Pengaturan admin. Dibaca terpisah supaya pengaturan lain tetap terbaca walau migrasi 0120 belum dijalankan. */
 export interface Profil { nama: string; foto: string | null; pemilik: string; email: string; alamat: string; tentang: string }
-const PROFIL_AWAL: Profil = { nama: "Presiden Ball Phyton", foto: null, pemilik: "", email: "", alamat: "", tentang: "" };
+const PROFIL_AWAL: Profil = { nama: "Presiden Ball Python", foto: null, pemilik: "", email: "", alamat: "", tentang: "" };
 
 /** Pengaturan transaksi: rekening, WA, ongkir, DP, biaya makan, penahanan (PRD halaman 17, minimal Fase 2). */
 export interface RepoPengaturan {
@@ -24,7 +24,7 @@ export interface RepoPengaturan {
 }
 
 export const PENGATURAN_AWAL: PengaturanTransaksi = {
-  wa: "6282241834495", pesan_wa_default: "Halo Presiden Ball Phyton, saya mau tanya.", instagram: null, tiktok: null,
+  wa: "6282241834495", pesan_wa_default: "Halo Presiden Ball Python, saya mau tanya.", instagram: null, tiktok: null,
   rekening_list: [], ongkir_mode: "pulau", dp_opsi: [30, 40, 50, 60, 70, 80, 90], po_dp_persen: 50,
   biaya_makan_mingguan: 15000, booking_maks_hari: 35, tahan_jam: 24,
 };

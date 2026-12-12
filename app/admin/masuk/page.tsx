@@ -30,7 +30,7 @@ export default async function Masuk() {
       {/* Panel samping (laptop): logo toko di tengah */}
       <aside className="ms-side">
         <div className="ms-mesh" aria-hidden="true"><i /><i /><i /></div>
-        <Link href="/" aria-label="Presiden Ball Phyton, beranda" className="ms-logo ms-logo-putih ms-logo-besar">
+        <Link href="/" aria-label="Presiden Ball Python, beranda" className="ms-logo ms-logo-putih ms-logo-besar">
           {/* eslint-disable-next-line @next/next/no-img-element -- vektor, tidak perlu dioptimasi */}
           <img src="/brand/logo-pbp.svg" alt="PBP" width={298} height={100} />
         </Link>

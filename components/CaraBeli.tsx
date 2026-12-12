@@ -27,7 +27,7 @@ export function CaraBeli({ konten, wa }: { konten: KontenBeranda; wa: string }) 
             <Link href="/faq#booking" className="tombol-tekan rounded-pil px-7 py-4 text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
               Baca aturan booking
             </Link>
-            <a href={linkWA(wa, "Halo Presiden Ball Phyton, saya mau tanya cara beli.")} className="tautan flex items-center gap-2 px-2 py-4 text-base">
+            <a href={linkWA(wa, "Halo Presiden Ball Python, saya mau tanya cara beli.")} className="tautan flex items-center gap-2 px-2 py-4 text-base">
               Tanya via WA <ArrowRight size={16} strokeWidth={1.8} aria-hidden />
             </a>
           </div>

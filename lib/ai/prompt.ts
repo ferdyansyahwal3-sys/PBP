@@ -9,7 +9,7 @@ export function bangunPromptManual(nama: string, morph: string): string {
 
 export function bangunPrompt(morph: string): string {
   return [
-    "Kamu penulis deskripsi produk untuk toko ball python (Python regius) bernama Presiden Ball Phyton.",
+    "Kamu penulis deskripsi produk untuk toko ball python (Python regius) bernama Presiden Ball Python.",
     `Tulis penjelasan singkat tentang morph: "${morph}".`,
     "",
     "Isi, berurutan, dalam 3–4 paragraf pendek tanpa judul dan tanpa tanda markdown:",

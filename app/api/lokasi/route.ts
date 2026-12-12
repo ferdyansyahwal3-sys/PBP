@@ -43,7 +43,7 @@ function dariNominatim(a: Alamat): Omit<HasilLokasi, "provinsi"> & { negara: str
 async function nominatim(lat: number, lon: number) {
   const u = new URL("https://nominatim.openstreetmap.org/reverse");
   u.search = new URLSearchParams({ format: "jsonv2", lat: String(lat), lon: String(lon), zoom: "18", addressdetails: "1", "accept-language": "id" }).toString();
-  const r = await antreNominatim(() => fetch(u, { headers: { "User-Agent": process.env.GEOCODER_UA ?? "PresidenBallPhyton-Toko/1.0 (alamat pembeli; kontak lewat situs)" }, signal: AbortSignal.timeout(8000) }));
+  const r = await antreNominatim(() => fetch(u, { headers: { "User-Agent": process.env.GEOCODER_UA ?? "PresidenBallPython-Toko/1.0 (alamat pembeli; kontak lewat situs)" }, signal: AbortSignal.timeout(8000) }));
   if (!r.ok) throw new Error("geocoder");
   const j = (await r.json()) as { address?: Alamat };
   if (!j.address) throw new Error("kosong");

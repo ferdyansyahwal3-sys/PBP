@@ -11,7 +11,7 @@ import { linkWA } from "@/lib/format";
 import { repo } from "@/lib/repo";
 import { getPerawatan } from "@/lib/repo/konten";
 
-export const metadata: Metadata = { title: "Cara merawat ular", description: "Panduan merawat ball python dari Presiden Ball Phyton." };
+export const metadata: Metadata = { title: "Cara merawat ular", description: "Panduan merawat ball python dari Presiden Ball Python." };
 
 const tgl = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 
@@ -43,7 +43,7 @@ export default async function Perawatan() {
           </div>
           <p className="font-display text-[28px] font-semibold leading-tight">Panduannya sedang disiapkan</p>
           <p className="leading-[1.65] text-mocha-700">Sementara itu, tanya langsung soal perawatan lewat WhatsApp.</p>
-          <a href={linkWA(s.wa, "Halo Presiden Ball Phyton, saya mau tanya cara merawat ular.")} className="tombol-tekan mt-2 rounded-pil px-8 py-[17px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
+          <a href={linkWA(s.wa, "Halo Presiden Ball Python, saya mau tanya cara merawat ular.")} className="tombol-tekan mt-2 rounded-pil px-8 py-[17px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}>
             Tanya via WA
           </a>
           <SopSampai className="mt-10 w-full" />
@@ -78,7 +78,7 @@ export default async function Perawatan() {
         </div>
       )}
 
-      {p.bab.length > 0 && <AjakanWA judul="Masih bingung?" wa={s.wa} pesan="Halo Presiden Ball Phyton, saya mau tanya cara merawat ular." />}
+      {p.bab.length > 0 && <AjakanWA judul="Masih bingung?" wa={s.wa} pesan="Halo Presiden Ball Python, saya mau tanya cara merawat ular." />}
     </section>
     </LatarHalaman>
   );

@@ -18,7 +18,7 @@ export const JUDUL_TEMPLATE: Record<JenisTemplate, string> = {
 
 export function templateWA(j: JenisTemplate, k: KonteksWA): string {
   const lacak = `${k.origin}/pesanan/${k.kode}`;
-  const sapa = `Halo kak ${k.nama}, dari Presiden Ball Phyton.`;
+  const sapa = `Halo kak ${k.nama}, dari Presiden Ball Python.`;
   switch (j) {
     case "diterima": return `${sapa} Pesanan ${k.ular} (${k.kode}) sudah kami terima. Silakan selesaikan pembayaran dan kirim buktinya di ${lacak}`;
     case "ditolak": return `${sapa} Bukti pembayaran untuk ${k.ular} (${k.kode}) belum bisa kami terima${k.alasan ? `: ${k.alasan}` : ""}. Mohon kirim ulang buktinya di ${lacak}`;

@@ -36,7 +36,7 @@ export function penjelasanStatus(st: StatusOrder, k: KonteksLabel & { adaTagihan
           : "DP sudah dikonfirmasi. Saat ular siap, admin akan mengirim link tagihan pelunasan lewat WA.";
     case "dikemas": return "Pesanan sedang dikemas dan segera dikirim.";
     case "dikirim": return "Pesanan sudah dikirim. Cek resi di bawah.";
-    case "selesai": return "Pesanan selesai. Terima kasih sudah belanja di Presiden Ball Phyton.";
+    case "selesai": return "Pesanan selesai. Terima kasih sudah belanja di Presiden Ball Python.";
     case "batal": return "Pesanan dibatalkan. Hubungi admin lewat WA bila ada pertanyaan.";
     case "kedaluwarsa":
       return k.tipe === "booking" && k.dpDiterima

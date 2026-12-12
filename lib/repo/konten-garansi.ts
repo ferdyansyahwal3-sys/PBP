@@ -95,7 +95,7 @@ export const GARANSI_BAGIAN: BagianGaransi[] = [
 ];
 
 export const GARANSI_PENUTUP =
-  "Dengan melakukan transaksi di Presiden Ball Phyton, pembeli dianggap telah membaca, memahami, dan menyetujui seluruh syarat dan ketentuan garansi di atas.";
+  "Dengan melakukan transaksi di Presiden Ball Python, pembeli dianggap telah membaca, memahami, dan menyetujui seluruh syarat dan ketentuan garansi di atas.";
 
 /** Ringkasan untuk halaman ular (L3). Hanya mengulang poster; rincian tetap di FAQ. */
 export const GARANSI_RINGKAS: { label: string; isi: string }[] = [

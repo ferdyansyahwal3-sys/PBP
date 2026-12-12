@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     ["Kota / Kab.", o.kota], ["Provinsi", o.wilayah_kunci ?? "-"], ["Kode pos", o.kode_pos],
   ];
   const alamat = `${o.nama}\n${o.hp}\n${o.alamat}\n${o.kota}, ${o.wilayah_kunci ?? ""} ${o.kode_pos}`;
-  const sapaan = `Halo kak ${o.nama}, dari Presiden Ball Phyton soal pesanan ${o.kode}.`;
+  const sapaan = `Halo kak ${o.nama}, dari Presiden Ball Python soal pesanan ${o.kode}.`;
   const riwayat = (
     <section className={kartu}>
       <h2 className="font-display text-2xl font-semibold">Riwayat</h2>

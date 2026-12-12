@@ -29,7 +29,7 @@ const { repoPengaturan: P } = B("repo/pengaturan.js");
 const { penyimpan } = B("repo/penyimpan.js");
 const { repo } = B("repo/index.js");
 
-await P.simpan({ rekening_list: [{ bank: "BCA", no: "1234567890", atas_nama: "Presiden Ball Phyton" }] });
+await P.simpan({ rekening_list: [{ bank: "BCA", no: "1234567890", atas_nama: "Presiden Ball Python" }] });
 await P.simpanTarif([{ jenis: "kelompok", kunci: "jawa", tarif_per_kg: 30000 }]);
 const semua = await repo.listUlarPublik();
 const ready = semua.filter((u) => u.status.kode === "ready");

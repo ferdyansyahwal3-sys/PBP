@@ -76,7 +76,7 @@ async function bayar(p) {
   await p.goto(B + "/admin/pengaturan");
   if ((await p.getByLabel("Bank").count()) === 0) {
     await p.getByRole("button", { name: /Tambah rekening/ }).click();
-    await p.getByLabel("Bank").fill("BCA"); await p.getByLabel("No. rekening").fill("1234567890"); await p.getByLabel("Atas nama").fill("Presiden Ball Phyton");
+    await p.getByLabel("Bank").fill("BCA"); await p.getByLabel("No. rekening").fill("1234567890"); await p.getByLabel("Atas nama").fill("Presiden Ball Python");
     await p.getByRole("button", { name: "Simpan" }).click(); await p.waitForTimeout(600);
   }
   await p.getByRole("button", { name: "Ongkir" }).click();

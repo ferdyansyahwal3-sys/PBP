@@ -4,7 +4,7 @@ import type { DetailAdmin } from "../repo/transaksi-types";
 export interface Nota { subjek: string; html: string; teks: string }
 export interface InfoToko { wa?: string | null }
 
-export const TOKO = "Presiden Ball Phyton";
+export const TOKO = "Presiden Ball Python";
 export const rp = (n: number) => `Rp${Math.round(n).toLocaleString("id-ID")}`;
 export const aman = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 export const tanggal = (iso: string) => new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });

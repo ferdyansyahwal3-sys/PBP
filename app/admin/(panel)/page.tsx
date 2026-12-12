@@ -103,7 +103,7 @@ export default async function Page() {
           <p className="text-[13px]" style={redup}>{hari}</p>
           <h1 className="mt-5 font-display text-[40px] font-semibold leading-[1.02] lg:mt-2 lg:text-[56px]">{sapa}.</h1>
           <p className="mt-3 max-w-[440px] text-[15px] lg:text-[16px]" style={{ color: "var(--d-redup)" }}>
-            {jumlah > 0 ? <>Ada <b style={{ color: "var(--d-teks)" }}>{jumlah} hal</b> yang perlu tindakan hari ini.</> : <>Semua beres. Tidak ada yang menunggu tindakan.</>} Berikut ringkasan toko Presiden Ball Phyton.
+            {jumlah > 0 ? <>Ada <b style={{ color: "var(--d-teks)" }}>{jumlah} hal</b> yang perlu tindakan hari ini.</> : <>Semua beres. Tidak ada yang menunggu tindakan.</>} Berikut ringkasan toko Presiden Ball Python.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3 lg:flex lg:flex-wrap">
             <Link href="/admin/ular/baru" className={`${s.tombolEmas} tombol-tekan inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-pil px-2 text-[13.5px] font-semibold lg:gap-2 lg:px-5 lg:text-[15px]`}><Plus size={18} strokeWidth={1.8} aria-hidden /> Tambah ular</Link>

@@ -32,7 +32,7 @@ export default async function Lacak({ params, searchParams }: Props) {
       <section className="mx-auto max-w-[1280px] px-5 pb-32 pt-12 lg:px-10 lg:pt-20">
         <KepalaHalaman eyebrow="Lacak pesanan" deskripsi={boleh ? "Cek lagi kodenya, huruf dan angkanya harus sama persis dengan yang kamu terima." : "Terlalu banyak percobaan. Coba lagi sebentar lagi."}>{boleh ? <>Pesanan <em className="text-mocha-500">tidak ditemukan</em></> : "Coba lagi nanti"}</KepalaHalaman>
         <div className="mt-8"><CariKode awal={kodeBersih} /></div>
-        <a href={linkWA(wa, "Halo Presiden Ball Phyton, saya kesulitan melacak pesanan.")} className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium"><MessageCircle size={18} strokeWidth={1.6} aria-hidden /> Tanya admin via WA</a>
+        <a href={linkWA(wa, "Halo Presiden Ball Python, saya kesulitan melacak pesanan.")} className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium"><MessageCircle size={18} strokeWidth={1.6} aria-hidden /> Tanya admin via WA</a>
       </section>
     );
   }
@@ -136,7 +136,7 @@ export default async function Lacak({ params, searchParams }: Props) {
             <h2 className="font-display text-2xl font-semibold">Riwayat</h2>
             <div className="mt-4"><Timeline events={v.events} /></div>
           </div>
-          <a href={linkWA(v.wa, `Halo Presiden Ball Phyton, saya mau tanya soal pesanan ${v.kode}.`)} className="tombol-tekan flex items-center justify-center gap-2 rounded-pil border border-sand bg-putih-hangat px-6 py-[15px] text-[15px] font-medium">
+          <a href={linkWA(v.wa, `Halo Presiden Ball Python, saya mau tanya soal pesanan ${v.kode}.`)} className="tombol-tekan flex items-center justify-center gap-2 rounded-pil border border-sand bg-putih-hangat px-6 py-[15px] text-[15px] font-medium">
             <MessageCircle size={18} strokeWidth={1.6} aria-hidden /> Chat WA tentang pesanan ini
           </a>
           {aktif && <p className="text-[13px] text-mocha-700">Untuk membatalkan pesanan, hubungi admin lewat WA.</p>}

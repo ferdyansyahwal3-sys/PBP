@@ -38,7 +38,7 @@ export function DialogWajib({ kode, nama, email, google, wa }: { kode: string; n
         <div className="mt-4 border-t border-sand pt-4">
           <FormAkun mode="daftar" google={google} lanjut={`/pesanan/${kode}`} awal={{ nama, email }} />
         </div>
-        <a href={linkWA(wa, `Halo Presiden Ball Phyton, saya sudah bayar pesanan ${kode} tapi kesulitan membuat akun.`)} target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-center gap-2 text-[13px] text-mocha-700 underline underline-offset-4">
+        <a href={linkWA(wa, `Halo Presiden Ball Python, saya sudah bayar pesanan ${kode} tapi kesulitan membuat akun.`)} target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-center gap-2 text-[13px] text-mocha-700 underline underline-offset-4">
           <MessageCircle size={16} strokeWidth={1.6} aria-hidden /> Kesulitan membuat akun? Chat admin
         </a>
       </div>

@@ -21,7 +21,7 @@ export default async function OngkirTambahan({ params }: { params: Promise<{ tok
     return (
       <section className="mx-auto max-w-[1280px] px-5 pb-20 pt-12 lg:px-10 lg:pt-20">
         <KepalaHalaman eyebrow="Ongkir tambahan" deskripsi={boleh ? "Link ini tidak berlaku lagi. Bisa jadi sudah dibatalkan atau salah ketik. Hubungi admin untuk link terbaru." : "Terlalu banyak percobaan. Coba lagi sebentar lagi."}>Link tidak <em className="text-mocha-500">berlaku</em></KepalaHalaman>
-        <div className="mt-8"><a href={linkWA(wa, "Halo Presiden Ball Phyton, link ongkir tambahan saya tidak berlaku. Boleh minta yang baru?")} className="tombol-tekan inline-flex items-center gap-2 rounded-pil px-8 py-[15px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}><MessageCircle size={18} strokeWidth={1.6} aria-hidden /> Hubungi admin via WA</a></div>
+        <div className="mt-8"><a href={linkWA(wa, "Halo Presiden Ball Python, link ongkir tambahan saya tidak berlaku. Boleh minta yang baru?")} className="tombol-tekan inline-flex items-center gap-2 rounded-pil px-8 py-[15px] text-base font-medium text-krem" style={{ background: "var(--g-tombol)" }}><MessageCircle size={18} strokeWidth={1.6} aria-hidden /> Hubungi admin via WA</a></div>
       </section>
     );
   }

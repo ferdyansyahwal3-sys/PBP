@@ -57,7 +57,7 @@ export default async function Faq() {
         <PeraturanGaransi />
         <SopSampai className="lg:max-w-[880px]" />
       </div>
-      <AjakanWA judul="Belum terjawab?" wa={s.wa} pesan="Halo Presiden Ball Phyton, saya punya pertanyaan." />
+      <AjakanWA judul="Belum terjawab?" wa={s.wa} pesan="Halo Presiden Ball Python, saya punya pertanyaan." />
     </section>
     </LatarHalaman>
   );
