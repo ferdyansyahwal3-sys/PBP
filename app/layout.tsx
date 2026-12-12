@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   description: "Ball python pilihan, langsung dari breeder. Order, booking, atau PO lewat web.",
   icons: { icon: "/ikon/ikon-192.png", apple: "/ikon/apple-180.png" },
   appleWebApp: { title: "PBP" },
+  verification: { google: "F6AKx_Y7x3MQ_nQBt6JZn6CDnhrUADpu_XWfBNk3o1k" },
 };
 
 export const viewport: Viewport = { themeColor: "#FBF3E4" };
